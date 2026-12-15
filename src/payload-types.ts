@@ -67,11 +67,40 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    businesses: Business;
+    projects: Project;
+    'case-studies': CaseStudy;
+    documents: Document;
+    clients: Client;
+    people: Person;
+    units: Unit;
+    milestones: Milestone;
+    recognitions: Recognition;
+    issuers: Issuer;
+    districts: District;
+    locations: Location;
+    sdgs: Sdg;
+    faqs: Faq;
+    jobs: Job;
+    rooms: Room;
+    facilities: Facility;
+    differentiators: Differentiator;
+    experiences: Experience;
+    packages: Package;
+    reviews: Review;
+    'kalam-places': KalamPlace;
+    'kalam-distances': KalamDistance;
+    farms: Farm;
+    'biosecurity-zones': BiosecurityZone;
+    'environment-items': EnvironmentItem;
+    'cycle-steps': CycleStep;
+    enquiries: Enquiry;
+    applications: Application;
+    media: Media;
+    users: User;
     pages: Page;
     posts: Post;
-    media: Media;
     categories: Category;
-    users: User;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -89,11 +118,40 @@ export interface Config {
     };
   };
   collectionsSelect: {
+    businesses: BusinessesSelect<false> | BusinessesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    clients: ClientsSelect<false> | ClientsSelect<true>;
+    people: PeopleSelect<false> | PeopleSelect<true>;
+    units: UnitsSelect<false> | UnitsSelect<true>;
+    milestones: MilestonesSelect<false> | MilestonesSelect<true>;
+    recognitions: RecognitionsSelect<false> | RecognitionsSelect<true>;
+    issuers: IssuersSelect<false> | IssuersSelect<true>;
+    districts: DistrictsSelect<false> | DistrictsSelect<true>;
+    locations: LocationsSelect<false> | LocationsSelect<true>;
+    sdgs: SdgsSelect<false> | SdgsSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    jobs: JobsSelect<false> | JobsSelect<true>;
+    rooms: RoomsSelect<false> | RoomsSelect<true>;
+    facilities: FacilitiesSelect<false> | FacilitiesSelect<true>;
+    differentiators: DifferentiatorsSelect<false> | DifferentiatorsSelect<true>;
+    experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
+    packages: PackagesSelect<false> | PackagesSelect<true>;
+    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    'kalam-places': KalamPlacesSelect<false> | KalamPlacesSelect<true>;
+    'kalam-distances': KalamDistancesSelect<false> | KalamDistancesSelect<true>;
+    farms: FarmsSelect<false> | FarmsSelect<true>;
+    'biosecurity-zones': BiosecurityZonesSelect<false> | BiosecurityZonesSelect<true>;
+    'environment-items': EnvironmentItemsSelect<false> | EnvironmentItemsSelect<true>;
+    'cycle-steps': CycleStepsSelect<false> | CycleStepsSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
-    users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -112,12 +170,30 @@ export interface Config {
   globals: {
     'site-settings': SiteSetting;
     navigation: Navigation;
+    stats: Stat;
+    'solar-estimator': SolarEstimator;
+    home: Home;
+    about: About;
+    'team-page': TeamPage;
+    'contact-page': ContactPage;
+    'projects-page': ProjectsPage;
+    'careers-page': CareersPage;
+    'privacy-page': PrivacyPage;
     header: Header;
     footer: Footer;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
+    stats: StatsSelect<false> | StatsSelect<true>;
+    'solar-estimator': SolarEstimatorSelect<false> | SolarEstimatorSelect<true>;
+    home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    'team-page': TeamPageSelect<false> | TeamPageSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'projects-page': ProjectsPageSelect<false> | ProjectsPageSelect<true>;
+    'careers-page': CareersPageSelect<false> | CareersPageSelect<true>;
+    'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
@@ -156,15 +232,481 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * The five businesses. Each has one record; tabs show only what applies to that business. Do not enter contract values, PO numbers or personal emails.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages".
+ * via the `definition` "businesses".
  */
-export interface Page {
+export interface Business {
   id: number;
-  title: string;
-  hero: {
-    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
-    richText?: {
+  /**
+   * Decides which tabs appear. Set once and do not change.
+   */
+  kind: 'energy' | 'mep' | 'om' | 'hospitality' | 'poultry';
+  /**
+   * For example "CEMS Energy".
+   */
+  name: string;
+  /**
+   * For example "Energy".
+   */
+  shortName: string;
+  /**
+   * Energy: use the dark-lettered logo here.
+   */
+  logoLight: number | Media;
+  /**
+   * Optional.
+   */
+  logoDark?: (number | null) | Media;
+  /**
+   * Shown on the Home and About business cards (4:3).
+   */
+  cardImage?: (number | null) | Media;
+  /**
+   * One line under the name in the Businesses menu. For O&M use the neutral wording: "Operation and maintenance of critical infrastructure".
+   */
+  navSubtitle?: string | null;
+  cardDescription?: string | null;
+  aboutDescription?: string | null;
+  /**
+   * Six-digit colour code, for example #F2B705.
+   */
+  accentColour?: string | null;
+  /**
+   * Where enquiries for this business are sent. Empty uses the main address.
+   */
+  contactEmail?: string | null;
+  hero?: {
+    titleLine1?: string | null;
+    titleLine2?: string | null;
+    lead?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    /**
+     * Big numbers under the heading. Up to four.
+     */
+    figs?:
+      | {
+          /**
+           * Digits only, for example 5.2 or 345,000.
+           */
+          value: string;
+          /**
+           * For example M+, MW, % or t CO2.
+           */
+          suffix?: string | null;
+          /**
+           * For example "of solar for health and education".
+           */
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Photo mosaic at the top. Up to three.
+     */
+    photos?:
+      | {
+          photo: number | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  overview?: {
+    intro?: string | null;
+    body?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Pick a client with a logo, or type a name. Only clients with permission should be listed.
+     */
+    partners?:
+      | {
+          client?: (number | null) | Client;
+          name?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    serve?:
+      | {
+          /**
+           * Pick by name. Only icons for this business are meant to be used.
+           */
+          icon:
+            | 'solar'
+            | 'assess'
+            | 'iso'
+            | 'hydro'
+            | 'build'
+            | 'om'
+            | 'un'
+            | 'gov'
+            | 'ind'
+            | 'com'
+            | 'hvac'
+            | 'plumb'
+            | 'fire'
+            | 'elec'
+            | 'gas'
+            | 'health'
+            | 'power'
+            | 'gen'
+            | 'pump'
+            | 'fuel'
+            | 'lift'
+            | 'door'
+            | 'water'
+            | 'station';
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The first one is open when the page loads.
+   */
+  services?:
+    | {
+        /**
+         * Pick by name. Only icons for this business are meant to be used.
+         */
+        icon:
+          | 'solar'
+          | 'assess'
+          | 'iso'
+          | 'hydro'
+          | 'build'
+          | 'om'
+          | 'un'
+          | 'gov'
+          | 'ind'
+          | 'com'
+          | 'hvac'
+          | 'plumb'
+          | 'fire'
+          | 'elec'
+          | 'gas'
+          | 'health'
+          | 'power'
+          | 'gen'
+          | 'pump'
+          | 'fuel'
+          | 'lift'
+          | 'door'
+          | 'water'
+          | 'station';
+        /**
+         * Used for links and the map filter. Never changes.
+         */
+        key: string;
+        name: string;
+        short?: string | null;
+        description: string;
+        figure: {
+          /**
+           * Digits only, for example 5.2 or 345,000.
+           */
+          value: string;
+          /**
+           * For example M+, MW, % or t CO2.
+           */
+          suffix?: string | null;
+          /**
+           * For example "of solar for health and education".
+           */
+          label?: string | null;
+        };
+        delivers?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        examples?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  steps?:
+    | {
+        title: string;
+        text: string;
+        bullets?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        example?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  flag?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    lead?: string | null;
+    nums?:
+      | {
+          /**
+           * Digits only, for example 5.2 or 345,000.
+           */
+          value: string;
+          /**
+           * For example M+, MW, % or t CO2.
+           */
+          suffix?: string | null;
+          /**
+           * For example "of solar for health and education".
+           */
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    barsHeading?: string | null;
+    /**
+     * For example "Select a bar to learn more".
+     */
+    barsHint?: string | null;
+    bars?:
+      | {
+          label: string;
+          value: number;
+          note?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * For example "MW" or "hospitals".
+     */
+    unit?: string | null;
+    decimals?: number | null;
+  };
+  /**
+   * Only flagship projects of this business can be picked.
+   */
+  flagshipProjects?: (number | Project)[] | null;
+  viewAllLabel?: string | null;
+  /**
+   * Energy only: solar we built and run ourselves.
+   */
+  ownSites?:
+    | {
+        name: string;
+        where?: string | null;
+        kw?: number | null;
+        /**
+         * For example "Hybrid" or "42 kW on-grid and 6 kW hybrid".
+         */
+        type?: string | null;
+        description?: string | null;
+        photos?:
+          | {
+              photo: number | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * MEP and O&M: photos with a short caption.
+   */
+  gallery?:
+    | {
+        name: string;
+        where?: string | null;
+        /**
+         * Needs alt text and cleared rights in Media.
+         */
+        image: number | Media;
+        sector?: string | null;
+        scope?: string | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  map?: {
+    /**
+     * The filter chips above the map: service types (Energy) or sectors (MEP).
+     */
+    types?:
+      | {
+          key: string;
+          label: string;
+          colour?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Each row is a place with the work done there. Places outside Pakistan are listed separately.
+     */
+    sites?:
+      | {
+          location: number | Location;
+          /**
+           * Leave empty to use the place name.
+           */
+          label?: string | null;
+          items?:
+            | {
+                /**
+                 * One of the keys under "Filter types".
+                 */
+                type: string;
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    outsideLabel?: string | null;
+  };
+  /**
+   * Only milestones tagged with this business can be picked. Create them under Pages, Milestones.
+   */
+  journey?: (number | Milestone)[] | null;
+  impact?:
+    | {
+        /**
+         * Digits only, for example 5.2 or 345,000.
+         */
+        value: string;
+        /**
+         * For example M+, MW, % or t CO2.
+         */
+        suffix?: string | null;
+        /**
+         * For example "of solar for health and education".
+         */
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Four or five goals with how the business contributes.
+   */
+  sdgs?:
+    | {
+        sdg: number | Sdg;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  head?: (number | null) | Person;
+  team?: (number | Person)[] | null;
+  /**
+   * The numbers it uses (yield, panel size, presets) are under Settings, Solar estimator.
+   */
+  estimator?: {
+    enabled?: boolean | null;
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+    /**
+     * For example "Request a site assessment".
+     */
+    ctaLabel?: string | null;
+  };
+  om?: {
+    contracts?:
+      | {
+          key: string;
+          /**
+           * For example "Generators, pumps and fuel". No contract numbers or values.
+           */
+          name: string;
+          scope?: string | null;
+          /**
+           * For example "Nov 2020".
+           */
+          won?: string | null;
+          renewed?: string | null;
+          /**
+           * For example "Five years".
+           */
+          term?: string | null;
+          pill2020?: string | null;
+          pill2026?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The 2020 / 2026 switch: how many of the three contracts CEMS held that year.
+     */
+    story?:
+      | {
+          year: number;
+          held: number;
+          of: number;
+          heading?: string | null;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Real start and end dates. The axis and the "today" marker are worked out from them.
+     */
+    gantt?:
+      | {
+          label: string;
+          scope?: string | null;
+          start: string;
+          end: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Station order here is the order on the route map. Verify the names against the operator’s official list.
+     */
+    stations?:
+      | {
+          name: string;
+          endStation?: boolean | null;
+          /**
+           * Only for stations with a depot, for example "Hayatabad depot".
+           */
+          depot?: string | null;
+          facts?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    routeFacts?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  hotel?: {
+    story?: {
       root: {
         type: string;
         children: {
@@ -179,97 +721,170 @@ export interface Page {
       };
       [k: string]: unknown;
     } | null;
-    links?:
+    aim?: string | null;
+    solarTitle?: string | null;
+    solarText?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    /**
+     * For example "Google Maps, checked January 2026".
+     */
+    distanceSource?: string | null;
+    /**
+     * For example "Times are approximate and change with weather and road conditions."
+     */
+    distanceNote?: string | null;
+    visitIntro?: string | null;
+    /**
+     * A Google Maps link. No API key is used.
+     */
+    mapsUrl?: string | null;
+    enquiryHeading?: string | null;
+  };
+  farm?: {
+    pillars?:
       | {
-          link: {
-            type?: ('reference' | 'custom') | null;
-            newTab?: boolean | null;
-            reference?:
-              | ({
-                  relationTo: 'pages';
-                  value: number | Page;
-                } | null)
-              | ({
-                  relationTo: 'posts';
-                  value: number | Post;
-                } | null);
-            url?: string | null;
-            label: string;
-            /**
-             * Choose how the link should be rendered.
-             */
-            appearance?: ('default' | 'outline') | null;
-          };
+          title: string;
+          text: string;
           id?: string | null;
         }[]
       | null;
-    media?: (number | null) | Media;
-  };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
-  meta?: {
-    title?: string | null;
     /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     * Four short steps.
      */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
- */
-export interface Post {
-  id: number;
-  title: string;
-  heroImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
+    betweenFlocks?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    solarText?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
         version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
+      };
+      [k: string]: unknown;
+    } | null;
+    /**
+     * For example "About 30 people".
+     */
+    teamNote?: string | null;
   };
-  relatedPosts?: (number | Post)[] | null;
-  categories?: (number | Category)[] | null;
+  /**
+   * Every section heading and intro. A section with no content is hidden, with its menu link.
+   */
+  copy?: {
+    overview?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    services?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    approach?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    flagship?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    media?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    map?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    journey?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    impact?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    team?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    others?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+  };
+  cta?: {
+    heading?: string | null;
+    text?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
   meta?: {
     title?: string | null;
+    description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
-    description?: string | null;
   };
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  /**
+   * Only for text the content rules wrongly reject. Tick it, write why, and save. The override is recorded with your name and the date.
+   */
+  ruleOverride?: {
+    active?: boolean | null;
+    /**
+     * Required. Say which text was flagged and why it is safe to publish.
+     */
+    note?: string | null;
+    by?: (number | null) | User;
+    at?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -420,28 +1035,186 @@ export interface FolderInterface {
   createdAt: string;
 }
 /**
+ * Clients and partners. Only clients with "Show in the logo banner" ticked appear on the site, and only after CEMS has given permission.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
+ * via the `definition` "clients".
  */
-export interface Category {
+export interface Client {
   id: number;
+  /**
+   * For example "UNHCR".
+   */
+  name: string;
+  /**
+   * Leave empty for a name-only (wordmark) tile.
+   */
+  logo?: (number | null) | Media;
+  wordmarkOnly?: boolean | null;
+  /**
+   * Gives a wide logo a wider tile.
+   */
+  wide?: boolean | null;
+  /**
+   * Tick only when the client has given permission.
+   */
+  showInBanner?: boolean | null;
+  /**
+   * Used where the short name is not enough, for example in alt text.
+   */
+  fullName?: string | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  /**
+   * Not shown on the website and not returned to the public.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Every CEMS project and programme. A project shared by two businesses (for example a hydropower plant) is one record with two business tags. Do not enter contract values, PO numbers or personal contact details.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  /**
+   * For example "Solar for Hayatabad Medical Complex". No client contract numbers.
+   */
   title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
-  parent?: (number | null) | Category;
-  breadcrumbs?:
+  /**
+   * Pick every business involved. Hydropower plants are usually Energy and MEP.
+   */
+  businesses: (number | Business)[];
+  /**
+   * Optional. Leave empty if not agreed for publication.
+   */
+  client?: string | null;
+  /**
+   * For example "Kalam, Swat".
+   */
+  place?: string | null;
+  /**
+   * Used by the region filter on the Projects page.
+   */
+  regions?: ('kp' | 'pj' | 'bl' | 'sd' | 'ajk' | 'gb' | 'ict' | 'multi' | 'sa' | 'oman')[] | null;
+  /**
+   * Optional. 2015 up to next year. Leave empty if unknown: the site then shows nothing.
+   */
+  year?: number | null;
+  /**
+   * Optional, for ranges: "2021 to 2023".
+   */
+  yearLabel?: string | null;
+  sector?:
+    | (
+        | 'healthcare'
+        | 'commercial'
+        | 'hydropower'
+        | 'residential'
+        | 'humanitarian'
+        | 'public-buildings'
+        | 'own-operations'
+        | 'transport'
+        | 'health-and-education'
+        | 'industry'
+        | 'research-and-policy'
+        | 'infrastructure'
+      )
+    | null;
+  /**
+   * What CEMS did, in a few sentences. Public text.
+   */
+  scope?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * For example 599 MW. Required for flagship projects unless there is a scope.
+   */
+  figure: {
+    /**
+     * Digits only, for example 5.2 or 345,000.
+     */
+    value: string;
+    /**
+     * For example M+, MW, % or t CO2.
+     */
+    suffix?: string | null;
+    /**
+     * For example "of solar for health and education".
+     */
+    label?: string | null;
+  };
+  /**
+   * Business pages show flagship projects only.
+   */
+  flagship?: boolean | null;
+  featuredOnHome?: boolean | null;
+  programme?: boolean | null;
+  /**
+   * For programmes: the individual sites, for example schools or health facilities.
+   */
+  sites?:
     | {
-        doc?: (number | null) | Category;
-        url?: string | null;
-        label?: string | null;
+        name: string;
         id?: string | null;
       }[]
     | null;
+  photos?:
+    | {
+        photo: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Not shown on the website and not returned to the public.
+   */
+  internalNotes?: string | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
+   * Only for text the content rules wrongly reject. Tick it, write why, and save. The override is recorded with your name and the date.
+   */
+  ruleOverride?: {
+    active?: boolean | null;
+    /**
+     * Required. Say which text was flagged and why it is safe to publish.
+     */
+    note?: string | null;
+    by?: (number | null) | User;
+    at?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Admins can do everything. Editors create, edit and publish content and upload media. Viewers can read enquiries and job applications.
@@ -478,6 +1251,1146 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * Places where CEMS has worked, shown on the maps. Pick the districts that make up the place. Places outside Pakistan have no district.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations".
+ */
+export interface Location {
+  id: number;
+  /**
+   * For example "Kalam" or "Quetta".
+   */
+  name: string;
+  /**
+   * Tick for places with no district on the map, such as Saudi Arabia or Oman.
+   */
+  abroad?: boolean | null;
+  /**
+   * For example "Saudi Arabia".
+   */
+  country?: string | null;
+  province?: ('kp' | 'pj' | 'bl' | 'sd' | 'ajk' | 'gb' | 'ict') | null;
+  districts?: (number | District)[] | null;
+  /**
+   * Optional. Used for the About page map filter.
+   */
+  businesses?: (number | Business)[] | null;
+  /**
+   * Short facts shown when the place is selected on the map, for example "Head office".
+   */
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The 144 districts that make up the Pakistan map. Imported once; edit a name here if it is misspelled on the map.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "districts".
+ */
+export interface District {
+  id: number;
+  name: string;
+  /**
+   * The id used in the map data, for example "peshawar". Do not change.
+   */
+  code: string;
+  province: 'kp' | 'pj' | 'bl' | 'sd' | 'ajk' | 'gb' | 'ict';
+  centroidX: number;
+  centroidY: number;
+  /**
+   * Path data only (M, m, L, l, z and numbers). Do not edit by hand.
+   */
+  path: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Moments in the CEMS story. Without a business it appears on the About timeline; with a business it also appears on that business page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "milestones".
+ */
+export interface Milestone {
+  id: number;
+  /**
+   * Text, so ranges work: "2017" or "2023-24".
+   */
+  year: string;
+  /**
+   * A single number for ordering, for example 2023.
+   */
+  sortYear: number;
+  /**
+   * Optional. Orders items within one year.
+   */
+  sortMonth?: number | null;
+  /**
+   * For example "First BRT contract".
+   */
+  title: string;
+  text: string;
+  /**
+   * Leave empty for a company-wide milestone.
+   */
+  business?: (number | null) | Business;
+  /**
+   * Shown with extra emphasis on the timeline.
+   */
+  major?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The UN goals CEMS contributes to. The Home page shows the ones marked "Show on Home"; About and the business pages explain how each one is met.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sdgs".
+ */
+export interface Sdg {
+  id: number;
+  number: number;
+  /**
+   * For example "Affordable and clean energy".
+   */
+  name: string;
+  /**
+   * Six-digit colour code, for example #EA7622.
+   */
+  colour: string;
+  /**
+   * The official goal icon. Upload the SVG to Media first.
+   */
+  icon?: (number | null) | Media;
+  showOnHome?: boolean | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Staff and leaders shown on the Team page and on business pages. A photo or a personal quote needs the person’s consent to publish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people".
+ */
+export interface Person {
+  id: number;
+  /**
+   * As the person wants it shown, for example "Engr Farhan Khattak".
+   */
+  name: string;
+  /**
+   * For example "Head of CEMS Energy".
+   */
+  title?: string | null;
+  /**
+   * A person can belong to more than one unit. They are still counted once.
+   */
+  units?: (number | Unit)[] | null;
+  isLeader?: boolean | null;
+  /**
+   * Optional. Needs the person’s consent below.
+   */
+  photo?: (number | null) | Media;
+  /**
+   * Needs the person’s consent below.
+   */
+  quote?: string | null;
+  /**
+   * Tick only when the person has agreed (in writing) to this photo or quote being public.
+   */
+  consentToPublish?: boolean | null;
+  /**
+   * For example "Email from Hamza, 14 Jan 2026".
+   */
+  consentNote?: string | null;
+  /**
+   * For single-name entries and uncertain spellings.
+   */
+  needsConfirmation?: boolean | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  /**
+   * Not shown on the website and not returned to the public.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * The eight units shown in the Team organogram: the five businesses and the company-wide functions. Unit size is the head plus named members plus the staff count.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "units".
+ */
+export interface Unit {
+  id: number;
+  /**
+   * For example "Business Development and Marketing".
+   */
+  name: string;
+  /**
+   * For example "BD".
+   */
+  shortName: string;
+  slug: string;
+  group: 'biz' | 'corp';
+  /**
+   * The unit shows that business’s logo.
+   */
+  business?: (number | null) | Business;
+  /**
+   * For company-wide functions. Leave empty to use the gear avatar.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Six-digit colour code, for example #EA7622.
+   */
+  accentColour?: string | null;
+  description?: string | null;
+  head?: (number | null) | Person;
+  /**
+   * For example "Head of CEMS O&M".
+   */
+  headTitle?: string | null;
+  /**
+   * People in the unit who are not listed individually.
+   */
+  staffCount?: number | null;
+  /**
+   * For example "operators and technicians".
+   */
+  staffLabel?: string | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The five featured stories on the Projects page, each with its own page. Do not enter contract values, PO numbers or partner company names.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  business: number | Business;
+  /**
+   * Short, for the tab on the Projects page. For example "Hydropower".
+   */
+  tabLabel: string;
+  /**
+   * Leave empty for stories shown with a diagram instead of a photo.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Small labelled facts under the title, for example "Client: UNHCR".
+   */
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  intro: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  numbers?:
+    | {
+        /**
+         * Digits only, for example 5.2 or 345,000.
+         */
+        value: string;
+        /**
+         * For example M+, MW, % or t CO2.
+         */
+        suffix?: string | null;
+        /**
+         * For example "of solar for health and education".
+         */
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * For example survey, build, run.
+   */
+  stages?:
+    | {
+        label: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  relatedProject?: (number | null) | Project;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
+   * Only for text the content rules wrongly reject. Tick it, write why, and save. The override is recorded with your name and the date.
+   */
+  ruleOverride?: {
+    active?: boolean | null;
+    /**
+     * Required. Say which text was flagged and why it is safe to publish.
+     */
+    note?: string | null;
+    by?: (number | null) | User;
+    at?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Work orders, task orders and certificates, shown on the Projects page. Only upload redacted PDFs. A document cannot be published until a reviewer has ticked "Redaction checked".
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  /**
+   * For example "Work order: Jinnah Medical Hospital". No contract or PO numbers.
+   */
+  title: string;
+  /**
+   * The project this document belongs to. It is linked by record, never matched by title.
+   */
+  project: number | Project;
+  type: 'work-order' | 'task-order' | 'certificate';
+  /**
+   * For example "UNHCR".
+   */
+  issuer?: string | null;
+  issuedMonth?: string | null;
+  /**
+   * Shown next to the file size.
+   */
+  pageCount?: number | null;
+  /**
+   * Tick only after reading every page against the redaction checklist: no contract values, PO or agreement numbers, personal names and signatures that are not needed, personal emails or phone numbers, bank details or old addresses. Your name and the time are recorded.
+   */
+  redactionChecked?: boolean | null;
+  redactionCheckedBy?: (number | null) | User;
+  redactionCheckedAt?: string | null;
+  /**
+   * For example what was redacted. Not shown on the website.
+   */
+  internalNotes?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Awards, shields and certificates shown in the Recognition section on the Home page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "recognitions".
+ */
+export interface Recognition {
+  id: number;
+  issuer: number | Issuer;
+  /**
+   * For example "Performance Award".
+   */
+  title: string;
+  /**
+   * For example "2023-24".
+   */
+  period: string;
+  sortDate: string;
+  /**
+   * The image needs alt text and cleared rights in Media.
+   */
+  image: number | Media;
+  description?: string | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Who gave an award or certificate, for example TransPeshawar or UNHCR. Used for the filter on the Home page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "issuers".
+ */
+export interface Issuer {
+  id: number;
+  /**
+   * Shown on the filter button and on each card, for example "UNHCR".
+   */
+  label: string;
+  /**
+   * Lowercase, no spaces, for example "unhcr". Never changes once recognitions use it.
+   */
+  key: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Questions and answers shown on a page, for example the Contact page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Where the question appears.
+   */
+  page: 'contact' | 'careers' | 'hotel';
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Open positions shown on the Careers page. Untick "Open" or let the closing date pass to hide a job.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs".
+ */
+export interface Job {
+  id: number;
+  title: string;
+  business?: (number | null) | Business;
+  /**
+   * For example "Peshawar".
+   */
+  location: string;
+  type: 'full-time' | 'part-time' | 'contract' | 'internship';
+  open?: boolean | null;
+  closes?: string | null;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Not shown on the website and not returned to the public.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Room and hut types at Florid Hotel Kalam, shown in "Find your stay".
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rooms".
+ */
+export interface Room {
+  id: number;
+  /**
+   * For example "Deluxe room".
+   */
+  name: string;
+  slug: string;
+  count?: number | null;
+  /**
+   * For example "Main building, upper floor".
+   */
+  location?: string | null;
+  strap?: string | null;
+  description: string;
+  /**
+   * Short points, usually four.
+   */
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * For example "Couples and small families".
+   */
+  idealFor?: string | null;
+  /**
+   * Used by the "Who is travelling?" filter.
+   */
+  suitableFor?: ('solo' | 'couple' | 'family' | 'business')[] | null;
+  /**
+   * Any number. The first is the cover.
+   */
+  photos?:
+    | {
+        photo: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * What the hotel offers, for example hot water, Wi-Fi and breakfast.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities".
+ */
+export interface Facility {
+  id: number;
+  /**
+   * For example "Free Wi-Fi".
+   */
+  name: string;
+  /**
+   * For example "Throughout the hotel".
+   */
+  caption?: string | null;
+  /**
+   * Pick the icon by name. The set is fixed so the site stays consistent.
+   */
+  icon:
+    | 'water'
+    | 'bell'
+    | 'lift'
+    | 'park'
+    | 'heat'
+    | 'laundry'
+    | 'sun'
+    | 'wifi'
+    | 'cup'
+    | 'hut'
+    | 'tree'
+    | 'mount'
+    | 'brief'
+    | 'map'
+    | 'school'
+    | 'heart';
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The six reasons guests choose Florid, shown near the top of the hotel page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "differentiators".
+ */
+export interface Differentiator {
+  id: number;
+  /**
+   * For example "Powered by the sun".
+   */
+  title: string;
+  text: string;
+  /**
+   * Pick the icon by name. The set is fixed so the site stays consistent.
+   */
+  icon:
+    | 'water'
+    | 'bell'
+    | 'lift'
+    | 'park'
+    | 'heat'
+    | 'laundry'
+    | 'sun'
+    | 'wifi'
+    | 'cup'
+    | 'hut'
+    | 'tree'
+    | 'mount'
+    | 'brief'
+    | 'map'
+    | 'school'
+    | 'heart';
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The tabs under "Experiences": for example Dining, Conference hall, Gardens and bonfires.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experiences".
+ */
+export interface Experience {
+  id: number;
+  name: string;
+  description: string;
+  images?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Stay packages by type of guest. There are no prices: guests enquire.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "packages".
+ */
+export interface Package {
+  id: number;
+  /**
+   * For example "Corporate retreats".
+   */
+  name: string;
+  summary?: string | null;
+  /**
+   * Usually four short points.
+   */
+  bullets?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Opens the enquiry form with this package filled in.
+   */
+  enquire?: boolean | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Guest reviews. Written consent from the guest is required before a review can be published.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews".
+ */
+export interface Review {
+  id: number;
+  quote: string;
+  name: string;
+  /**
+   * For example "Colonel" or "Lahore".
+   */
+  role?: string | null;
+  reviewDate?: string | null;
+  /**
+   * For example "Google Reviews" or "Email to the hotel".
+   */
+  source?: string | null;
+  /**
+   * Tick only when you hold the guest’s written consent.
+   */
+  consentGiven?: boolean | null;
+  /**
+   * For example "WhatsApp, 3 Feb 2026".
+   */
+  consentNote?: string | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  /**
+   * Not shown on the website and not returned to the public.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Places to visit near the hotel: lakes, forests, meadows.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kalam-places".
+ */
+export interface KalamPlace {
+  id: number;
+  /**
+   * Check the spelling, for example "Mahodand Lake".
+   */
+  name: string;
+  description?: string | null;
+  image: number | Media;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * How far each place is from the hotel by road. The source of the distances is set on the hospitality business page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kalam-distances".
+ */
+export interface KalamDistance {
+  id: number;
+  place: string;
+  km: number;
+  minutes: number;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * CEMS poultry farms. The totals on the poultry page (sheds, birds, solar) are added up from these records.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "farms".
+ */
+export interface Farm {
+  id: number;
+  /**
+   * For example "Naguman".
+   */
+  name: string;
+  /**
+   * For example "Since 2021".
+   */
+  tag?: string | null;
+  place?: string | null;
+  image: number | Media;
+  sheds: number;
+  /**
+   * For example "400 x 50 ft".
+   */
+  shedSizeFt?: string | null;
+  birdsPerFlock: number;
+  flocksPerYear: number;
+  solarKw?: number | null;
+  /**
+   * For example "42 kW on-grid and 6 kW hybrid".
+   */
+  solarNote?: string | null;
+  since?: number | null;
+  description?: string | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The nested protection zones from the farm gate to inside the shed. Order them outside to inside.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "biosecurity-zones".
+ */
+export interface BiosecurityZone {
+  id: number;
+  /**
+   * For example "Farm gate".
+   */
+  name: string;
+  description: string;
+  /**
+   * Four or five short points.
+   */
+  checks?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * What is controlled inside the sheds: temperature, fresh air, humidity, light, feed and water.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "environment-items".
+ */
+export interface EnvironmentItem {
+  id: number;
+  title: string;
+  text: string;
+  /**
+   * Pick the icon by name. The set is fixed so the site stays consistent.
+   */
+  icon: 'temp' | 'air' | 'hum' | 'light' | 'feed' | 'water';
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The five steps of a flock, from preparing the shed to cleaning and resting it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cycle-steps".
+ */
+export interface CycleStep {
+  id: number;
+  /**
+   * For example "Growing".
+   */
+  title: string;
+  /**
+   * For example "Weeks 1 to 5" or "About 3 weeks".
+   */
+  timing?: string | null;
+  text: string;
+  /**
+   * Lower numbers come first. Leave as it is to put new items at the end.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Messages from the website forms. Change the status and add notes; the sender’s details are read-only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  status: 'new' | 'in-progress' | 'replied' | 'closed' | 'spam';
+  name: string;
+  organisation?: string | null;
+  email: string;
+  phone?: string | null;
+  business: 'energy' | 'mep' | 'om' | 'hospitality' | 'poultry' | 'unsure';
+  type: 'project' | 'partnership' | 'supply' | 'hotel' | 'careers' | 'other';
+  message: string;
+  hotel?: {
+    checkIn?: string | null;
+    checkOut?: string | null;
+    guests?: number | null;
+    roomType?: string | null;
+  };
+  /**
+   * Filled when the visitor came from the Energy solar estimator.
+   */
+  estimate?: string | null;
+  consent: {
+    given: boolean;
+    at: string;
+  };
+  /**
+   * Whether the notification and the auto-reply went out. The enquiry is saved either way.
+   */
+  delivery?: {
+    state?: ('pending' | 'sent' | 'failed') | null;
+    attempts?: number | null;
+    lastError?: string | null;
+    sentAt?: string | null;
+  };
+  /**
+   * For spam checks. The address is stored only as a one-way hash.
+   */
+  source?: {
+    ipHash?: string | null;
+    userAgent?: string | null;
+    page?: string | null;
+  };
+  /**
+   * For the team. Never shown to the sender.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Applications from the Careers page. Contains personal data: do not export or forward it casually.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications".
+ */
+export interface Application {
+  id: number;
+  status: 'new' | 'shortlisted' | 'interview' | 'rejected' | 'hired';
+  name: string;
+  email: string;
+  phone?: string | null;
+  /**
+   * Empty if the job was removed or for an open application.
+   */
+  job?: (number | null) | Job;
+  jobTitle?: string | null;
+  coverNote?: string | null;
+  /**
+   * PDF, 5 MB at most. Stored privately; open it from here only.
+   */
+  cv?: {
+    filename?: string | null;
+    mimeType?: string | null;
+    size?: number | null;
+    storageKey?: string | null;
+  };
+  consent: {
+    given: boolean;
+    at: string;
+  };
+  delivery?: {
+    state?: ('pending' | 'sent' | 'failed') | null;
+    lastError?: string | null;
+  };
+  source?: {
+    ipHash?: string | null;
+    userAgent?: string | null;
+  };
+  /**
+   * For the hiring team only.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  hero: {
+    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
+    richText?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    links?:
+      | {
+          link: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
+    media?: (number | null) | Media;
+  };
+  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  heroImage?: (number | null) | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedPosts?: (number | Post)[] | null;
+  categories?: (number | Category)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  authors?: (number | User)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  parent?: (number | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (number | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1003,6 +2916,130 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'businesses';
+        value: number | Business;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: number | Document;
+      } | null)
+    | ({
+        relationTo: 'clients';
+        value: number | Client;
+      } | null)
+    | ({
+        relationTo: 'people';
+        value: number | Person;
+      } | null)
+    | ({
+        relationTo: 'units';
+        value: number | Unit;
+      } | null)
+    | ({
+        relationTo: 'milestones';
+        value: number | Milestone;
+      } | null)
+    | ({
+        relationTo: 'recognitions';
+        value: number | Recognition;
+      } | null)
+    | ({
+        relationTo: 'issuers';
+        value: number | Issuer;
+      } | null)
+    | ({
+        relationTo: 'districts';
+        value: number | District;
+      } | null)
+    | ({
+        relationTo: 'locations';
+        value: number | Location;
+      } | null)
+    | ({
+        relationTo: 'sdgs';
+        value: number | Sdg;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'jobs';
+        value: number | Job;
+      } | null)
+    | ({
+        relationTo: 'rooms';
+        value: number | Room;
+      } | null)
+    | ({
+        relationTo: 'facilities';
+        value: number | Facility;
+      } | null)
+    | ({
+        relationTo: 'differentiators';
+        value: number | Differentiator;
+      } | null)
+    | ({
+        relationTo: 'experiences';
+        value: number | Experience;
+      } | null)
+    | ({
+        relationTo: 'packages';
+        value: number | Package;
+      } | null)
+    | ({
+        relationTo: 'reviews';
+        value: number | Review;
+      } | null)
+    | ({
+        relationTo: 'kalam-places';
+        value: number | KalamPlace;
+      } | null)
+    | ({
+        relationTo: 'kalam-distances';
+        value: number | KalamDistance;
+      } | null)
+    | ({
+        relationTo: 'farms';
+        value: number | Farm;
+      } | null)
+    | ({
+        relationTo: 'biosecurity-zones';
+        value: number | BiosecurityZone;
+      } | null)
+    | ({
+        relationTo: 'environment-items';
+        value: number | EnvironmentItem;
+      } | null)
+    | ({
+        relationTo: 'cycle-steps';
+        value: number | CycleStep;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'applications';
+        value: number | Application;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1011,16 +3048,8 @@ export interface PayloadLockedDocument {
         value: number | Post;
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null)
-    | ({
         relationTo: 'categories';
         value: number | Category;
-      } | null)
-    | ({
-        relationTo: 'users';
-        value: number | User;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1083,6 +3112,1157 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "businesses_select".
+ */
+export interface BusinessesSelect<T extends boolean = true> {
+  kind?: T;
+  name?: T;
+  shortName?: T;
+  logoLight?: T;
+  logoDark?: T;
+  cardImage?: T;
+  navSubtitle?: T;
+  cardDescription?: T;
+  aboutDescription?: T;
+  accentColour?: T;
+  contactEmail?: T;
+  hero?:
+    | T
+    | {
+        titleLine1?: T;
+        titleLine2?: T;
+        lead?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        figs?:
+          | T
+          | {
+              value?: T;
+              suffix?: T;
+              label?: T;
+              id?: T;
+            };
+        photos?:
+          | T
+          | {
+              photo?: T;
+              id?: T;
+            };
+      };
+  overview?:
+    | T
+    | {
+        intro?: T;
+        body?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        partners?:
+          | T
+          | {
+              client?: T;
+              name?: T;
+              id?: T;
+            };
+        serve?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  services?:
+    | T
+    | {
+        icon?: T;
+        key?: T;
+        name?: T;
+        short?: T;
+        description?: T;
+        figure?:
+          | T
+          | {
+              value?: T;
+              suffix?: T;
+              label?: T;
+            };
+        delivers?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        examples?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        bullets?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        example?: T;
+        id?: T;
+      };
+  flag?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        nums?:
+          | T
+          | {
+              value?: T;
+              suffix?: T;
+              label?: T;
+              id?: T;
+            };
+        barsHeading?: T;
+        barsHint?: T;
+        bars?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              note?: T;
+              id?: T;
+            };
+        unit?: T;
+        decimals?: T;
+      };
+  flagshipProjects?: T;
+  viewAllLabel?: T;
+  ownSites?:
+    | T
+    | {
+        name?: T;
+        where?: T;
+        kw?: T;
+        type?: T;
+        description?: T;
+        photos?:
+          | T
+          | {
+              photo?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        name?: T;
+        where?: T;
+        image?: T;
+        sector?: T;
+        scope?: T;
+        description?: T;
+        id?: T;
+      };
+  map?:
+    | T
+    | {
+        types?:
+          | T
+          | {
+              key?: T;
+              label?: T;
+              colour?: T;
+              id?: T;
+            };
+        sites?:
+          | T
+          | {
+              location?: T;
+              label?: T;
+              items?:
+                | T
+                | {
+                    type?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        outsideLabel?: T;
+      };
+  journey?: T;
+  impact?:
+    | T
+    | {
+        value?: T;
+        suffix?: T;
+        label?: T;
+        id?: T;
+      };
+  sdgs?:
+    | T
+    | {
+        sdg?: T;
+        text?: T;
+        id?: T;
+      };
+  head?: T;
+  team?: T;
+  estimator?:
+    | T
+    | {
+        enabled?: T;
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+        ctaLabel?: T;
+      };
+  om?:
+    | T
+    | {
+        contracts?:
+          | T
+          | {
+              key?: T;
+              name?: T;
+              scope?: T;
+              won?: T;
+              renewed?: T;
+              term?: T;
+              pill2020?: T;
+              pill2026?: T;
+              id?: T;
+            };
+        story?:
+          | T
+          | {
+              year?: T;
+              held?: T;
+              of?: T;
+              heading?: T;
+              text?: T;
+              id?: T;
+            };
+        gantt?:
+          | T
+          | {
+              label?: T;
+              scope?: T;
+              start?: T;
+              end?: T;
+              id?: T;
+            };
+        stations?:
+          | T
+          | {
+              name?: T;
+              endStation?: T;
+              depot?: T;
+              facts?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        routeFacts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+      };
+  hotel?:
+    | T
+    | {
+        story?: T;
+        aim?: T;
+        solarTitle?: T;
+        solarText?: T;
+        distanceSource?: T;
+        distanceNote?: T;
+        visitIntro?: T;
+        mapsUrl?: T;
+        enquiryHeading?: T;
+      };
+  farm?:
+    | T
+    | {
+        pillars?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        betweenFlocks?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        solarText?: T;
+        teamNote?: T;
+      };
+  copy?:
+    | T
+    | {
+        overview?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        services?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        approach?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        flagship?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        media?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        map?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        journey?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        impact?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        team?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        others?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  generateSlug?: T;
+  slug?: T;
+  order?: T;
+  ruleOverride?:
+    | T
+    | {
+        active?: T;
+        note?: T;
+        by?: T;
+        at?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  businesses?: T;
+  client?: T;
+  place?: T;
+  regions?: T;
+  year?: T;
+  yearLabel?: T;
+  sector?: T;
+  scope?: T;
+  figure?:
+    | T
+    | {
+        value?: T;
+        suffix?: T;
+        label?: T;
+      };
+  flagship?: T;
+  featuredOnHome?: T;
+  programme?: T;
+  sites?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  photos?:
+    | T
+    | {
+        photo?: T;
+        caption?: T;
+        id?: T;
+      };
+  internalNotes?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  ruleOverride?:
+    | T
+    | {
+        active?: T;
+        note?: T;
+        by?: T;
+        at?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  business?: T;
+  tabLabel?: T;
+  image?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  intro?: T;
+  numbers?:
+    | T
+    | {
+        value?: T;
+        suffix?: T;
+        label?: T;
+        id?: T;
+      };
+  stages?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  relatedProject?: T;
+  order?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  ruleOverride?:
+    | T
+    | {
+        active?: T;
+        note?: T;
+        by?: T;
+        at?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  project?: T;
+  type?: T;
+  issuer?: T;
+  issuedMonth?: T;
+  pageCount?: T;
+  redactionChecked?: T;
+  redactionCheckedBy?: T;
+  redactionCheckedAt?: T;
+  internalNotes?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients_select".
+ */
+export interface ClientsSelect<T extends boolean = true> {
+  name?: T;
+  logo?: T;
+  wordmarkOnly?: T;
+  wide?: T;
+  showInBanner?: T;
+  fullName?: T;
+  order?: T;
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people_select".
+ */
+export interface PeopleSelect<T extends boolean = true> {
+  name?: T;
+  title?: T;
+  units?: T;
+  isLeader?: T;
+  photo?: T;
+  quote?: T;
+  consentToPublish?: T;
+  consentNote?: T;
+  needsConfirmation?: T;
+  order?: T;
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "units_select".
+ */
+export interface UnitsSelect<T extends boolean = true> {
+  name?: T;
+  shortName?: T;
+  slug?: T;
+  group?: T;
+  business?: T;
+  logo?: T;
+  accentColour?: T;
+  description?: T;
+  head?: T;
+  headTitle?: T;
+  staffCount?: T;
+  staffLabel?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "milestones_select".
+ */
+export interface MilestonesSelect<T extends boolean = true> {
+  year?: T;
+  sortYear?: T;
+  sortMonth?: T;
+  title?: T;
+  text?: T;
+  business?: T;
+  major?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "recognitions_select".
+ */
+export interface RecognitionsSelect<T extends boolean = true> {
+  issuer?: T;
+  title?: T;
+  period?: T;
+  sortDate?: T;
+  image?: T;
+  description?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "issuers_select".
+ */
+export interface IssuersSelect<T extends boolean = true> {
+  label?: T;
+  key?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "districts_select".
+ */
+export interface DistrictsSelect<T extends boolean = true> {
+  name?: T;
+  code?: T;
+  province?: T;
+  centroidX?: T;
+  centroidY?: T;
+  path?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations_select".
+ */
+export interface LocationsSelect<T extends boolean = true> {
+  name?: T;
+  abroad?: T;
+  country?: T;
+  province?: T;
+  districts?: T;
+  businesses?: T;
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sdgs_select".
+ */
+export interface SdgsSelect<T extends boolean = true> {
+  number?: T;
+  name?: T;
+  colour?: T;
+  icon?: T;
+  showOnHome?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  page?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs_select".
+ */
+export interface JobsSelect<T extends boolean = true> {
+  title?: T;
+  business?: T;
+  location?: T;
+  type?: T;
+  open?: T;
+  closes?: T;
+  description?: T;
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rooms_select".
+ */
+export interface RoomsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  count?: T;
+  location?: T;
+  strap?: T;
+  description?: T;
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  idealFor?: T;
+  suitableFor?: T;
+  photos?:
+    | T
+    | {
+        photo?: T;
+        id?: T;
+      };
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities_select".
+ */
+export interface FacilitiesSelect<T extends boolean = true> {
+  name?: T;
+  caption?: T;
+  icon?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "differentiators_select".
+ */
+export interface DifferentiatorsSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  icon?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experiences_select".
+ */
+export interface ExperiencesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "packages_select".
+ */
+export interface PackagesSelect<T extends boolean = true> {
+  name?: T;
+  summary?: T;
+  bullets?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  enquire?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews_select".
+ */
+export interface ReviewsSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  role?: T;
+  reviewDate?: T;
+  source?: T;
+  consentGiven?: T;
+  consentNote?: T;
+  order?: T;
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kalam-places_select".
+ */
+export interface KalamPlacesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  image?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kalam-distances_select".
+ */
+export interface KalamDistancesSelect<T extends boolean = true> {
+  place?: T;
+  km?: T;
+  minutes?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "farms_select".
+ */
+export interface FarmsSelect<T extends boolean = true> {
+  name?: T;
+  tag?: T;
+  place?: T;
+  image?: T;
+  sheds?: T;
+  shedSizeFt?: T;
+  birdsPerFlock?: T;
+  flocksPerYear?: T;
+  solarKw?: T;
+  solarNote?: T;
+  since?: T;
+  description?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "biosecurity-zones_select".
+ */
+export interface BiosecurityZonesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  checks?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "environment-items_select".
+ */
+export interface EnvironmentItemsSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  icon?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cycle-steps_select".
+ */
+export interface CycleStepsSelect<T extends boolean = true> {
+  title?: T;
+  timing?: T;
+  text?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  status?: T;
+  name?: T;
+  organisation?: T;
+  email?: T;
+  phone?: T;
+  business?: T;
+  type?: T;
+  message?: T;
+  hotel?:
+    | T
+    | {
+        checkIn?: T;
+        checkOut?: T;
+        guests?: T;
+        roomType?: T;
+      };
+  estimate?: T;
+  consent?:
+    | T
+    | {
+        given?: T;
+        at?: T;
+      };
+  delivery?:
+    | T
+    | {
+        state?: T;
+        attempts?: T;
+        lastError?: T;
+        sentAt?: T;
+      };
+  source?:
+    | T
+    | {
+        ipHash?: T;
+        userAgent?: T;
+        page?: T;
+      };
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications_select".
+ */
+export interface ApplicationsSelect<T extends boolean = true> {
+  status?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  job?: T;
+  jobTitle?: T;
+  coverNote?: T;
+  cv?:
+    | T
+    | {
+        filename?: T;
+        mimeType?: T;
+        size?: T;
+        storageKey?: T;
+      };
+  consent?:
+    | T
+    | {
+        given?: T;
+        at?: T;
+      };
+  delivery?:
+    | T
+    | {
+        state?: T;
+        lastError?: T;
+      };
+  source?:
+    | T
+    | {
+        ipHash?: T;
+        userAgent?: T;
+      };
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  decorative?: T;
+  credit?: T;
+  rights?: T;
+  sourceNote?: T;
+  clearingOwner?: T;
+  caption?: T;
+  _objectKey?: T;
+  folder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        square?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        small?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        medium?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        large?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        xlarge?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        og?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  roles?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1252,106 +4432,6 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  decorative?: T;
-  credit?: T;
-  rights?: T;
-  sourceNote?: T;
-  clearingOwner?: T;
-  caption?: T;
-  _objectKey?: T;
-  folder?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-  sizes?:
-    | T
-    | {
-        thumbnail?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        square?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        small?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        medium?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        large?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        xlarge?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        og?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
@@ -1369,31 +4449,6 @@ export interface CategoriesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
- */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  roles?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1693,6 +4748,18 @@ export interface SiteSetting {
   phoneHref: string;
   locationLine: string;
   /**
+   * Optional, for example "Monday to Friday, 9 am to 5 pm". Shown on the Contact page when filled in.
+   */
+  officeHours?: string | null;
+  /**
+   * Optional. International format for the link, for example +923001234567.
+   */
+  whatsapp?: string | null;
+  /**
+   * Optional Google Maps link for "Get directions". No API key is used.
+   */
+  directionsUrl?: string | null;
+  /**
    * LinkedIn, Facebook and Instagram only.
    */
   socials?:
@@ -1772,6 +4839,789 @@ export interface Navigation {
   createdAt?: string | null;
 }
 /**
+ * Every number that appears on more than one page lives here once. Change it here and every page follows.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stats".
+ */
+export interface Stat {
+  id: number;
+  items?:
+    | {
+        /**
+         * How pages find this figure, for example "headcount". Do not change once a page uses it.
+         */
+        key: string;
+        /**
+         * For example "People working at CEMS".
+         */
+        label: string;
+        /**
+         * The plain number, for example 320 or 5.2.
+         */
+        value: number;
+        /**
+         * For example "MW" or "people".
+         */
+        unit?: string | null;
+        /**
+         * For example "320+" or "300M+". Do not write contract values.
+         */
+        display: string;
+        /**
+         * For example "CEMS HR, January 2026" or "TransPeshawar annual report 2024". If it is not confirmed yet, say so and tick the box below.
+         */
+        source: string;
+        /**
+         * Shows a warning on the dashboard until it is cleared.
+         */
+        needsConfirmation?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Only for text the content rules wrongly reject. Tick it, write why, and save. The override is recorded with your name and the date.
+   */
+  ruleOverride?: {
+    active?: boolean | null;
+    /**
+     * Required. Say which text was flagged and why it is safe to publish.
+     */
+    note?: string | null;
+    by?: (number | null) | User;
+    at?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The numbers behind the solar estimator on the Energy page. Changing a number changes every estimate straight away.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solar-estimator".
+ */
+export interface SolarEstimator {
+  id: number;
+  yieldKwhPerKwYear: number;
+  panelKw: number;
+  areaM2PerKw: number;
+  co2TonnesPerKwYear: number;
+  treeTonnesPerYear: number;
+  /**
+   * The quick-pick buttons. Monthly electricity use in kWh.
+   */
+  presets?:
+    | {
+        key: string;
+        label: string;
+        monthlyKwh: number;
+        isDefault?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  covers?:
+    | {
+        label: string;
+        fraction: number;
+        isDefault?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  sliderMin: number;
+  sliderMax: number;
+  sliderStep: number;
+  inputMin: number;
+  inputMax: number;
+  /**
+   * Use {yield} where the yield figure should appear.
+   */
+  noteText: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Copy on the Home page. Projects, recognition, clients and figures come from their own lists.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+    lead?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  /**
+   * The rotating pictures at the top. Each needs alt text in Media.
+   */
+  slides?:
+    | {
+        image: number | Media;
+        title: string;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  businesses?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  /**
+   * Figures come from Settings, Figures.
+   */
+  numbers?:
+    | {
+        figure: {
+          /**
+           * The key of a figure in Settings, Figures.
+           */
+          stat: string;
+          /**
+           * Overrides the figure’s own label on this page.
+           */
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  numbersHeading?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  who?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  whoImage?: (number | null) | Media;
+  whoLink?: {
+    label?: string | null;
+    /**
+     * A site path such as /contact, or a full https:// address.
+     */
+    href?: string | null;
+  };
+  projects?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  spotlight?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    text?: string | null;
+    image?: (number | null) | Media;
+    figures?:
+      | {
+          figure: {
+            /**
+             * The key of a figure in Settings, Figures.
+             */
+            stat: string;
+            /**
+             * Overrides the figure’s own label on this page.
+             */
+            label?: string | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  ventures?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  recognition?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  clients?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  sdgs?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    text?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Copy on the About page, including the one list of company values used on About and Home.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+    lead?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  figures?:
+    | {
+        figure: {
+          /**
+           * The key of a figure in Settings, Figures.
+           */
+          stat: string;
+          /**
+           * Overrides the figure’s own label on this page.
+           */
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  who?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    vision?: string | null;
+    missionHeading?: string | null;
+    mission?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  valuesSection?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  /**
+   * Tick "Show on Home" for the ones the Home page should show.
+   */
+  values?:
+    | {
+        /**
+         * Pick the icon by name. The set is fixed so the site stays consistent.
+         */
+        icon: 'integrity' | 'sustainability' | 'collaboration' | 'excellence' | 'responsibility';
+        title: string;
+        text: string;
+        example?: string | null;
+        showOnHome?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  businesses?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  journey?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  outreach?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  /**
+   * Shown when a province is selected on the map.
+   */
+  provinces?:
+    | {
+        province: 'kp' | 'pj' | 'bl' | 'sd' | 'ajk' | 'gb' | 'ict';
+        summary: string;
+        id?: string | null;
+      }[]
+    | null;
+  impactSection?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  /**
+   * The eight figures. Each can be tagged with the business that delivers it.
+   */
+  impact?:
+    | {
+        figure: {
+          /**
+           * The key of a figure in Settings, Figures.
+           */
+          stat: string;
+          /**
+           * Overrides the figure’s own label on this page.
+           */
+          label?: string | null;
+        };
+        business?: (number | null) | Business;
+        id?: string | null;
+      }[]
+    | null;
+  sdgContributions?:
+    | {
+        sdg: number | Sdg;
+        text: string;
+        business?: (number | null) | Business;
+        id?: string | null;
+      }[]
+    | null;
+  defaultSdg?: (number | null) | Sdg;
+  cta?: {
+    heading?: string | null;
+    text?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Copy on the Team page. People and units come from their own lists.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-page".
+ */
+export interface TeamPage {
+  id: number;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+    lead?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  figures?:
+    | {
+        figure: {
+          /**
+           * The key of a figure in Settings, Figures.
+           */
+          stat: string;
+          /**
+           * Overrides the figure’s own label on this page.
+           */
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  leadership?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  director?: (number | null) | Person;
+  ceo?: (number | null) | Person;
+  organogram?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  everyone?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  join?: {
+    heading?: string | null;
+    text?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Copy on the Contact page. Address, phone, email and social links are in Settings, Site settings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page".
+ */
+export interface ContactPage {
+  id: number;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+    lead?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  quickCards?: {
+    callLabel?: string | null;
+    emailLabel?: string | null;
+    visitLabel?: string | null;
+    directionsLabel?: string | null;
+  };
+  form?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  /**
+   * One line per business of interest, for example what to include in the message.
+   */
+  guidance?:
+    | {
+        business: 'energy' | 'mep' | 'om' | 'hospitality' | 'poultry' | 'unsure' | 'careers';
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  successMessage?: string | null;
+  errorMessage?: string | null;
+  social?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  hotel?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  faq?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Copy on the Projects page. Projects, case studies and documents come from their own lists.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects-page".
+ */
+export interface ProjectsPage {
+  id: number;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+    lead?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  figures?:
+    | {
+        figure: {
+          /**
+           * The key of a figure in Settings, Figures.
+           */
+          stat: string;
+          /**
+           * Overrides the figure’s own label on this page.
+           */
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  clients?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  caseStudies?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  explorer?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  documents?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  growth?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  /**
+   * For example that only some projects have a year.
+   */
+  growthCaveat?: string | null;
+  recognition?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    text?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Copy on the Careers page. Open positions come from Jobs.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers-page".
+ */
+export interface CareersPage {
+  id: number;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+    lead?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  roles?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  noRolesText?: string | null;
+  apply?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    text?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The privacy notice. Reviewed by CEMS before it is published.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page".
+ */
+export interface PrivacyPage {
+  id: number;
+  title: string;
+  updated?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
@@ -1841,6 +5691,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   phoneDisplay?: T;
   phoneHref?: T;
   locationLine?: T;
+  officeHours?: T;
+  whatsapp?: T;
+  directionsUrl?: T;
   socials?:
     | T
     | {
@@ -1912,6 +5765,722 @@ export interface NavigationSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stats_select".
+ */
+export interface StatsSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        value?: T;
+        unit?: T;
+        display?: T;
+        source?: T;
+        needsConfirmation?: T;
+        id?: T;
+      };
+  ruleOverride?:
+    | T
+    | {
+        active?: T;
+        note?: T;
+        by?: T;
+        at?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solar-estimator_select".
+ */
+export interface SolarEstimatorSelect<T extends boolean = true> {
+  yieldKwhPerKwYear?: T;
+  panelKw?: T;
+  areaM2PerKw?: T;
+  co2TonnesPerKwYear?: T;
+  treeTonnesPerYear?: T;
+  presets?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        monthlyKwh?: T;
+        isDefault?: T;
+        id?: T;
+      };
+  covers?:
+    | T
+    | {
+        label?: T;
+        fraction?: T;
+        isDefault?: T;
+        id?: T;
+      };
+  sliderMin?: T;
+  sliderMax?: T;
+  sliderStep?: T;
+  inputMin?: T;
+  inputMax?: T;
+  noteText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  slides?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        caption?: T;
+        id?: T;
+      };
+  businesses?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  numbers?:
+    | T
+    | {
+        figure?:
+          | T
+          | {
+              stat?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  numbersHeading?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  who?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  whoImage?: T;
+  whoLink?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  projects?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  spotlight?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        text?: T;
+        image?: T;
+        figures?:
+          | T
+          | {
+              figure?:
+                | T
+                | {
+                    stat?: T;
+                    label?: T;
+                  };
+              id?: T;
+            };
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  ventures?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  recognition?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  clients?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  sdgs?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  figures?:
+    | T
+    | {
+        figure?:
+          | T
+          | {
+              stat?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  who?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        vision?: T;
+        missionHeading?: T;
+        mission?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  valuesSection?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  values?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        text?: T;
+        example?: T;
+        showOnHome?: T;
+        id?: T;
+      };
+  businesses?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  journey?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  outreach?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  provinces?:
+    | T
+    | {
+        province?: T;
+        summary?: T;
+        id?: T;
+      };
+  impactSection?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  impact?:
+    | T
+    | {
+        figure?:
+          | T
+          | {
+              stat?: T;
+              label?: T;
+            };
+        business?: T;
+        id?: T;
+      };
+  sdgContributions?:
+    | T
+    | {
+        sdg?: T;
+        text?: T;
+        business?: T;
+        id?: T;
+      };
+  defaultSdg?: T;
+  cta?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-page_select".
+ */
+export interface TeamPageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  figures?:
+    | T
+    | {
+        figure?:
+          | T
+          | {
+              stat?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  leadership?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  director?: T;
+  ceo?: T;
+  organogram?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  everyone?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  join?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  quickCards?:
+    | T
+    | {
+        callLabel?: T;
+        emailLabel?: T;
+        visitLabel?: T;
+        directionsLabel?: T;
+      };
+  form?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  guidance?:
+    | T
+    | {
+        business?: T;
+        text?: T;
+        id?: T;
+      };
+  successMessage?: T;
+  errorMessage?: T;
+  social?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  hotel?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  faq?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects-page_select".
+ */
+export interface ProjectsPageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  figures?:
+    | T
+    | {
+        figure?:
+          | T
+          | {
+              stat?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  clients?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  caseStudies?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  explorer?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  documents?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  growth?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  growthCaveat?: T;
+  recognition?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers-page_select".
+ */
+export interface CareersPageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  intro?: T;
+  roles?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  noRolesText?: T;
+  apply?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page_select".
+ */
+export interface PrivacyPageSelect<T extends boolean = true> {
+  title?: T;
+  updated?: T;
+  body?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1976,6 +6545,38 @@ export interface TaskSchedulePublish {
     locale?: string | null;
     doc?:
       | ({
+          relationTo: 'businesses';
+          value: number | Business;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
+          relationTo: 'documents';
+          value: number | Document;
+        } | null)
+      | ({
+          relationTo: 'people';
+          value: number | Person;
+        } | null)
+      | ({
+          relationTo: 'recognitions';
+          value: number | Recognition;
+        } | null)
+      | ({
+          relationTo: 'jobs';
+          value: number | Job;
+        } | null)
+      | ({
+          relationTo: 'reviews';
+          value: number | Review;
+        } | null)
+      | ({
           relationTo: 'pages';
           value: number | Page;
         } | null)
@@ -1983,7 +6584,8 @@ export interface TaskSchedulePublish {
           relationTo: 'posts';
           value: number | Post;
         } | null);
-    global?: string | null;
+    global?:
+      ('home' | 'about' | 'team-page' | 'contact-page' | 'projects-page' | 'careers-page' | 'privacy-page') | null;
     user?: {
       relationTo: 'users';
       value: number | User;

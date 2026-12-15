@@ -1,0 +1,5 @@
+/* Payload keeps every hover tooltip in the page, hidden but positioned. Some stick out past the right
+   edge of the viewport and make the admin scroll sideways. A hidden tooltip takes no room at all. */
+.tooltip:not(.tooltip--show) {
+  display: none;
+}

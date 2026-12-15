@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Payload CMS 3.96 in one app. Postgres on Neon, media on Cloudflare R2, email through Resend, spam protection with Cloudflare Turnstile, hosting on Vercel. The approved static prototype and the implementation plan are kept out of this repository (a local, git-ignored `reference/` folder is excluded from lint, typecheck and build).
 
-Status: **Phase 2 in progress** (CMS data model; PR 1 of 5: roles, access, shared fields, icons, content rules) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
+Status: **Phase 2 in progress** (CMS data model; PRs 1 to 3 of 5: roles and access, integrity rules, all collections and globals) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
 
 ## Prerequisites
 
@@ -88,6 +88,18 @@ Cloudflare publishes testing keys for Turnstile (`1x00000000000000000000AA` / `1
 - Images carry a **rights** status; the default is `needs-clearing` (fail closed). Only the four values `own`, `licensed`, `public-domain`, `needs-clearing` exist.
 - Content rules (`src/lib/contentRules.ts`) reject contract values, PO numbers, personal emails, "74M" and BRT on Energy. Fields opt in through `ruleText`, `ruleTextarea` and `ruleRichText` in `src/fields/ruleText.ts`.
 - Icons: `src/icons/data.generated.ts` is generated from the prototype by `pnpm tsx scripts/extract-icons.ts` and committed. Editors pick icons by name from fixed sets.
+
+## Content model (Phase 2)
+
+The sidebar groups are **Pages**, **Businesses**, **Projects and documents**, **People**, **Hotel**, **Poultry**, **Enquiries** and **Settings**. The Payload website template (pages, posts, categories, header, footer, forms, search) is still present under "Template (unused)".
+
+- `docs/schema-map.md` maps every array in the prototype to its collection and field (or says why it was dropped). A test checks every path in it exists.
+- `businesses` is one record per business with a `kind` (energy, mep, om, hospitality, poultry). Kind-specific parts of the form are collapsibles on the "Page sections" tab that appear only for the matching kind (Payload ignores conditions on tabs).
+- `stats` is the single source for figures that repeat across pages. Pages refer to a figure by key.
+- `solar-estimator` holds the estimator constants; `solarDefaults` in `src/lib/solarDefaults.ts` is the fallback until it is saved.
+- `documents` accept metadata without a file (for import), but cannot be published without the redacted PDF and a recorded reviewer.
+- Open decision for Phase 8: job application CVs need **private** storage. The `applications` collection only holds a reference (`cv.storageKey`), never a public URL.
+- Postgres limits identifiers to 63 characters. Field names in `businesses` are kept short for that reason.
 
 ## Migrations
 

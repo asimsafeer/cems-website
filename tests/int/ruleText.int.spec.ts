@@ -96,7 +96,9 @@ describe('ruleText factories', () => {
 describe('findUncheckedTextFields', () => {
   it('lists raw text fields, including those nested in arrays, tabs and groups', () => {
     const fields: Field[] = [
-      { name: 'slug', type: 'text' },
+      { name: 'slug', type: 'text' }, // identifiers generated from the title are not prose
+      { name: 'id', type: 'text' }, // row ids Payload adds to arrays
+      { name: 'headline', type: 'text' },
       ruleText({ name: 'intro' }),
       exemptFromRules({ name: 'key', type: 'text' }, 'identifier'),
       {
@@ -111,7 +113,7 @@ describe('findUncheckedTextFields', () => {
       { name: 'meta', type: 'group', fields: [{ name: 'headline', type: 'text' }] },
     ]
     expect(findUncheckedTextFields(fields)).toEqual([
-      'slug',
+      'headline',
       'steps.title',
       'lead',
       'meta.headline',

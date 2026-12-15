@@ -95,18 +95,41 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "navigation_footer_company_links_parent_id_idx" ON "navigation_footer_company_links" USING btree ("_parent_id");`)
 
   // Seed the two globals with the prototype's real values so every environment starts populated.
-  await payload.updateGlobal({
-    slug: 'site-settings',
-    data: siteSettingsDefaults,
-    context: { disableRevalidate: true },
-    req,
-  })
-  await payload.updateGlobal({
-    slug: 'navigation',
-    data: navigationDefaults,
-    context: { disableRevalidate: true },
-    req,
-  })
+  // Plain SQL on purpose: a migration must not depend on the current Payload config, which changes
+  // in later phases (the Local API would then write columns that do not exist yet on a fresh database).
+  // (address_lines is set explicitly: the column DEFAULT above carries the template literal's indentation.)
+  const rowId = () => sql`substr(md5(random()::text || clock_timestamp()::text), 1, 24)`
+
+  const settings = await db.execute(sql`
+    INSERT INTO "site_settings" ("address_lines", "updated_at", "created_at")
+    VALUES (${siteSettingsDefaults.addressLines}, now(), now()) RETURNING "id"`)
+  const settingsId = (settings.rows[0] as { id: number }).id
+  for (const [index, social] of siteSettingsDefaults.socials.entries()) {
+    await db.execute(sql`
+      INSERT INTO "site_settings_socials" ("_order", "_parent_id", "id", "platform", "url")
+      VALUES (${index + 1}, ${settingsId}, ${rowId()}, ${social.platform}, ${social.url})`)
+  }
+
+  const navigation = await db.execute(sql`
+    INSERT INTO "navigation" ("updated_at", "created_at") VALUES (now(), now()) RETURNING "id"`)
+  const navId = (navigation.rows[0] as { id: number }).id
+  const linkTables = [
+    ['navigation_leading_links', navigationDefaults.leadingLinks],
+    ['navigation_trailing_links', navigationDefaults.trailingLinks],
+    ['navigation_footer_company_links', navigationDefaults.footerCompanyLinks],
+  ] as const
+  for (const [table, links] of linkTables) {
+    for (const [index, link] of links.entries()) {
+      await db.execute(sql`
+        INSERT INTO ${sql.identifier(table)} ("_order", "_parent_id", "id", "label", "href")
+        VALUES (${index + 1}, ${navId}, ${rowId()}, ${link.label}, ${link.href})`)
+    }
+  }
+  for (const [index, item] of navigationDefaults.businessMenu.entries()) {
+    await db.execute(sql`
+      INSERT INTO "navigation_business_menu" ("_order", "_parent_id", "id", "label", "href", "logo_key", "subtitle")
+      VALUES (${index + 1}, ${navId}, ${rowId()}, ${item.label}, ${item.href}, ${item.logoKey}, ${item.subtitle})`)
+  }
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {

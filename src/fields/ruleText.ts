@@ -54,6 +54,19 @@ const compose =
     return check(value, args)
   }
 
+/** Adds the rule validator to an existing text or textarea field (for example the SEO plugin's fields). */
+export const withRuleValidation = <T extends TextField | TextareaField>(
+  field: T,
+  options: Options = {},
+): T =>
+  ({
+    ...field,
+    custom: { ...field.custom, ruleChecked: true },
+    validate: compose<string | null | undefined>(field.validate, (value, args) =>
+      evaluate(value ?? '', args, options),
+    ),
+  }) as T
+
 export const ruleText = (field: Omit<TextField, 'type'>, options: Options = {}): TextField =>
   ({
     ...field,
@@ -112,6 +125,7 @@ export const ruleOverrideField = (): GroupField => ({
       name: 'note',
       type: 'textarea',
       label: 'Audit note',
+      custom: { ruleExempt: 'audit note written by an admin about why the rules were skipped' },
       admin: {
         condition: (_data, sibling) => sibling?.active === true,
         description: 'Required. Say which text was flagged and why it is safe to publish.',
@@ -170,7 +184,10 @@ export function findUncheckedTextFields(fields: Field[], path = ''): string[] {
     }
     if (field.type === 'text' || field.type === 'textarea' || field.type === 'richText') {
       const custom = field.custom as { ruleChecked?: boolean; ruleExempt?: string } | undefined
-      if (!custom?.ruleChecked && !custom?.ruleExempt) unchecked.push(name)
+      // `slug` is an identifier generated from the title, not prose.
+      // `id` is the row identifier Payload adds to every array and block row.
+      const isStructural = field.name === 'slug' || field.name === 'id'
+      if (!custom?.ruleChecked && !custom?.ruleExempt && !isStructural) unchecked.push(name)
     }
   }
   return unchecked
