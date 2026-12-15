@@ -145,7 +145,7 @@ export const Home = pageGlobal({
     },
     section('businesses', 'Our five businesses'),
     {
-      name: 'numbers',
+      name: 'figures',
       type: 'array',
       label: 'CEMS in numbers',
       maxRows: 6,

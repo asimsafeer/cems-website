@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Payload CMS 3.96 in one app. Postgres on Neon, media on Cloudflare R2, email through Resend, spam protection with Cloudflare Turnstile, hosting on Vercel. The approved static prototype and the implementation plan are kept out of this repository (a local, git-ignored `reference/` folder is excluded from lint, typecheck and build).
 
-Status: **Phase 2 in progress** (CMS data model; PRs 1 to 4 of 5: roles and access, integrity rules, all collections and globals, preview and revalidation) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
+Status: **Phase 2 in progress** (CMS data model; PRs 1 to 5 of 5: roles and access, integrity rules, all collections and globals, preview and revalidation, verification) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
 
 ## Prerequisites
 
@@ -59,6 +59,8 @@ Cloudflare publishes testing keys for Turnstile (`1x00000000000000000000AA` / `1
 | `pnpm migrate` / `migrate:create <name>`       | Run / create Payload migrations                                                                                       |
 | `pnpm check:env`                               | `.env.example` matches the code                                                                                       |
 | `pnpm check:content`                           | Content gate (stub until later phases)                                                                                |
+| `pnpm check:migrations`                        | Every migration file has run on the database and none is missing (CI runs it after `payload migrate`)                 |
+| `pnpm seed:test`                               | Test fixtures (zero, one, many, long-text). Refuses production, Vercel and any non-local database                     |
 | `pnpm tsx scripts/extract-icons.ts`            | Regenerates `src/icons/data.generated.ts` from the prototype in `reference/site`                                      |
 | `pnpm ci`                                      | `payload migrate && pnpm build`: the Vercel build command                                                             |
 | `pnpm tsx scripts/send-test-email.ts <to>`     | Sends one message through Resend                                                                                      |
@@ -108,6 +110,13 @@ The sidebar groups are **Pages**, **Businesses**, **Projects and documents**, **
 - **Preview** opens `/next/preview?path=...&previewSecret=...`, which checks the secret (constant time), requires a signed-in staff member, accepts only relative paths and turns on draft mode. Businesses, projects, case studies and the seven page globals have Preview and Live Preview. The pages themselves arrive in Phases 4 to 8.
 - **Revalidation**: saving, publishing, unpublishing, renaming or deleting anything refreshes the pages that show it, including the old URL. See `docs/revalidation.md` for the dependency map and the cache-tag contract the pages must follow.
 - **Dashboard**: a "Needs attention" widget lists documents not yet redaction-checked, images that need rights clearing (and where they are used), and figures waiting for CEMS to confirm.
+
+## Verification (Phase 2)
+
+- `tests/int/accessMatrix.int.spec.ts` calls Payload's real REST and GraphQL handlers for every collection and global as an anonymous visitor, an editor, a viewer and an admin, and fails if a collection has no decision.
+- CI also fails when the committed migrations leave the database behind (`check:migrations`), when changing a field would need a migration that is not committed (`payload migrate:create --skip-empty` finds a diff), or when `payload-types.ts` or the import map is stale.
+- `docs/editor-walkthrough.md` is the editor's guide; `tests/e2e/editor-walkthrough.e2e.spec.ts` runs it in a browser.
+- Do not name an array field `numbers`: Payload's query builder crashes on it (the migration `rename_numbers_to_figures` fixed two such fields).
 
 ## Migrations
 

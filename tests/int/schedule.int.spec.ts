@@ -5,6 +5,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import type { User } from '@/payload-types'
 
+import { ensureBusiness } from '../helpers/fixtures'
+
 /**
  * Scheduled publish runs Payload's own `schedulePublish` task: a job that updates the document to
  * `published` as the person who scheduled it. These tests queue that exact job and run the queue
@@ -47,26 +49,12 @@ afterAll(async () => {
 })
 
 async function draftProject(photo?: number) {
-  const logo = await media('own')
-  const business = await payload
-    .create({
-      collection: 'businesses',
-      data: {
-        kind: 'om',
-        name: `${stamp} om ${Math.random()}`,
-        shortName: 'om',
-        logoLight: logo,
-        _status: 'draft',
-      } as never,
-      draft: true,
-      overrideAccess: true,
-    })
-    .catch(() => null)
+  const business = await ensureBusiness(payload, 'om', stamp)
   const project = await payload.create({
     collection: 'projects',
     data: {
       title: `${stamp} scheduled ${Math.random()}`,
-      businesses: business ? [business.id] : [],
+      businesses: [business.id],
       photos: photo ? [{ photo }] : [],
       _status: 'draft',
     } as never,

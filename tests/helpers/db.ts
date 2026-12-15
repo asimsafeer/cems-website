@@ -17,8 +17,60 @@ export async function deleteAllUsers(): Promise<void> {
   await payload.delete({ collection: 'users', where: { id: { exists: true } } })
 }
 
-export async function createUser(data: { email: string; password: string }): Promise<void> {
+export async function createUser(
+  data: { email: string; password: string },
+  roles: ('admin' | 'editor' | 'viewer')[] = ['admin'],
+): Promise<void> {
   assertThrowawayDatabase()
   const payload = await getPayload({ config })
-  await payload.create({ collection: 'users', data: { ...data, roles: ['admin'] } })
+  await payload.create({ collection: 'users', data: { ...data, roles } })
+}
+
+/** Throwaway business and image rows for the editor walkthrough, created without going through R2. */
+export async function createBusinessFixture(kind: 'energy' | 'om', name: string): Promise<number> {
+  assertThrowawayDatabase()
+  const payload = await getPayload({ config })
+  const { sql } = await import('@payloadcms/db-postgres')
+  const drizzle = (
+    payload.db as unknown as {
+      drizzle: { execute: (query: unknown) => Promise<{ rows: { id: number }[] }> }
+    }
+  ).drizzle
+  const filename = `walkthrough-${kind}-${Date.now()}.png`
+  const media = await drizzle.execute(sql`
+    INSERT INTO "media" ("alt", "rights", "filename", "mime_type", "filesize", "updated_at", "created_at")
+    VALUES ('Walkthrough logo', 'own', ${filename}, 'image/png', 10, now(), now()) RETURNING "id"`)
+  const logo = (media.rows[0] as { id: number }).id
+  await payload.delete({
+    collection: 'businesses',
+    where: { kind: { equals: kind } },
+    overrideAccess: true,
+  })
+  const business = await payload.create({
+    collection: 'businesses',
+    data: { kind, name, shortName: kind, logoLight: logo, _status: 'published' } as never,
+    overrideAccess: true,
+    context: { disableRevalidate: true },
+  })
+  return business.id
+}
+
+export async function deleteWalkthroughData(): Promise<void> {
+  assertThrowawayDatabase()
+  const payload = await getPayload({ config })
+  const context = { disableRevalidate: true }
+  for (const collection of ['case-studies', 'projects'] as const) {
+    await payload.delete({
+      collection,
+      where: { title: { like: 'Walkthrough' } },
+      overrideAccess: true,
+      context,
+    })
+  }
+  await payload.delete({
+    collection: 'businesses',
+    where: { name: { like: 'Walkthrough' } },
+    overrideAccess: true,
+    context,
+  })
 }

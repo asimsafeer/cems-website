@@ -10,7 +10,7 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | --- | --- | --- | --- |
 | `SLIDES` (3: image, title, caption) | Home | `g:home/slides` | Alt text comes from the Media record; the pause control is a front-end concern. |
 | `BIZ` (index: name, logo, card image, description, link) | Home | `c:businesses/cardDescription`; `c:businesses/cardImage`; `c:businesses/logoLight`; `c:businesses/name` | One record per business; the link is derived from the slug. |
-| In-numbers (4 hard-coded figures) | Home | `g:home/numbers`; `g:stats/items` | Each row points at a stat key, so the figure is edited once. |
+| In-numbers (4 hard-coded figures) | Home | `g:home/figures`; `g:stats/items` | Each row points at a stat key, so the figure is edited once. |
 | Who we are copy and image | Home | `g:home/who`; `g:home/whoImage`; `g:home/whoLink` | |
 | `VAL` home subset (4 values) | Home | `g:about/values` | One list for both pages (decision D8); `showOnHome` marks the four. |
 | `FEAT` (4 featured items) | Home | `c:projects/featuredOnHome`; `c:projects/figure`; `c:projects/scope` | Featured items are real projects, not a separate list. |
@@ -135,7 +135,7 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | --- | --- | --- | --- |
 | `P` (75 projects) | Projects | `c:projects/title`; `c:projects/slug`; `c:projects/businesses`; `c:projects/client`; `c:projects/place`; `c:projects/regions`; `c:projects/year`; `c:projects/yearLabel`; `c:projects/sector`; `c:projects/scope`; `c:projects/figure`; `c:projects/flagship`; `c:projects/featuredOnHome`; `c:projects/programme`; `c:projects/sites`; `c:projects/photos` | Region `om` (Oman) became `oman`; duplicate hydropower plants are one record with two business tags (D10). |
 | `MEP` (53 rows) | Projects | `c:projects/businesses` | Same collection, tagged MEP. |
-| `CASES` (5) | Projects | `c:case-studies/title`; `c:case-studies/slug`; `c:case-studies/business`; `c:case-studies/tabLabel`; `c:case-studies/image`; `c:case-studies/facts`; `c:case-studies/intro`; `c:case-studies/numbers`; `c:case-studies/stages`; `c:case-studies/relatedProject` | |
+| `CASES` (5) | Projects | `c:case-studies/title`; `c:case-studies/slug`; `c:case-studies/business`; `c:case-studies/tabLabel`; `c:case-studies/image`; `c:case-studies/facts`; `c:case-studies/intro`; `c:case-studies/figures`; `c:case-studies/stages`; `c:case-studies/relatedProject` | |
 | `DOCS` (11) | Projects | `c:documents/title`; `c:documents/project`; `c:documents/type`; `c:documents/issuer`; `c:documents/issuedMonth`; `c:documents/pageCount`; `c:documents/redactionChecked` | Linked to a project by record, never by title. |
 | Hero stats, portfolio panel | Projects | `g:projects-page/figures`; `g:stats/items` | |
 | Section headings, growth caveat, CTA | Projects | `g:projects-page/clients`; `g:projects-page/caseStudies`; `g:projects-page/explorer`; `g:projects-page/documents`; `g:projects-page/growth`; `g:projects-page/growthCaveat`; `g:projects-page/recognition`; `g:projects-page/cta` | |

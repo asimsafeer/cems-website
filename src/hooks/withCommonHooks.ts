@@ -9,6 +9,7 @@ import {
   revalidateGlobalAfterChange,
 } from './revalidate'
 import { stampRuleOverrideCollection, stampRuleOverrideGlobal } from './ruleOverride'
+import { hasSlugField, withFriendlySlugConflict } from './uniqueSlug'
 
 /**
  * Every Phase 2 collection and global goes through one of these wrappers, so shared behaviour
@@ -43,6 +44,7 @@ export function withCollectionHooks<T extends CollectionConfig>(config: T): T {
   const previewable = collectionPreviewUrl(config.slug, { slug: 'x' }) !== null
   return {
     ...config,
+    fields: hasSlugField(config.fields) ? withFriendlySlugConflict(config.fields) : config.fields,
     custom: marked(config.custom),
     admin: {
       ...config.admin,

@@ -1535,7 +1535,7 @@ export interface CaseStudy {
     };
     [k: string]: unknown;
   };
-  numbers?:
+  figures?:
     | {
         /**
          * Digits only, for example 5.2 or 345,000.
@@ -3617,7 +3617,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         id?: T;
       };
   intro?: T;
-  numbers?:
+  figures?:
     | T
     | {
         value?: T;
@@ -4986,7 +4986,7 @@ export interface Home {
   /**
    * Figures come from Settings, Figures.
    */
-  numbers?:
+  figures?:
     | {
         figure: {
           /**
@@ -5869,7 +5869,7 @@ export interface HomeSelect<T extends boolean = true> {
         heading?: T;
         lead?: T;
       };
-  numbers?:
+  figures?:
     | T
     | {
         figure?:

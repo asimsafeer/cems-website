@@ -71,7 +71,7 @@ export const CaseStudies = withCollectionHooks<CollectionConfig>({
     },
     ruleRichText({ name: 'intro', required: true, label: 'Introduction' }, energy),
     {
-      name: 'numbers',
+      name: 'figures',
       type: 'array',
       label: 'Headline numbers (up to 3)',
       maxRows: 3,
