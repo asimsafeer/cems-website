@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { isAdmin } from '@/access/roles'
 import { siteSettingsDefaults as d } from '@/lib/siteDefaults'
 
 import { revalidateGlobal } from './hooks'
@@ -7,8 +8,8 @@ import { revalidateGlobal } from './hooks'
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
-  admin: { group: 'Site' },
-  access: { read: () => true },
+  admin: { group: 'Settings' },
+  access: { read: () => true, update: isAdmin },
   hooks: { afterChange: [revalidateGlobal('site-settings')] },
   fields: [
     { name: 'companyName', type: 'text', required: true, defaultValue: d.companyName },

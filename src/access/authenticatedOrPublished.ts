@@ -1,7 +1,9 @@
 import type { Access } from 'payload'
 
+import { isStaffUser } from './roles'
+
 export const authenticatedOrPublished: Access = ({ req: { user } }) => {
-  if (user) {
+  if (isStaffUser(user)) {
     return true
   }
 

@@ -1,12 +1,15 @@
 import type { GlobalConfig } from 'payload'
 
+import { isAdminOrEditor } from '@/access/roles'
 import { link } from '@/fields/link'
 import { revalidateHeader } from './hooks/revalidateHeader'
 
 export const Header: GlobalConfig = {
   slug: 'header',
+  admin: { group: 'Template (unused)' },
   access: {
     read: () => true,
+    update: isAdminOrEditor,
   },
   fields: [
     {

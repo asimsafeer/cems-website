@@ -20,5 +20,5 @@ export async function deleteAllUsers(): Promise<void> {
 export async function createUser(data: { email: string; password: string }): Promise<void> {
   assertThrowawayDatabase()
   const payload = await getPayload({ config })
-  await payload.create({ collection: 'users', data })
+  await payload.create({ collection: 'users', data: { ...data, roles: ['admin'] } })
 }

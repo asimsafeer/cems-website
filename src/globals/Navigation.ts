@@ -1,5 +1,6 @@
 import type { Field, GlobalConfig } from 'payload'
 
+import { isAdmin } from '@/access/roles'
 import { navigationDefaults as d } from '@/lib/siteDefaults'
 
 import { revalidateGlobal } from './hooks'
@@ -17,8 +18,8 @@ const linkFields: Field[] = [
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
   label: 'Navigation',
-  admin: { group: 'Site' },
-  access: { read: () => true },
+  admin: { group: 'Settings' },
+  access: { read: () => true, update: isAdmin },
   hooks: { afterChange: [revalidateGlobal('navigation')] },
   fields: [
     {

@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Payload CMS 3.96 in one app. Postgres on Neon, media on Cloudflare R2, email through Resend, spam protection with Cloudflare Turnstile, hosting on Vercel. The approved static prototype and the implementation plan are kept out of this repository (a local, git-ignored `reference/` folder is excluded from lint, typecheck and build).
 
-Status: **Phase 1** (design system and site shell) on top of Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
+Status: **Phase 2 in progress** (CMS data model; PR 1 of 5: roles, access, shared fields, icons, content rules) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
 
 ## Prerequisites
 
@@ -59,6 +59,7 @@ Cloudflare publishes testing keys for Turnstile (`1x00000000000000000000AA` / `1
 | `pnpm migrate` / `migrate:create <name>`       | Run / create Payload migrations                                                                                       |
 | `pnpm check:env`                               | `.env.example` matches the code                                                                                       |
 | `pnpm check:content`                           | Content gate (stub until later phases)                                                                                |
+| `pnpm tsx scripts/extract-icons.ts`            | Regenerates `src/icons/data.generated.ts` from the prototype in `reference/site`                                      |
 | `pnpm ci`                                      | `payload migrate && pnpm build`: the Vercel build command                                                             |
 | `pnpm tsx scripts/send-test-email.ts <to>`     | Sends one message through Resend                                                                                      |
 | `pnpm tsx scripts/verify-turnstile.ts <token>` | Server-side Turnstile check against Cloudflare                                                                        |
@@ -72,6 +73,21 @@ Cloudflare publishes testing keys for Turnstile (`1x00000000000000000000AA` / `1
 - **Components:** `src/components/ui/`: `Band`, `Wrap`, `SectionHead`, `Button`, `Pill`, `Card`, `Figure`, `Breadcrumb`, `CtaBand`, `Tabs`, `Dialog`, `Lightbox`, `Carousel`, `Counter`, `Reveal`, `Marquee`, `Accordion`, `SubNav`, `BarChart`, `Gear`, `LiveRegion`, `Media`, `RichText`.
 - **Lab:** with `ENABLE_COMPONENT_LAB=1`, `/_components` shows every component in empty, one, many and long-text states. Playwright and axe run against it.
 - **Menu keys:** Businesses dropdown opens on hover (hover devices, 881px and up) and click; Arrow keys, Home and End move; Escape closes and returns focus to the button; focus leaving closes it. The mobile menu traps focus, locks scroll and returns focus to the burger on Escape.
+
+## Users and roles (Phase 2)
+
+| Role     | Can do                                                                                               |
+| -------- | ---------------------------------------------------------------------------------------------------- |
+| `admin`  | Everything: users, redirects, site settings, navigation, delete, content-rule override               |
+| `editor` | Create, edit and publish content, upload media. Cannot manage users, redirects or admin-only globals |
+| `viewer` | Read `enquiries` and `applications` only (granted on top of, or instead of, `editor`)                |
+
+- Five wrong passwords lock an account for ten minutes. Passwords need 12+ characters with upper, lower, digit and symbol.
+- The first user created on an empty database is always an admin. On a production deployment the "Create first user" screen is closed unless `ALLOW_FIRST_USER=true` is set.
+- Migration `phase2_foundation` made every pre-existing user an admin, so nobody was locked out.
+- Images carry a **rights** status; the default is `needs-clearing` (fail closed). Only the four values `own`, `licensed`, `public-domain`, `needs-clearing` exist.
+- Content rules (`src/lib/contentRules.ts`) reject contract values, PO numbers, personal emails, "74M" and BRT on Energy. Fields opt in through `ruleText`, `ruleTextarea` and `ruleRichText` in `src/fields/ruleText.ts`.
+- Icons: `src/icons/data.generated.ts` is generated from the prototype by `pnpm tsx scripts/extract-icons.ts` and committed. Editors pick icons by name from fixed sets.
 
 ## Migrations
 
