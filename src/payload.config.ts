@@ -13,6 +13,8 @@ import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
+import { Navigation } from './globals/Navigation'
+import { SiteSettings } from './globals/SiteSettings'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -107,7 +109,7 @@ export default buildConfig({
       },
     }),
   ],
-  globals: [Header, Footer],
+  globals: [SiteSettings, Navigation, Header, Footer],
   secret: env.PAYLOAD_SECRET,
   sharp,
   typescript: {

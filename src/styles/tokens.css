@@ -1,0 +1,98 @@
+/*
+ * Design tokens: the ONLY place raw colour values may appear (checked by `pnpm check:tokens`).
+ * Source: plan/appendix-data-inventory.md section A.
+ * The site follows the operating system light/dark preference (no toggle).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Brand */
+  --charcoal: #1e1e1e;
+  --orange: #ea7622;
+  --orange-deep: #c85d10;
+  --orange-soft: #f6b888;
+  --white: #fff;
+
+  /* Neutral steps used on dark surfaces (were hard-coded in the prototype) */
+  --grey-950: #1a1a1a;
+  --grey-900: #1e1e1e;
+  --grey-850: #2c2c2c;
+  --grey-800: #2e2e2e;
+  --grey-750: #333;
+  --grey-700: #3a3a3a;
+  --grey-650: #444;
+  --grey-500: #9a9a9a;
+  --grey-400: #a9a9a9;
+  --grey-350: #bdbdbd;
+  --grey-300: #c9c9c9;
+  --grey-250: #cfcfcf;
+  --grey-200: #ddd;
+  --grey-150: #e6e6e6;
+
+  /* Semantic, light and dark */
+  --bg: light-dark(#fff, #131313);
+  --ink: light-dark(#1e1e1e, #f1f1f1);
+  --mute: light-dark(#555, #b0b0b0);
+  --panel: light-dark(#f5f5f5, #1c1c1c);
+  --line: light-dark(#e3e3e3, #2d2d2d);
+  --land: light-dark(#e9e9e9, #2a2a2a);
+  --orange-text: light-dark(
+    #b3520b,
+    #f39147
+  ); /* #b9550c in the prototype; darkened to keep AA contrast on --panel */
+  --marquee-fade: var(--bg);
+  --mask-on: #000; /* opaque stop for CSS masks; only the alpha channel matters */
+  --map-highlight: var(--orange-soft);
+
+  /* Header and overlays */
+  --nav-bg: rgb(30 30 30 / 97%);
+  --scrim: rgb(0 0 0 / 72%);
+  --shadow-menu: 0 18px 40px rgb(0 0 0 / 35%);
+  --shadow-card: 0 10px 30px rgb(0 0 0 / 12%);
+
+  /* Type scale */
+  --t1: clamp(38px, 4.6vw, 58px);
+  --t2: clamp(30px, 3.4vw, 42px);
+  --t3: 20px;
+  --fig: clamp(30px, 3vw, 40px);
+  --body: 17px;
+  --small: 14px;
+
+  /* Spacing and layout */
+  --wrap: 1200px;
+  --gutter: max(5vw, 20px);
+  --band-y: clamp(56px, 7vw, 96px);
+  --nav-h: 66px;
+
+  /* Radii */
+  --r-pill: 999px;
+  --r-xl: 22px;
+  --r-lg: 18px;
+  --r-md: 16px;
+  --r-sm: 14px;
+  --r-xs: 10px;
+  --r-xxs: 6px;
+
+  /* Z-index scale */
+  --z-nav: 20;
+  --z-dropdown: 30;
+  --z-menu: 40;
+  --z-lightbox: 50;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (width <= 800px) {
+  :root {
+    --body: 16px;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

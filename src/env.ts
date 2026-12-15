@@ -38,6 +38,7 @@ export const envSchema = z.object({
     message: 'NEXT_PUBLIC_SERVER_URL must not end with a slash',
   }),
   ENABLE_HELLO_PAGE: z.enum(['true', 'false']).optional(),
+  ENABLE_COMPONENT_LAB: z.enum(['1', '0']).optional(),
 
   // Media storage (Cloudflare R2, S3 compatible)
   R2_BUCKET: nonEmpty('R2_BUCKET'),

@@ -16,3 +16,9 @@ export async function deleteAllUsers(): Promise<void> {
   const payload = await getPayload({ config })
   await payload.delete({ collection: 'users', where: { id: { exists: true } } })
 }
+
+export async function createUser(data: { email: string; password: string }): Promise<void> {
+  assertThrowawayDatabase()
+  const payload = await getPayload({ config })
+  await payload.create({ collection: 'users', data })
+}

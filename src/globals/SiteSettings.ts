@@ -1,0 +1,75 @@
+import type { GlobalConfig } from 'payload'
+
+import { siteSettingsDefaults as d } from '@/lib/siteDefaults'
+
+import { revalidateGlobal } from './hooks'
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  label: 'Site settings',
+  admin: { group: 'Site' },
+  access: { read: () => true },
+  hooks: { afterChange: [revalidateGlobal('site-settings')] },
+  fields: [
+    { name: 'companyName', type: 'text', required: true, defaultValue: d.companyName },
+    {
+      name: 'shortName',
+      type: 'text',
+      required: true,
+      defaultValue: d.shortName,
+      admin: { description: 'Used in alt text and the copyright line.' },
+    },
+    {
+      name: 'addressLines',
+      type: 'textarea',
+      required: true,
+      defaultValue: d.addressLines,
+      admin: { description: 'One line per row.' },
+    },
+    { name: 'email', type: 'email', required: true, defaultValue: d.email },
+    { name: 'phoneDisplay', type: 'text', required: true, defaultValue: d.phoneDisplay },
+    {
+      name: 'phoneHref',
+      type: 'text',
+      required: true,
+      defaultValue: d.phoneHref,
+      admin: { description: 'International format for the tel: link, for example +92917086780.' },
+    },
+    { name: 'locationLine', type: 'text', required: true, defaultValue: d.locationLine },
+    {
+      name: 'socials',
+      type: 'array',
+      maxRows: 3,
+      admin: { description: 'LinkedIn, Facebook and Instagram only.' },
+      defaultValue: d.socials,
+      fields: [
+        {
+          name: 'platform',
+          type: 'select',
+          required: true,
+          options: [
+            { label: 'LinkedIn', value: 'linkedin' },
+            { label: 'Facebook', value: 'facebook' },
+            { label: 'Instagram', value: 'instagram' },
+          ],
+        },
+        { name: 'url', type: 'text', required: true },
+      ],
+    },
+    {
+      name: 'florid',
+      type: 'group',
+      label: 'Florid Hotel Kalam (footer column)',
+      fields: [
+        { name: 'title', type: 'text', required: true, defaultValue: d.florid.title },
+        { name: 'pageLabel', type: 'text', required: true, defaultValue: d.florid.pageLabel },
+        { name: 'pageHref', type: 'text', required: true, defaultValue: d.florid.pageHref },
+        { name: 'websiteLabel', type: 'text', required: true, defaultValue: d.florid.websiteLabel },
+        { name: 'websiteUrl', type: 'text', required: true, defaultValue: d.florid.websiteUrl },
+        { name: 'phoneDisplay', type: 'text', required: true, defaultValue: d.florid.phoneDisplay },
+        { name: 'phoneHref', type: 'text', required: true, defaultValue: d.florid.phoneHref },
+        { name: 'email', type: 'email', required: true, defaultValue: d.florid.email },
+      ],
+    },
+  ],
+}

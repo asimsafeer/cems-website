@@ -45,6 +45,7 @@ jobs:
       PREVIEW_SECRET: ci-only-preview-secret
       NEXT_PUBLIC_SERVER_URL: http://localhost:3000
       ENABLE_HELLO_PAGE: 'true'
+      ENABLE_COMPONENT_LAB: '1'
       R2_BUCKET: ci-unconfigured
       R2_ENDPOINT: https://ci-unconfigured.r2.cloudflarestorage.com
       R2_ACCESS_KEY_ID: ci-unconfigured
@@ -73,6 +74,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:env
       - run: pnpm check:content
+      - run: pnpm check:tokens
 
       - name: Migrate (same step as the Vercel build)
         run: pnpm payload migrate
