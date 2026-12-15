@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cems
+          POSTGRES_PASSWORD: cems
+          POSTGRES_DB: cems_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cems -d cems_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    # Non-secret values only. The database is the throwaway service above; the R2, Resend and
+    # Turnstile values are inert placeholders (Turnstile uses Cloudflare's public testing keys).
+    env:
+      CI: 'true'
+      DATABASE_URI: postgresql://cems:cems@localhost:5432/cems_ci
+      DATABASE_URI_UNPOOLED: postgresql://cems:cems@localhost:5432/cems_ci
+      DATABASE_PUSH: 'false'
+      PAYLOAD_SECRET: ci-only-payload-secret-0123456789abcdef
+      CRON_SECRET: ci-only-cron-secret
+      PREVIEW_SECRET: ci-only-preview-secret
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      ENABLE_HELLO_PAGE: 'true'
+      R2_BUCKET: ci-unconfigured
+      R2_ENDPOINT: https://ci-unconfigured.r2.cloudflarestorage.com
+      R2_ACCESS_KEY_ID: ci-unconfigured
+      R2_SECRET_ACCESS_KEY: ci-unconfigured
+      R2_PUBLIC_URL: https://media.ci-unconfigured.invalid
+      RESEND_API_KEY: re_ci_unconfigured
+      EMAIL_FROM: no-reply@ci-unconfigured.invalid
+      EMAIL_FROM_NAME: CEMS
+      TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm check:env
+      - run: pnpm check:content
+
+      - name: Migrate (same step as the Vercel build)
+        run: pnpm payload migrate
+
+      - run: pnpm test:int
+      - run: pnpm build
+
+      - name: No secrets in the client bundle
+        run: pnpm tsx scripts/check-bundle-secrets.ts
+
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

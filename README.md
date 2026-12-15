@@ -1,0 +1,100 @@
+# CEMS website
+
+Next.js 16 (App Router) + Payload CMS 3.96 in one app. Postgres on Neon, media on Cloudflare R2, email through Resend, spam protection with Cloudflare Turnstile, hosting on Vercel. The approved static prototype and the implementation plan are kept out of this repository (a local, git-ignored `reference/` folder is excluded from lint, typecheck and build).
+
+Status: **Phase 0** (repo, infrastructure, CI). The only page is a temporary branded "hello" page behind a flag.
+
+## Prerequisites
+
+- Node `22.23.5` or newer 22.x (`.nvmrc`; Payload 3.96 needs `^22.23.5 || ^24.22.3 || >=26.13.1`). `nvm install && nvm use`.
+- pnpm 12 (pinned by `packageManager`; `corepack enable` installs the right one). yarn 1.x is not supported by Payload.
+- A Postgres 16 database. Locally, a throwaway container is enough:
+  `docker run -d --name cems-pg -e POSTGRES_USER=cems -e POSTGRES_PASSWORD=cems -e POSTGRES_DB=cems_dev -p 127.0.0.1:5433:5432 postgres:16-alpine`
+- Accounts for deployment: GitHub, Vercel (Pro for the live site: Hobby is non-commercial), Neon, Cloudflare (R2 and Turnstile), Resend and a domain you can verify for sending.
+
+## Setup
+
+```bash
+git clone <repo> cems-website && cd cems-website
+nvm use
+pnpm install
+cp .env.example .env     # then fill in the values (table below)
+pnpm payload migrate     # create the schema in your database
+pnpm dev                 # http://localhost:3000, admin at /admin
+```
+
+Open `/admin`: on an empty database it shows "Create first user".
+
+## Environment
+
+All variables are validated by [`src/env.ts`](src/env.ts) (zod). `pnpm build` and `pnpm payload migrate` stop with a message naming every missing or malformed variable. `pnpm check:env` fails if `.env.example` and the variables the code reads ever differ. Never commit `.env*` (only `.env.example`); Vercel's `.env.local` and `.vercel/` are also ignored.
+
+| Variable                                                               | Purpose                                                                                                                    |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URI`                                                         | Neon **pooled** URL, used by the running app                                                                               |
+| `DATABASE_URI_UNPOOLED`                                                | Neon **direct** URL, used by `payload migrate*`                                                                            |
+| `DATABASE_PUSH`                                                        | `true` lets Payload auto-push schema; honoured only when `NODE_ENV=development` and not on Vercel. Throwaway local DB only |
+| `PAYLOAD_SECRET`                                                       | Signs auth tokens (32+ chars)                                                                                              |
+| `CRON_SECRET`                                                          | Bearer secret Vercel Cron sends to `/api/payload-jobs/run` (16+ chars)                                                     |
+| `PREVIEW_SECRET`                                                       | Authorises draft preview requests (16+ chars)                                                                              |
+| `NEXT_PUBLIC_SERVER_URL`                                               | Public origin, no trailing slash. On Vercel previews the per-deployment `VERCEL_URL` is used instead                       |
+| `ENABLE_HELLO_PAGE`                                                    | `true` serves the temporary hello page at `/`; anything else gives 404. Set on Preview only. Removed in Phase 4            |
+| `R2_BUCKET`, `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | R2 bucket and S3 API credentials                                                                                           |
+| `R2_PUBLIC_URL`                                                        | Public custom domain of the bucket (e.g. `https://media.<domain>`), no trailing slash                                      |
+| `R2_PREFIX`                                                            | Optional key prefix to separate environments sharing a bucket                                                              |
+| `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME`                      | Resend API key and verified sender                                                                                         |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`                           | Turnstile widget keys. The secret is only read server-side                                                                 |
+
+Cloudflare publishes testing keys for Turnstile (`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`); CI uses them.
+
+## Scripts
+
+| Command                                        | What it does                                                                                                          |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev` / `build` / `start`                 | Next.js dev server, production build, production server                                                               |
+| `pnpm lint` / `format` / `typecheck`           | ESLint (strict, `@typescript-eslint`, `jsx-a11y`; warnings fail), Prettier, `tsc --noEmit`                            |
+| `pnpm test:int`                                | Vitest (env loader, Turnstile verification against Cloudflare, Payload API)                                           |
+| `pnpm test:e2e`                                | Playwright against the **built** app (`pnpm build` first). Wipes the `users` table, so it refuses non-local databases |
+| `pnpm payload:types` / `payload:importmap`     | Regenerate `src/payload-types.ts` / the admin import map                                                              |
+| `pnpm migrate` / `migrate:create <name>`       | Run / create Payload migrations                                                                                       |
+| `pnpm check:env`                               | `.env.example` matches the code                                                                                       |
+| `pnpm check:content`                           | Content gate (stub until later phases)                                                                                |
+| `pnpm ci`                                      | `payload migrate && pnpm build`: the Vercel build command                                                             |
+| `pnpm tsx scripts/send-test-email.ts <to>`     | Sends one message through Resend                                                                                      |
+| `pnpm tsx scripts/verify-turnstile.ts <token>` | Server-side Turnstile check against Cloudflare                                                                        |
+| `pnpm tsx scripts/check-bundle-secrets.ts`     | Fails if a secret value appears in `.next/static` (run after build)                                                   |
+
+## Migrations
+
+The schema is only changed through migrations in [`migrations/`](migrations) (committed). `push` is off everywhere except a throwaway local database.
+
+1. Change collections/globals.
+2. `pnpm payload migrate:create <short_name>`: review the generated SQL and commit both files.
+3. `pnpm payload migrate` applies it locally; `pnpm payload migrate:status` lists state.
+4. On deploy, the Vercel build command (`pnpm run ci`) runs `payload migrate` over `DATABASE_URI_UNPOOLED` **before** building.
+
+## Deploying (Vercel)
+
+- Project is linked to the GitHub repo; build command is `pnpm run ci` (set in `vercel.json`); framework Next.js; function region equals the Neon region.
+- Set variables **separately** for Preview and Production. Preview uses its own Neon branch/database and its own R2 prefix or bucket; Production variables must never be scoped to Preview.
+- Preview: `ENABLE_HELLO_PAGE=true`. Production: unset.
+- Cron: `vercel.json` calls `/api/payload-jobs/run` daily; Vercel sends `Authorization: Bearer $CRON_SECRET`, checked in `payload.config.ts`.
+- R2 bucket CORS must allow `PUT` from the site origins with the `If-None-Match` header and `Content-Type`, because uploads go straight from the browser (`clientUploads`).
+- Turnstile widget hostnames: the preview and production hostnames.
+- Vercel Analytics is rendered only when running on Vercel.
+
+## Rolling back
+
+- **Code:** in Vercel, "Promote to Production" on the previous good deployment (instant), then revert the commit on `main`.
+- **Database:** migrations are forward-only in production. To undo one, add a new migration that reverses it (or restore the Neon branch to a point in time before the deploy: Neon keeps history), then redeploy. `pnpm payload migrate:down` exists but only use it against a database you can lose.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every PR and on `main`: `pnpm install --frozen-lockfile`, format check, lint, typecheck, `check:env`, `check:content`, migrate against a Postgres 16 service, `test:int`, build, bundle secret scan, Playwright against the built app, then uploads the Playwright report. The job is named `ci`; make it a required status check. Dependabot runs weekly with `payload`/`@payloadcms/*` grouped.
+
+## Known warnings and lint exceptions (justified)
+
+- **`pnpm install` reports 4 deprecated packages.** `@esbuild-kit/core-utils` and `@esbuild-kit/esm-loader` come from `@payloadcms/db-postgres > drizzle-kit` (upstream, not ours). `tsconfck` comes from `vite-tsconfig-paths` (used by Vitest, the template's choice). `eslint@9` is flagged as end-of-life; `eslint-config-next@16` targets ESLint 9, so the upgrade to 10 waits for Next/Payload (Dependabot will propose it).
+- **Lint exceptions on Payload website-template files.** The template is left intact until Phase 2 decides what stays (plan/phase-00 task 2). `eslint.config.mjs` relaxes `no-non-null-assertion`, `no-unused-vars`, `react-hooks/refs`, `react-hooks/set-state-in-effect` and `jsx-a11y/heading-has-content` for ten named template files only. They go away with those files; new code gets the full strict rules.
+- **`next/image` is restricted** to `/api/media/file/**` and `/brand/**` (local) plus the site and R2 hosts (remote), and to qualities 75 and 100.
+- **Template routes** (`/[slug]`, `/posts`, `/search`) still exist but are not linked from anywhere and render empty without seeded content.

@@ -1,0 +1,38 @@
+build
+dist / media
+node_modules
+.DS_Store
+.env
+.next
+next-env.d.ts
+.vercel
+
+# Payload default media upload directory
+public/media/
+
+public/robots.txt
+public/sitemap*.xml
+
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Environment: never commit real values
+.env*
+!.env.example
+.env.local
+.vercel/
+
+# Tests / build output
+.next/
+coverage/
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+.vscode/*.local
+
+# Local-only copy of the prototype and plan (contains unredacted client documents; never commit)
+/reference/
