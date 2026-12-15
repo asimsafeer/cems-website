@@ -116,6 +116,7 @@ The sidebar groups are **Pages**, **Businesses**, **Projects and documents**, **
 - `tests/int/accessMatrix.int.spec.ts` calls Payload's real REST and GraphQL handlers for every collection and global as an anonymous visitor, an editor, a viewer and an admin, and fails if a collection has no decision.
 - CI also fails when the committed migrations leave the database behind (`check:migrations`), when changing a field would need a migration that is not committed (`payload migrate:create --skip-empty` finds a diff), or when `payload-types.ts` or the import map is stale.
 - `docs/editor-walkthrough.md` is the editor's guide; `tests/e2e/editor-walkthrough.e2e.spec.ts` runs it in a browser.
+- The admin uses Payload's built-in avatar (`admin.avatar: 'default'`). The default loads each user's Gravatar, which sends a hash of their email address to a third party on every page.
 - Do not name an array field `numbers`: Payload's query builder crashes on it (the migration `rename_numbers_to_figures` fixed two such fields).
 
 ## Migrations

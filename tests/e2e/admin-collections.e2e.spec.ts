@@ -91,7 +91,17 @@ test.describe('Admin collections and globals', () => {
       const problems: string[] = []
       page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`))
       page.on('console', (message) => {
-        if (message.type() === 'error') problems.push(`console error: ${message.text()}`)
+        // A bare "Failed to load resource" has no URL; failed requests are judged below instead.
+        if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) {
+          problems.push(`console error: ${message.text()}`)
+        }
+      })
+      // Fixture images are rows with no file in storage, so their thumbnails cannot load. Anything
+      // else that fails to load (an external avatar, a font, a script) is a problem.
+      const mediaHost = new URL(process.env.R2_PUBLIC_URL ?? 'https://media.invalid').host
+      page.on('requestfailed', (request) => {
+        if (new URL(request.url()).host === mediaHost) return
+        problems.push(`request failed: ${request.url()} ${request.failure()?.errorText ?? ''}`)
       })
 
       await login(page)

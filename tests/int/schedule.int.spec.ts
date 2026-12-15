@@ -62,8 +62,7 @@ async function draftProject(photo?: number) {
     overrideAccess: true,
   })
   later(() => payload.delete({ collection: 'projects', id: project.id, overrideAccess: true }))
-  if (business)
-    later(() => payload.delete({ collection: 'businesses', id: business.id, overrideAccess: true }))
+  later(business.remove)
   return project
 }
 
