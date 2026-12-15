@@ -3,6 +3,15 @@
 // Load .env files
 import 'dotenv/config'
 
+import { cleanup } from '@testing-library/react'
+import { afterEach } from 'vitest'
+
+// Vitest runs without globals, so Testing Library does not unmount rendered trees on its own. A tree
+// left mounted can schedule React work that fires after jsdom is torn down ("window is not defined").
+afterEach(() => {
+  cleanup()
+})
+
 // jsdom does not implement matchMedia or IntersectionObserver. Behaviour that depends on them is
 // covered in the Playwright suite against a real browser; these stubs only let components mount.
 if (typeof window !== 'undefined') {
