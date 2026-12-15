@@ -117,6 +117,11 @@ export async function findUnclearedRefs(
   return refs.filter((ref) => blocked.has(String(ref.id)))
 }
 
+const hasDrafts = (versions: unknown): boolean =>
+  typeof versions === 'object' &&
+  versions !== null &&
+  Boolean((versions as { drafts?: unknown }).drafts)
+
 type GateTarget = {
   fields: Field[]
   hasDrafts: boolean
@@ -155,7 +160,7 @@ export const collectionMediaGate =
     await runGate(
       {
         fields: config.fields,
-        hasDrafts: Boolean(config.versions && config.versions.drafts),
+        hasDrafts: hasDrafts(config.versions),
         kind: 'collection',
         label: config.slug,
         slug: config.slug,
@@ -173,7 +178,7 @@ export const globalMediaGate =
     await runGate(
       {
         fields: config.fields,
-        hasDrafts: Boolean(config.versions && config.versions.drafts),
+        hasDrafts: hasDrafts(config.versions),
         kind: 'global',
         label: config.slug,
         slug: config.slug,
