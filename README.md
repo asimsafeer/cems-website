@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Payload CMS 3.96 in one app. Postgres on Neon, media on Cloudflare R2, email through Resend, spam protection with Cloudflare Turnstile, hosting on Vercel. The approved static prototype and the implementation plan are kept out of this repository (a local, git-ignored `reference/` folder is excluded from lint, typecheck and build).
 
-Status: **Phase 0** (repo, infrastructure, CI). The only page is a temporary branded "hello" page behind a flag.
+Status: **Phase 1** (design system and site shell) on top of Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
 
 ## Prerequisites
 
@@ -64,6 +64,15 @@ Cloudflare publishes testing keys for Turnstile (`1x00000000000000000000AA` / `1
 | `pnpm tsx scripts/verify-turnstile.ts <token>` | Server-side Turnstile check against Cloudflare                                                                        |
 | `pnpm tsx scripts/check-bundle-secrets.ts`     | Fails if a secret value appears in `.next/static` (run after build)                                                   |
 
+## Design system and shell (Phase 1)
+
+- **Tokens:** `src/styles/tokens.css` is the only file that may contain raw colours (light and dark follow the OS setting, no toggle). Dark greys from the prototype are named steps (`--grey-950` to `--grey-150`). `--orange-text` is `#b3520b` (prototype `#b9550c`), darkened so it stays AA on the grey panel. Text on the brand orange is charcoal, not white (white on orange is 3.2:1).
+- **Styles:** `base.css` (reset, focus ring, skip link, reduced-motion rule), `layout.css` (band, buttons, cards, figures), `shell.css` (header, dropdown, footer), `ui.css` (interactive components). Breakpoints: 1100, 1000, 800, 600, 520; header 980, 880 (burger), 420.
+- **Shell:** `src/components/shell/`. Header and footer content come from the `site-settings` and `navigation` globals (seeded by migration with the prototype values, read through `src/lib/site.ts`, revalidated when saved in the admin). Footer year is computed.
+- **Components:** `src/components/ui/`: `Band`, `Wrap`, `SectionHead`, `Button`, `Pill`, `Card`, `Figure`, `Breadcrumb`, `CtaBand`, `Tabs`, `Dialog`, `Lightbox`, `Carousel`, `Counter`, `Reveal`, `Marquee`, `Accordion`, `SubNav`, `BarChart`, `Gear`, `LiveRegion`, `Media`, `RichText`.
+- **Lab:** with `ENABLE_COMPONENT_LAB=1`, `/_components` shows every component in empty, one, many and long-text states. Playwright and axe run against it.
+- **Menu keys:** Businesses dropdown opens on hover (hover devices, 881px and up) and click; Arrow keys, Home and End move; Escape closes and returns focus to the button; focus leaving closes it. The mobile menu traps focus, locks scroll and returns focus to the burger on Escape.
+
 ## Migrations
 
 The schema is only changed through migrations in [`migrations/`](migrations) (committed). `push` is off everywhere except a throwaway local database.
@@ -99,4 +108,7 @@ The schema is only changed through migrations in [`migrations/`](migrations) (co
 - **`pnpm install` reports 4 deprecated packages.** `@esbuild-kit/core-utils` and `@esbuild-kit/esm-loader` come from `@payloadcms/db-postgres > drizzle-kit` (upstream, not ours). `tsconfck` comes from `vite-tsconfig-paths` (used by Vitest, the template's choice). `eslint@9` is flagged as end-of-life; `eslint-config-next@16` targets ESLint 9, so the upgrade to 10 waits for Next/Payload (Dependabot will propose it).
 - **Lint exceptions on Payload website-template files.** The template is left intact until Phase 2 decides what stays (plan/phase-00 task 2). `eslint.config.mjs` relaxes `no-non-null-assertion`, `no-unused-vars`, `react-hooks/refs`, `react-hooks/set-state-in-effect` and `jsx-a11y/heading-has-content` for ten named template files only. They go away with those files; new code gets the full strict rules.
 - **`next/image` is restricted** to `/api/media/file/**` and `/brand/**` (local) plus the site and R2 hosts (remote), and to qualities 75 and 100.
+- **Component directives.** A few `eslint-disable-next-line` comments in `src/components` (Tabs, Dialog, Carousel, Header) each carry a reason. They cover patterns the jsx-a11y rules flag but WAI-ARIA prescribes: tabbable tab panels, a focusable scroll region, delegated key handling on a landmark, a pointer-only dialog backdrop shortcut alongside Escape and a Close button.
+- **Header links to pages built later.** Navigation points at `/about`, `/team`, `/projects`, `/contact` and `/businesses/*`, which arrive in Phases 4 to 8. Until then Next prefetches them and gets 404s. `tests/helpers/problems.ts` lists these routes (`UNBUILT_ROUTES`) and tolerates only those; remove each entry when its page ships.
+- **Lab SEO score.** Lighthouse SEO on the lab is 58 because it is `noindex` and has no description, by design. Performance, Accessibility and Best Practices are 100.
 - **Template routes** (`/[slug]`, `/posts`, `/search`) still exist but are not linked from anywhere and render empty without seeded content.

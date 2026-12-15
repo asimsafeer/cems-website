@@ -110,10 +110,14 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'site-settings': SiteSetting;
+    navigation: Navigation;
     header: Header;
     footer: Footer;
   };
   globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
@@ -1628,6 +1632,107 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  companyName: string;
+  /**
+   * Used in alt text and the copyright line.
+   */
+  shortName: string;
+  /**
+   * One line per row.
+   */
+  addressLines: string;
+  email: string;
+  phoneDisplay: string;
+  /**
+   * International format for the tel: link, for example +92917086780.
+   */
+  phoneHref: string;
+  locationLine: string;
+  /**
+   * LinkedIn, Facebook and Instagram only.
+   */
+  socials?:
+    | {
+        platform: 'linkedin' | 'facebook' | 'instagram';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  florid: {
+    title: string;
+    pageLabel: string;
+    pageHref: string;
+    websiteLabel: string;
+    websiteUrl: string;
+    phoneDisplay: string;
+    phoneHref: string;
+    email: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  leadingLinks?:
+    | {
+        label: string;
+        /**
+         * A site path such as /about, or a full https:// address.
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  businessesLabel: string;
+  businessMenu?:
+    | {
+        label: string;
+        /**
+         * A site path such as /about, or a full https:// address.
+         */
+        href: string;
+        logoKey: 'energy' | 'mep' | 'om' | 'hospitality' | 'poultry';
+        subtitle: string;
+        id?: string | null;
+      }[]
+    | null;
+  trailingLinks?:
+    | {
+        label: string;
+        /**
+         * A site path such as /about, or a full https:// address.
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  footerCompanyLinks?:
+    | {
+        label: string;
+        /**
+         * A site path such as /about, or a full https:// address.
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
@@ -1683,6 +1788,87 @@ export interface Footer {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  companyName?: T;
+  shortName?: T;
+  addressLines?: T;
+  email?: T;
+  phoneDisplay?: T;
+  phoneHref?: T;
+  locationLine?: T;
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  florid?:
+    | T
+    | {
+        title?: T;
+        pageLabel?: T;
+        pageHref?: T;
+        websiteLabel?: T;
+        websiteUrl?: T;
+        phoneDisplay?: T;
+        phoneHref?: T;
+        email?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  leadingLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  businessesLabel?: T;
+  businessMenu?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        logoKey?: T;
+        subtitle?: T;
+        id?: T;
+      };
+  trailingLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  footerCompanyLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
