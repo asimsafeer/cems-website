@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      '@aws-sdk/client-s3':
+        specifier: 3.1189.0
+        version: 3.1189.0
       '@payloadcms/admin-bar':
         specifier: 3.96.0
         version: 3.96.0(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
