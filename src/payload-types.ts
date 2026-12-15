@@ -199,6 +199,7 @@ export interface Config {
   };
   locale: null;
   widgets: {
+    'needs-attention': NeedsAttentionWidget;
     collections: CollectionsWidget;
   };
   user: User;
@@ -6524,6 +6525,16 @@ export interface FooterSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "needs-attention_widget".
+ */
+export interface NeedsAttentionWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

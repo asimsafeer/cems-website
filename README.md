@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Payload CMS 3.96 in one app. Postgres on Neon, media on Cloudflare R2, email through Resend, spam protection with Cloudflare Turnstile, hosting on Vercel. The approved static prototype and the implementation plan are kept out of this repository (a local, git-ignored `reference/` folder is excluded from lint, typecheck and build).
 
-Status: **Phase 2 in progress** (CMS data model; PRs 1 to 3 of 5: roles and access, integrity rules, all collections and globals) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
+Status: **Phase 2 in progress** (CMS data model; PRs 1 to 4 of 5: roles and access, integrity rules, all collections and globals, preview and revalidation) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
 
 ## Prerequisites
 
@@ -100,6 +100,14 @@ The sidebar groups are **Pages**, **Businesses**, **Projects and documents**, **
 - `documents` accept metadata without a file (for import), but cannot be published without the redacted PDF and a recorded reviewer.
 - Open decision for Phase 8: job application CVs need **private** storage. The `applications` collection only holds a reference (`cv.storageKey`), never a public URL.
 - Postgres limits identifiers to 63 characters. Field names in `businesses` are kept short for that reason.
+
+## Editing experience (Phase 2)
+
+- **Drafts and versions**: businesses, projects, case studies, documents, people, recognitions, reviews, jobs and the page globals have drafts and keep 25 versions; businesses, projects, case studies and the page globals autosave.
+- **Scheduled publish** uses the jobs queue, run by the daily Vercel cron. See `docs/scheduling.md` (hourly needs Vercel Pro).
+- **Preview** opens `/next/preview?path=...&previewSecret=...`, which checks the secret (constant time), requires a signed-in staff member, accepts only relative paths and turns on draft mode. Businesses, projects, case studies and the seven page globals have Preview and Live Preview. The pages themselves arrive in Phases 4 to 8.
+- **Revalidation**: saving, publishing, unpublishing, renaming or deleting anything refreshes the pages that show it, including the old URL. See `docs/revalidation.md` for the dependency map and the cache-tag contract the pages must follow.
+- **Dashboard**: a "Needs attention" widget lists documents not yet redaction-checked, images that need rights clearing (and where they are used), and figures waiting for CEMS to confirm.
 
 ## Migrations
 

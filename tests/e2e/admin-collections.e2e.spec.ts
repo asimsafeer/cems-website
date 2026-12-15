@@ -121,6 +121,13 @@ test.describe('Admin collections and globals', () => {
     })
   }
 
+  test('the dashboard shows the Needs attention widget', async ({ page }) => {
+    await login(page)
+    await expect(page.getByRole('heading', { name: 'Needs attention' })).toBeVisible()
+    // The template welcome block with its demo-content button is gone.
+    await expect(page.getByText('Welcome to your dashboard')).toHaveCount(0)
+  })
+
   test('the document form shows the redaction banner, and the business form only the fields for its kind', async ({
     page,
   }) => {

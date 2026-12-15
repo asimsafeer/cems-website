@@ -6,6 +6,8 @@ import path from 'path'
 import { buildConfig, type PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { isAdmin } from './access/roles'
+import { withCollectionHooks, withGlobalHooks } from './hooks/withCommonHooks'
 import { Applications } from './collections/Applications'
 import { Businesses } from './collections/businesses'
 import { Categories } from './collections/Categories'
@@ -75,9 +77,20 @@ export default buildConfig({
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],
-      // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
-      beforeDashboard: ['@/components/BeforeDashboard'],
+    },
+    dashboard: {
+      widgets: [
+        {
+          slug: 'needs-attention',
+          label: 'Needs attention',
+          Component: '@/components/dashboard/NeedsAttention#NeedsAttention',
+          minWidth: 'full',
+        },
+      ],
+      defaultLayout: [
+        { widgetSlug: 'needs-attention', width: 'full' },
+        { widgetSlug: 'collections', width: 'full' },
+      ],
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -122,42 +135,44 @@ export default buildConfig({
     defaultFromName: env.EMAIL_FROM_NAME ?? 'CEMS',
   }),
   collections: [
-    // Content
-    Businesses,
-    Projects,
-    CaseStudies,
-    Documents,
-    Clients,
-    People,
-    Units,
-    Milestones,
-    Recognitions,
-    Issuers,
-    Districts,
-    Locations,
-    Sdgs,
-    Faqs,
-    Jobs,
-    // Hotel
-    Rooms,
-    Facilities,
-    Differentiators,
-    Experiences,
-    Packages,
-    Reviews,
-    KalamPlaces,
-    KalamDistances,
-    // Poultry
-    Farms,
-    BiosecurityZones,
-    EnvironmentItems,
-    CycleSteps,
-    // Enquiries and settings
-    Enquiries,
-    Applications,
-    Media,
-    Users,
-    // Payload website template, kept for now (grouped "Template (unused)")
+    ...[
+      // Content
+      Businesses,
+      Projects,
+      CaseStudies,
+      Documents,
+      Clients,
+      People,
+      Units,
+      Milestones,
+      Recognitions,
+      Issuers,
+      Districts,
+      Locations,
+      Sdgs,
+      Faqs,
+      Jobs,
+      // Hotel
+      Rooms,
+      Facilities,
+      Differentiators,
+      Experiences,
+      Packages,
+      Reviews,
+      KalamPlaces,
+      KalamDistances,
+      // Poultry
+      Farms,
+      BiosecurityZones,
+      EnvironmentItems,
+      CycleSteps,
+      // Enquiries and settings
+      Enquiries,
+      Applications,
+      Media,
+      Users,
+    ].map((collection) => withCollectionHooks(collection)),
+    // Payload website template, kept for now (grouped "Template (unused)"); has its own hooks
     Pages,
     Posts,
     Categories,
@@ -197,17 +212,20 @@ export default buildConfig({
     }),
   ],
   globals: [
-    SiteSettings,
-    Navigation,
-    Stats,
-    SolarEstimator,
-    Home,
-    About,
-    TeamPage,
-    ContactPage,
-    ProjectsPage,
-    CareersPage,
-    PrivacyPage,
+    ...[
+      SiteSettings,
+      Navigation,
+      Stats,
+      SolarEstimator,
+      Home,
+      About,
+      TeamPage,
+      ContactPage,
+      ProjectsPage,
+      CareersPage,
+      PrivacyPage,
+    ].map((global) => withGlobalHooks(global)),
+    // Payload website template; has its own hooks
     Header,
     Footer,
   ],
@@ -217,6 +235,12 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   jobs: {
+    // Show the queue to admins so a scheduled publish that did not run can be seen (docs/scheduling.md).
+    jobsCollectionOverrides: ({ defaultJobsCollection }) => ({
+      ...defaultJobsCollection,
+      admin: { ...defaultJobsCollection.admin, hidden: false, group: 'Settings' },
+      access: { ...defaultJobsCollection.access, read: isAdmin },
+    }),
     access: {
       run: ({ req }: { req: PayloadRequest }): boolean => {
         // Allow logged in users to execute this endpoint (default)

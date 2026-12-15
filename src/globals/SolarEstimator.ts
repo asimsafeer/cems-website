@@ -3,8 +3,6 @@ import type { GlobalConfig } from 'payload'
 import { anyone, isAdminOrEditor } from '@/access/roles'
 import { solarDefaults as d } from '@/lib/solarDefaults'
 
-import { revalidateGlobal } from './hooks'
-
 const exactlyOneDefault =
   (label: string) =>
   (value: unknown): true | string => {
@@ -27,7 +25,6 @@ export const SolarEstimator: GlobalConfig = {
     description:
       'The numbers behind the solar estimator on the Energy page. Changing a number changes every estimate straight away.',
   },
-  hooks: { afterChange: [revalidateGlobal('solar-estimator')] },
   fields: [
     {
       type: 'row',

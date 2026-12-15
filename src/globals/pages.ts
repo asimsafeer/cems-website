@@ -7,7 +7,6 @@ import { seoGroup } from '@/fields/seo'
 import { withGlobalHooks } from '@/hooks/withCommonHooks'
 import { iconField } from '@/fields/icon'
 
-import { revalidateGlobal } from './hooks'
 import { draftVersionsForGlobal, PROVINCES } from './shared'
 
 /**
@@ -122,7 +121,6 @@ const pageGlobal = (
     access: { read: anyone, update: isAdminOrEditor },
     admin: { group: 'Pages', description: config.description },
     versions: draftVersionsForGlobal(),
-    hooks: { afterChange: [revalidateGlobal(config.slug)] },
     fields: [...config.fields, seoGroup()],
   })
 
