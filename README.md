@@ -75,7 +75,9 @@ The schema is only changed through migrations in [`migrations/`](migrations) (co
 
 ## Deploying (Vercel)
 
-- Project is linked to the GitHub repo; build command is `pnpm run ci` (set in `vercel.json`); framework Next.js; function region equals the Neon region.
+- Vercel project `cems-site` (Hobby while building; the live company site needs Pro) is linked to the GitHub repo; build command is `pnpm run ci` (set in `vercel.json`); framework Next.js. Neon runs in AWS us-east-1, which matches Vercel's default function region `iad1`.
+- `NEXT_PUBLIC_SERVER_URL` must be added as type **Config**: Vercel refuses `NEXT_PUBLIC_` variables as Secret. Everything else can be Secret. Add `ENABLE_HELLO_PAGE` for Preview only.
+- The first `main` deploy runs `payload migrate` against the Production database, so Production variables must exist before the first deploy. A build without them fails fast with the readable `EnvError` list.
 - Set variables **separately** for Preview and Production. Preview uses its own Neon branch/database and its own R2 prefix or bucket; Production variables must never be scoped to Preview.
 - Preview: `ENABLE_HELLO_PAGE=true`. Production: unset.
 - Cron: `vercel.json` calls `/api/payload-jobs/run` daily; Vercel sends `Authorization: Bearer $CRON_SECRET`, checked in `payload.config.ts`.
