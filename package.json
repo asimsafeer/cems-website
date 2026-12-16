@@ -28,7 +28,8 @@
     "seed:test": "tsx scripts/seed-test.ts",
     "check:migrations": "tsx scripts/check-migrations.ts",
     "extract:prototype": "tsx scripts/extract-prototype.ts",
-    "optimise:images": "tsx scripts/optimise-images.ts"
+    "optimise:images": "tsx scripts/optimise-images.ts",
+    "migrate:content": "tsx scripts/migrate-content.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1189.0",

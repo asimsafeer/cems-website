@@ -57,6 +57,15 @@ export const Milestones: CollectionConfig = {
     },
     { name: 'text', type: 'textarea', required: true, label: 'Description' },
     {
+      name: 'tag',
+      type: 'text',
+      label: 'Label on the business journey (optional)',
+      admin: {
+        description:
+          'A short pill shown with the milestone on a business page, for example "ISO 50001".',
+      },
+    },
+    {
       name: 'business',
       type: 'relationship',
       relationTo: 'businesses',

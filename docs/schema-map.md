@@ -26,8 +26,8 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | `VICON` (5 value icons) | About | `g:about/values/icon` | Icon registry set `value`. |
 | Vision and mission list (6) | About | `g:about/who/vision`; `g:about/who/mission` | |
 | `BIZ` (about: 5 cards) | About | `c:businesses/aboutDescription` | |
-| `MS` (7 milestones) | About | `c:milestones/year`; `c:milestones/sortYear`; `c:milestones/title`; `c:milestones/text`; `c:milestones/business`; `c:milestones/major` | |
-| `LOC` (25 outreach areas) | About | `c:locations/name`; `c:locations/districts`; `c:locations/highlights`; `c:locations/province`; `c:locations/businesses` | |
+| `MS` (7 milestones) | About | `c:milestones/year`; `c:milestones/sortYear`; `c:milestones/title`; `c:milestones/text`; `c:milestones/business`; `c:milestones/major`; `c:milestones/showOnAbout` | `showOnAbout` separates the 7 company milestones from the business journey items. |
+| `LOC` (25 outreach areas) | About | `c:locations/name`; `c:locations/districts`; `c:locations/highlights`; `c:locations/province`; `c:locations/businesses`; `c:locations/outreach` | `outreach` marks the 25 places on the About map; Energy and MEP sites that are not in that list leave it off. |
 | `PROV` (6 province summaries) | About | `g:about/provinces` | |
 | `IMP` (8 impact figures) | About | `g:about/impact` | Each row has a stat key and the delivering business. |
 | `SDG` (about: 10 with contribution) | About | `g:about/sdgContributions`; `g:about/defaultSdg` | |
@@ -53,10 +53,10 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | `types{}` (map filter types) | Energy, MEP | `c:businesses/map.types` | |
 | `sites[]` (28 Energy, 19 MEP) | Energy, MEP | `c:businesses/map.sites`; `c:locations/abroad` | Places outside Pakistan are locations with no district. |
 | `provs` | Energy, MEP | dropped | Derived from `locations.province`. |
-| `journey[6-8]` | Business | `c:businesses/journey`; `c:milestones/business` | Relationship to milestones tagged with the business. |
+| `journey[6-8]` | Business | `c:businesses/journey`; `c:milestones/business`; `c:milestones/tag` | Relationship to milestones tagged with the business. |
 | `impact[4]` | Business | `c:businesses/impact` | |
 | `sdg[4-5]` | Business | `c:businesses/sdgs` | |
-| `team[3-4]` | Business | `c:businesses/head`; `c:businesses/team` | |
+| `team[3-4]` | Business | `c:businesses/head`; `c:businesses/team`; `c:people/bio` | The one-line description of each person is `people.bio`. |
 | `others` | Business | dropped | Computed from the other businesses, never typed. |
 | Section eyebrows, headings, leads | Business | `c:businesses/copy.overview`; `c:businesses/copy.services`; `c:businesses/copy.approach`; `c:businesses/copy.flagship`; `c:businesses/copy.media`; `c:businesses/copy.map`; `c:businesses/copy.journey`; `c:businesses/copy.impact`; `c:businesses/copy.team`; `c:businesses/copy.others` | |
 | CTA band | Business | `c:businesses/cta` | |

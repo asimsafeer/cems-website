@@ -34,6 +34,14 @@ export const People = withCollectionHooks<CollectionConfig>({
       admin: { description: 'For example "Head of CEMS Energy".' },
     },
     {
+      name: 'bio',
+      type: 'textarea',
+      label: 'What they do (optional)',
+      admin: {
+        description: 'One or two sentences about the role, shown on the business page.',
+      },
+    },
+    {
       name: 'units',
       type: 'relationship',
       relationTo: 'units',
