@@ -1321,6 +1321,10 @@ export interface Location {
       }[]
     | null;
   /**
+   * The About page counts and maps the places with this ticked. Places that only appear on a business map (Energy or MEP sites) leave it off.
+   */
+  outreach?: boolean | null;
+  /**
    * Lower numbers come first. Leave as it is to put new items at the end.
    */
   order?: number | null;
@@ -1375,6 +1379,10 @@ export interface Milestone {
    */
   title: string;
   text: string;
+  /**
+   * A short pill shown with the milestone on a business page, for example "ISO 50001".
+   */
+  tag?: string | null;
   /**
    * Leave empty for a company-wide milestone.
    */
@@ -1435,6 +1443,10 @@ export interface Person {
    * For example "Head of CEMS Energy".
    */
   title?: string | null;
+  /**
+   * One or two sentences about the role, shown on the business page.
+   */
+  bio?: string | null;
   /**
    * A person can belong to more than one unit. They are still counted once.
    */
@@ -3742,6 +3754,7 @@ export interface ClientsSelect<T extends boolean = true> {
 export interface PeopleSelect<T extends boolean = true> {
   name?: T;
   title?: T;
+  bio?: T;
   units?: T;
   isLeader?: T;
   photo?: T;
@@ -3786,6 +3799,7 @@ export interface MilestonesSelect<T extends boolean = true> {
   sortMonth?: T;
   title?: T;
   text?: T;
+  tag?: T;
   business?: T;
   major?: T;
   showOnAbout?: T;
@@ -3849,6 +3863,7 @@ export interface LocationsSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  outreach?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

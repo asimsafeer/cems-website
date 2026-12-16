@@ -77,7 +77,12 @@ const ctaBand = (name = 'cta'): GroupField => ({
 
 const validateStatKey: TextFieldSingleValidation = async (value, { req }) => {
   if (!value) return 'Pick a figure key from Settings, Figures.'
-  const stats = await req.payload.findGlobal({ slug: 'stats', depth: 0, overrideAccess: true })
+  const stats = await req.payload.findGlobal({
+    slug: 'stats',
+    depth: 0,
+    overrideAccess: true,
+    req,
+  })
   return (stats.items ?? []).some((item) => item.key === value)
     ? true
     : `No figure with the key "${value}" in Settings, Figures.`

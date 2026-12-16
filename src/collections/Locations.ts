@@ -20,6 +20,8 @@ const validateDistricts: RelationshipFieldManyValidation = async (value, { sibli
     collection: 'districts',
     where: { id: { in: ids } },
     overrideAccess: true,
+    // Join the request's transaction, so a place saved in the same transaction as its districts validates.
+    req,
   })
   return totalDocs === new Set(ids.map(String)).size
     ? true
@@ -112,6 +114,16 @@ export const Locations: CollectionConfig = {
           'Short facts shown when the place is selected on the map, for example "Head office".',
       },
       fields: [{ name: 'text', type: 'text', required: true, label: 'Highlight' }],
+    },
+    {
+      name: 'outreach',
+      type: 'checkbox',
+      label: 'Show on the About outreach map',
+      defaultValue: false,
+      admin: {
+        description:
+          'The About page counts and maps the places with this ticked. Places that only appear on a business map (Energy or MEP sites) leave it off.',
+      },
     },
     orderField(),
   ],
