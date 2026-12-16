@@ -215,7 +215,16 @@ test.describe('Marquee', () => {
     await expect(sets).toHaveCount(4) // two rows, two copies each
     await expect(marquee.locator('.marquee__set[aria-hidden="true"]')).toHaveCount(2)
     // Screen readers meet each name exactly once.
-    expect(await marquee.getByText('Energy', { exact: true }).count()).toBe(2) // one visible + one aria-hidden copy
+    const readable = await marquee
+      .locator('.marquee__item')
+      .evaluateAll(
+        (els) =>
+          els.filter((el) => el.textContent === 'Energy' && !el.closest('[aria-hidden="true"]'))
+            .length,
+      )
+    expect(readable).toBe(1)
+    // Short rows are repeated (hidden) so the loop never shows a gap.
+    expect(await marquee.getByText('Energy', { exact: true }).count()).toBeGreaterThan(2)
     await expect(marquee.getByRole('group').getByText('Energy')).toHaveCount(0)
 
     const pause = marquee.getByRole('button', { name: 'Pause scrolling logos' })

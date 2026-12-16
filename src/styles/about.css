@@ -33,7 +33,7 @@
 
 .kfig {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
   gap: 20px;
   margin: 0;
   padding: 24px 0 0;
@@ -654,4 +654,29 @@
   .sdgtiles {
     gap: 6px;
   }
+}
+
+.bcard2 h3,
+.bcard2 p,
+.val h3,
+.val p,
+.ms h3,
+.ms p,
+.vm p,
+.mlist li,
+.sdgout h3,
+.sdgout p,
+.imp .fig__label,
+.orbit__caption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Logos and icons are transparent artwork: no placeholder panel behind them. */
+.orbit__planet img,
+.orbit__hub img,
+.bcard2 img,
+.sdgout__by img,
+.sdgtile img {
+  background: transparent;
 }

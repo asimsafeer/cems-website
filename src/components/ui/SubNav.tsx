@@ -9,7 +9,7 @@ export type SubNavItem = { id: string; label: string }
  * centred in the row. Items whose section is missing from the page are dropped.
  */
 export function SubNav({ items, label }: { items: SubNavItem[]; label: string }) {
-  const [active, setActive] = useState(items[0]?.id)
+  const [active, setActive] = useState<string | undefined>(items[0]?.id)
   const rowRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -21,7 +21,12 @@ export function SubNav({ items, label }: { items: SubNavItem[]; label: string })
     const observer = new IntersectionObserver(
       (entries) => {
         const hit = entries.find((entry) => entry.isIntersecting)
-        if (hit) setActive(hit.target.id)
+        if (hit) {
+          setActive(hit.target.id)
+          return
+        }
+        // The section that was current scrolled out and no other took over (back at the top).
+        setActive((current) => (entries.some((e) => e.target.id === current) ? undefined : current))
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )

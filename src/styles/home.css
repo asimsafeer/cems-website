@@ -914,3 +914,22 @@
 .cta-band h2 {
   margin: 0 0 12px;
 }
+
+/* Long names and words from the CMS wrap instead of pushing a card wider than its column. */
+.bcard__body h3,
+.bcard__body p,
+.fcard__title,
+.fcard__text,
+.vcard h3,
+.vcard p,
+.rcard__title,
+.values b,
+.values span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bcard__logo img,
+.vcard__logo img {
+  background: transparent;
+}

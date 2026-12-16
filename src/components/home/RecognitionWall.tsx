@@ -18,7 +18,7 @@ const ALL = 'all'
 
 /**
  * Certificates and awards, filterable by who issued them. Each card is a button (no heading inside:
- * the title is in its accessible name). The lightbox walks the filtered list only and hands focus
+ * its name is its visible text, issuer, title and period, and the picture is decorative). The lightbox walks the filtered list only and hands focus
  * back to the card that opened it.
  */
 export function RecognitionWall({
@@ -80,7 +80,6 @@ export function RecognitionWall({
         {shown.map((item, index) => (
           <li key={item.id}>
             <button
-              aria-label={`${item.title}. ${item.issuerLabel}, ${item.period}. Open the certificate`}
               aria-haspopup="dialog"
               className="rcard"
               type="button"

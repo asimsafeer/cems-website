@@ -226,13 +226,36 @@ body:has(dialog[open]) {
 .marquee__row {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    var(--mask-on) 8%,
-    var(--mask-on) 92%,
-    transparent
-  );
+}
+
+/* Edge fades are plain gradients in the surface colour (a CSS mask on moving content is costly to paint). */
+.marquee__row::before,
+.marquee__row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 80px;
+  pointer-events: none;
+}
+
+.marquee__row::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--marquee-fade), transparent);
+}
+
+.marquee__row::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--marquee-fade), transparent);
+}
+
+.band--grey .marquee {
+  --marquee-fade: var(--panel);
+}
+
+.band--dark .marquee {
+  --marquee-fade: var(--charcoal);
 }
 
 .marquee__lane {
@@ -339,8 +362,9 @@ body:has(dialog[open]) {
     display: none;
   }
 
-  .marquee__row {
-    mask-image: none;
+  .marquee__row::before,
+  .marquee__row::after {
+    display: none;
   }
 
   .marquee__lane {
@@ -532,4 +556,12 @@ body:has(dialog[open]) {
   padding-left: 18px;
   border-left: 3px solid var(--orange);
   color: var(--mute);
+}
+
+/* A dark surface inside the component lab, for components designed for the dark band. */
+.lab__dark {
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--charcoal);
+  color: var(--white);
 }

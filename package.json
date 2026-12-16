@@ -26,6 +26,7 @@
     "ci": "payload migrate && pnpm build",
     "check:tokens": "tsx scripts/check-tokens.ts",
     "seed:test": "tsx scripts/seed-test.ts",
+    "seed:pages": "tsx scripts/seed-pages.ts",
     "check:migrations": "tsx scripts/check-migrations.ts",
     "extract:prototype": "tsx scripts/extract-prototype.ts",
     "optimise:images": "tsx scripts/optimise-images.ts",

@@ -81,8 +81,11 @@ export function Orbit({ items, hub, label, intervalMs = 3000 }: Props) {
         <div className="orbit__hub">{hub}</div>
         {items.map((item, index) => {
           const { left, top } = planetPosition(index, count)
+          // A link to an anchor on this page must be a plain <a>: the browser then sets :target
+          // (the highlight) and scrolls, which a client-side router push does not do.
+          const Tag = item.href.startsWith('#') ? 'a' : Link
           return (
-            <Link
+            <Tag
               key={item.id}
               aria-label={item.label}
               className="orbit__planet"
@@ -93,7 +96,7 @@ export function Orbit({ items, hub, label, intervalMs = 3000 }: Props) {
               onPointerEnter={() => point(index)}
             >
               {item.node}
-            </Link>
+            </Tag>
           )
         })}
       </div>

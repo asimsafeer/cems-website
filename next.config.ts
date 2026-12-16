@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     loadPaths: ['./node_modules/@payloadcms/ui/dist/scss/'],
   },
   images: {
+    // The image optimiser refuses to fetch from a private address. Tests serve media from the site's
+    // own origin (http://localhost), so allow it there only; a deployed site is never on localhost.
+    dangerouslyAllowLocalIP: /^http:\/\/localhost(:\d+)?$/.test(NEXT_PUBLIC_SERVER_URL),
     localPatterns: [
       {
         pathname: '/api/media/file/**',

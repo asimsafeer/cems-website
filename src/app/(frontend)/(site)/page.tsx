@@ -50,7 +50,7 @@ export default async function HomePage() {
         <CtaBand
           lead={data.cta.text}
           primary={data.cta.button}
-          secondary={{ label: `Call ${chrome.phoneDisplay}`, href: chrome.phoneHref }}
+          secondary={{ label: `Call ${chrome.phoneDisplay}`, href: `tel:${chrome.phoneHref}` }}
           title={data.cta.heading}
           tone="orange"
         />

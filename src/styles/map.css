@@ -217,3 +217,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.loc,
+.chip,
+.info h3,
+.info p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

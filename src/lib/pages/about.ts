@@ -186,7 +186,7 @@ async function loadAbout(draft: boolean): Promise<AboutData> {
     }),
     payload.find({
       collection: 'milestones',
-      depth: 0,
+      depth: 1,
       limit: 100,
       pagination: false,
       sort: ['sortYear', 'sortMonth'],
@@ -273,7 +273,8 @@ async function loadAbout(draft: boolean): Promise<AboutData> {
         year: m.year,
         title: m.title,
         text: m.text,
-        tag: m.tag ?? '',
+        // The label above a milestone is the business that did it; a free tag is the fallback.
+        tag: populated<{ shortName?: string }>(m.business)?.shortName ?? m.tag ?? '',
         major: Boolean(m.major),
       })),
     },
