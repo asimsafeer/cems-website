@@ -104,7 +104,8 @@ export const seed = async ({
       data: {
         name: 'Demo Author',
         email: 'demo-author@example.com',
-        password: 'password',
+        password: 'Demo-Author-Password-1!',
+        roles: ['editor'],
       },
     }),
     payload.create({

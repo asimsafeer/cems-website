@@ -275,12 +275,37 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Every image needs alt text (what a screen reader says) and a rights status. Images marked "Needs clearing" cannot be used on anything that is published.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  /**
+   * Describe what the image shows, for people who cannot see it. Example: "Rows of solar panels on the roof of a poultry shed". Not needed if the image is only decoration.
+   */
   alt?: string | null;
+  /**
+   * Tick for backgrounds and ornaments that add no information.
+   */
+  decorative?: boolean | null;
+  /**
+   * Photographer or source line, for example "Photo: CEMS" or "Wikimedia Commons".
+   */
+  credit?: string | null;
+  /**
+   * Be honest: if you are not sure we may use the image, leave it on "Needs clearing". Those images are blocked from going live.
+   */
+  rights: 'own' | 'licensed' | 'public-domain' | 'needs-clearing';
+  /**
+   * Staff only. Link or note, for example "From the client's Facebook page, asked 12 Jan".
+   */
+  sourceNote?: string | null;
+  /**
+   * Staff only. Person or organisation responsible while the image is on "Needs clearing".
+   */
+  clearingOwner?: string | null;
   caption?: {
     root: {
       type: string;
@@ -419,12 +444,21 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * Admins can do everything. Editors create, edit and publish content and upload media. Viewers can read enquiries and job applications.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
+  /**
+   * Shown in the admin and on document history, for example "Amina Khan".
+   */
   name?: string | null;
+  /**
+   * Admin: everything, including users, redirects and settings. Editor: content and media only. Viewer: read enquiries and applications.
+   */
+  roles: ('admin' | 'editor' | 'viewer')[];
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1222,6 +1256,11 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  decorative?: T;
+  credit?: T;
+  rights?: T;
+  sourceNote?: T;
+  clearingOwner?: T;
   caption?: T;
   _objectKey?: T;
   folder?: T;
@@ -1337,6 +1376,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  roles?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

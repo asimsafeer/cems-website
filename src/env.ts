@@ -39,6 +39,7 @@ export const envSchema = z.object({
   }),
   ENABLE_HELLO_PAGE: z.enum(['true', 'false']).optional(),
   ENABLE_COMPONENT_LAB: z.enum(['1', '0']).optional(),
+  ALLOW_FIRST_USER: z.enum(['true', 'false', '']).optional(),
 
   // Media storage (Cloudflare R2, S3 compatible)
   R2_BUCKET: nonEmpty('R2_BUCKET'),

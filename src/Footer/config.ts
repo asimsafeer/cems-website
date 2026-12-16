@@ -1,12 +1,15 @@
 import type { GlobalConfig } from 'payload'
 
+import { isAdminOrEditor } from '@/access/roles'
 import { link } from '@/fields/link'
 import { revalidateFooter } from './hooks/revalidateFooter'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
+  admin: { group: 'Template (unused)' },
   access: {
     read: () => true,
+    update: isAdminOrEditor,
   },
   fields: [
     {
