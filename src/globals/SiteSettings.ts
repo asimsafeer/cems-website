@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { isAdmin } from '@/access/roles'
+import { validateHref } from '@/fields/linkField'
 import { siteSettingsDefaults as d } from '@/lib/siteDefaults'
 
 import { revalidateGlobal } from './hooks'
@@ -37,6 +38,30 @@ export const SiteSettings: GlobalConfig = {
       admin: { description: 'International format for the tel: link, for example +92917086780.' },
     },
     { name: 'locationLine', type: 'text', required: true, defaultValue: d.locationLine },
+    {
+      name: 'officeHours',
+      type: 'text',
+      label: 'Office hours',
+      admin: {
+        description:
+          'Optional, for example "Monday to Friday, 9 am to 5 pm". Shown on the Contact page when filled in.',
+      },
+    },
+    {
+      name: 'whatsapp',
+      type: 'text',
+      label: 'WhatsApp number',
+      admin: {
+        description: 'Optional. International format for the link, for example +923001234567.',
+      },
+    },
+    {
+      name: 'directionsUrl',
+      type: 'text',
+      label: 'Directions link',
+      validate: validateHref,
+      admin: { description: 'Optional Google Maps link for "Get directions". No API key is used.' },
+    },
     {
       name: 'socials',
       type: 'array',

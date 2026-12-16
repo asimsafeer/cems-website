@@ -1,0 +1,74 @@
+import type { CollectionConfig } from 'payload'
+
+import { publicListAccess } from './shared'
+
+export const Milestones: CollectionConfig = {
+  slug: 'milestones',
+  access: publicListAccess,
+  admin: {
+    group: 'Pages',
+    useAsTitle: 'title',
+    defaultColumns: ['year', 'title', 'business', 'major'],
+    listSearchableFields: ['title', 'year'],
+    description:
+      'Moments in the CEMS story. Without a business it appears on the About timeline; with a business it also appears on that business page.',
+  },
+  defaultSort: 'sortYear',
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'year',
+          type: 'text',
+          required: true,
+          label: 'Year as shown',
+          admin: { width: '40%', description: 'Text, so ranges work: "2017" or "2023-24".' },
+        },
+        {
+          name: 'sortYear',
+          type: 'number',
+          required: true,
+          label: 'Sort year',
+          min: 1990,
+          max: 2100,
+          admin: {
+            width: '30%',
+            step: 1,
+            description: 'A single number for ordering, for example 2023.',
+          },
+        },
+        {
+          name: 'sortMonth',
+          type: 'number',
+          label: 'Sort month',
+          min: 1,
+          max: 12,
+          admin: { width: '30%', step: 1, description: 'Optional. Orders items within one year.' },
+        },
+      ],
+    },
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+      label: 'Title',
+      admin: { description: 'For example "First BRT contract".' },
+    },
+    { name: 'text', type: 'textarea', required: true, label: 'Description' },
+    {
+      name: 'business',
+      type: 'relationship',
+      relationTo: 'businesses',
+      label: 'Business (optional)',
+      admin: { description: 'Leave empty for a company-wide milestone.' },
+    },
+    {
+      name: 'major',
+      type: 'checkbox',
+      label: 'Major milestone',
+      defaultValue: false,
+      admin: { description: 'Shown with extra emphasis on the timeline.' },
+    },
+  ],
+}

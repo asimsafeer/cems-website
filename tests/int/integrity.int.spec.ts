@@ -142,6 +142,16 @@ describe('document hooks', () => {
       requireRedactionToPublish(
         args({ _status: 'published', redactionChecked: true, redactionCheckedBy: 7 }),
       ),
+    ).toThrow(ValidationError) // reviewed, but there is no PDF to publish yet
+    expect(() =>
+      requireRedactionToPublish(
+        args({
+          _status: 'published',
+          redactionChecked: true,
+          redactionCheckedBy: 7,
+          filename: 'a.pdf',
+        }),
+      ),
     ).not.toThrow()
     expect(() =>
       requireRedactionToPublish(args({ _status: 'draft', redactionChecked: false })),

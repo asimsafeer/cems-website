@@ -1,6 +1,7 @@
 import type { CollectionConfig, GlobalConfig } from 'payload'
 
 import { collectionMediaGate, globalMediaGate, hasMediaFields } from './mediaRightsGate'
+import { stampRuleOverrideCollection, stampRuleOverrideGlobal } from './ruleOverride'
 
 /**
  * Every Phase 2 collection and global goes through one of these wrappers, so shared behaviour
@@ -11,14 +12,20 @@ import { collectionMediaGate, globalMediaGate, hasMediaFields } from './mediaRig
  */
 export const COMMON_HOOKS_MARK = 'commonHooks'
 
+const hasOverride = (fields: { name?: string }[]): boolean =>
+  fields.some((field) => 'name' in field && field.name === 'ruleOverride')
+
 const marked = (custom: unknown) => ({
   ...(custom as object | undefined),
   [COMMON_HOOKS_MARK]: true,
 })
 
 export function withCollectionHooks<T extends CollectionConfig>(config: T): T {
+  if (isWrapped(config)) return config
   const beforeChange = [...(config.hooks?.beforeChange ?? [])]
   if (hasMediaFields(config.fields)) beforeChange.push(collectionMediaGate(config))
+  if (hasOverride(config.fields as { name?: string }[]))
+    beforeChange.unshift(stampRuleOverrideCollection)
   return {
     ...config,
     custom: marked(config.custom),
@@ -27,8 +34,11 @@ export function withCollectionHooks<T extends CollectionConfig>(config: T): T {
 }
 
 export function withGlobalHooks<T extends GlobalConfig>(config: T): T {
+  if (isWrapped(config)) return config
   const beforeChange = [...(config.hooks?.beforeChange ?? [])]
   if (hasMediaFields(config.fields)) beforeChange.push(globalMediaGate(config))
+  if (hasOverride(config.fields as { name?: string }[]))
+    beforeChange.unshift(stampRuleOverrideGlobal)
   return {
     ...config,
     custom: marked(config.custom),
@@ -36,5 +46,6 @@ export function withGlobalHooks<T extends GlobalConfig>(config: T): T {
   }
 }
 
-export const isWrapped = (config: { custom?: unknown }): boolean =>
-  Boolean((config.custom as Record<string, unknown> | undefined)?.[COMMON_HOOKS_MARK])
+export function isWrapped(config: { custom?: unknown }): boolean {
+  return Boolean((config.custom as Record<string, unknown> | undefined)?.[COMMON_HOOKS_MARK])
+}

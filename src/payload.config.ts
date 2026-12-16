@@ -6,15 +6,55 @@ import path from 'path'
 import { buildConfig, type PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { Applications } from './collections/Applications'
+import { Businesses } from './collections/businesses'
 import { Categories } from './collections/Categories'
+import { CaseStudies } from './collections/CaseStudies'
+import { Clients } from './collections/Clients'
+import { Districts } from './collections/Districts'
+import { Documents } from './collections/Documents'
+import { Enquiries } from './collections/Enquiries'
+import { Faqs } from './collections/Faqs'
+import { Differentiators } from './collections/hotel/Differentiators'
+import { Experiences } from './collections/hotel/Experiences'
+import { Facilities } from './collections/hotel/Facilities'
+import { KalamDistances } from './collections/hotel/KalamDistances'
+import { KalamPlaces } from './collections/hotel/KalamPlaces'
+import { Packages } from './collections/hotel/Packages'
+import { Reviews } from './collections/hotel/Reviews'
+import { Rooms } from './collections/hotel/Rooms'
+import { Issuers } from './collections/Issuers'
+import { Jobs } from './collections/Jobs'
+import { Locations } from './collections/Locations'
 import { Media } from './collections/Media'
+import { Milestones } from './collections/Milestones'
 import { Pages } from './collections/Pages'
+import { People } from './collections/People'
+import { BiosecurityZones } from './collections/poultry/BiosecurityZones'
+import { CycleSteps } from './collections/poultry/CycleSteps'
+import { EnvironmentItems } from './collections/poultry/EnvironmentItems'
+import { Farms } from './collections/poultry/Farms'
 import { Posts } from './collections/Posts'
+import { Projects } from './collections/Projects'
+import { Recognitions } from './collections/Recognitions'
+import { Sdgs } from './collections/Sdgs'
+import { Units } from './collections/Units'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { Navigation } from './globals/Navigation'
+import {
+  About,
+  CareersPage,
+  ContactPage,
+  Home,
+  PrivacyPage,
+  ProjectsPage,
+  TeamPage,
+} from './globals/pages'
 import { SiteSettings } from './globals/SiteSettings'
+import { SolarEstimator } from './globals/SolarEstimator'
+import { Stats } from './globals/Stats'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -81,7 +121,47 @@ export default buildConfig({
     defaultFromAddress: env.EMAIL_FROM,
     defaultFromName: env.EMAIL_FROM_NAME ?? 'CEMS',
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [
+    // Content
+    Businesses,
+    Projects,
+    CaseStudies,
+    Documents,
+    Clients,
+    People,
+    Units,
+    Milestones,
+    Recognitions,
+    Issuers,
+    Districts,
+    Locations,
+    Sdgs,
+    Faqs,
+    Jobs,
+    // Hotel
+    Rooms,
+    Facilities,
+    Differentiators,
+    Experiences,
+    Packages,
+    Reviews,
+    KalamPlaces,
+    KalamDistances,
+    // Poultry
+    Farms,
+    BiosecurityZones,
+    EnvironmentItems,
+    CycleSteps,
+    // Enquiries and settings
+    Enquiries,
+    Applications,
+    Media,
+    Users,
+    // Payload website template, kept for now (grouped "Template (unused)")
+    Pages,
+    Posts,
+    Categories,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
   plugins: [
     ...plugins,
@@ -91,6 +171,13 @@ export default buildConfig({
           // Files are served straight from the public R2 domain, not through Payload.
           disablePayloadAccessControl: true,
           prefix: env.R2_PREFIX || undefined,
+          generateFileURL: ({ filename, prefix }) =>
+            `${env.R2_PUBLIC_URL}/${[prefix, filename].filter(Boolean).join('/')}`,
+        },
+        documents: {
+          // Redacted PDFs only. Same public domain; the redaction gate decides what may be uploaded.
+          disablePayloadAccessControl: true,
+          prefix: [env.R2_PREFIX, 'documents'].filter(Boolean).join('/'),
           generateFileURL: ({ filename, prefix }) =>
             `${env.R2_PUBLIC_URL}/${[prefix, filename].filter(Boolean).join('/')}`,
         },
@@ -109,7 +196,21 @@ export default buildConfig({
       },
     }),
   ],
-  globals: [SiteSettings, Navigation, Header, Footer],
+  globals: [
+    SiteSettings,
+    Navigation,
+    Stats,
+    SolarEstimator,
+    Home,
+    About,
+    TeamPage,
+    ContactPage,
+    ProjectsPage,
+    CareersPage,
+    PrivacyPage,
+    Header,
+    Footer,
+  ],
   secret: env.PAYLOAD_SECRET,
   sharp,
   typescript: {

@@ -47,6 +47,9 @@ export const requireRedactionToPublish: CollectionBeforeChangeHook = ({
     redactionCheckedBy: merged.redactionCheckedBy,
   })
   if (result !== true) throw fail(result, 'redactionChecked', req)
+  if (merged._status === 'published' && !merged.filename) {
+    throw fail('Attach the redacted PDF before publishing.', 'file', req)
+  }
   return data
 }
 

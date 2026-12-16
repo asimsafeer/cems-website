@@ -40,3 +40,19 @@ export function getIcon(set: IconSet, name: string | null | undefined): Resolved
   if (!icon) return null
   return { ...icon, viewBox: definition.viewBox }
 }
+
+/** The icon set a business uses for its services and "who we serve" cards. */
+export const KIND_ICON_SET: Record<string, IconSet> = { energy: 'energy', mep: 'mep', om: 'om' }
+
+/** Every key valid for any of the three standard businesses, with a combined label for shared keys. */
+export function kindIconOptions(): { label: string; value: string }[] {
+  const labels = new Map<string, string[]>()
+  for (const set of ['energy', 'mep', 'om'] as const) {
+    for (const { value, label } of iconOptions(set)) {
+      const list = labels.get(value) ?? []
+      if (!list.includes(label)) list.push(label)
+      labels.set(value, list)
+    }
+  }
+  return [...labels.entries()].map(([value, names]) => ({ value, label: names.join(' / ') }))
+}
