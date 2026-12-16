@@ -5,6 +5,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import type { User } from '@/payload-types'
 
+import { ensureBusiness } from '../helpers/fixtures'
+
 const STRONG = 'Correct-Horse-Battery-9'
 const stamp = `t${Date.now()}`
 
@@ -46,20 +48,9 @@ async function media(rights: 'own' | 'needs-clearing'): Promise<number> {
 }
 
 async function business(kind: 'energy' | 'om' | 'mep') {
-  const logo = await media('own')
-  const doc = await payload.create({
-    collection: 'businesses',
-    data: {
-      kind,
-      name: `${stamp} ${kind}`,
-      shortName: kind,
-      logoLight: logo,
-      _status: 'published',
-    } as never,
-    overrideAccess: true,
-  })
-  later(() => payload.delete({ collection: 'businesses', id: doc.id, overrideAccess: true }))
-  return doc
+  const found = await ensureBusiness(payload, kind, stamp)
+  later(found.remove)
+  return { id: found.id }
 }
 
 const project = (data: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
@@ -180,7 +171,7 @@ describe('project rules', () => {
     const title = `${stamp} Same title`
     const first = await project({ title, businesses: [om.id] })
     later(() => payload.delete({ collection: 'projects', id: first.id, overrideAccess: true }))
-    await expectRejection(project({ title, businesses: [om.id] }))
+    await expectRejection(project({ title, businesses: [om.id] }), /already uses the web address/)
   })
 
   it('does not let a project be deleted while a document or case study uses it', async () => {

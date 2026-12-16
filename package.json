@@ -24,7 +24,9 @@
     "check:content": "tsx scripts/check-content.ts",
     "check:env": "tsx scripts/check-env-example.ts",
     "ci": "payload migrate && pnpm build",
-    "check:tokens": "tsx scripts/check-tokens.ts"
+    "check:tokens": "tsx scripts/check-tokens.ts",
+    "seed:test": "tsx scripts/seed-test.ts",
+    "check:migrations": "tsx scripts/check-migrations.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1189.0",

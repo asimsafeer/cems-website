@@ -25,20 +25,59 @@ export const MEDIA_USAGE: { collection: CollectionSlug; path: string; label: str
 
 export type MediaUse = { label: string; count: number }
 
-/** How many records use an image, per place. Only places that use it are returned. */
+/** Every id stored at a dotted path in a document, through any arrays on the way. */
+export function valuesAtPath(value: unknown, segments: string[]): unknown[] {
+  if (value === null || value === undefined) return []
+  if (Array.isArray(value)) return value.flatMap((item) => valuesAtPath(item, segments))
+  const [head, ...rest] = segments
+  if (head === undefined) return [value]
+  if (typeof value !== 'object') return []
+  return valuesAtPath((value as Record<string, unknown>)[head], rest)
+}
+
+const idOf = (value: unknown): string | null => {
+  if (typeof value === 'number' || typeof value === 'string') return String(value)
+  if (value && typeof value === 'object' && 'id' in value)
+    return idOf((value as { id: unknown }).id)
+  return null
+}
+
+/**
+ * Where each of the given images is used, in one query per place (so a handful of images and
+ * hundreds of images cost the same). Returns image id -> the places that use it, with counts.
+ */
 export async function findMediaUsage(
   payload: Payload,
-  mediaId: number | string,
-): Promise<MediaUse[]> {
-  const counts = await Promise.all(
+  mediaIds: (number | string)[],
+): Promise<Map<string, MediaUse[]>> {
+  const wanted = new Set(mediaIds.map(String))
+  const result = new Map<string, MediaUse[]>()
+  if (wanted.size === 0) return result
+
+  await Promise.all(
     MEDIA_USAGE.map(async (usage) => {
-      const { totalDocs } = await payload.count({
+      const segments = usage.path.split('.')
+      const { docs } = await payload.find({
         collection: usage.collection,
-        where: { [usage.path]: { equals: mediaId } },
+        where: { [usage.path]: { in: [...wanted] } },
+        depth: 0,
+        limit: 1000,
+        pagination: false,
         overrideAccess: true,
+        draft: true,
+        select: { [segments[0] as string]: true },
       })
-      return { label: usage.label, count: totalDocs }
+      const counts = new Map<string, number>()
+      for (const doc of docs) {
+        for (const value of valuesAtPath(doc, segments)) {
+          const id = idOf(value)
+          if (id && wanted.has(id)) counts.set(id, (counts.get(id) ?? 0) + 1)
+        }
+      }
+      for (const [id, count] of counts) {
+        result.set(id, [...(result.get(id) ?? []), { label: usage.label, count }])
+      }
     }),
   )
-  return counts.filter((use) => use.count > 0)
+  return result
 }

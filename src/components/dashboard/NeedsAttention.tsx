@@ -40,7 +40,10 @@ export const NeedsAttention = async ({ req }: WidgetServerProps) => {
     payload.findGlobal({ slug: 'stats', depth: 0, overrideAccess: true }),
   ])
 
-  const usage = await Promise.all(images.docs.map((image) => findMediaUsage(payload, image.id)))
+  const usage = await findMediaUsage(
+    payload,
+    images.docs.map((image) => image.id),
+  )
   const pendingStats = (stats.items ?? []).filter((item) => item.needsConfirmation)
 
   const nothing = documents.totalDocs === 0 && images.totalDocs === 0 && pendingStats.length === 0
@@ -85,8 +88,8 @@ export const NeedsAttention = async ({ req }: WidgetServerProps) => {
             once cleared.
           </p>
           <ul>
-            {images.docs.map((image, index) => {
-              const uses = usage[index] ?? []
+            {images.docs.map((image) => {
+              const uses = usage.get(String(image.id)) ?? []
               return (
                 <li key={image.id}>
                   <a href={link(`media/${image.id}`)}>{image.filename ?? `Image ${image.id}`}</a>

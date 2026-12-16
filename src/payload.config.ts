@@ -73,6 +73,9 @@ const isLocalDev = process.env.NODE_ENV === 'development' && !process.env.VERCEL
 
 export default buildConfig({
   admin: {
+    // Payload's default loads each user's Gravatar, which sends a hash of their email address to a third
+    // party on every admin page. The built-in avatar needs no request.
+    avatar: 'default',
     components: {
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.

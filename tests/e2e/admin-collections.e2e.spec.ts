@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { loginToAdmin } from '../helpers/login'
 import { createUser, deleteAllUsers } from '../helpers/db'
 
 const user = { email: 'admin-collections@example.test', password: 'Correct-Horse-Battery-9' }
@@ -56,26 +57,19 @@ const GLOBALS = [
 const tab = (page: Page, name: string) =>
   page.locator('.collapsible-field__collapsible', { hasText: name })
 
-async function login(page: Page) {
-  await page.goto('/admin/login')
-  await page.waitForLoadState('networkidle')
-  await page.fill('#field-email', user.email)
-  await page.fill('#field-password', user.password)
-  await expect(async () => {
-    await page.click('button[type="submit"]')
-    await expect(page).toHaveURL(/\/admin$/, { timeout: 3000 })
-  }).toPass({ timeout: 25_000 })
-}
+const login = (page: Page) => loginToAdmin(page, user)
 
+/** Polls briefly: a list can be mid-layout for a moment after the network goes quiet. */
 async function noHorizontalScroll(page: Page, url = page.url()) {
-  const overflow = await page.evaluate(() => {
-    const root = document.documentElement
-    return { scroll: root.scrollWidth, client: root.clientWidth }
-  })
-  expect(
-    overflow.scroll,
-    `${url} scrolls horizontally (${overflow.scroll} > ${overflow.client})`,
-  ).toBeLessThanOrEqual(overflow.client)
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      { message: `${url} scrolls horizontally`, timeout: 4000 },
+    )
+    .toBeLessThanOrEqual(0)
 }
 
 test.describe('Admin collections and globals', () => {
@@ -97,7 +91,17 @@ test.describe('Admin collections and globals', () => {
       const problems: string[] = []
       page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`))
       page.on('console', (message) => {
-        if (message.type() === 'error') problems.push(`console error: ${message.text()}`)
+        // A bare "Failed to load resource" has no URL; failed requests are judged below instead.
+        if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) {
+          problems.push(`console error: ${message.text()}`)
+        }
+      })
+      // Fixture images are rows with no file in storage, so their thumbnails cannot load. Anything
+      // else that fails to load (an external avatar, a font, a script) is a problem.
+      const mediaHost = new URL(process.env.R2_PUBLIC_URL ?? 'https://media.invalid').host
+      page.on('requestfailed', (request) => {
+        if (new URL(request.url()).host === mediaHost) return
+        problems.push(`request failed: ${request.url()} ${request.failure()?.errorText ?? ''}`)
       })
 
       await login(page)

@@ -66,7 +66,11 @@ export const plugins: Plugin[] = [
     fields: {
       payment: false,
     },
-    formSubmissionOverrides: { admin: { group: 'Template (unused)' } },
+    formSubmissionOverrides: {
+      admin: { group: 'Template (unused)' },
+      // Submissions hold personal data: admins only (the template default is any signed-in user).
+      access: { read: isAdmin, update: isAdmin, delete: isAdmin },
+    },
     formOverrides: {
       admin: { group: 'Template (unused)' },
       fields: ({ defaultFields }) => {
