@@ -41,7 +41,6 @@ export type AutoOptions = {
 export type Category = 'email' | 'phone' | 'reference' | 'name' | 'address' | 'other'
 export type Found = { category: Category; box: Box }
 
-const EMAIL = /@|\.com$|^e-?mail:?$/i
 const PHONE = /^\+?\d[\d-]{6,}[.,]?$/
 const REFERENCE = /^(?:PAKIS|LFA|SRV)\b|^2025-00\d$|^LC\/CEMS/i
 
