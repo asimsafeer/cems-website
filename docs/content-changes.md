@@ -7,6 +7,49 @@ Nothing here was changed silently. Every row starts as **pending**; CEMS marks e
 ## Wording changes
 
 
+### bahrain-swat (1)
+
+Bahrain here is a town in Swat; readers may think of the country, so "Swat" is added.
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `businesses/mep.map.sites[4].items[2].text` | Daral Khwar Hydropower Plant, 37 MW, Bahrain | Daral Khwar Hydropower Plant, 37 MW, Bahrain, Swat | pending |
+
+### brt-commuters-range (1)
+
+One phrase for BRT commuters everywhere: "300,000 to 345,000+ a day" (the Home values list said "300,000+").
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `global/about.values[3].example` | Uninterrupted BRT operations for 300,000+ commuters a day. | Uninterrupted BRT operations for 300,000 to 345,000+ commuters a day. | pending |
+
+### brt-million-2024 (1)
+
+The content rules reject "86.5 million"; the approved short form is "86.5M".
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `milestones/om-2024-300-million-journeys.text` | The BRT passes 300 million journeys. 86.5 million of them came in 2024. | The BRT passes 300M+ journeys. 86.5M of them came in 2024. | pending |
+
+### brt-million-journeys (4)
+
+The content rules reject "300 million"; the approved short form is "300M+".
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `businesses/om.flag.title` | The systems behind 300 million journeys | The systems behind 300M+ journeys | pending |
+| `businesses/om.hero.lead` | We run and maintain the systems the Peshawar BRT depends on: back-up power, pumps, fuel, lifts, escalators and platform screen doors. Since… | We run and maintain the systems the Peshawar BRT depends on: back-up power, pumps, fuel, lifts, escalators and platform screen doors. Since… | pending |
+| `milestones/om-2024-300-million-journeys.text` | The BRT passes 300 million journeys. 86.5 million of them came in 2024. | The BRT passes 300M+ journeys. 86.5M of them came in 2024. | pending |
+| `milestones/om-2024-300-million-journeys.title` | 300 million journeys | 300M+ journeys | pending |
+
+### brt-million-journeys-2024 (1)
+
+Approved BRT wording is "300M+ journeys through the end of 2024" (and the content rules reject "300 million").
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `global/about.sdgContributions[6].text` | Our O&M teams keep Peshawar BRT running: 300 million+ journeys through 2024 and 300,000 to 345,000+ commuters a day. | Our O&M teams keep Peshawar BRT running: 300M+ journeys through the end of 2024 and 300,000 to 345,000+ commuters a day. | pending |
+
 ### district-name (14)
 
 Cleaned district name (see scripts/data/district-names.ts).
@@ -28,39 +71,129 @@ Cleaned district name (see scripts/data/district-names.ts).
 | `districts/sudhnati.name` | Sudhnati | Sudhnoti | pending |
 | `districts/tank-subdivision.name` | Tank Subdivision | FR Tank | pending |
 
-### hydropower-one-word (1)
+### headcount-one-source (1)
+
+headcount-one-source
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `global/about.figures[3]` | 300+ people employed | headcount figure (320+) | pending |
+
+### hydropower-one-word (5)
 
 One spelling for hydropower: "Hydro Power Plant" becomes "Hydropower Plant" (plan: naming drift).
 
 | Where | Before | After | Status |
 | --- | --- | --- | --- |
+| `businesses/energy.map.sites[1].items[1].text` | Gabral Kalam Hydro Power Plant, 110 MW | Gabral Kalam Hydropower Plant, 110 MW | pending |
+| `businesses/energy.map.sites[1].items[2].text` | Daral Khwar Hydro Power Plant, 37 MW | Daral Khwar Hydropower Plant, 37 MW | pending |
+| `businesses/energy.map.sites[2].items[0].text` | Kari Mashkur Hydro Power Plant, 440 MW | Kari Mashkur Hydropower Plant, 440 MW | pending |
+| `businesses/energy.map.sites[3].items[0].text` | Karora Hydro Power Plant, 11.8 MW | Karora Hydropower Plant, 11.8 MW | pending |
 | `locations/Kalam.highlights[1].text` | Matiltan Hydro Power Plant MEP works | Matiltan Hydropower Plant MEP works | pending |
 
-### killa (2)
+### killa (3)
 
 The official district names are Killa Abdullah and Killa Saifullah; "Qilla" becomes "Killa".
 
 | Where | Before | After | Status |
 | --- | --- | --- | --- |
+| `businesses/energy.map.sites[25].label` | Qilla Saifullah | Killa Saifullah | pending |
 | `locations/Qilla Abdullah.name` | Qilla Abdullah | Killa Abdullah | pending |
 | `locations/Qilla Saifullah.name` | Qilla Saifullah | Killa Saifullah | pending |
+
+### legacy-link (8)
+
+legacy-link
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `about.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
+| `businesses/energy.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
+| `businesses/mep.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
+| `businesses/om.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
+| `global/projects-page.cta.button` | #footer (Start a project) | /contact#enquiry | pending |
+| `global/team-page.join.button` | #footer (Get in touch) | /contact#enquiry | pending |
+| `home.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
+| `home.spotlight.button` | om.html | /businesses/om | pending |
+
+### mastuj (1)
+
+The lake is in Mastuj (the image file already says so); "Mastij" becomes "Mastuj".
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `kalam-places/mastij-lake.name` | Mastij Lake | Mastuj Lake | pending |
+
+### matiltan (4)
+
+The prototype spells the plant both "Mataltan" and "Matiltan". The place and project are Matiltan (Gorkin-Matiltan), so "Mataltan" becomes "Matiltan".
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `businesses/mep.flagshipCards[1].points[0].text` | Mataltan, 84 MW, Swat | Matiltan, 84 MW, Swat | pending |
+| `businesses/mep.gallery[1].name` | Mataltan Hydropower Plant | Matiltan Hydropower Plant | pending |
+| `businesses/mep.map.sites[4].items[0].text` | Mataltan Hydropower Plant, 84 MW | Matiltan Hydropower Plant, 84 MW | pending |
+| `projects/matiltan-hydropower-plant.title` | Mataltan Hydropower Plant | Matiltan Hydropower Plant | pending |
+
+### unhcr-task-order-number (2)
+
+Task order numbers are contract reference numbers. Until CEMS decides whether they may be public, the wording is "task order" without the number (plan phase 3, task 7).
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `projects/designs-for-4-000-solar-lamps-in-refugee-villages.client` | UNHCR (task order 2025-002) | UNHCR (task order) | pending |
+| `projects/solarisation-designs-for-health-facilities-in-shangla.client` | UNHCR (task order 2025-001) | UNHCR (task order) | pending |
 
 ## Flagged for CEMS
 
 | Area | Subject | What to confirm | Status |
 | --- | --- | --- | --- |
+| About | People figure (decision D7) | The prototype About hero said "300+ people"; it now uses the one headcount figure (320+). | pending |
+| About | Values list (decision D8) | Home names four values and About five; "Innovation" is only on Home. The one list holds all six, with the four Home values ticked. The Innovation icon is a placeholder (Excellence). CEMS to confirm the final list. | pending |
+| Businesses | Counts written into headings and leads | For example "28 districts" (Energy map), "24 rooms ... 9 huts" (Hotel), "25 areas" (About). They are typed text; if the numbers change, the words must be edited too. | pending |
+| Businesses | Founding year (decision D12) | Energy says "Since 2019", MEP "since 2017" and the About timeline starts in 2017. CEMS to confirm. | pending |
+| Businesses | USAID as an Energy partner | USAID is listed as an Energy partner but no USAID project appears on the Energy page (only the research project on Projects). | pending |
+| Case studies | Hydropower | Not linked to a single project: it covers nine plants. | pending |
 | Clients | All 29 clients | Imported with "Show in the logo banner" off until CEMS gives permission to show each logo. | pending |
 | Clients | English Biscuit Manufacturers (peek-freans.png) | The logo file is Peek Freans; the prototype labels it "English Biscuit Manufacturers". CEMS to confirm. | pending |
 | Clients | Poultry partner (rf.png) | The prototype shows a placeholder name. CEMS to give the partner's full name. | pending |
+| Contact | Opening hours and WhatsApp | Not in the prototype (plan README section 5, item 6). Left empty. | pending |
+| Contact | Success and error messages | The prototype has none (it said "now email us"). New wording is written in Phase 8 and approved by CEMS. | pending |
+| Documents | UNHCR task order numbers | The numbers 2025-001, 002 and 003 are contract reference numbers. Titles and notes say "task order" without them until CEMS decides. | pending |
+| Figures | 1.5 MW: Back-up power maintained on the Peshawar BRT | Claim in the prototype ("about 1.5 MW") with no source yet (plan README section 5, item 14). | pending |
+| Figures | 100+: Building services (MEP) projects delivered | The approved prototype says 100+; 53 MEP projects are listed (decision D11). | pending |
+| Figures | 31,000 t: CO₂ the BRT avoids each year | Claim in the prototype with no source yet (plan README section 5, item 14). | pending |
+| Figures | 320+: People working at CEMS | The approved prototype shows 320+ on Home and Team, 300+ on About and a computed 325 on the Team dot map. One number is used everywhere (decision D7). | pending |
+| Figures | 45+: Generators maintained on the Peshawar BRT | Claim in the prototype with no source yet (plan README section 5, item 14). | pending |
+| Home | Headcount | The Home page uses the one "headcount" figure (320+); the paragraph under "Who we are" still says "more than 320 people" in its own words. | pending |
+| Hotel | Distances and travel times | The prototype gives no source for the 8 distances. CEMS to say where they come from (shown on the page). | pending |
+| Hotel | Rooms: how many of each type | The prototype gives 33 rooms and huts in all but not the split between Deluxe and Standard (plan README section 5, item 12). Room counts are left empty. | pending |
+| Hotel | The 4 guest reviews | Each names a guest. They stay drafts until CEMS records written consent for each (decision D15). | pending |
+| Hotel | Where the distances come from | The prototype names no source; "distanceSource" is left empty until CEMS says. | pending |
 | People | Abid | Single name on the Team and Energy pages. CEMS to give the full name. | pending |
 | People | Dr Inam | Single name on the Team and Poultry pages. CEMS to give the full name. | pending |
 | People | Engr M Sohail | Listed as "Sohail" on the Team page and "Engr M Sohail" on the MEP page; confirm the full name. | pending |
 | People | Engr Saad Ashad | Spelling to be checked with CEMS ("Saad Ashad"). | pending |
 | People | Obaid | Single name on the Team page (Finance and Accounts). CEMS to give the full name. | pending |
 | People | Sohail | The Team page names the head of CEMS MEP as "Sohail" and the MEP page as "Engr M Sohail". Treated as one person; CEMS to confirm and give the full name. | pending |
+| Photos waiting for rights | businesses/mep | Published version leaves out: gallery.1.image, gallery.2.image, gallery.3.image, gallery.4.image, gallery.5.image. The draft keeps them. | pending |
+| Photos waiting for rights | businesses/om | Published version leaves out: gallery.3.image, gallery.5.image. The draft keeps them. | pending |
+| Photos waiting for rights | case-studies/Engineering for nine hydropower plants | Published version leaves out: image. The draft keeps them. | pending |
+| Photos waiting for rights | projects/Mataltan Hydropower Plant | Published version leaves out: photos.0.photo. The draft keeps them. | pending |
+| Poultry | Biosecurity practices | Written from the prototype; CEMS (Dr Inam) to confirm they match what the farms do (plan README section 5, item 13). | pending |
+| Projects | 45 projects without a year, 40 without a client | Fields are optional (decision D9); CEMS to fill in over time (plan README section 5, item 5). | pending |
+| Projects | Home card: Engineering for nine hydropower plants | No single project covers it, so the card is attached to Matiltan Hydropower Plant (its photo). CEMS may want a programme record. | pending |
+| Projects | Hospital in Turbat | The prototype title is generic. CEMS to give the hospital's name. | pending |
+| Projects | Saif Star Tower | The prototype lists the region as "across Pakistan" (multi). CEMS to give the real place; the tower is in Bahria Town and is a rendering. | pending |
+| Team | Dot map heading | The "Everyone at CEMS" lead says "325 people" in its own words; the prototype computes 325 from the data while Home says 320+ (decision D7). | pending |
 
 ## Left out, with the reason
 
 | Area | Subject | Reason | Status |
 | --- | --- | --- | --- |
+| Documents | The 11 PDF files | Not uploaded: scanned work orders hold contract details, names and signatures until a named reviewer redacts and checks them. | pending |
+| Home | Counters in the Who-we-are band | The four values under "Who we are" now come from the one values list (About). | pending |
+| Projects | 3 duplicate rows | Gabral Kalam, Daral Khwar and Karora Hydropower Plants appear under Energy and MEP; each is one record with two business tags (decision D10). 75 rows became 72 projects. | pending |
+| Projects | Distributed energy and poverty research in rural KP: figure "USAID" | "USAID" is not a number, and the headline figure holds digits only. | pending |
+| Projects | Vocational training and energy awareness sessions: figure "ToT" | "ToT" is not a number, and the headline figure holds digits only. | pending |
 | Recognition issuers | All | The "All" filter chip is computed; it is not an issuer. The phase file counts 3 issuers; there are 2. | pending |

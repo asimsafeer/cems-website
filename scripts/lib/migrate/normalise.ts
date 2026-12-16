@@ -44,6 +44,12 @@ export const RULES: Rule[] = [
     replace: '$1Bahrain, Swat',
   },
   {
+    id: 'unhcr-task-order-number',
+    why: 'Task order numbers are contract reference numbers. Until CEMS decides whether they may be public, the wording is "task order" without the number (plan phase 3, task 7).',
+    pattern: /\btask order 2025-00\d\b/gi,
+    replace: 'task order',
+  },
+  {
     id: 'brt-million-journeys-2024',
     why: 'Approved BRT wording is "300M+ journeys through the end of 2024" (and the content rules reject "300 million").',
     pattern: /\b300 million\+? journeys through 2024\b/g,

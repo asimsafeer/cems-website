@@ -12,7 +12,7 @@ import { svgPathProblem } from '@/lib/integrity'
 import { DISTRICT_NAMES } from '../../../data/district-names'
 import { NEEDS_CONFIRMATION, PERSON_ALIASES } from '../../../data/people'
 import type { Migration } from '../context'
-import { BUSINESS_KINDS, districts, mediaManifest, OUT, raw, type Kind } from '../data'
+import { BUSINESS_KINDS, copy, districts, mediaManifest, OUT, raw, type Kind } from '../data'
 import {
   ISSUER_OF,
   parseGoal,
@@ -321,6 +321,11 @@ export function collectPeople(m: Migration): Map<string, PersonDraft> {
     const team = raw<{ team: [string, string, string, number | null][] }>(page, 'D').team
     for (const [name, title, bio] of team) touch(name, { title, bio, unit: page })
   }
+  // Hotel and farm heads are described on their own pages rather than in a team list.
+  const pageBio = (page: string, index: number) =>
+    copy()[page]?.sections.find((s) => s.id === 'team')?.paragraphs[index]
+  touch('Hamza Khan', { bio: pageBio('hospitality', 0) })
+  touch('Dr Inam', { bio: pageBio('poultry', 0) })
   return people
 }
 

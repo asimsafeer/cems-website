@@ -350,6 +350,27 @@ export const ContactPage = pageGlobal({
     { name: 'successMessage', type: 'textarea', label: 'Message shown after sending' },
     { name: 'errorMessage', type: 'textarea', label: 'Message shown if sending fails' },
     section('social', 'Follow us'),
+    {
+      name: 'socialCards',
+      type: 'array',
+      label: 'Social cards',
+      maxRows: 3,
+      admin: { description: 'One card each for LinkedIn, Facebook and Instagram. The links are in Settings.' },
+      fields: [
+        {
+          name: 'platform',
+          type: 'select',
+          required: true,
+          options: [
+            { label: 'LinkedIn', value: 'linkedin' },
+            { label: 'Facebook', value: 'facebook' },
+            { label: 'Instagram', value: 'instagram' },
+          ],
+        },
+        { name: 'handle', type: 'text', label: 'Name or handle shown' },
+        { name: 'text', type: 'text', label: 'One line about what is posted' },
+      ],
+    },
     section('hotel', 'Florid Hotel card'),
     section('faq', 'Questions'),
   ],

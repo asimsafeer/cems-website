@@ -38,7 +38,14 @@
       "UNITS": 8
     },
     "energy": {
-      "D": 21
+      "D": 21,
+      "YIELD": 1,
+      "PANEL": 1,
+      "AREA": 1,
+      "CO2": 1,
+      "TREE": 1,
+      "FT": 6,
+      "COV": 3
     },
     "mep": {
       "D": 21

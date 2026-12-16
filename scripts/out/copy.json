@@ -46,6 +46,37 @@
         "links": []
       },
       {
+        "id": "cems-in-numbers",
+        "tag": "section",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [
+          {
+            "value": "320",
+            "suffix": "+",
+            "label": "people working across our five businesses"
+          },
+          {
+            "value": "100",
+            "suffix": "+",
+            "label": "building services projects in three countries"
+          },
+          {
+            "value": "5.2",
+            "suffix": " MW",
+            "label": "of solar power designed for schools and health centres"
+          },
+          {
+            "value": "300",
+            "suffix": "M+",
+            "label": "passenger journeys on the Peshawar BRT, which our teams maintain"
+          }
+        ],
+        "links": []
+      },
+      {
         "id": "about",
         "tag": "section",
         "eyebrow": "Who we are",
@@ -107,7 +138,23 @@
             "href": "om.html"
           }
         ],
-        "figures": [],
+        "figures": [
+          {
+            "value": "300",
+            "suffix": "M+",
+            "label": "passenger journeys up to the end of 2024"
+          },
+          {
+            "value": "345,000",
+            "suffix": "+",
+            "label": "commuters on a busy day"
+          },
+          {
+            "value": "250",
+            "suffix": "",
+            "label": "CEMS staff working on the BRT"
+          }
+        ],
         "links": [
           {
             "text": "Discover CEMS O&M",
@@ -337,7 +384,28 @@
         "subheadings": [],
         "listItems": [],
         "buttons": [],
-        "figures": [],
+        "figures": [
+          {
+            "value": "300",
+            "suffix": "M+",
+            "label": "passenger journeys on the Peshawar BRT"
+          },
+          {
+            "value": "5.2 MW",
+            "suffix": " MW",
+            "label": "of solar power installed"
+          },
+          {
+            "value": "25",
+            "suffix": "",
+            "label": "areas reached across Pakistan"
+          },
+          {
+            "value": "300",
+            "suffix": "+",
+            "label": "people employed"
+          }
+        ],
         "links": []
       },
       {
@@ -582,7 +650,23 @@
         "subheadings": [],
         "listItems": [],
         "buttons": [],
-        "figures": [],
+        "figures": [
+          {
+            "value": "10",
+            "suffix": "",
+            "label": "leaders"
+          },
+          {
+            "value": "8",
+            "suffix": "",
+            "label": "businesses and functions"
+          },
+          {
+            "value": "320+",
+            "suffix": "+",
+            "label": "people across CEMS"
+          }
+        ],
         "links": []
       },
       {
@@ -946,7 +1030,13 @@
             "href": "#contact"
           }
         ],
-        "figures": [],
+        "figures": [
+          {
+            "value": "0",
+            "suffix": "",
+            "label": "kW of solar"
+          }
+        ],
         "links": [
           {
             "text": "Request a site assessment",
@@ -1541,7 +1631,13 @@
         "subheadings": [],
         "listItems": [],
         "buttons": [],
-        "figures": [],
+        "figures": [
+          {
+            "value": "1 of 3",
+            "suffix": " of 3",
+            "label": "BRT O&M contracts held by CEMS"
+          }
+        ],
         "links": []
       },
       {
@@ -2234,7 +2330,19 @@
       }
     ],
     "selectors": {
-      "h1Html": "Florid Hotel, Kalam <span>Where nature meets comfort</span>"
+      "h1Html": "Florid Hotel, Kalam <span>Where nature meets comfort</span>",
+      "heroImages": [
+        "assets/hosp/florid-night.jpg",
+        "assets/cems-hospitality.png"
+      ],
+      "aim": "To be the first choice for travellers in the Kalam Valley, and to bring the Florid experience to more of Pakistan’s north.",
+      "address": "Jalbanr Road, near Tehsil Road, Kalam, Swat",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Florid+Hotel+Kalam",
+      "solarBullets": [
+        "Steady power, even when the grid fails",
+        "Clean energy from the mountain sun",
+        "Less generator noise and fewer fumes"
+      ]
     },
     "script": [
       {
@@ -2294,6 +2402,47 @@
             "href": "#contact"
           }
         ]
+      },
+      {
+        "id": "cems-poultry-in-numbers",
+        "tag": "section",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [
+          {
+            "value": "5",
+            "suffix": "",
+            "label": "controlled sheds"
+          },
+          {
+            "value": "2",
+            "suffix": "",
+            "label": "farms near Peshawar"
+          },
+          {
+            "value": "128,000",
+            "suffix": "",
+            "label": "birds in each flock"
+          },
+          {
+            "value": "6",
+            "suffix": "",
+            "label": "flocks a year"
+          },
+          {
+            "value": "768,000",
+            "suffix": "",
+            "label": "birds a year at full capacity"
+          },
+          {
+            "value": "169",
+            "suffix": " kW",
+            "label": "of solar power"
+          }
+        ],
+        "links": []
       },
       {
         "id": "approach",
@@ -2543,7 +2692,23 @@
       }
     ],
     "selectors": {
-      "h1Html": "Healthy broilers from <em>controlled, biosecure</em> sheds."
+      "h1Html": "Healthy broilers from <em>controlled, biosecure</em> sheds.",
+      "heroImages": [
+        "assets/chicks.jpg",
+        "assets/ng-shed-roof.jpg",
+        "assets/ck-solar.jpg"
+      ],
+      "betweenFlocks": [
+        "1. Empty | All birds leave the shed together.",
+        "2. Clear | Old litter and waste are removed from the site.",
+        "3. Wash and disinfect | Floors, walls, feeders, drinkers and water lines.",
+        "4. Rest and prepare | The shed dries and rests, then is warmed for new chicks."
+      ],
+      "pillars": [
+        "01 | Biosecure by design | Layers of protection, from the farm gate to the shed floor, keep disease away from our birds.",
+        "02 | A controlled climate | Temperature, fresh air, humidity, light, feed and water are managed every day of the flock.",
+        "03 | Power that stays on | 169 kW of solar, with battery backup, keeps fans, lights and controls running through power cuts."
+      ]
     },
     "script": [
       {
@@ -2577,7 +2742,33 @@
             "href": "#explore"
           }
         ],
-        "figures": [],
+        "figures": [
+          {
+            "value": "100",
+            "suffix": "+",
+            "label": "MEP projects delivered since 2017"
+          },
+          {
+            "value": "5.2",
+            "suffix": " MW",
+            "label": "of solar for health and education"
+          },
+          {
+            "value": "300",
+            "suffix": "M+",
+            "label": "BRT journeys supported by our O&M teams by the end of 2024"
+          },
+          {
+            "value": "3",
+            "suffix": "",
+            "label": "countries: Pakistan, Saudi Arabia, Oman"
+          },
+          {
+            "value": "0",
+            "suffix": "",
+            "label": "projects and programmes listed on this page"
+          }
+        ],
         "links": [
           {
             "text": "Read the case studies",
@@ -3105,6 +3296,11 @@
     ],
     "selectors": {
       "h1Html": "Let’s talk about <span>your project.</span>",
+      "quickLabels": [
+        "Call our office",
+        "Email us",
+        "Visit us"
+      ],
       "faqQuestions": [
         "Where does CEMS work?",
         "Which business should I contact?",

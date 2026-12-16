@@ -11,7 +11,7 @@
 import type { CopySelector } from '../data/copy-selectors'
 
 export type CopyLink = { text: string; href: string }
-export type CopyFigure = { value: string; label: string }
+export type CopyFigure = { value: string; suffix: string; label: string }
 
 export type CopySection = {
   id: string
@@ -64,9 +64,16 @@ const generated = (el: Element, root: Element): boolean => {
   return false
 }
 
+/** A section with no id is named after its aria-label ("CEMS in numbers" becomes "cems-in-numbers"). */
+const idFromLabel = (label: string | null): string =>
+  (label ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
 export function harvestSections(document: Document): CopySection[] {
   const roots = Array.from(
-    document.querySelectorAll('header#top, header.hero, section[id], footer'),
+    document.querySelectorAll('header#top, header.hero, section, footer'),
   ).filter((el, index, all) => all.indexOf(el) === index)
 
   return roots.map((root) => {
@@ -75,7 +82,7 @@ export function harvestSections(document: Document): CopySection[] {
     const heading = root.querySelector('h1, h2')
     const lead = own('p.lead')[0]
     return {
-      id: root.id || root.tagName.toLowerCase(),
+      id: root.id || idFromLabel(root.getAttribute('aria-label')) || root.tagName.toLowerCase(),
       tag: root.tagName.toLowerCase(),
       eyebrow: textOf(own('.eyebrow')[0] ?? null),
       heading: textOf(heading),
@@ -92,15 +99,15 @@ export function harvestSections(document: Document): CopySection[] {
         .filter(Boolean),
       buttons: linksIn(root, 'a.btn, a.button, button.btn, a[class*="btn"]'),
       links: linksIn(root, 'a[href]'),
-      figures: own('[data-count], .fig, .hfig, .stat')
+      figures: own('.fig')
         .map((el) => {
+          const counter = el.querySelector('.cnt')
           const value = clean(
-            el.getAttribute('data-count')
-              ? el.textContent
-              : el.querySelector('b, strong, .n, .v')?.textContent,
+            counter?.getAttribute('data-to') ?? counter?.textContent ?? el.textContent,
           )
-          const label = clean(el.querySelector('span, small, .l')?.textContent)
-          return { value: value || clean(el.getAttribute('data-count')), label }
+          const suffix = el.querySelector('i')?.textContent ?? ''
+          const label = clean(el.nextElementSibling?.textContent)
+          return { value, suffix: suffix.replace(/\s+/g, ' ').trimEnd(), label }
         })
         .filter((f) => f.value),
     }
@@ -127,6 +134,10 @@ export function harvestSelectors(
       throw new MissingCopyError(page, entry.key, entry.selector)
     }
     const read = (el: Element): string => {
+      if (entry.read === 'parts')
+        return Array.from(el.children)
+          .map((child) => clean(child.textContent))
+          .join(' | ')
       if (entry.read === 'html') return htmlOf(el)
       if (entry.read === 'href') return el.getAttribute('href') ?? ''
       if (entry.read?.startsWith('attr:')) return el.getAttribute(entry.read.slice(5)) ?? ''

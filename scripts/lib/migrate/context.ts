@@ -42,22 +42,59 @@ export type UpsertInput = {
 
 const SKIP_COMPARE = new Set(['id', 'createdAt', 'updatedAt', '_status'])
 
+/** The parts of a rich text node that carry meaning (Payload adds format and version defaults). */
+function canonicalLexical(node: unknown): unknown {
+  if (!node || typeof node !== 'object') return node
+  const n = node as Record<string, unknown>
+  return {
+    type: n.type,
+    ...(typeof n.text === 'string' ? { text: n.text, format: n.format ?? 0 } : {}),
+    ...(n.type === 'list' ? { listType: n.listType } : {}),
+    ...(n.type === 'link' ? { url: (n.fields as { url?: string } | undefined)?.url } : {}),
+    ...(Array.isArray(n.children) ? { children: n.children.map(canonicalLexical) } : {}),
+  }
+}
+
 /** Drops database ids from array rows and turns populated relationships into ids, to compare. */
 function comparable(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(comparable)
   if (value && typeof value === 'object') {
     const record = value as Record<string, unknown>
+    if ((record.root as { type?: string } | undefined)?.type === 'root')
+      return canonicalLexical(record.root)
     // A populated relationship has an id and the other collection's fields; reduce it to the id.
     if ('id' in record && ('createdAt' in record || 'updatedAt' in record)) return record.id
     if ('relationTo' in record && 'value' in record) return comparable(record.value)
+    // Payload stores a field left out as null: a missing key and a null one are the same thing.
+    // Keys are sorted: Payload returns fields in schema order, the importer writes them in its own.
     return Object.fromEntries(
       Object.entries(record)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
         .filter(([key]) => key !== 'id' || !('blockType' in record))
         .filter(([key, v]) => !(key === 'id' && typeof v === 'string'))
-        .map(([key, v]) => [key, comparable(v)]),
+        .filter(([, v]) => v !== null && v !== undefined)
+        .map(([key, v]) => [key, comparable(v)] as const)
+        // An empty group is the same as a group left out.
+        .filter(([, v]) => !(v && typeof v === 'object' && Object.keys(v).length === 0)),
     )
   }
   return value
+}
+
+/** The first field of `wanted` whose stored value differs, or null when they all match. */
+export function firstDifference(
+  stored: Record<string, unknown>,
+  wanted: Record<string, unknown>,
+): { key: string; stored: string; wanted: string } | null {
+  for (const [key, value] of Object.entries(wanted)) {
+    if (SKIP_COMPARE.has(key)) continue
+    const have = stored[key]
+    const want = value === undefined ? null : value
+    const a = JSON.stringify(comparable(have === undefined ? null : have))
+    const b = JSON.stringify(comparable(want))
+    if (a !== b) return { key, stored: a ?? 'undefined', wanted: b ?? 'undefined' }
+  }
+  return null
 }
 
 /** True when every field in `wanted` is already stored with the same value. */
@@ -65,15 +102,16 @@ export function sameData(
   stored: Record<string, unknown>,
   wanted: Record<string, unknown>,
 ): boolean {
-  for (const [key, value] of Object.entries(wanted)) {
-    if (SKIP_COMPARE.has(key)) continue
-    const have = stored[key]
-    const want = value === undefined ? null : value
-    const a = JSON.stringify(comparable(have === undefined ? null : have))
-    const b = JSON.stringify(comparable(want))
-    if (a !== b) return false
+  const difference = firstDifference(stored, wanted)
+  if (difference && process.env.MIGRATE_DEBUG) {
+    const { stored: x, wanted: y } = difference
+    const at = [...x].findIndex((ch, i) => ch !== y[i])
+    const from = Math.max(0, at - 60)
+    console.log(
+      `  differs: ${difference.key} at ${at}\n    stored: ${x.slice(from, at + 120)}\n    wanted: ${y.slice(from, at + 120)}`,
+    )
   }
-  return true
+  return difference === null
 }
 
 export class Migration {
@@ -236,6 +274,11 @@ export class Migration {
         stored && stored._status === 'published' && sameData(stored, publishable),
       )
       const latestOk = Boolean(latest && sameData(latest, data))
+      if (process.env.MIGRATE_DEBUG && !(latest && publishedOk && latestOk)) {
+        console.log(
+          `  ${collection}/${key}: latest=${Boolean(latest)} stored=${stored?._status ?? 'none'} publishedOk=${publishedOk} latestOk=${latestOk} withheld=${withheld.length}`,
+        )
+      }
       if (latest && publishedOk && latestOk) {
         id = latest.id as Id
       } else {
@@ -247,7 +290,7 @@ export class Migration {
             id = (await this.write('create', collection, { data: publishedData })).id as Id
             published = true
           } catch (error) {
-            if (!isValidation(error)) throw error
+            if (this.flags.dryRun || !isValidation(error)) throw error
             this.flag('Stays draft', `${collection}/${label}`, describe(error))
             id = (
               await this.write('create', collection, {
@@ -263,7 +306,7 @@ export class Migration {
               await this.write('update', collection, { id, data: publishedData })
               published = true
             } catch (error) {
-              if (!isValidation(error)) throw error
+              if (this.flags.dryRun || !isValidation(error)) throw error
               this.flag('Stays draft', `${collection}/${label}`, describe(error))
             }
           }
@@ -349,7 +392,7 @@ export class Migration {
           } as never)
           published = true
         } catch (error) {
-          if (!isValidation(error)) throw error
+          if (this.flags.dryRun || !isValidation(error)) throw error
           this.flag('Stays draft', `global/${slug}`, describe(error))
         }
       }
@@ -361,6 +404,10 @@ export class Migration {
   }
 }
 
+/**
+ * A failed Payload operation rolls back the request's transaction, even one opened by the caller, so
+ * a rehearsal (which runs in one transaction) cannot recover from a validation error: it must stop.
+ */
 const isValidation = (error: unknown): boolean =>
   typeof error === 'object' &&
   error !== null &&

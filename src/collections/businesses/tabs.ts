@@ -343,6 +343,47 @@ export const flagshipSection: CollapsibleField = section('Flagship projects', is
         : { flagship: { equals: true } },
     admin: { description: 'Only flagship projects of this business can be picked.' },
   },
+  {
+    name: 'flagshipCards',
+    type: 'array',
+    label: 'Flagship cards (up to four)',
+    maxRows: 4,
+    admin: {
+      description:
+        'The four cards under the headline block. Each summarises a flagship project or a group of projects; link the main project so the card can open its page.',
+    },
+    fields: [
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'type',
+            type: 'text',
+            label: 'Filter type key',
+            custom: { ruleExempt: 'identifier' },
+            admin: { width: '30%', description: 'One of the keys under "Filter types", if any.' },
+          },
+          ruleText({ name: 'meta1', label: 'Year or place', admin: { width: '35%' } }),
+          ruleText({ name: 'meta2', label: 'Client or sector', admin: { width: '35%' } }),
+        ],
+      },
+      ruleText({ name: 'title', required: true, label: 'Title' }),
+      {
+        name: 'figure',
+        type: 'group',
+        label: 'Headline figure',
+        fields: figureFields({ labelRequired: false }),
+      },
+      ruleTextarea({ name: 'description', label: 'Description' }),
+      bullets('points', 'Key points'),
+      {
+        name: 'project',
+        type: 'relationship',
+        relationTo: 'projects',
+        label: 'Main project (optional)',
+      },
+    ],
+  },
   ruleText({ name: 'viewAllLabel', label: '"View all projects" link text' }),
 ])
 
@@ -789,6 +830,16 @@ export const omSection: CollapsibleField = section('O&M story and route', kindIs
         ],
       },
       {
+        name: 'routeInfo',
+        type: 'group',
+        label: 'Route panel when nothing is selected',
+        fields: [
+          ruleText({ name: 'heading', label: 'Heading' }),
+          ruleText({ name: 'subheading', label: 'Sub-heading' }),
+          bullets('facts', 'Facts'),
+        ],
+      },
+      {
         name: 'routeFacts',
         type: 'array',
         label: 'Route facts',
@@ -834,6 +885,8 @@ export const hotelSection: CollapsibleField = section('Hotel', kindIs('hospitali
         admin: { description: 'A Google Maps link. No API key is used.' },
       },
       ruleText({ name: 'enquiryHeading', label: 'Enquiry form heading' }),
+      ruleText({ name: 'address', label: 'Hotel address' }),
+      bullets('included', 'Included in every stay'),
     ],
   },
 ])
@@ -865,6 +918,44 @@ export const poultrySection: CollapsibleField = section('Poultry', kindIs('poult
   },
 ])
 
+export const pageTextSection: CollapsibleField = section(
+  'Page text by section',
+  kindIs('hospitality', 'poultry'),
+  [
+    {
+      name: 'sections',
+      type: 'array',
+      label: 'Sections',
+      admin: {
+        description:
+          'The small heading, heading, intro and any extra paragraphs of each section of this page. The key says which section.',
+      },
+      fields: [
+        {
+          name: 'key',
+          type: 'text',
+          required: true,
+          label: 'Section key',
+          custom: { ruleExempt: 'identifier' },
+          validate: (value: string | null | undefined) =>
+            value && /^[a-z0-9-]+$/.test(value)
+              ? true
+              : 'Lowercase letters, digits and dashes only, for example "facilities".',
+        },
+        ruleText({ name: 'eyebrow', label: 'Small heading above' }),
+        ruleText({ name: 'heading', label: 'Heading' }),
+        ruleTextarea({ name: 'lead', label: 'Intro paragraph' }),
+        {
+          name: 'paragraphs',
+          type: 'array',
+          label: 'Extra paragraphs',
+          fields: [ruleTextarea({ name: 'text', required: true, label: 'Paragraph' })],
+        },
+      ],
+    },
+  ],
+)
+
 export const seoTab: Tab = {
   label: 'Search and sharing',
   fields: [seoGroup()],
@@ -885,5 +976,6 @@ export const sectionsTab: Tab = {
     omSection,
     hotelSection,
     poultrySection,
+    pageTextSection,
   ],
 }
