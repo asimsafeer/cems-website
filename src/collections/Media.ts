@@ -10,6 +10,9 @@ import { fileURLToPath } from 'url'
 
 import { anyone, isAdmin, isAdminOrEditor, staffFieldAccess } from '../access/roles'
 
+const WEBP = { format: 'webp', options: { quality: 78 } } as const
+const AVIF = { format: 'avif', options: { quality: 55 } } as const
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -116,37 +119,26 @@ export const Media: CollectionConfig = {
     staticDir: path.resolve(dirname, '../../public/media'),
     adminThumbnail: 'thumbnail',
     focalPoint: true,
+    // Sizes are WebP; the AVIF twins give browsers a smaller file where they support it. The
+    // upload itself is already an optimised WebP or PNG of at most 1600 px (scripts/optimise-images.ts),
+    // so sizes wider than the original are simply not generated. `og` stays JPEG for link previews.
     imageSizes: [
-      {
-        name: 'thumbnail',
-        width: 300,
-      },
-      {
-        name: 'square',
-        width: 500,
-        height: 500,
-      },
-      {
-        name: 'small',
-        width: 600,
-      },
-      {
-        name: 'medium',
-        width: 900,
-      },
-      {
-        name: 'large',
-        width: 1400,
-      },
-      {
-        name: 'xlarge',
-        width: 1920,
-      },
+      { name: 'thumbnail', width: 300, formatOptions: WEBP },
+      { name: 'square', width: 500, height: 500, formatOptions: WEBP },
+      { name: 'small', width: 600, formatOptions: WEBP },
+      { name: 'medium', width: 900, formatOptions: WEBP },
+      { name: 'large', width: 1400, formatOptions: WEBP },
+      { name: 'xlarge', width: 1920, formatOptions: WEBP },
+      { name: 'smallAvif', width: 600, formatOptions: AVIF },
+      { name: 'mediumAvif', width: 900, formatOptions: AVIF },
+      { name: 'largeAvif', width: 1400, formatOptions: AVIF },
+      { name: 'xlargeAvif', width: 1920, formatOptions: AVIF },
       {
         name: 'og',
         width: 1200,
         height: 630,
         crop: 'center',
+        formatOptions: { format: 'jpeg', options: { quality: 82 } },
       },
     ],
   },

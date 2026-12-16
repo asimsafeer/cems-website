@@ -1,0 +1,3489 @@
+[
+  {
+    "key": "brt-dewatering.jpg",
+    "aliases": [],
+    "filename": "brt-dewatering.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 121714,
+    "avifBytes": 89254,
+    "quality": 78,
+    "sourceBytes": 193833,
+    "alt": "A CEMS team pumping water from a flooded section beside the BRT corridor",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "om",
+        "where": "Gallery: Dewatering pumps"
+      }
+    ]
+  },
+  {
+    "key": "brt-escalators.jpg",
+    "aliases": [],
+    "filename": "brt-escalators.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 65978,
+    "avifBytes": 45367,
+    "quality": 78,
+    "sourceBytes": 162299,
+    "alt": "An escalator and stairs at a Peshawar BRT station, under bilingual signs",
+    "decorative": false,
+    "credit": "Photo via SkyscraperCity",
+    "rights": "needs-clearing",
+    "sourceNote": "Credited \"via SkyscraperCity\" in the prototype. No licence on file.",
+    "clearingOwner": "CEMS business development (name to be confirmed)",
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "om",
+        "where": "Gallery: Elevators and escalators"
+      }
+    ]
+  },
+  {
+    "key": "brt-generators.jpg",
+    "aliases": [],
+    "filename": "brt-generators.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1536,
+    "height": 864,
+    "bytes": 51212,
+    "avifBytes": 46821,
+    "quality": 78,
+    "sourceBytes": 118041,
+    "alt": "CEMS engineers checking the control panel of a CAT generator at a Peshawar BRT station",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Business card image"
+      },
+      {
+        "page": "index",
+        "where": "Home featured project"
+      },
+      {
+        "page": "om",
+        "where": "Gallery: Generators and back-up power"
+      }
+    ]
+  },
+  {
+    "key": "brt-platform-screen-doors.jpg",
+    "aliases": [],
+    "filename": "brt-platform-screen-doors.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 154048,
+    "avifBytes": 107330,
+    "quality": 78,
+    "sourceBytes": 235620,
+    "alt": "A CEMS technician servicing a platform screen door at a Peshawar BRT station",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": true,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "index",
+        "where": "Home hero slide 1"
+      },
+      {
+        "page": "om",
+        "where": "Gallery: Platform screen doors"
+      },
+      {
+        "page": "projects",
+        "where": "Case study"
+      }
+    ]
+  },
+  {
+    "key": "brt-refuelling.jpg",
+    "aliases": [],
+    "filename": "brt-refuelling.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 108026,
+    "avifBytes": 75106,
+    "quality": 78,
+    "sourceBytes": 183769,
+    "alt": "A CEMS engineer recording a fuel delivery from a tanker at a BRT station at night",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "om",
+        "where": "Gallery: Fuel supply"
+      }
+    ]
+  },
+  {
+    "key": "brt-station-night.jpg",
+    "aliases": [],
+    "filename": "brt-station-night.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1200,
+    "height": 675,
+    "bytes": 61098,
+    "avifBytes": 42720,
+    "quality": 78,
+    "sourceBytes": 120368,
+    "alt": "A brightly lit Peshawar BRT station concourse in the evening",
+    "decorative": false,
+    "credit": "Photo via Pinterest",
+    "rights": "needs-clearing",
+    "sourceNote": "Credited \"via Pinterest\" in the prototype. No licence on file.",
+    "clearingOwner": "CEMS business development (name to be confirmed)",
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "om",
+        "where": "Gallery: Electrical works and upkeep"
+      }
+    ]
+  },
+  {
+    "key": "cems-energy-dark.png",
+    "aliases": [
+      "hosp/cems-energy-dark.png"
+    ],
+    "filename": "cems-energy-dark.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 305,
+    "height": 320,
+    "bytes": 22322,
+    "avifBytes": 20096,
+    "quality": null,
+    "sourceBytes": 77242,
+    "alt": "CEMS Energy logo, dark version for light backgrounds",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Business card logo"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      }
+    ]
+  },
+  {
+    "key": "cems-energy.png",
+    "aliases": [],
+    "filename": "cems-energy.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 305,
+    "height": 320,
+    "bytes": 21927,
+    "avifBytes": 20492,
+    "quality": null,
+    "sourceBytes": 76545,
+    "alt": "CEMS Energy logo",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "about page"
+      },
+      {
+        "page": "about",
+        "where": "Business logo"
+      },
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "contact",
+        "where": "Business logo"
+      },
+      {
+        "page": "energy",
+        "where": "energy page"
+      },
+      {
+        "page": "energy",
+        "where": "Business logo"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "mep",
+        "where": "mep page"
+      },
+      {
+        "page": "mep",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "om",
+        "where": "om page"
+      },
+      {
+        "page": "om",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "poultry",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "projects",
+        "where": "projects page"
+      },
+      {
+        "page": "team",
+        "where": "team page"
+      },
+      {
+        "page": "team",
+        "where": "Team unit logo"
+      }
+    ]
+  },
+  {
+    "key": "cems-gear.png",
+    "aliases": [],
+    "filename": "cems-gear.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 237,
+    "height": 240,
+    "bytes": 14193,
+    "avifBytes": 8284,
+    "quality": null,
+    "sourceBytes": 39194,
+    "alt": null,
+    "decorative": true,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "about page"
+      }
+    ]
+  },
+  {
+    "key": "cems-hospitality.png",
+    "aliases": [],
+    "filename": "cems-hospitality.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 226,
+    "height": 320,
+    "bytes": 6026,
+    "avifBytes": 10474,
+    "quality": null,
+    "sourceBytes": 31278,
+    "alt": "CEMS Hospitality logo",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "about page"
+      },
+      {
+        "page": "about",
+        "where": "Business logo"
+      },
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "contact",
+        "where": "Business logo"
+      },
+      {
+        "page": "energy",
+        "where": "energy page"
+      },
+      {
+        "page": "energy",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "index",
+        "where": "Business card logo"
+      },
+      {
+        "page": "mep",
+        "where": "mep page"
+      },
+      {
+        "page": "mep",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "om",
+        "where": "om page"
+      },
+      {
+        "page": "om",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "poultry",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "projects",
+        "where": "projects page"
+      },
+      {
+        "page": "team",
+        "where": "team page"
+      },
+      {
+        "page": "team",
+        "where": "Team unit logo"
+      }
+    ]
+  },
+  {
+    "key": "cems-logo-white.png",
+    "aliases": [],
+    "filename": "cems-logo-white.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 440,
+    "height": 136,
+    "bytes": 10872,
+    "avifBytes": 9243,
+    "quality": null,
+    "sourceBytes": 31530,
+    "alt": "CEMS, Creative Engineering & Management Services",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "about page"
+      },
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "energy",
+        "where": "energy page"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "mep",
+        "where": "mep page"
+      },
+      {
+        "page": "om",
+        "where": "om page"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "projects",
+        "where": "projects page"
+      },
+      {
+        "page": "team",
+        "where": "team page"
+      }
+    ]
+  },
+  {
+    "key": "cems-mep.png",
+    "aliases": [],
+    "filename": "cems-mep.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 320,
+    "height": 299,
+    "bytes": 10122,
+    "avifBytes": 16657,
+    "quality": null,
+    "sourceBytes": 52845,
+    "alt": "CEMS MEP logo",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "about page"
+      },
+      {
+        "page": "about",
+        "where": "Business logo"
+      },
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "contact",
+        "where": "Business logo"
+      },
+      {
+        "page": "energy",
+        "where": "energy page"
+      },
+      {
+        "page": "energy",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "index",
+        "where": "Business card logo"
+      },
+      {
+        "page": "mep",
+        "where": "mep page"
+      },
+      {
+        "page": "mep",
+        "where": "Business logo"
+      },
+      {
+        "page": "om",
+        "where": "om page"
+      },
+      {
+        "page": "om",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "poultry",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "projects",
+        "where": "projects page"
+      },
+      {
+        "page": "team",
+        "where": "team page"
+      },
+      {
+        "page": "team",
+        "where": "Team unit logo"
+      }
+    ]
+  },
+  {
+    "key": "cems-om.png",
+    "aliases": [],
+    "filename": "cems-om.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 320,
+    "height": 296,
+    "bytes": 12837,
+    "avifBytes": 17559,
+    "quality": null,
+    "sourceBytes": 55965,
+    "alt": "CEMS O&M logo",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "about page"
+      },
+      {
+        "page": "about",
+        "where": "Business logo"
+      },
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "contact",
+        "where": "Business logo"
+      },
+      {
+        "page": "energy",
+        "where": "energy page"
+      },
+      {
+        "page": "energy",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "index",
+        "where": "Business card logo"
+      },
+      {
+        "page": "mep",
+        "where": "mep page"
+      },
+      {
+        "page": "mep",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "om",
+        "where": "om page"
+      },
+      {
+        "page": "om",
+        "where": "Business logo"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "poultry",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "projects",
+        "where": "projects page"
+      },
+      {
+        "page": "team",
+        "where": "team page"
+      },
+      {
+        "page": "team",
+        "where": "Team unit logo"
+      }
+    ]
+  },
+  {
+    "key": "cems-poultry.png",
+    "aliases": [],
+    "filename": "cems-poultry.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 320,
+    "height": 312,
+    "bytes": 21221,
+    "avifBytes": 30515,
+    "quality": null,
+    "sourceBytes": 86269,
+    "alt": "CEMS Poultry logo",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "about page"
+      },
+      {
+        "page": "about",
+        "where": "Business logo"
+      },
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "contact",
+        "where": "Business logo"
+      },
+      {
+        "page": "energy",
+        "where": "energy page"
+      },
+      {
+        "page": "energy",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "index",
+        "where": "Business card logo"
+      },
+      {
+        "page": "mep",
+        "where": "mep page"
+      },
+      {
+        "page": "mep",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "om",
+        "where": "om page"
+      },
+      {
+        "page": "om",
+        "where": "Other businesses card logo"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "projects",
+        "where": "projects page"
+      },
+      {
+        "page": "team",
+        "where": "team page"
+      },
+      {
+        "page": "team",
+        "where": "Team unit logo"
+      }
+    ]
+  },
+  {
+    "key": "chamkani-shed.jpg",
+    "aliases": [],
+    "filename": "chamkani-shed.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 181764,
+    "avifBytes": 115175,
+    "quality": 78,
+    "sourceBytes": 186676,
+    "alt": "Ground-mounted solar panels beside the Chamkani poultry shed",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "energy",
+        "where": "Own solar site: Chamkani poultry shed"
+      }
+    ]
+  },
+  {
+    "key": "chicks.jpg",
+    "aliases": [],
+    "filename": "chicks.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1400,
+    "height": 933,
+    "bytes": 55872,
+    "avifBytes": 50225,
+    "quality": 78,
+    "sourceBytes": 122823,
+    "alt": "Day-old broiler chicks in a delivery crate",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "index",
+        "where": "Business card image"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      }
+    ]
+  },
+  {
+    "key": "ck-solar.jpg",
+    "aliases": [],
+    "filename": "ck-solar.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 147804,
+    "avifBytes": 120343,
+    "quality": 78,
+    "sourceBytes": 213583,
+    "alt": "Ground-mounted solar panels beside the Chamkani shed",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "poultry",
+        "where": "Poultry farm"
+      }
+    ]
+  },
+  {
+    "key": "fc-hospital.jpg",
+    "aliases": [],
+    "filename": "fc-hospital.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1152,
+    "height": 538,
+    "bytes": 34430,
+    "avifBytes": 28742,
+    "quality": 78,
+    "sourceBytes": 87856,
+    "alt": "Aerial view of the Frontier Corps Teaching Hospital campus in Peshawar",
+    "decorative": false,
+    "credit": "Photo: Radio Pakistan",
+    "rights": "needs-clearing",
+    "sourceNote": "Credited to Radio Pakistan in the prototype. No licence on file.",
+    "clearingOwner": "CEMS business development (name to be confirmed)",
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "mep",
+        "where": "Gallery: FC Hospital"
+      }
+    ]
+  },
+  {
+    "key": "florid-day.jpg",
+    "aliases": [
+      "hosp/florid-day.jpg"
+    ],
+    "filename": "florid-day.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 303372,
+    "avifBytes": 193555,
+    "quality": 78,
+    "sourceBytes": 348702,
+    "alt": "Florid Hotel Kalam with its lawns and the mountains behind",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": true,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "index page"
+      },
+      {
+        "page": "index",
+        "where": "Home hero slide 2"
+      },
+      {
+        "page": "index",
+        "where": "Business card image"
+      },
+      {
+        "page": "projects",
+        "where": "Case study"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      }
+    ]
+  },
+  {
+    "key": "florid-hotel-hybrid.jpg",
+    "aliases": [],
+    "filename": "florid-hotel-hybrid.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 523,
+    "height": 612,
+    "bytes": 44370,
+    "avifBytes": 32455,
+    "quality": 78,
+    "sourceBytes": 72976,
+    "alt": "Inverters and battery bank of the hotel’s hybrid system",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "energy",
+        "where": "Own solar site: Florid Hotel Kalam"
+      }
+    ]
+  },
+  {
+    "key": "florid-hotel-kalam.png",
+    "aliases": [],
+    "filename": "florid-hotel-kalam.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 360,
+    "height": 360,
+    "bytes": 7785,
+    "avifBytes": 4491,
+    "quality": null,
+    "sourceBytes": 31164,
+    "alt": "Florid Hotel Kalam logo",
+    "decorative": false,
+    "credit": null,
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "index",
+        "where": "index page"
+      }
+    ]
+  },
+  {
+    "key": "haval-showroom.jpg",
+    "aliases": [],
+    "filename": "haval-showroom.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1000,
+    "height": 600,
+    "bytes": 41516,
+    "avifBytes": 30886,
+    "quality": 78,
+    "sourceBytes": 91501,
+    "alt": "Front of the Haval showroom in Peshawar with new cars outside",
+    "decorative": false,
+    "credit": "Photo: Business Recorder",
+    "rights": "needs-clearing",
+    "sourceNote": "Credited to Business Recorder in the prototype. No licence on file.",
+    "clearingOwner": "CEMS business development (name to be confirmed)",
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "mep",
+        "where": "Gallery: Haval Motors showroom"
+      }
+    ]
+  },
+  {
+    "key": "hosp/conference-hall.jpg",
+    "aliases": [],
+    "filename": "hosp-conference-hall.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 888,
+    "height": 1920,
+    "bytes": 61338,
+    "avifBytes": 46917,
+    "quality": 78,
+    "sourceBytes": 143925,
+    "alt": "The conference hall, with tables, chairs and a projector screen",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Experience: Conference hall"
+      }
+    ]
+  },
+  {
+    "key": "hosp/deluxe-1.jpg",
+    "aliases": [],
+    "filename": "hosp-deluxe-1.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 186832,
+    "avifBytes": 134742,
+    "quality": 78,
+    "sourceBytes": 274522,
+    "alt": "A deluxe room with a king-size bed, sofa and coffee table, lit by tall windows",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "hospitality",
+        "where": "Room: Deluxe Room, photo 1"
+      }
+    ]
+  },
+  {
+    "key": "hosp/deluxe-2.jpg",
+    "aliases": [],
+    "filename": "hosp-deluxe-2.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 196468,
+    "avifBytes": 140371,
+    "quality": 78,
+    "sourceBytes": 284724,
+    "alt": "A deluxe room with the bed, sofa and balcony doors",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Deluxe Room, photo 2"
+      }
+    ]
+  },
+  {
+    "key": "hosp/deluxe-3.jpg",
+    "aliases": [],
+    "filename": "hosp-deluxe-3.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 198770,
+    "avifBytes": 141070,
+    "quality": 78,
+    "sourceBytes": 278540,
+    "alt": "The sitting area of a deluxe room, with sofas by the window",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Deluxe Room, photo 3"
+      }
+    ]
+  },
+  {
+    "key": "hosp/deluxe-4.jpg",
+    "aliases": [],
+    "filename": "hosp-deluxe-4.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 124378,
+    "avifBytes": 99523,
+    "quality": 78,
+    "sourceBytes": 212326,
+    "alt": "A deluxe room seen from the sitting area, with the door and mirror",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Deluxe Room, photo 4"
+      }
+    ]
+  },
+  {
+    "key": "hosp/deluxe-5.jpg",
+    "aliases": [],
+    "filename": "hosp-deluxe-5.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 109576,
+    "avifBytes": 90424,
+    "quality": 78,
+    "sourceBytes": 197606,
+    "alt": "A deluxe room with the bed, armchairs and wall-mounted TV unit",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Deluxe Room, photo 5"
+      }
+    ]
+  },
+  {
+    "key": "hosp/dining-breakfast-view.jpg",
+    "aliases": [],
+    "filename": "hosp-dining-breakfast-view.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1338,
+    "height": 1500,
+    "bytes": 169852,
+    "avifBytes": 131230,
+    "quality": 78,
+    "sourceBytes": 276957,
+    "alt": "Breakfast on a table by the restaurant windows, with mountains outside",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "hospitality",
+        "where": "Experience: Dining"
+      }
+    ]
+  },
+  {
+    "key": "hosp/dining-feast.jpg",
+    "aliases": [],
+    "filename": "hosp-dining-feast.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 693,
+    "height": 1500,
+    "bytes": 124804,
+    "avifBytes": 88820,
+    "quality": 78,
+    "sourceBytes": 181642,
+    "alt": "A chef serving a whole roast on a bed of rice",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Experience: Dining"
+      }
+    ]
+  },
+  {
+    "key": "hosp/dining-restaurant.jpg",
+    "aliases": [],
+    "filename": "hosp-dining-restaurant.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1142,
+    "height": 1172,
+    "bytes": 104272,
+    "avifBytes": 72788,
+    "quality": 78,
+    "sourceBytes": 174226,
+    "alt": "The hotel restaurant, with a wooden ceiling and buffet counter",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Experience: Dining"
+      }
+    ]
+  },
+  {
+    "key": "hosp/double-hut-1.jpg",
+    "aliases": [],
+    "filename": "hosp-double-hut-1.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 207126,
+    "avifBytes": 150105,
+    "quality": 78,
+    "sourceBytes": 290027,
+    "alt": "The lounge of a double family hut, with sofas, a rug and stairs to the first floor",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Double Family Hut, photo 1"
+      }
+    ]
+  },
+  {
+    "key": "hosp/double-hut-2.jpg",
+    "aliases": [],
+    "filename": "hosp-double-hut-2.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 137362,
+    "avifBytes": 105827,
+    "quality": 78,
+    "sourceBytes": 221855,
+    "alt": "The lounge of a double family hut, with a door onto the garden",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Double Family Hut, photo 2"
+      }
+    ]
+  },
+  {
+    "key": "hosp/double-hut-3.jpg",
+    "aliases": [],
+    "filename": "hosp-double-hut-3.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 113826,
+    "avifBytes": 93747,
+    "quality": 78,
+    "sourceBytes": 195811,
+    "alt": "A double family hut bedroom with a king-size bed and armchairs",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Double Family Hut, photo 3"
+      }
+    ]
+  },
+  {
+    "key": "hosp/double-hut-4.jpg",
+    "aliases": [],
+    "filename": "hosp-double-hut-4.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 130560,
+    "avifBytes": 104946,
+    "quality": 78,
+    "sourceBytes": 218851,
+    "alt": "A double family hut bedroom with stairs seen through the doorway",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Double Family Hut, photo 4"
+      }
+    ]
+  },
+  {
+    "key": "hosp/double-hut-5.jpg",
+    "aliases": [],
+    "filename": "hosp-double-hut-5.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 267050,
+    "avifBytes": 178127,
+    "quality": 78,
+    "sourceBytes": 330569,
+    "alt": "Three double family huts with wooden balconies, facing the lawn",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Double Family Hut, photo 5"
+      }
+    ]
+  },
+  {
+    "key": "hosp/florid-fireworks.jpg",
+    "aliases": [],
+    "filename": "hosp-florid-fireworks.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 967,
+    "bytes": 94676,
+    "avifBytes": 67629,
+    "quality": 78,
+    "sourceBytes": 158921,
+    "alt": "Fireworks over the hotel during an evening event",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Experience: Gardens and bonfires"
+      }
+    ]
+  },
+  {
+    "key": "hosp/florid-grounds.jpg",
+    "aliases": [],
+    "filename": "hosp-florid-grounds.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 141226,
+    "avifBytes": 106748,
+    "quality": 78,
+    "sourceBytes": 203447,
+    "alt": "The hotel driveway and huts with pink roofs, set against forested mountains",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      }
+    ]
+  },
+  {
+    "key": "hosp/florid-night.jpg",
+    "aliases": [
+      "florid-night.jpg"
+    ],
+    "filename": "hosp-florid-night.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 895,
+    "bytes": 133070,
+    "avifBytes": 88598,
+    "quality": 78,
+    "sourceBytes": 200499,
+    "alt": "Florid Hotel Kalam lit up at night, with its red Florid sign on the roof",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": {
+      "x": 18,
+      "y": 50
+    },
+    "hero": true,
+    "usedOn": [
+      {
+        "page": "contact",
+        "where": "contact page"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      }
+    ]
+  },
+  {
+    "key": "hosp/florid-reception.jpg",
+    "aliases": [],
+    "filename": "hosp-florid-reception.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 991,
+    "height": 1500,
+    "bytes": 59080,
+    "avifBytes": 57003,
+    "quality": 78,
+    "sourceBytes": 129081,
+    "alt": "The hotel reception desk with a lit Reception sign",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      }
+    ]
+  },
+  {
+    "key": "hosp/florid-solar.jpg",
+    "aliases": [
+      "florid-hotel-solar.jpg"
+    ],
+    "filename": "hosp-florid-solar.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 899,
+    "bytes": 107782,
+    "avifBytes": 84312,
+    "quality": 78,
+    "sourceBytes": 188374,
+    "alt": "Solar panels on a canopy in the Florid Hotel courtyard, with forested mountains behind",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "energy",
+        "where": "Own solar site: Florid Hotel Kalam"
+      },
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      }
+    ]
+  },
+  {
+    "key": "hosp/florid-team.jpg",
+    "aliases": [],
+    "filename": "hosp-florid-team.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 811,
+    "bytes": 169154,
+    "avifBytes": 125341,
+    "quality": 78,
+    "sourceBytes": 237722,
+    "alt": "The Florid Hotel team standing together in the hotel lobby",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      }
+    ]
+  },
+  {
+    "key": "hosp/garden-bonfire.jpg",
+    "aliases": [],
+    "filename": "hosp-garden-bonfire.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1338,
+    "height": 1500,
+    "bytes": 129034,
+    "avifBytes": 96670,
+    "quality": 78,
+    "sourceBytes": 208574,
+    "alt": "Guests gathered around a bonfire on the hotel lawn at night",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "hospitality page"
+      },
+      {
+        "page": "hospitality",
+        "where": "Experience: Gardens and bonfires"
+      }
+    ]
+  },
+  {
+    "key": "hosp/garden-tea.jpg",
+    "aliases": [],
+    "filename": "hosp-garden-tea.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 695,
+    "height": 1500,
+    "bytes": 107642,
+    "avifBytes": 84466,
+    "quality": 78,
+    "sourceBytes": 161910,
+    "alt": "A cup of tea held up on the lawn, with the hotel behind",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Experience: Gardens and bonfires"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-beshae-meadows.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-beshae-meadows.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1088,
+    "height": 1500,
+    "bytes": 271804,
+    "avifBytes": 193390,
+    "quality": 78,
+    "sourceBytes": 325681,
+    "alt": "Beshae Meadows. Green slopes under snowy peaks",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: Beshae Meadows"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-kooh-lake.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-kooh-lake.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1199,
+    "height": 1500,
+    "bytes": 298984,
+    "avifBytes": 223748,
+    "quality": 70,
+    "sourceBytes": 412462,
+    "alt": "Kooh Lake. Crystal-clear alpine water",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: Kooh Lake"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-mahodand-lake.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-mahodand-lake.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 284410,
+    "avifBytes": 196701,
+    "quality": 78,
+    "sourceBytes": 328270,
+    "alt": "Mahodand Lake. Boating among the pines",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: Mahodand Lake"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-mankial.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-mankial.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1088,
+    "height": 1500,
+    "bytes": 213160,
+    "avifBytes": 145134,
+    "quality": 78,
+    "sourceBytes": 296318,
+    "alt": "Mankial. Wild flowers below the peak",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: Mankial"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-mastuj-lake.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-mastuj-lake.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1191,
+    "height": 1500,
+    "bytes": 80156,
+    "avifBytes": 70494,
+    "quality": 78,
+    "sourceBytes": 156439,
+    "alt": "Mastij Lake. A high lake among the peaks",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: Mastij Lake"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-river-bridge.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-river-bridge.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1166,
+    "height": 1458,
+    "bytes": 264930,
+    "avifBytes": 216490,
+    "quality": 58,
+    "sourceBytes": 871320,
+    "alt": "River crossing. A wooden bridge over the river",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: River crossing"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-swat-river.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-swat-river.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1238,
+    "height": 2200,
+    "bytes": 200660,
+    "avifBytes": 149497,
+    "quality": 78,
+    "sourceBytes": 387260,
+    "alt": "Swat River. Rushing mountain water",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: Swat River"
+      }
+    ]
+  },
+  {
+    "key": "hosp/kalam-ushu-forest.jpg",
+    "aliases": [],
+    "filename": "hosp-kalam-ushu-forest.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1440,
+    "height": 1800,
+    "bytes": 302202,
+    "avifBytes": 244618,
+    "quality": 58,
+    "sourceBytes": 781098,
+    "alt": "Ushu Forest. Tall pines, about 4 km away",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Kalam place: Ushu Forest"
+      }
+    ]
+  },
+  {
+    "key": "hosp/single-hut-1.jpg",
+    "aliases": [],
+    "filename": "hosp-single-hut-1.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 281166,
+    "avifBytes": 177553,
+    "quality": 78,
+    "sourceBytes": 497535,
+    "alt": "A row of single huts with brown walls and red roofs on a green lawn",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Single Hut, photo 1"
+      }
+    ]
+  },
+  {
+    "key": "hosp/single-hut-2.jpg",
+    "aliases": [],
+    "filename": "hosp-single-hut-2.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1350,
+    "height": 1800,
+    "bytes": 161932,
+    "avifBytes": 125899,
+    "quality": 78,
+    "sourceBytes": 316284,
+    "alt": "Inside a single hut, with a king-size bed, wardrobes and armchairs",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Single Hut, photo 2"
+      }
+    ]
+  },
+  {
+    "key": "hosp/single-hut-3.jpg",
+    "aliases": [],
+    "filename": "hosp-single-hut-3.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 142660,
+    "avifBytes": 102756,
+    "quality": 78,
+    "sourceBytes": 341929,
+    "alt": "A single hut bed with an open door onto the garden",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Single Hut, photo 3"
+      }
+    ]
+  },
+  {
+    "key": "hosp/single-hut-4.jpg",
+    "aliases": [],
+    "filename": "hosp-single-hut-4.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1350,
+    "height": 1800,
+    "bytes": 201062,
+    "avifBytes": 149075,
+    "quality": 78,
+    "sourceBytes": 356102,
+    "alt": "A single hut with built-in wardrobes and a sitting area",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Single Hut, photo 4"
+      }
+    ]
+  },
+  {
+    "key": "hosp/single-hut-5.jpg",
+    "aliases": [],
+    "filename": "hosp-single-hut-5.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 159578,
+    "avifBytes": 114366,
+    "quality": 78,
+    "sourceBytes": 361870,
+    "alt": "A single hut bed beside the open garden door",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Single Hut, photo 5"
+      }
+    ]
+  },
+  {
+    "key": "hosp/standard-1.jpg",
+    "aliases": [],
+    "filename": "hosp-standard-1.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 141168,
+    "avifBytes": 103821,
+    "quality": 78,
+    "sourceBytes": 349570,
+    "alt": "A standard room with a king-size bed, armchairs and tall curtained windows",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Standard Room, photo 1"
+      }
+    ]
+  },
+  {
+    "key": "hosp/standard-2.jpg",
+    "aliases": [],
+    "filename": "hosp-standard-2.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 152388,
+    "avifBytes": 109188,
+    "quality": 78,
+    "sourceBytes": 354864,
+    "alt": "A standard room with the bed, TV and sitting area",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Standard Room, photo 2"
+      }
+    ]
+  },
+  {
+    "key": "hosp/standard-3.jpg",
+    "aliases": [],
+    "filename": "hosp-standard-3.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 121980,
+    "avifBytes": 93542,
+    "quality": 78,
+    "sourceBytes": 325688,
+    "alt": "A standard room bed with cushions, facing the window",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Standard Room, photo 3"
+      }
+    ]
+  },
+  {
+    "key": "hosp/standard-4.jpg",
+    "aliases": [],
+    "filename": "hosp-standard-4.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 171586,
+    "avifBytes": 121402,
+    "quality": 78,
+    "sourceBytes": 395708,
+    "alt": "A standard room with sunlight falling across the floor",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Standard Room, photo 4"
+      }
+    ]
+  },
+  {
+    "key": "hosp/standard-5.jpg",
+    "aliases": [],
+    "filename": "hosp-standard-5.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 137336,
+    "avifBytes": 100206,
+    "quality": 78,
+    "sourceBytes": 325459,
+    "alt": "A standard room with the bed, TV unit and armchairs",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "hospitality",
+        "where": "Room: Standard Room, photo 5"
+      }
+    ]
+  },
+  {
+    "key": "ikd-peshawar.jpg",
+    "aliases": [],
+    "filename": "ikd-peshawar.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 576,
+    "bytes": 41608,
+    "avifBytes": 34011,
+    "quality": 78,
+    "sourceBytes": 91834,
+    "alt": "Front of the Institute of Kidney Diseases at Hayatabad Medical Complex, Peshawar",
+    "decorative": false,
+    "credit": "Photo: Institute of Kidney Diseases, Peshawar",
+    "rights": "needs-clearing",
+    "sourceNote": "Credited to IKD in the prototype. No licence on file.",
+    "clearingOwner": "CEMS business development (name to be confirmed)",
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "mep",
+        "where": "Gallery: Institute of Kidney Diseases"
+      }
+    ]
+  },
+  {
+    "key": "kkia-riyadh-aerial.jpg",
+    "aliases": [],
+    "filename": "kkia-riyadh-aerial.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 967,
+    "height": 695,
+    "bytes": 90672,
+    "avifBytes": 66899,
+    "quality": 78,
+    "sourceBytes": 135591,
+    "alt": "Aerial view of the terminals and aprons at King Khalid International Airport, Riyadh",
+    "decorative": false,
+    "credit": "Photo: U.S. Air Force, public domain, via Wikimedia Commons",
+    "rights": "public-domain",
+    "sourceNote": "U.S. Air Force photograph on Wikimedia Commons (public domain). Keep the credit line.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Business card image"
+      },
+      {
+        "page": "index",
+        "where": "Home featured project"
+      },
+      {
+        "page": "mep",
+        "where": "Gallery: King Khalid International Airport"
+      },
+      {
+        "page": "projects",
+        "where": "Case study"
+      }
+    ]
+  },
+  {
+    "key": "logos/afkar.png",
+    "aliases": [],
+    "filename": "logos-afkar.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 232,
+    "height": 180,
+    "bytes": 13756,
+    "avifBytes": 7421,
+    "quality": null,
+    "sourceBytes": 48435,
+    "alt": "AFKAR Associates",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/ffc-energy.png",
+    "aliases": [],
+    "filename": "logos-ffc-energy.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 505,
+    "height": 105,
+    "bytes": 21131,
+    "avifBytes": 6512,
+    "quality": null,
+    "sourceBytes": 61519,
+    "alt": "FFC Energy",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/gatron.png",
+    "aliases": [],
+    "filename": "logos-gatron.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 254,
+    "height": 180,
+    "bytes": 15194,
+    "avifBytes": 11698,
+    "quality": null,
+    "sourceBytes": 50593,
+    "alt": "Gatron Industries",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/great-wall.png",
+    "aliases": [],
+    "filename": "logos-great-wall.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 223,
+    "height": 180,
+    "bytes": 14974,
+    "avifBytes": 11302,
+    "quality": null,
+    "sourceBytes": 49126,
+    "alt": "Great Wall Motors",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/iffco.png",
+    "aliases": [],
+    "filename": "logos-iffco.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 384,
+    "height": 131,
+    "bytes": 4453,
+    "avifBytes": 4021,
+    "quality": null,
+    "sourceBytes": 23048,
+    "alt": "IFFCO",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/jadeed.png",
+    "aliases": [],
+    "filename": "logos-jadeed.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 255,
+    "height": 180,
+    "bytes": 15210,
+    "avifBytes": 10356,
+    "quality": null,
+    "sourceBytes": 53245,
+    "alt": "Jadeed Group",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/kkia.png",
+    "aliases": [],
+    "filename": "logos-kkia.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 600,
+    "height": 140,
+    "bytes": 17389,
+    "avifBytes": 16588,
+    "quality": null,
+    "sourceBytes": 61887,
+    "alt": "King Khalid International Airport",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/kp-workers-welfare.png",
+    "aliases": [],
+    "filename": "logos-kp-workers-welfare.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 187,
+    "height": 180,
+    "bytes": 14721,
+    "avifBytes": 14671,
+    "quality": null,
+    "sourceBytes": 55970,
+    "alt": "KP Workers Welfare Board",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/lalazar.png",
+    "aliases": [],
+    "filename": "logos-lalazar.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 600,
+    "height": 80,
+    "bytes": 21534,
+    "avifBytes": 19978,
+    "quality": null,
+    "sourceBytes": 81384,
+    "alt": "Lalazar Consultants",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/mascot.png",
+    "aliases": [],
+    "filename": "logos-mascot.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 125,
+    "height": 180,
+    "bytes": 14204,
+    "avifBytes": 5938,
+    "quality": null,
+    "sourceBytes": 44871,
+    "alt": "Mascot Consultants",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/mimar.png",
+    "aliases": [],
+    "filename": "logos-mimar.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 600,
+    "height": 67,
+    "bytes": 13430,
+    "avifBytes": 12234,
+    "quality": null,
+    "sourceBytes": 48613,
+    "alt": "Mimar Consultants",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/peek-freans.png",
+    "aliases": [],
+    "filename": "logos-peek-freans.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 93,
+    "height": 180,
+    "bytes": 10357,
+    "avifBytes": 4432,
+    "quality": null,
+    "sourceBytes": 34992,
+    "alt": "English Biscuit Manufacturers",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/qarshi.png",
+    "aliases": [],
+    "filename": "logos-qarshi.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 361,
+    "height": 180,
+    "bytes": 17930,
+    "avifBytes": 14299,
+    "quality": null,
+    "sourceBytes": 57193,
+    "alt": "Qarshi Industries",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/rf.png",
+    "aliases": [],
+    "filename": "logos-rf.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 173,
+    "height": 180,
+    "bytes": 14679,
+    "avifBytes": 8688,
+    "quality": null,
+    "sourceBytes": 43766,
+    "alt": "Poultry partner",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/saif.png",
+    "aliases": [],
+    "filename": "logos-saif.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 396,
+    "height": 165,
+    "bytes": 14255,
+    "avifBytes": 6374,
+    "quality": null,
+    "sourceBytes": 44974,
+    "alt": "Saif Group",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/supreme-feeds.png",
+    "aliases": [],
+    "filename": "logos-supreme-feeds.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 161,
+    "height": 180,
+    "bytes": 19751,
+    "avifBytes": 9798,
+    "quality": null,
+    "sourceBytes": 68170,
+    "alt": "Supreme Feeds",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/transpeshawar.png",
+    "aliases": [],
+    "filename": "logos-transpeshawar.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 600,
+    "height": 86,
+    "bytes": 20194,
+    "avifBytes": 14026,
+    "quality": null,
+    "sourceBytes": 63341,
+    "alt": "TransPeshawar",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/unhcr.png",
+    "aliases": [],
+    "filename": "logos-unhcr.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 172,
+    "height": 180,
+    "bytes": 13806,
+    "avifBytes": 13929,
+    "quality": null,
+    "sourceBytes": 48000,
+    "alt": "UNHCR",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/unido.png",
+    "aliases": [],
+    "filename": "logos-unido.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 213,
+    "height": 180,
+    "bytes": 21195,
+    "avifBytes": 20588,
+    "quality": null,
+    "sourceBytes": 73846,
+    "alt": "UNIDO",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "logos/usaid.png",
+    "aliases": [],
+    "filename": "logos-usaid.png",
+    "kind": "logo",
+    "mime": "image/png",
+    "width": 560,
+    "height": 163,
+    "bytes": 24515,
+    "avifBytes": 11226,
+    "quality": null,
+    "sourceBytes": 75470,
+    "alt": "USAID",
+    "decorative": false,
+    "credit": null,
+    "rights": "licensed",
+    "sourceNote": "The client's or partner's own mark. Permission to display it is still to be confirmed with CEMS (plan README section 5, item 2), so the client stays out of the logo banner until its \"Show in the logo banner\" box is ticked.",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Client logo"
+      }
+    ]
+  },
+  {
+    "key": "mataltan-hydro.jpg",
+    "aliases": [],
+    "filename": "mataltan-hydro.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 960,
+    "height": 540,
+    "bytes": 67866,
+    "avifBytes": 43837,
+    "quality": 78,
+    "sourceBytes": 96535,
+    "alt": "Concrete works at the Gorkin-Matiltan hydropower site in the Kalam valley",
+    "decorative": false,
+    "credit": "Photo: Gorkin-Matiltan Hydropower Project, via Facebook",
+    "rights": "needs-clearing",
+    "sourceNote": "Credited to the project on Facebook in the prototype. No licence on file.",
+    "clearingOwner": "CEMS business development (name to be confirmed)",
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Home featured project"
+      },
+      {
+        "page": "mep",
+        "where": "Gallery: Mataltan Hydropower Plant"
+      },
+      {
+        "page": "projects",
+        "where": "Case study"
+      }
+    ]
+  },
+  {
+    "key": "naguman-shed-2.jpg",
+    "aliases": [],
+    "filename": "naguman-shed-2.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1599,
+    "height": 899,
+    "bytes": 101778,
+    "avifBytes": 76729,
+    "quality": 78,
+    "sourceBytes": 167784,
+    "alt": "Rows of solar panels on the roof of a second Naguman poultry shed",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": {
+      "x": 50,
+      "y": 85
+    },
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "energy",
+        "where": "Own solar site: Naguman poultry sheds"
+      }
+    ]
+  },
+  {
+    "key": "naguman-sheds.jpg",
+    "aliases": [],
+    "filename": "naguman-sheds.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 782,
+    "bytes": 130322,
+    "avifBytes": 87073,
+    "quality": 78,
+    "sourceBytes": 189009,
+    "alt": "Solar panels on the roofs of the Naguman poultry sheds",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": {
+      "x": 50,
+      "y": 30
+    },
+    "hero": true,
+    "usedOn": [
+      {
+        "page": "energy",
+        "where": "Own solar site: Naguman poultry sheds"
+      },
+      {
+        "page": "index",
+        "where": "Home hero slide 3"
+      },
+      {
+        "page": "index",
+        "where": "Business card image"
+      },
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      }
+    ]
+  },
+  {
+    "key": "ng-shed-roof.jpg",
+    "aliases": [],
+    "filename": "ng-shed-roof.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 56898,
+    "avifBytes": 50297,
+    "quality": 78,
+    "sourceBytes": 121230,
+    "alt": "Solar panels on the roof of a Naguman shed",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      },
+      {
+        "page": "poultry",
+        "where": "Poultry farm"
+      }
+    ]
+  },
+  {
+    "key": "rec-brt-staff-awards.jpg",
+    "aliases": [],
+    "filename": "rec-brt-staff-awards.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1120,
+    "height": 747,
+    "bytes": 102620,
+    "avifBytes": 78683,
+    "quality": 78,
+    "sourceBytes": 153340,
+    "alt": "CEMS BRT staff holding trophies and certificates on stage at the TransPeshawar awards ceremony",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-transpeshawar-award-2023-24.jpg",
+    "aliases": [],
+    "filename": "rec-transpeshawar-award-2023-24.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1120,
+    "height": 840,
+    "bytes": 80908,
+    "avifBytes": 60683,
+    "quality": 78,
+    "sourceBytes": 138418,
+    "alt": "An award with a model BRT bus in a glass case, presented by TransPeshawar for 2023–24",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-transpeshawar-certificate-2024.jpg",
+    "aliases": [],
+    "filename": "rec-transpeshawar-certificate-2024.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1080,
+    "height": 761,
+    "bytes": 71528,
+    "avifBytes": 54950,
+    "quality": 78,
+    "sourceBytes": 125750,
+    "alt": "TransPeshawar certificate of appreciation to Creative Engineering and Management Services",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-transpeshawar-shield-2021-22.jpg",
+    "aliases": [],
+    "filename": "rec-transpeshawar-shield-2021-22.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 840,
+    "height": 1120,
+    "bytes": 89146,
+    "avifBytes": 71409,
+    "quality": 78,
+    "sourceBytes": 149491,
+    "alt": "A framed shield showing a BRT bus, presented by TransPeshawar for 2021–22",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-unhcr-energy-solutions.jpg",
+    "aliases": [],
+    "filename": "rec-unhcr-energy-solutions.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 682,
+    "height": 544,
+    "bytes": 49540,
+    "avifBytes": 36563,
+    "quality": 78,
+    "sourceBytes": 75918,
+    "alt": "UNHCR certificate of appreciation for consultancy on short-term energy solutions",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-unhcr-khazana.jpg",
+    "aliases": [],
+    "filename": "rec-unhcr-khazana.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 729,
+    "height": 593,
+    "bytes": 52874,
+    "avifBytes": 39712,
+    "quality": 78,
+    "sourceBytes": 81382,
+    "alt": "UNHCR certificate of appreciation for the energy feasibility survey at Khazana Refugee Village, Peshawar",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-unhcr-naguman.jpg",
+    "aliases": [],
+    "filename": "rec-unhcr-naguman.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 722,
+    "height": 614,
+    "bytes": 55994,
+    "avifBytes": 42795,
+    "quality": 78,
+    "sourceBytes": 84434,
+    "alt": "UNHCR certificate of appreciation for the energy feasibility survey at Naguman Refugee Village, Peshawar",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-unhcr-saranan.jpg",
+    "aliases": [],
+    "filename": "rec-unhcr-saranan.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 802,
+    "height": 680,
+    "bytes": 61492,
+    "avifBytes": 45810,
+    "quality": 78,
+    "sourceBytes": 95830,
+    "alt": "UNHCR certificate of appreciation for the energy feasibility survey at Saranan Refugee Village, Pishin",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "rec-unhcr-training.jpg",
+    "aliases": [],
+    "filename": "rec-unhcr-training.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 806,
+    "height": 694,
+    "bytes": 58922,
+    "avifBytes": 45863,
+    "quality": 78,
+    "sourceBytes": 91067,
+    "alt": "UNHCR certificate of appreciation for vocational training and awareness sessions",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "index",
+        "where": "Recognition"
+      }
+    ]
+  },
+  {
+    "key": "saif-star-tower.jpg",
+    "aliases": [],
+    "filename": "saif-star-tower.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 1000,
+    "height": 1014,
+    "bytes": 94350,
+    "avifBytes": 65338,
+    "quality": 78,
+    "sourceBytes": 154337,
+    "alt": "Rendering of the Saif Star Tower high-rise with palm trees in front",
+    "decorative": false,
+    "credit": "Image: Saif Group / H-MAK",
+    "rights": "needs-clearing",
+    "sourceNote": "A rendering, not a photo of the finished building. Credited to Saif Group and H-MAK in the prototype. No licence on file.",
+    "clearingOwner": "CEMS business development (name to be confirmed)",
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "mep",
+        "where": "Gallery: Saif Star Tower"
+      }
+    ]
+  },
+  {
+    "key": "sdg-10.svg",
+    "aliases": [],
+    "filename": "sdg-10.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 16001,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 16001,
+    "alt": "Goal 10: Reduced inequalities",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-11.svg",
+    "aliases": [],
+    "filename": "sdg-11.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 23891,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 23891,
+    "alt": "Goal 11: Sustainable cities and communities",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-12.svg",
+    "aliases": [],
+    "filename": "sdg-12.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 25015,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 25015,
+    "alt": "Goal 12: Responsible consumption and production",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-13.svg",
+    "aliases": [],
+    "filename": "sdg-13.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 404,
+    "height": 404,
+    "bytes": 16793,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 16793,
+    "alt": "Goal 13: Climate action",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-15.svg",
+    "aliases": [],
+    "filename": "sdg-15.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 13972,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 13972,
+    "alt": "Goal 15: Life on land",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-2.svg",
+    "aliases": [],
+    "filename": "sdg-2.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 13297,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 13297,
+    "alt": "Goal 2: Zero hunger",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-6.svg",
+    "aliases": [],
+    "filename": "sdg-6.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 15944,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 15944,
+    "alt": "Goal 6: Clean water and sanitation",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-7.svg",
+    "aliases": [],
+    "filename": "sdg-7.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 17994,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 17994,
+    "alt": "Goal 7: Affordable and clean energy",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-8.svg",
+    "aliases": [],
+    "filename": "sdg-8.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 20182,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 20182,
+    "alt": "Goal 8: Decent work and economic growth",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "sdg-9.svg",
+    "aliases": [],
+    "filename": "sdg-9.svg",
+    "kind": "icon",
+    "mime": "image/svg+xml",
+    "width": 405,
+    "height": 405,
+    "bytes": 21119,
+    "avifBytes": null,
+    "quality": null,
+    "sourceBytes": 21119,
+    "alt": "Goal 9: Industry, innovation and infrastructure",
+    "decorative": false,
+    "credit": "United Nations Sustainable Development Goals",
+    "rights": "licensed",
+    "sourceNote": "Official UN SDG icon, used under the UN guidelines for the SDG icons (no endorsement implied).",
+    "clearingOwner": null,
+    "focal": null,
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "about",
+        "where": "Sustainable Development Goal icon"
+      },
+      {
+        "page": "index",
+        "where": "Sustainable Development Goal icon"
+      }
+    ]
+  },
+  {
+    "key": "shed-team.jpg",
+    "aliases": [],
+    "filename": "shed-team.webp",
+    "kind": "photo",
+    "mime": "image/webp",
+    "width": 481,
+    "height": 968,
+    "bytes": 44210,
+    "avifBytes": 36997,
+    "quality": 78,
+    "sourceBytes": 75731,
+    "alt": "CEMS staff in caps and masks handling chick crates",
+    "decorative": false,
+    "credit": "Photo: CEMS",
+    "rights": "own",
+    "sourceNote": null,
+    "clearingOwner": null,
+    "focal": {
+      "x": 50,
+      "y": 30
+    },
+    "hero": false,
+    "usedOn": [
+      {
+        "page": "poultry",
+        "where": "poultry page"
+      }
+    ]
+  }
+]

@@ -999,6 +999,38 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    smallAvif?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    mediumAvif?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    largeAvif?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    xlargeAvif?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
     og?: {
       url?: string | null;
       width?: number | null;
@@ -1319,7 +1351,7 @@ export interface District {
   createdAt: string;
 }
 /**
- * Moments in the CEMS story. Without a business it appears on the About timeline; with a business it also appears on that business page.
+ * Moments in the CEMS story. Tick "Show on the About timeline" for the company timeline; a milestone with a business also appears on that business page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "milestones".
@@ -1351,6 +1383,10 @@ export interface Milestone {
    * Shown with extra emphasis on the timeline.
    */
   major?: boolean | null;
+  /**
+   * The About page timeline lists only milestones with this ticked. Milestones with a business also appear on that business page.
+   */
+  showOnAbout?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3752,6 +3788,7 @@ export interface MilestonesSelect<T extends boolean = true> {
   text?: T;
   business?: T;
   major?: T;
+  showOnAbout?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -4219,6 +4256,46 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
         xlarge?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        smallAvif?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        mediumAvif?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        largeAvif?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        xlargeAvif?:
           | T
           | {
               url?: T;
