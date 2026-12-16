@@ -5347,6 +5347,13 @@ export interface Home {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
   };
   spotlight?: {
     eyebrow?: string | null;
@@ -5386,6 +5393,10 @@ export interface Home {
     items?:
       | {
           business: number | Business;
+          /**
+           * Optional. Leave empty to use the business name.
+           */
+          title?: string | null;
           text: string;
           id?: string | null;
         }[]
@@ -5527,6 +5538,9 @@ export interface About {
     heading?: string | null;
     lead?: string | null;
   };
+  /**
+   * Write {areas} where the number of outreach areas should appear (for example "in {areas} areas"). It is counted from Locations, so it is never out of date.
+   */
   outreach?: {
     eyebrow?: string | null;
     heading?: string | null;
@@ -6282,6 +6296,12 @@ export interface HomeSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
       };
   spotlight?:
     | T
@@ -6318,6 +6338,7 @@ export interface HomeSelect<T extends boolean = true> {
           | T
           | {
               business?: T;
+              title?: T;
               text?: T;
               id?: T;
             };

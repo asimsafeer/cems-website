@@ -167,7 +167,15 @@ export async function importHome(m: Migration): Promise<void> {
     who: { eyebrow: about.eyebrow, heading: about.heading, lead: about.paragraphs[0] },
     whoImage: mediaId(m, 'brt-dewatering.jpg'),
     whoLink: { label: 'Read our story →', href: '/about' },
-    projects: heading('index', 'projects'),
+    projects: {
+      ...heading('index', 'projects'),
+      button: button(
+        section('index', 'projects').buttons[0]?.text,
+        section('index', 'projects').buttons[0]?.href,
+        m,
+        'home.projects.button',
+      ),
+    },
     spotlight: {
       eyebrow: brt.eyebrow,
       heading: brt.heading,
@@ -180,6 +188,7 @@ export async function importHome(m: Migration): Promise<void> {
       ...heading('index', 'ventures'),
       items: ventureKinds.map((kind, i) => ({
         business: m.id('businesses', kind),
+        title: ventures.subheadings[i],
         text: ventures.paragraphs[i],
       })),
     },
@@ -279,7 +288,18 @@ export async function importAbout(m: Migration): Promise<void> {
     values: rows,
     businesses: heading('about', 'businesses'),
     journey: heading('about', 'journey'),
-    outreach: heading('about', 'outreach'),
+    outreach: (() => {
+      const h = heading('about', 'outreach')
+      const lead = h.lead?.replace(/\b25 areas\b/, '{areas} areas')
+      if (lead !== h.lead)
+        m.changes.push({
+          path: 'global/about.outreach.lead',
+          rule: 'computed-figure',
+          before: '25 areas',
+          after: '{areas} areas (counted from Locations)',
+        })
+      return { ...h, lead }
+    })(),
     provinces: Object.entries(prov).map(([province, [, , summary]]) => ({ province, summary })),
     impactSection: heading('about', 'impact'),
     impact: impact.map(([, label, business], i) => ({

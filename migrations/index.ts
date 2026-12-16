@@ -11,6 +11,7 @@ import * as migration_20261216_054147_phase3_zone_heading from './20261216_05414
 import * as migration_20261216_054542_phase3_business_content from './20261216_054542_phase3_business_content';
 import * as migration_20261216_054903_phase3_contact_social from './20261216_054903_phase3_contact_social';
 import * as migration_20261216_094850_phase4_page_copy from './20261216_094850_phase4_page_copy';
+import * as migration_20261216_095159_phase4_home_links from './20261216_095159_phase4_home_links';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261216_094850_phase4_page_copy.up,
     down: migration_20261216_094850_phase4_page_copy.down,
-    name: '20261216_094850_phase4_page_copy'
+    name: '20261216_094850_phase4_page_copy',
+  },
+  {
+    up: migration_20261216_095159_phase4_home_links.up,
+    down: migration_20261216_095159_phase4_home_links.down,
+    name: '20261216_095159_phase4_home_links'
   },
 ];

@@ -50,6 +50,14 @@ Approved BRT wording is "300M+ journeys through the end of 2024" (and the conten
 | --- | --- | --- | --- |
 | `global/about.sdgContributions[6].text` | Our O&M teams keep Peshawar BRT running: 300 million+ journeys through 2024 and 300,000 to 345,000+ commuters a day. | Our O&M teams keep Peshawar BRT running: 300M+ journeys through the end of 2024 and 300,000 to 345,000+ commuters a day. | pending |
 
+### computed-figure (1)
+
+computed-figure
+
+| Where | Before | After | Status |
+| --- | --- | --- | --- |
+| `global/about.outreach.lead` | 25 areas | {areas} areas (counted from Locations) | pending |
+
 ### district-name (14)
 
 Cleaned district name (see scripts/data/district-names.ts).
@@ -101,7 +109,7 @@ The official district names are Killa Abdullah and Killa Saifullah; "Qilla" beco
 | `locations/Qilla Abdullah.name` | Qilla Abdullah | Killa Abdullah | pending |
 | `locations/Qilla Saifullah.name` | Qilla Saifullah | Killa Saifullah | pending |
 
-### legacy-link (8)
+### legacy-link (9)
 
 legacy-link
 
@@ -114,6 +122,7 @@ legacy-link
 | `global/projects-page.cta.button` | #footer (Start a project) | /contact#enquiry | pending |
 | `global/team-page.join.button` | #footer (Get in touch) | /contact#enquiry | pending |
 | `home.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
+| `home.projects.button` | projects.html | /projects | pending |
 | `home.spotlight.button` | om.html | /businesses/om | pending |
 
 ### mastuj (1)

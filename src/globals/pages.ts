@@ -171,7 +171,7 @@ export const Home = pageGlobal({
     section('who', 'Who we are'),
     mediaField({ name: 'whoImage', label: 'Who we are: image' }),
     button('whoLink', 'Who we are: link'),
-    section('projects', 'Selected projects'),
+    section('projects', 'Selected projects', [button('button', 'Link to all projects')]),
     {
       name: 'spotlight',
       type: 'group',
@@ -208,6 +208,12 @@ export const Home = pageGlobal({
             relationTo: 'businesses',
             required: true,
             label: 'Business',
+          },
+          {
+            name: 'title',
+            type: 'text',
+            label: 'Card heading',
+            admin: { description: 'Optional. Leave empty to use the business name.' },
           },
           { name: 'text', type: 'textarea', required: true, label: 'Card text' },
         ],
@@ -276,7 +282,13 @@ export const About = pageGlobal({
     },
     section('businesses', 'Our businesses'),
     section('journey', 'Our journey'),
-    section('outreach', 'Our outreach'),
+    {
+      ...section('outreach', 'Our outreach'),
+      admin: {
+        description:
+          'Write {areas} where the number of outreach areas should appear (for example "in {areas} areas"). It is counted from Locations, so it is never out of date.',
+      },
+    },
     {
       name: 'provinces',
       type: 'array',
