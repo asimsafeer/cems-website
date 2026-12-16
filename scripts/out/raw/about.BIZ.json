@@ -1,0 +1,32 @@
+[
+  {
+    "id": "energy",
+    "n": "CEMS Energy",
+    "logo": "assets/cems-energy.png",
+    "txt": "Solar power, energy audits and carbon management for hospitals, schools, development agencies and industry."
+  },
+  {
+    "id": "mep",
+    "n": "CEMS MEP",
+    "logo": "assets/cems-mep.png",
+    "txt": "Design and installation of mechanical, electrical and plumbing systems for hospitals, airports and commercial buildings."
+  },
+  {
+    "id": "om",
+    "n": "CEMS O&M",
+    "logo": "assets/cems-om.png",
+    "txt": "Round-the-clock operation and maintenance of critical infrastructure, including the Peshawar BRT."
+  },
+  {
+    "id": "hospitality",
+    "n": "CEMS Hospitality",
+    "logo": "assets/cems-hospitality.png",
+    "txt": "Home of Florid Hotel Kalam, a fully solar-powered retreat in the Kalam valley."
+  },
+  {
+    "id": "poultry",
+    "n": "CEMS Poultry",
+    "logo": "assets/cems-poultry.png",
+    "txt": "Modern broiler production that supports food security across Khyber Pakhtunkhwa."
+  }
+]

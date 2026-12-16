@@ -1,0 +1,895 @@
+{
+  "name": "CEMS MEP",
+  "logo": "assets/cems-mep.png",
+  "accent": "#FCA03C",
+  "heroFigs": [
+    [
+      "100",
+      "+",
+      "MEP projects delivered"
+    ],
+    [
+      "10,000",
+      "+",
+      "TR of HVAC designed"
+    ],
+    [
+      "17",
+      "",
+      "hospitals and medical complexes"
+    ],
+    [
+      "3",
+      "",
+      "countries: Pakistan, Saudi Arabia and Oman"
+    ]
+  ],
+  "intro": "CEMS MEP designs the systems that make a building safe and comfortable to use: air conditioning and ventilation, water and drainage, fire protection, power and lighting, and medical gases.",
+  "body": [
+    "Since 2017 we have worked with architects, lead design consultants, developers and public bodies. Our engineers carry out the calculations, prepare the drawings, bills of quantities (BOQs), specifications and tender documents, and supervise the work on site until every system is tested and handed over.",
+    "Most of our projects are in Khyber Pakhtunkhwa, especially Peshawar. We have also designed hospital and airport systems in Saudi Arabia and Oman, and building services for hydropower plants in Swat, Mansehra, Chitral and Gilgit-Baltistan."
+  ],
+  "partners": [
+    "AFKAR Associates",
+    "Lalazar Consultants",
+    "Mimar Consultants",
+    "Mascot Consultants",
+    "TYPSA",
+    "Directorate of Sports, KP",
+    "WSSP"
+  ],
+  "serve": [
+    [
+      "health",
+      "Healthcare",
+      "Public and private hospitals, medical complexes and cancer care centres."
+    ],
+    [
+      "power",
+      "Power and infrastructure",
+      "Hydropower plants, an international airport and a water utility."
+    ],
+    [
+      "com",
+      "Developers",
+      "Shopping malls, towers, showrooms, apartments and townships."
+    ],
+    [
+      "gov",
+      "Government and public buildings",
+      "A stadium, universities, a judicial complex and a district jail."
+    ]
+  ],
+  "services": [
+    {
+      "k": "hvac",
+      "n": "HVAC and ducting",
+      "s": "Heating, cooling and ventilation",
+      "d": "We design heating, ventilation and air conditioning for buildings of every size, from a car showroom to a 300-bed hospital. Each design starts with load calculations and then covers the plant, air handling units, ducting, chilled-water piping and pressure control. Where it pays back, we add energy-saving features such as variable-speed drives and earth tube heat exchangers.",
+      "fig": [
+        "10,000+",
+        " TR",
+        "of HVAC capacity designed"
+      ],
+      "del": [
+        "Cooling and heating load calculations",
+        "Chilled-water and direct-expansion system design",
+        "Ducting, air distribution and pressure control",
+        "Hospital ventilation for clean and isolation areas",
+        "Earth tube heat exchangers"
+      ],
+      "eg": [
+        "Three Ministry of Health hospitals in Saudi Arabia, 800 beds in total",
+        "Institute of Kidney Diseases, Peshawar",
+        "Haval and MG Motors showrooms, Peshawar"
+      ]
+    },
+    {
+      "k": "plumb",
+      "n": "Plumbing and public health",
+      "s": "Water supply, drainage and treatment",
+      "d": "We design the water that comes into a building and the waste that leaves it: hot and cold water supply, pumping, drainage, sewage treatment and rainwater harvesting. For townships and campuses we plan the whole network, including stormwater drainage and irrigation for parks and green areas.",
+      "fig": [
+        "49",
+        "",
+        "projects with plumbing and public health design"
+      ],
+      "del": [
+        "Hot and cold water supply and pumping",
+        "Drainage, sewerage and stormwater systems",
+        "Sewage treatment plants",
+        "Rainwater harvesting",
+        "Automatic irrigation systems"
+      ],
+      "eg": [
+        "AH City, Dera Ismail Khan: a 400-kanal township",
+        "Batkhela University, Malakand",
+        "Pumping stations at King Khalid International Airport, Riyadh"
+      ]
+    },
+    {
+      "k": "fire",
+      "n": "Fire protection",
+      "s": "Fire fighting and fire alarm systems",
+      "d": "We design systems that detect a fire early and help put it out: fire alarms and detection, sprinklers, standpipes, hydrants, fire pumps and firewater storage. For townships we also plan hydrants along roads and in public spaces.",
+      "fig": [
+        "48",
+        "",
+        "projects with fire protection design"
+      ],
+      "del": [
+        "Fire detection and alarm systems",
+        "Sprinklers and standpipes",
+        "Main, jockey and diesel fire pumps",
+        "Fire hydrants and firewater tanks",
+        "Fire safety across townships and public spaces"
+      ],
+      "eg": [
+        "Florenza, Al-Hayat, Qatar and Emirates malls, Peshawar",
+        "Hydropower plants in Swat, Mansehra and Chitral",
+        "Khyber Teaching Hospital, Peshawar"
+      ]
+    },
+    {
+      "k": "elec",
+      "n": "Electrical and low-current systems",
+      "s": "Power, lighting and building systems",
+      "d": "We plan how power reaches every room and what happens when the grid fails: power distribution, transformers, generators and UPS, and normal and emergency lighting. We also design the low-current systems a modern building relies on, such as CCTV, public address, nurse call, access control and building management systems (BMS).",
+      "fig": [
+        "40",
+        "",
+        "projects with electrical design"
+      ],
+      "del": [
+        "Power distribution and transformers",
+        "Generator and UPS backup",
+        "Interior, exterior and emergency lighting",
+        "CCTV, public address, nurse call and access control",
+        "Building management systems",
+        "Space and wiring for solar power"
+      ],
+      "eg": [
+        "Military Hospital, Tabuk, Saudi Arabia",
+        "MRC Tower and AFI 1 Tower, Peshawar",
+        "Malakand University"
+      ]
+    },
+    {
+      "k": "gas",
+      "n": "Medical gases",
+      "s": "Gas systems for hospitals",
+      "d": "We design the medical gas systems that hospitals depend on every minute: oxygen, medical air, vacuum, nitrous oxide and waste anaesthetic gas disposal (WAGD), from the central plant room to the outlet at each bed.",
+      "fig": [
+        "8",
+        "",
+        "hospitals with medical gas design"
+      ],
+      "del": [
+        "Oxygen and medical air",
+        "Medical vacuum",
+        "Nitrous oxide",
+        "Waste anaesthetic gas disposal (WAGD)",
+        "Plant rooms, pipe networks and bedside outlets"
+      ],
+      "eg": [
+        "New Sultan Qaboos Comprehensive Cancer Care Center, Oman",
+        "Khyber Institute of Child Health, Peshawar",
+        "THQ Hospital, Nowshera"
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "Brief and survey",
+      "We meet the owner and architect, study the drawings and visit the site.",
+      [
+        "Client brief and site visit",
+        "Review of architectural drawings",
+        "Design criteria agreed with the client"
+      ],
+      "Surveys of two pumping stations at King Khalid International Airport, Riyadh, before their rehabilitation."
+    ],
+    [
+      "Design",
+      "We size every system and turn the calculations into clear drawings.",
+      [
+        "Load and hydraulic calculations",
+        "System design for each service",
+        "Coordinated MEP drawings"
+      ],
+      "HVAC and medical gas design for 800 beds across three hospitals in Saudi Arabia."
+    ],
+    [
+      "Documents",
+      "We prepare everything a contractor needs to price and build the work.",
+      [
+        "Bills of quantities (BOQs)",
+        "Technical specifications",
+        "Tender documents and design reports"
+      ],
+      "Detailed drawings, BOQs, specifications and design reports for the WSSP vehicle workshop, Peshawar, in 2017."
+    ],
+    [
+      "Supervise",
+      "We stay on site to check that the work matches the design.",
+      [
+        "Material and shop-drawing approvals",
+        "Site supervision",
+        "Testing and commissioning"
+      ],
+      "Design and supervision of HVAC, fire fighting, water supply and drainage at Dir Shopping Mall in 2018."
+    ],
+    [
+      "Hand over",
+      "We hand over systems that the owner can run and maintain.",
+      [
+        "As-built drawings",
+        "Operation and maintenance manuals",
+        "Support from CEMS O&M if needed"
+      ],
+      "AFKAR Associates certified our HVAC work at three projects, including Hayatabad Medical Complex."
+    ]
+  ],
+  "flag": {
+    "nums": [
+      [
+        "17",
+        "",
+        "hospitals and medical complexes"
+      ],
+      [
+        "800",
+        "",
+        "beds in three Saudi Ministry of Health hospitals"
+      ],
+      [
+        "3",
+        "",
+        "countries"
+      ],
+      [
+        "5",
+        "",
+        "medical gases designed: oxygen, medical air, vacuum, nitrous oxide and WAGD"
+      ]
+    ],
+    "unit": [
+      "hospital",
+      "hospitals"
+    ],
+    "prov": [
+      [
+        "pk",
+        "Pakistan",
+        12,
+        "Including Hayatabad Medical Complex, Khyber Teaching Hospital, Khyber Institute of Child Health, the Institute of Kidney Diseases and FC Hospital in Peshawar, Gajju Khan Medical Complex in Swabi, and a hospital in Turbat, Balochistan."
+      ],
+      [
+        "sa",
+        "Saudi Arabia",
+        4,
+        "Ministry of Health hospitals at Al Kharj (300 beds), Southwest Hail (300 beds) and Al Sulayyil (200 beds), and the Ministry of Defense Military Hospital in Tabuk."
+      ],
+      [
+        "om",
+        "Oman",
+        1,
+        "The New Sultan Qaboos Comprehensive Cancer Care Center."
+      ]
+    ]
+  },
+  "types": {
+    "health": [
+      "Healthcare",
+      "#C4392B"
+    ],
+    "hydro": [
+      "Hydropower",
+      "#2F80C1"
+    ],
+    "com": [
+      "Commercial",
+      "#EA7622"
+    ],
+    "res": [
+      "Residential",
+      "#3F9A5A"
+    ],
+    "pub": [
+      "Public buildings",
+      "#7A5BC7"
+    ]
+  },
+  "flagships": [
+    {
+      "t": "pub",
+      "y": "Riyadh",
+      "c": "Infrastructure",
+      "n": "Pumping stations at King Khalid International Airport, with TYPSA",
+      "f": [
+        "2",
+        "",
+        "pumping stations rehabilitated"
+      ],
+      "d": "Rehabilitation design for the UU7 and UUN pumping stations, covering five systems that keep the airport running.",
+      "list": [
+        "Water supply pumps, valves and monitoring",
+        "Fire pumps, sprinklers and firewater tanks",
+        "HVAC upgrades with variable-speed drives",
+        "Compressed air system",
+        "Water softening system"
+      ]
+    },
+    {
+      "t": "hydro",
+      "y": "KP and GB",
+      "c": "Hydropower",
+      "n": "Building services for eight hydropower plants",
+      "f": [
+        "8",
+        "",
+        "plants in KP and Gilgit-Baltistan"
+      ],
+      "d": "HVAC, electrical, plumbing and fire protection for powerhouses and plant buildings.",
+      "list": [
+        "Mataltan, 84 MW, Swat",
+        "Daral Khwar, 37 MW, Swat",
+        "Gabral Kalam, Swat",
+        "Balakot, Mansehra",
+        "Jabori, 11.2 MW, Mansehra",
+        "Karora, Shangla",
+        "Lavi, Chitral",
+        "Hazal, Gilgit"
+      ]
+    },
+    {
+      "t": "pub",
+      "y": "2018 to 2020",
+      "c": "Sports",
+      "n": "Arbab Niaz Stadium, Peshawar",
+      "f": [
+        "4",
+        "",
+        "building services designed"
+      ],
+      "d": "Water supply, drainage, HVAC and electrical services for Peshawar’s main cricket stadium, for the Directorate of Sports, Khyber Pakhtunkhwa.",
+      "list": [
+        "Water supply",
+        "Sewerage and drainage",
+        "HVAC",
+        "Electrical"
+      ]
+    },
+    {
+      "t": "res",
+      "y": "KP and ICT",
+      "c": "Townships",
+      "n": "Water and drainage for whole townships",
+      "f": [
+        "400",
+        "kanals",
+        "at AH City, Dera Ismail Khan"
+      ],
+      "d": "Township-wide water supply, sewerage, stormwater drainage, rainwater harvesting, irrigation and fire hydrants.",
+      "list": [
+        "AH City, Dera Ismail Khan",
+        "AH Residencia, Islamabad",
+        "AH Tower, Islamabad",
+        "Batkhela University, Malakand"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "n": "King Khalid International Airport",
+      "w": "Riyadh, Saudi Arabia · with TYPSA",
+      "img": "assets/kkia-riyadh-aerial.jpg",
+      "alt": "Aerial view of the terminals and aprons at King Khalid International Airport, Riyadh",
+      "credit": "Photo: U.S. Air Force, public domain, via Wikimedia Commons",
+      "a": "Infrastructure",
+      "b": "Pumping stations",
+      "d": "Rehabilitation design for the UU7 and UUN pumping stations: water supply and fire pumps, HVAC, compressed air and water softening."
+    },
+    {
+      "n": "Mataltan Hydropower Plant",
+      "w": "Kalam, Swat · 84 MW",
+      "img": "assets/mataltan-hydro.jpg",
+      "alt": "Concrete works at the Gorkin-Matiltan hydropower site in the Kalam valley",
+      "credit": "Photo: Gorkin-Matiltan Hydropower Project, via Facebook",
+      "a": "Hydropower",
+      "b": "Full MEP",
+      "d": "HVAC, electrical, plumbing and fire protection design for the plant’s buildings."
+    },
+    {
+      "n": "Institute of Kidney Diseases",
+      "w": "Hayatabad Medical Complex, Peshawar",
+      "img": "assets/ikd-peshawar.jpg",
+      "alt": "Front of the Institute of Kidney Diseases at Hayatabad Medical Complex, Peshawar",
+      "credit": "Photo: Institute of Kidney Diseases, Peshawar",
+      "a": "Healthcare",
+      "b": "HVAC led, full MEP",
+      "d": "HVAC design for the hospital, together with its electrical, plumbing and fire protection systems."
+    },
+    {
+      "n": "FC Hospital",
+      "w": "Peshawar",
+      "img": "assets/fc-hospital.jpg",
+      "alt": "Aerial view of the Frontier Corps Teaching Hospital campus in Peshawar",
+      "credit": "Photo: Radio Pakistan",
+      "a": "Healthcare",
+      "b": "Full MEP",
+      "d": "HVAC, electrical, plumbing and fire protection design for the hospital."
+    },
+    {
+      "n": "Saif Star Tower",
+      "w": "Bahria Town",
+      "img": "assets/saif-star-tower.jpg",
+      "alt": "Rendering of the Saif Star Tower high-rise with palm trees in front",
+      "credit": "Image: Saif Group / H-MAK",
+      "a": "Residential and commercial",
+      "b": "MEP design",
+      "d": "MEP design for a high-rise tower."
+    },
+    {
+      "n": "Haval Motors showroom",
+      "w": "Peshawar",
+      "img": "assets/haval-showroom.jpg",
+      "alt": "Front of the Haval showroom in Peshawar with new cars outside",
+      "credit": "Photo: Business Recorder",
+      "a": "Commercial",
+      "b": "Full MEP",
+      "d": "HVAC, electrical, plumbing and fire protection for a modern car showroom."
+    }
+  ],
+  "sites": [
+    [
+      "peshawar",
+      "Peshawar",
+      "kp",
+      [
+        [
+          "health",
+          "Hayatabad Medical Complex"
+        ],
+        [
+          "health",
+          "Khyber Teaching Hospital"
+        ],
+        [
+          "health",
+          "Khyber Institute of Child Health"
+        ],
+        [
+          "health",
+          "Institute of Kidney Diseases"
+        ],
+        [
+          "health",
+          "FC Hospital"
+        ],
+        [
+          "health",
+          "Shaukat Khanum Memorial Cancer Hospital"
+        ],
+        [
+          "health",
+          "Jinnah Medical Hospital"
+        ],
+        [
+          "health",
+          "Cantonment Board General Hospital"
+        ],
+        [
+          "pub",
+          "Arbab Niaz Stadium"
+        ],
+        [
+          "pub",
+          "WSSP vehicle workshop"
+        ],
+        [
+          "com",
+          "Florenza Mall, Al-Hayat Mall, Qatar Mall and Emirates Commercial Mall"
+        ],
+        [
+          "com",
+          "Jantry Mall and Glamor Mall"
+        ],
+        [
+          "com",
+          "APWA Tower, MRC Tower and AFI 1 Tower"
+        ],
+        [
+          "com",
+          "Haval Motors and MG Motors showrooms"
+        ],
+        [
+          "res",
+          "Peshawar Green City"
+        ],
+        [
+          "res",
+          "Rehman Baba High Rise Apartments, Warsak Road"
+        ],
+        [
+          "res",
+          "Deans Residential Apartments"
+        ]
+      ]
+    ],
+    [
+      "nowshera",
+      "Nowshera",
+      "kp",
+      [
+        [
+          "health",
+          "THQ Hospital Nowshera"
+        ]
+      ]
+    ],
+    [
+      "mardan",
+      "Mardan",
+      "kp",
+      [
+        [
+          "health",
+          "Pirzada Hospital"
+        ]
+      ]
+    ],
+    [
+      "swabi",
+      "Swabi",
+      "kp",
+      [
+        [
+          "health",
+          "Gajju Khan Medical Complex"
+        ]
+      ]
+    ],
+    [
+      "swat",
+      "Swat",
+      "kp",
+      [
+        [
+          "hydro",
+          "Mataltan Hydropower Plant, 84 MW"
+        ],
+        [
+          "hydro",
+          "Gabral Kalam Hydropower Plant"
+        ],
+        [
+          "hydro",
+          "Daral Khwar Hydropower Plant, 37 MW, Bahrain"
+        ]
+      ]
+    ],
+    [
+      "mansehra",
+      "Mansehra",
+      "kp",
+      [
+        [
+          "hydro",
+          "Balakot Hydropower Plant"
+        ],
+        [
+          "hydro",
+          "Jabori Hydropower Plant, 11.2 MW"
+        ]
+      ]
+    ],
+    [
+      "shangla",
+      "Shangla",
+      "kp",
+      [
+        [
+          "hydro",
+          "Karora Hydropower Plant"
+        ]
+      ]
+    ],
+    [
+      "chitral",
+      "Chitral",
+      "kp",
+      [
+        [
+          "hydro",
+          "Lavi Hydropower Plant"
+        ]
+      ]
+    ],
+    [
+      "upper-dir",
+      "Upper Dir",
+      "kp",
+      [
+        [
+          "com",
+          "Dir Shopping Mall"
+        ]
+      ]
+    ],
+    [
+      "lower-dir",
+      "Lower Dir",
+      "kp",
+      [
+        [
+          "pub",
+          "Malakand University"
+        ]
+      ]
+    ],
+    [
+      "malakand",
+      "Malakand",
+      "kp",
+      [
+        [
+          "pub",
+          "Batkhela University"
+        ]
+      ]
+    ],
+    [
+      "hangu",
+      "Hangu",
+      "kp",
+      [
+        [
+          "com",
+          "Hangu Commercial Mall"
+        ]
+      ]
+    ],
+    [
+      "karak",
+      "Karak",
+      "kp",
+      [
+        [
+          "pub",
+          "Karak Judicial Complex"
+        ]
+      ]
+    ],
+    [
+      "dera-ismail-khan",
+      "D.I. Khan",
+      "kp",
+      [
+        [
+          "res",
+          "AH City, a 400-kanal township"
+        ]
+      ]
+    ],
+    [
+      "islamabad",
+      "Islamabad",
+      "ict",
+      [
+        [
+          "res",
+          "AH Residencia"
+        ],
+        [
+          "res",
+          "AH Tower"
+        ],
+        [
+          "res",
+          "Regency Heights"
+        ]
+      ]
+    ],
+    [
+      "gilgit",
+      "Gilgit",
+      "gb",
+      [
+        [
+          "hydro",
+          "Hazal Hydropower Plant"
+        ],
+        [
+          "com",
+          "Gilgit Resort"
+        ]
+      ]
+    ],
+    [
+      "kech",
+      "Turbat",
+      "bl",
+      [
+        [
+          "health",
+          "Turbat hospital"
+        ]
+      ]
+    ],
+    [
+      "abroad-sa",
+      "Saudi Arabia",
+      "sa",
+      [
+        [
+          "health",
+          "Ministry of Health Hospital, Al Kharj, 300 beds"
+        ],
+        [
+          "health",
+          "Ministry of Health Hospital, Southwest Hail, 300 beds"
+        ],
+        [
+          "health",
+          "Ministry of Health Hospital, Al Sulayyil, 200 beds"
+        ],
+        [
+          "health",
+          "Ministry of Defense Military Hospital, Tabuk"
+        ],
+        [
+          "pub",
+          "King Khalid International Airport pumping stations, Riyadh"
+        ]
+      ]
+    ],
+    [
+      "abroad-om",
+      "Oman",
+      "om",
+      [
+        [
+          "health",
+          "New Sultan Qaboos Comprehensive Cancer Care Center"
+        ]
+      ]
+    ]
+  ],
+  "provs": {
+    "kp": "Khyber Pakhtunkhwa",
+    "ict": "Islamabad Capital Territory",
+    "gb": "Gilgit-Baltistan",
+    "bl": "Balochistan",
+    "sa": "Outside Pakistan",
+    "om": "Outside Pakistan"
+  },
+  "journey": [
+    [
+      "2017",
+      "First MEP commissions",
+      "MEP design and supervision for the WSSP vehicle workshop in Peshawar, and HVAC work at Hayatabad Medical Complex.",
+      "Public and healthcare",
+      1
+    ],
+    [
+      "2018",
+      "Hospitals across the Peshawar valley",
+      "Designs for Jinnah Medical Hospital, THQ Hospital Nowshera and Cantonment Board General Hospital.",
+      "Healthcare",
+      0
+    ],
+    [
+      "2018",
+      "Dir Shopping Mall",
+      "HVAC, fire fighting, water supply and drainage, designed and supervised by our team.",
+      "Commercial",
+      0
+    ],
+    [
+      "2018",
+      "Arbab Niaz Stadium",
+      "Water supply, drainage, HVAC and electrical services for Peshawar’s stadium, continuing to 2020.",
+      "Public buildings",
+      1
+    ],
+    [
+      "2019",
+      "Pirzada Hospital, Mardan",
+      "HVAC design and supervision, completed in April 2019.",
+      "Healthcare",
+      0
+    ],
+    [
+      "2024",
+      "More than 100 projects",
+      "Over 100 MEP projects and more than 10,000 TR of HVAC designed in Pakistan, Saudi Arabia and Oman.",
+      "Milestone",
+      1
+    ]
+  ],
+  "impact": [
+    [
+      "100+",
+      "MEP projects delivered"
+    ],
+    [
+      "10,000+ TR",
+      "of HVAC designed"
+    ],
+    [
+      "17",
+      "hospitals and medical complexes"
+    ],
+    [
+      "8",
+      "hydropower plants"
+    ]
+  ],
+  "sdg": [
+    [
+      6,
+      "Clean water and sanitation",
+      "#26BDE2",
+      "Water supply, sewerage, sewage treatment and rainwater harvesting in 49 projects, including the network for a 400-kanal township."
+    ],
+    [
+      11,
+      "Sustainable cities and communities",
+      "#FD9D24",
+      "Fire protection in 48 projects, and safer, more comfortable malls, towers, homes and public buildings."
+    ],
+    [
+      9,
+      "Industry, innovation and infrastructure",
+      "#FD6925",
+      "Building services for eight hydropower plants and for pumping stations at King Khalid International Airport."
+    ],
+    [
+      7,
+      "Affordable and clean energy",
+      "#FCC30B",
+      "Efficient HVAC with variable-speed drives and earth tube heat exchangers, and electrical designs with room for solar power."
+    ]
+  ],
+  "team": [
+    [
+      "Engr M Sohail",
+      "Head of CEMS MEP",
+      "Leads our design and supervision work for hospitals, hydropower plants, commercial buildings and townships.",
+      1
+    ],
+    [
+      "Engr Illyas",
+      "Lead MEP Engineer",
+      "Leads system design, calculations and drawing coordination across services."
+    ],
+    [
+      "Ms Mansia Khan",
+      "Senior MEP Engineer",
+      "Prepares designs, BOQs and specifications, and reviews contractor submissions."
+    ]
+  ],
+  "others": [
+    [
+      "CEMS Energy",
+      "assets/cems-energy.png",
+      "Solar, energy efficiency and hydropower"
+    ],
+    [
+      "CEMS O&M",
+      "assets/cems-om.png",
+      "Operation and maintenance of critical infrastructure"
+    ],
+    [
+      "CEMS Hospitality",
+      "assets/cems-hospitality.png",
+      "Florid Hotel Kalam"
+    ],
+    [
+      "CEMS Poultry",
+      "assets/cems-poultry.png",
+      "Broiler production and food security"
+    ]
+  ]
+}

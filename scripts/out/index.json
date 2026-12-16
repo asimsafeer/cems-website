@@ -1,0 +1,86 @@
+{
+  "sources": {
+    "index.html": "289f6042d8f8443c",
+    "about.html": "e2754657b27760ac",
+    "team.html": "bbd4f9e9287e3bee",
+    "energy.html": "93a5dc6c34c2bad3",
+    "mep.html": "547897febe720604",
+    "om.html": "857a15ba11482248",
+    "hospitality.html": "0212254bce6fd0f0",
+    "poultry.html": "8c298f9dd5d9aefb",
+    "projects.html": "a50ace39571b5c9c",
+    "contact.html": "d717cc0b6f01f399"
+  },
+  "blocks": {
+    "index": {
+      "SLIDES": 3,
+      "BIZ": 5,
+      "FEAT": 4,
+      "REC": 9,
+      "RF": 3,
+      "SDGS": 10,
+      "LOGOS": 20,
+      "WORDMARKS": 9
+    },
+    "about": {
+      "BIZ": 5,
+      "MS": 7,
+      "LOC": 25,
+      "PROV": 6,
+      "IMP": 8,
+      "SDG": 10,
+      "VAL": 5,
+      "VICON": 5
+    },
+    "team": {
+      "DIR": 2,
+      "CEO": 2,
+      "UNITS": 8
+    },
+    "energy": {
+      "D": 21
+    },
+    "mep": {
+      "D": 21
+    },
+    "om": {
+      "D": 21
+    },
+    "hospitality": {
+      "ROOMS": 4,
+      "PIC": 4,
+      "FAC": 9,
+      "DIFF": 6,
+      "EXP": 3,
+      "KAL": 8,
+      "DIST": 8,
+      "PKG": 4,
+      "REV": 4
+    },
+    "poultry": {
+      "ZONES": 4,
+      "ENV": 6,
+      "FARMS": 2,
+      "CYC": 5,
+      "KW": 3,
+      "OTHERS": 4
+    },
+    "projects": {
+      "BIZ": 5,
+      "REG": 8,
+      "P": 22,
+      "MEP": 53,
+      "CASES": 5,
+      "DOCS": 11
+    },
+    "contact": {
+      "MAIL": 1,
+      "BIZ": 6,
+      "WHY": 6,
+      "SOCIAL": 3
+    },
+    "districts": {
+      "entries": 144
+    }
+  }
+}

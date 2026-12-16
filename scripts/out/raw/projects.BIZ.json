@@ -1,0 +1,32 @@
+{
+  "en": [
+    "CEMS Energy",
+    "var(--en)",
+    "#D99A00",
+    "assets/cems-energy.png"
+  ],
+  "mep": [
+    "CEMS MEP",
+    "var(--mep)",
+    "#2F80C1",
+    "assets/cems-mep.png"
+  ],
+  "om": [
+    "CEMS O&M",
+    "var(--om)",
+    "#3F9A5A",
+    "assets/cems-om.png"
+  ],
+  "ho": [
+    "CEMS Hospitality",
+    "var(--ho)",
+    "#B5446E",
+    "assets/cems-hospitality.png"
+  ],
+  "po": [
+    "CEMS Poultry",
+    "var(--po)",
+    "#8A6A3B",
+    "assets/cems-poultry.png"
+  ]
+}

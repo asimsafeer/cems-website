@@ -26,7 +26,8 @@
     "ci": "payload migrate && pnpm build",
     "check:tokens": "tsx scripts/check-tokens.ts",
     "seed:test": "tsx scripts/seed-test.ts",
-    "check:migrations": "tsx scripts/check-migrations.ts"
+    "check:migrations": "tsx scripts/check-migrations.ts",
+    "extract:prototype": "tsx scripts/extract-prototype.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1189.0",
@@ -74,10 +75,12 @@
     "@tailwindcss/typography": "^0.5.19",
     "@testing-library/react": "16.3.0",
     "@types/escape-html": "^1.0.2",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "4.5.2",
+    "acorn": "^8.19.2",
     "autoprefixer": "^10.4.19",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.5.1",

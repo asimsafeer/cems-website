@@ -1,0 +1,70 @@
+[
+  {
+    "n": "Naguman farm",
+    "img": "assets/ng-shed-roof.jpg",
+    "alt": "Solar panels on the roof of a Naguman shed",
+    "tag": "Since 2021",
+    "w": "Naguman, Peshawar",
+    "s": [
+      [
+        "4",
+        "controlled sheds"
+      ],
+      [
+        "400 × 50 ft",
+        "each shed"
+      ],
+      [
+        "102,000",
+        "birds per flock"
+      ],
+      [
+        "6",
+        "flocks a year"
+      ],
+      [
+        "612,000",
+        "birds a year"
+      ],
+      [
+        "121 kW",
+        "hybrid solar"
+      ]
+    ],
+    "d": "Our larger farm has four sheds side by side. A hybrid solar system with batteries keeps fans, lights and controls running through power cuts."
+  },
+  {
+    "n": "Chamkani farm",
+    "img": "assets/ck-solar.jpg",
+    "alt": "Ground-mounted solar panels at the Chamkani farm",
+    "tag": "Since 2022",
+    "w": "Chamkani, Peshawar",
+    "s": [
+      [
+        "1",
+        "controlled shed"
+      ],
+      [
+        "400 × 50 ft",
+        "shed size"
+      ],
+      [
+        "26,000",
+        "birds per flock"
+      ],
+      [
+        "6",
+        "flocks a year"
+      ],
+      [
+        "156,000",
+        "birds a year"
+      ],
+      [
+        "48 kW",
+        "solar (42 kW on-grid + 6 kW hybrid)"
+      ]
+    ],
+    "d": "Our second farm runs one shed to the same standards as Naguman, with on-grid solar for daytime power and a hybrid system for backup."
+  }
+]
