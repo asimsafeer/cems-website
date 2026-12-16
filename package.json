@@ -29,7 +29,12 @@
     "check:migrations": "tsx scripts/check-migrations.ts",
     "extract:prototype": "tsx scripts/extract-prototype.ts",
     "optimise:images": "tsx scripts/optimise-images.ts",
-    "migrate:content": "tsx scripts/migrate-content.ts"
+    "migrate:content": "tsx scripts/migrate-content.ts",
+    "migrate:verify": "tsx scripts/verify-migration.ts",
+    "check:imported": "tsx scripts/check-imported.ts",
+    "check:relations": "tsx scripts/check-relations.ts",
+    "redact:pdf": "tsx scripts/redact-pdf.ts",
+    "spot-check": "tsx scripts/spot-check.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1189.0",
@@ -89,6 +94,7 @@
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
     "jsdom": "28.0.0",
+    "pdf-lib": "^1.17.1",
     "postcss": "^8.5.28",
     "prettier": "^3.4.2",
     "tailwindcss": "^4.1.18",

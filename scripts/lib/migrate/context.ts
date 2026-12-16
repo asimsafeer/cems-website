@@ -452,7 +452,8 @@ function removeRef(
         String(id),
     )
   } else {
-    holder[last] = undefined
+    // null, not left out: an update that omits a field keeps the stored value.
+    holder[last] = null
   }
 }
 

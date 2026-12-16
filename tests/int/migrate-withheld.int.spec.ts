@@ -34,7 +34,8 @@ describe('rows withheld from the published version', () => {
       image: 5,
       intro: 'text',
     })
-    expect(data).toEqual({ title: 'Hydropower', intro: 'text' })
+    // null, not left out: an update that leaves a field out keeps what is stored.
+    expect(data).toEqual({ title: 'Hydropower', image: null, intro: 'text' })
   })
 
   it('finds images inside groups and rows of a business', () => {
