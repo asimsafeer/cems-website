@@ -170,6 +170,7 @@ export async function importProjects(m: Migration): Promise<void> {
     const photo = photoFor(key)
     const homeCard = feat
       ? {
+          order: FEATURED_PROJECTS.findIndex((title) => projectKey(title) === key) + 1,
           kicker: feat.k,
           title: feat.t,
           text: feat.p,

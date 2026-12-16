@@ -1275,6 +1275,10 @@ export interface Project {
    * Only for projects ticked "Featured on Home". The wording of the card on the Home page: a short label, a headline, one paragraph and up to two small facts. Leave empty to use the project title and scope.
    */
   homeCard?: {
+    /**
+     * Lower numbers come first among the featured projects.
+     */
+    order?: number | null;
     kicker?: string | null;
     title?: string | null;
     text?: string | null;
@@ -3806,6 +3810,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   homeCard?:
     | T
     | {
+        order?: T;
         kicker?: T;
         title?: T;
         text?: T;
@@ -5266,6 +5271,10 @@ export interface Home {
   hero: {
     eyebrow?: string | null;
     title: string;
+    /**
+     * Optional. Shown in orange straight after the heading, for example "keep it running."
+     */
+    titleAccent?: string | null;
     lead?: string | null;
     primaryButton?: {
       label?: string | null;
@@ -5371,6 +5380,16 @@ export interface Home {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    /**
+     * One card each. The picture, logo and link come from the business itself; the words below are the card text.
+     */
+    items?:
+      | {
+          business: number | Business;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   recognition?: {
     eyebrow?: string | null;
@@ -5421,6 +5440,10 @@ export interface About {
   hero: {
     eyebrow?: string | null;
     title: string;
+    /**
+     * Optional. Shown in orange straight after the heading, for example "keep it running."
+     */
+    titleAccent?: string | null;
     lead?: string | null;
     primaryButton?: {
       label?: string | null;
@@ -5455,8 +5478,17 @@ export interface About {
   who?: {
     eyebrow?: string | null;
     heading?: string | null;
+    intro?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    visionHeading?: string | null;
     vision?: string | null;
     missionHeading?: string | null;
+    missionIntro?: string | null;
     mission?:
       | {
           text: string;
@@ -5577,6 +5609,10 @@ export interface TeamPage {
   hero: {
     eyebrow?: string | null;
     title: string;
+    /**
+     * Optional. Shown in orange straight after the heading, for example "keep it running."
+     */
+    titleAccent?: string | null;
     lead?: string | null;
     primaryButton?: {
       label?: string | null;
@@ -5659,6 +5695,10 @@ export interface ContactPage {
   hero: {
     eyebrow?: string | null;
     title: string;
+    /**
+     * Optional. Shown in orange straight after the heading, for example "keep it running."
+     */
+    titleAccent?: string | null;
     lead?: string | null;
     primaryButton?: {
       label?: string | null;
@@ -5747,6 +5787,10 @@ export interface ProjectsPage {
   hero: {
     eyebrow?: string | null;
     title: string;
+    /**
+     * Optional. Shown in orange straight after the heading, for example "keep it running."
+     */
+    titleAccent?: string | null;
     lead?: string | null;
     primaryButton?: {
       label?: string | null;
@@ -5846,6 +5890,10 @@ export interface CareersPage {
   hero: {
     eyebrow?: string | null;
     title: string;
+    /**
+     * Optional. Shown in orange straight after the heading, for example "keep it running."
+     */
+    titleAccent?: string | null;
     lead?: string | null;
     primaryButton?: {
       label?: string | null;
@@ -6166,6 +6214,7 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         title?: T;
+        titleAccent?: T;
         lead?: T;
         primaryButton?:
           | T
@@ -6265,6 +6314,13 @@ export interface HomeSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        items?:
+          | T
+          | {
+              business?: T;
+              text?: T;
+              id?: T;
+            };
       };
   recognition?:
     | T
@@ -6321,6 +6377,7 @@ export interface AboutSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         title?: T;
+        titleAccent?: T;
         lead?: T;
         primaryButton?:
           | T
@@ -6351,8 +6408,17 @@ export interface AboutSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         heading?: T;
+        intro?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        visionHeading?: T;
         vision?: T;
         missionHeading?: T;
+        missionIntro?: T;
         mission?:
           | T
           | {
@@ -6467,6 +6533,7 @@ export interface TeamPageSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         title?: T;
+        titleAccent?: T;
         lead?: T;
         primaryButton?:
           | T
@@ -6549,6 +6616,7 @@ export interface ContactPageSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         title?: T;
+        titleAccent?: T;
         lead?: T;
         primaryButton?:
           | T
@@ -6638,6 +6706,7 @@ export interface ProjectsPageSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         title?: T;
+        titleAccent?: T;
         lead?: T;
         primaryButton?:
           | T
@@ -6740,6 +6809,7 @@ export interface CareersPageSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         title?: T;
+        titleAccent?: T;
         lead?: T;
         primaryButton?:
           | T

@@ -10,6 +10,7 @@ import * as migration_20261216_054053_phase3_hotel_fields from './20261216_05405
 import * as migration_20261216_054147_phase3_zone_heading from './20261216_054147_phase3_zone_heading';
 import * as migration_20261216_054542_phase3_business_content from './20261216_054542_phase3_business_content';
 import * as migration_20261216_054903_phase3_contact_social from './20261216_054903_phase3_contact_social';
+import * as migration_20261216_094850_phase4_page_copy from './20261216_094850_phase4_page_copy';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261216_054903_phase3_contact_social.up,
     down: migration_20261216_054903_phase3_contact_social.down,
-    name: '20261216_054903_phase3_contact_social'
+    name: '20261216_054903_phase3_contact_social',
+  },
+  {
+    up: migration_20261216_094850_phase4_page_copy.up,
+    down: migration_20261216_094850_phase4_page_copy.down,
+    name: '20261216_094850_phase4_page_copy'
   },
 ];
