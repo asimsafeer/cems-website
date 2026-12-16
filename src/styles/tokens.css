@@ -67,6 +67,8 @@
   --band-overlay: linear-gradient(90deg, rgb(20 20 20 / 85%), rgb(20 20 20 / 55%));
   --venture-overlay: linear-gradient(0deg, rgb(15 15 15 / 90%), rgb(15 15 15 / 15%) 65%);
   --stat-card: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  --land-outline: light-dark(#bdbdbd, #4a4a4a);
+  --orange-halo: rgb(234 118 34 / 16%);
   --lightbox-scrim: rgb(15 15 15 / 94%);
 
   /* Header and overlays */

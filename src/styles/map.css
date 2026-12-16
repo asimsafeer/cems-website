@@ -1,0 +1,219 @@
+/* District map: outline, pins, tooltip, legend, chips and info panel. */
+.mapgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.mapbox {
+  position: relative;
+  padding: clamp(10px, 2vw, 24px);
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map__outline {
+  fill: none;
+  stroke: var(--land-outline);
+  stroke-linejoin: round;
+}
+
+.map__d {
+  stroke: var(--bg);
+  stroke-width: 1.4;
+  fill: var(--land);
+  transition: fill 0.2s;
+}
+
+.map__d[data-state='hit'] {
+  fill: var(--map-hit);
+  cursor: pointer;
+}
+
+.map__d[data-state='on'] {
+  fill: var(--orange);
+  cursor: pointer;
+}
+
+.map__d[data-state='dim'] {
+  fill: var(--land-dim);
+}
+
+.map__d:hover {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.map__pin {
+  cursor: pointer;
+}
+
+.map__pin[data-dim='true'] {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.map__hit {
+  fill: transparent;
+}
+
+.map__dot {
+  fill: var(--pin);
+  stroke: var(--bg);
+}
+
+.map__pin[data-selected='true'] .map__dot {
+  fill: var(--orange);
+}
+
+.map__pin:focus-visible {
+  outline: none;
+}
+
+.map__pin:focus-visible .map__dot {
+  stroke: var(--orange);
+}
+
+.map__pin:focus-visible .map__hit {
+  stroke: var(--orange);
+  stroke-width: 3;
+}
+
+.map__label {
+  fill: var(--ink);
+  stroke: var(--bg);
+  font-weight: 700;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+.map__tip {
+  position: absolute;
+  z-index: 2;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: var(--r-xs);
+  background: var(--charcoal);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--mute);
+  font-size: var(--small);
+  list-style: none;
+}
+
+.map__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--land);
+}
+
+.map__swatch[data-state='hit'] {
+  background: var(--map-hit);
+}
+
+.map__swatch[data-state='on'] {
+  background: var(--orange);
+}
+
+.map__swatch--pin {
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--pin);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.mapside .chips {
+  margin-bottom: 18px;
+}
+
+.info {
+  padding-top: 18px;
+  border-top: 3px solid var(--orange);
+}
+
+.info h3 {
+  margin: 0 0 4px;
+}
+
+.info p {
+  margin: 0 0 8px;
+}
+
+.info__place {
+  color: var(--mute);
+  font-size: var(--small);
+}
+
+.info__list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--mute);
+}
+
+.locs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loc:hover {
+  border-color: var(--orange);
+}
+
+.loc[aria-pressed='true'] {
+  border-color: var(--orange);
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.map__reset {
+  margin-top: 16px;
+}
+
+@media (width <= 800px) {
+  .mapgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
