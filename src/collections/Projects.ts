@@ -173,6 +173,39 @@ export const Projects = withCollectionHooks<CollectionConfig>({
       fields: figureFields({ labelRequired: false }).map((field) => field),
     },
     {
+      name: 'homeCard',
+      type: 'group',
+      label: 'Home page card (optional)',
+      admin: {
+        description:
+          'Only for projects ticked "Featured on Home". The wording of the card on the Home page: a short label, a headline, one paragraph and up to two small facts. Leave empty to use the project title and scope.',
+      },
+      fields: [
+        ruleText({ name: 'kicker', label: 'Label above the headline' }, energy),
+        ruleText({ name: 'title', label: 'Headline' }, energy),
+        ruleTextarea({ name: 'text', label: 'Paragraph' }, energy),
+        {
+          name: 'bigStat',
+          type: 'group',
+          label: 'Large figure instead of a photo (optional)',
+          fields: [
+            ruleText({ name: 'value', label: 'Figure, as shown' }, energy),
+            ruleText({ name: 'label', label: 'Caption' }, energy),
+          ],
+        },
+        {
+          name: 'facts',
+          type: 'array',
+          label: 'Small facts (up to 2)',
+          maxRows: 2,
+          fields: [
+            ruleText({ name: 'value', required: true, label: 'Value, as shown' }, energy),
+            ruleText({ name: 'label', required: true, label: 'Caption' }, energy),
+          ],
+        },
+      ],
+    },
+    {
       type: 'row',
       fields: [
         {

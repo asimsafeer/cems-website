@@ -27,7 +27,8 @@ export const copy = () =>
         subheadings: string[]
         listItems: string[]
         buttons: { text: string; href: string }[]
-        figures: { value: string; label: string }[]
+        links: { text: string; href: string }[]
+        figures: { value: string; suffix: string; label: string }[]
       }[]
       selectors: Record<string, string | string[]>
       script: { id: string; text: string; template: string; items?: string[] }[]

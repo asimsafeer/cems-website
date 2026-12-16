@@ -5,6 +5,11 @@ import * as migration_20261215_132020_phase2_collections from './20261215_132020
 import * as migration_20261215_155700_rename_numbers_to_figures from './20261215_155700_rename_numbers_to_figures';
 import * as migration_20261216_044604_phase3_import_support from './20261216_044604_phase3_import_support';
 import * as migration_20261216_050204_phase3_import_fields from './20261216_050204_phase3_import_fields';
+import * as migration_20261216_053316_phase3_project_home_card from './20261216_053316_phase3_project_home_card';
+import * as migration_20261216_054053_phase3_hotel_fields from './20261216_054053_phase3_hotel_fields';
+import * as migration_20261216_054147_phase3_zone_heading from './20261216_054147_phase3_zone_heading';
+import * as migration_20261216_054542_phase3_business_content from './20261216_054542_phase3_business_content';
+import * as migration_20261216_054903_phase3_contact_social from './20261216_054903_phase3_contact_social';
 
 export const migrations = [
   {
@@ -40,6 +45,31 @@ export const migrations = [
   {
     up: migration_20261216_050204_phase3_import_fields.up,
     down: migration_20261216_050204_phase3_import_fields.down,
-    name: '20261216_050204_phase3_import_fields'
+    name: '20261216_050204_phase3_import_fields',
+  },
+  {
+    up: migration_20261216_053316_phase3_project_home_card.up,
+    down: migration_20261216_053316_phase3_project_home_card.down,
+    name: '20261216_053316_phase3_project_home_card',
+  },
+  {
+    up: migration_20261216_054053_phase3_hotel_fields.up,
+    down: migration_20261216_054053_phase3_hotel_fields.down,
+    name: '20261216_054053_phase3_hotel_fields',
+  },
+  {
+    up: migration_20261216_054147_phase3_zone_heading.up,
+    down: migration_20261216_054147_phase3_zone_heading.down,
+    name: '20261216_054147_phase3_zone_heading',
+  },
+  {
+    up: migration_20261216_054542_phase3_business_content.up,
+    down: migration_20261216_054542_phase3_business_content.down,
+    name: '20261216_054542_phase3_business_content',
+  },
+  {
+    up: migration_20261216_054903_phase3_contact_social.up,
+    down: migration_20261216_054903_phase3_contact_social.down,
+    name: '20261216_054903_phase3_contact_social'
   },
 ];

@@ -507,6 +507,43 @@ export interface Business {
    * Only flagship projects of this business can be picked.
    */
   flagshipProjects?: (number | Project)[] | null;
+  /**
+   * The four cards under the headline block. Each summarises a flagship project or a group of projects; link the main project so the card can open its page.
+   */
+  flagshipCards?:
+    | {
+        /**
+         * One of the keys under "Filter types", if any.
+         */
+        type?: string | null;
+        meta1?: string | null;
+        meta2?: string | null;
+        title: string;
+        figure: {
+          /**
+           * Digits only, for example 5.2 or 345,000.
+           */
+          value: string;
+          /**
+           * For example M+, MW, % or t CO2.
+           */
+          suffix?: string | null;
+          /**
+           * For example "of solar for health and education".
+           */
+          label?: string | null;
+        };
+        description?: string | null;
+        points?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        project?: (number | null) | Project;
+        id?: string | null;
+      }[]
+    | null;
   viewAllLabel?: string | null;
   /**
    * Energy only: solar we built and run ourselves.
@@ -698,6 +735,16 @@ export interface Business {
           id?: string | null;
         }[]
       | null;
+    routeInfo?: {
+      heading?: string | null;
+      subheading?: string | null;
+      facts?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
     routeFacts?:
       | {
           label: string;
@@ -753,6 +800,13 @@ export interface Business {
      */
     mapsUrl?: string | null;
     enquiryHeading?: string | null;
+    address?: string | null;
+    included?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   farm?: {
     pillars?:
@@ -791,6 +845,24 @@ export interface Business {
      */
     teamNote?: string | null;
   };
+  /**
+   * The small heading, heading, intro and any extra paragraphs of each section of this page. The key says which section.
+   */
+  sections?:
+    | {
+        key: string;
+        eyebrow?: string | null;
+        heading?: string | null;
+        lead?: string | null;
+        paragraphs?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Every section heading and intro. A section with no content is hidden, with its menu link.
    */
@@ -1200,6 +1272,25 @@ export interface Project {
     label?: string | null;
   };
   /**
+   * Only for projects ticked "Featured on Home". The wording of the card on the Home page: a short label, a headline, one paragraph and up to two small facts. Leave empty to use the project title and scope.
+   */
+  homeCard?: {
+    kicker?: string | null;
+    title?: string | null;
+    text?: string | null;
+    bigStat?: {
+      value?: string | null;
+      label?: string | null;
+    };
+    facts?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
    * Business pages show flagship projects only.
    */
   flagship?: boolean | null;
@@ -1391,6 +1482,10 @@ export interface Milestone {
    * Shown with extra emphasis on the timeline.
    */
   major?: boolean | null;
+  /**
+   * For the O&M journey: how many of the three BRT contracts CEMS holds.
+   */
+  contractsHeld?: number | null;
   /**
    * The About page timeline lists only milestones with this ticked. Milestones with a business also appear on that business page.
    */
@@ -1960,7 +2055,20 @@ export interface Differentiator {
 export interface Experience {
   id: number;
   name: string;
+  /**
+   * For example "Fresh food, from breakfast to dinner".
+   */
+  heading?: string | null;
   description: string;
+  /**
+   * A few short points under the description.
+   */
+  points?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   images?:
     | {
         image: number | Media;
@@ -1987,6 +2095,29 @@ export interface Package {
    */
   name: string;
   summary?: string | null;
+  /**
+   * Pick the icon by name. The set is fixed so the site stays consistent.
+   */
+  icon?:
+    | (
+        | 'water'
+        | 'bell'
+        | 'lift'
+        | 'park'
+        | 'heat'
+        | 'laundry'
+        | 'sun'
+        | 'wifi'
+        | 'cup'
+        | 'hut'
+        | 'tree'
+        | 'mount'
+        | 'brief'
+        | 'map'
+        | 'school'
+        | 'heart'
+      )
+    | null;
   /**
    * Usually four short points.
    */
@@ -2136,6 +2267,10 @@ export interface BiosecurityZone {
    * For example "Farm gate".
    */
   name: string;
+  /**
+   * For example "Controlled entry to the farm".
+   */
+  heading?: string | null;
   description: string;
   /**
    * Four or five short points.
@@ -3308,6 +3443,30 @@ export interface BusinessesSelect<T extends boolean = true> {
         decimals?: T;
       };
   flagshipProjects?: T;
+  flagshipCards?:
+    | T
+    | {
+        type?: T;
+        meta1?: T;
+        meta2?: T;
+        title?: T;
+        figure?:
+          | T
+          | {
+              value?: T;
+              suffix?: T;
+              label?: T;
+            };
+        description?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        project?: T;
+        id?: T;
+      };
   viewAllLabel?: T;
   ownSites?:
     | T
@@ -3439,6 +3598,18 @@ export interface BusinessesSelect<T extends boolean = true> {
                   };
               id?: T;
             };
+        routeInfo?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              facts?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+            };
         routeFacts?:
           | T
           | {
@@ -3459,6 +3630,13 @@ export interface BusinessesSelect<T extends boolean = true> {
         visitIntro?: T;
         mapsUrl?: T;
         enquiryHeading?: T;
+        address?: T;
+        included?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
       };
   farm?:
     | T
@@ -3478,6 +3656,21 @@ export interface BusinessesSelect<T extends boolean = true> {
             };
         solarText?: T;
         teamNote?: T;
+      };
+  sections?:
+    | T
+    | {
+        key?: T;
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
       };
   copy?:
     | T
@@ -3609,6 +3802,26 @@ export interface ProjectsSelect<T extends boolean = true> {
         value?: T;
         suffix?: T;
         label?: T;
+      };
+  homeCard?:
+    | T
+    | {
+        kicker?: T;
+        title?: T;
+        text?: T;
+        bigStat?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+            };
+        facts?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
       };
   flagship?: T;
   featuredOnHome?: T;
@@ -3802,6 +4015,7 @@ export interface MilestonesSelect<T extends boolean = true> {
   tag?: T;
   business?: T;
   major?: T;
+  contractsHeld?: T;
   showOnAbout?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3970,7 +4184,14 @@ export interface DifferentiatorsSelect<T extends boolean = true> {
  */
 export interface ExperiencesSelect<T extends boolean = true> {
   name?: T;
+  heading?: T;
   description?: T;
+  points?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   images?:
     | T
     | {
@@ -3988,6 +4209,7 @@ export interface ExperiencesSelect<T extends boolean = true> {
 export interface PackagesSelect<T extends boolean = true> {
   name?: T;
   summary?: T;
+  icon?: T;
   bullets?:
     | T
     | {
@@ -4068,6 +4290,7 @@ export interface FarmsSelect<T extends boolean = true> {
  */
 export interface BiosecurityZonesSelect<T extends boolean = true> {
   name?: T;
+  heading?: T;
   description?: T;
   checks?:
     | T
@@ -5480,6 +5703,17 @@ export interface ContactPage {
     heading?: string | null;
     lead?: string | null;
   };
+  /**
+   * One card each for LinkedIn, Facebook and Instagram. The links are in Settings.
+   */
+  socialCards?:
+    | {
+        platform: 'linkedin' | 'facebook' | 'instagram';
+        handle?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   hotel?: {
     eyebrow?: string | null;
     heading?: string | null;
@@ -6359,6 +6593,14 @@ export interface ContactPageSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+      };
+  socialCards?:
+    | T
+    | {
+        platform?: T;
+        handle?: T;
+        text?: T;
+        id?: T;
       };
   hotel?:
     | T

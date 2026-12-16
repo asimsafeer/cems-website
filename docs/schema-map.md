@@ -13,7 +13,7 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | In-numbers (4 hard-coded figures) | Home | `g:home/figures`; `g:stats/items` | Each row points at a stat key, so the figure is edited once. |
 | Who we are copy and image | Home | `g:home/who`; `g:home/whoImage`; `g:home/whoLink` | |
 | `VAL` home subset (4 values) | Home | `g:about/values` | One list for both pages (decision D8); `showOnHome` marks the four. |
-| `FEAT` (4 featured items) | Home | `c:projects/featuredOnHome`; `c:projects/figure`; `c:projects/scope` | Featured items are real projects, not a separate list. |
+| `FEAT` (4 featured items) | Home | `c:projects/featuredOnHome`; `c:projects/figure`; `c:projects/scope`; `c:projects/homeCard` | Featured items are real projects, not a separate list; `homeCard` keeps the card wording (label, headline, paragraph, small facts). |
 | BRT spotlight (copy, 3 counters) | Home | `g:home/spotlight` | Counters are stat keys. |
 | Ventures (Florid, Poultry cards) | Home | `c:businesses/cardImage`; `g:home/ventures` | |
 | `REC` (9 recognitions) | Home | `c:recognitions/title`; `c:recognitions/image`; `c:recognitions/period`; `c:recognitions/issuer` | |
@@ -47,7 +47,7 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | `services[5-6]` | Business | `c:businesses/services` | Icon, key, name, short, description, proof figure, delivers, examples. |
 | `steps[5]` | Business | `c:businesses/steps` | Title, text, bullets, example. |
 | `flag` (nums, bars, unit, decimals) | Business | `c:businesses/flag` | |
-| `flagships[4]` | Business | `c:businesses/flagshipProjects` | Relationship to flagship projects of this business; not retyped. |
+| `flagships[4]` | Business | `c:businesses/flagshipProjects`; `c:businesses/flagshipCards` | The cards are curated summaries (some cover several projects), so their wording is kept in `flagshipCards`, each linked to its main project. |
 | `own[3]` (Energy own sites) | Energy | `c:businesses/ownSites` | |
 | `gallery[6]` (MEP, O&M) | MEP, O&M | `c:businesses/gallery` | The credit and rights come from the Media record. |
 | `types{}` (map filter types) | Energy, MEP | `c:businesses/map.types` | |
@@ -67,8 +67,8 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | O&M story by year | O&M | `c:businesses/om.story` | |
 | Gantt rows (decimal years) | O&M | `c:businesses/om.gantt` | Real dates; the axis and "today" marker are computed. |
 | 33 stations, depots | O&M | `c:businesses/om.stations` | Order is the route order; a depot is a name on an end station. |
-| Route facts | O&M | `c:businesses/om.routeFacts` | |
-| Journey road (6 stops) | O&M | `c:businesses/journey` | The stops are milestones. |
+| Route facts | O&M | `c:businesses/om.routeFacts`; `c:businesses/om.routeInfo` | `routeInfo` is the panel shown before a station is picked. |
+| Journey road (6 stops) | O&M | `c:businesses/journey`; `c:milestones/contractsHeld` | The stops are milestones; `contractsHeld` is the 0 to 3 count shown on the road. |
 | Orbit (5-6 planets) | Business | dropped | Derived from `services`. |
 
 ## Maps (section F)
@@ -94,7 +94,7 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | --- | --- | --- | --- |
 | `BIZ` (contact), `WHY` guidance | Contact | `g:contact-page/guidance` | Per-business guidance text. |
 | `BIZ.subj`, `BIZ.d`, `BIZ.logo`, `MAIL` | Contact | `c:businesses/contactEmail` | Only the routing address is kept; the rest was unused. |
-| `SOCIAL` (3) | Contact, footer | `g:site-settings/socials` | LinkedIn, Facebook, Instagram only. |
+| `SOCIAL` (3) | Contact, footer | `g:site-settings/socials`; `g:contact-page/socialCards` | LinkedIn, Facebook, Instagram only. The links are in settings; the cards hold the handle and one line each. |
 | FAQ (6) | Contact | `c:faqs/question`; `c:faqs/answer`; `c:faqs/page` | |
 | Enquiry form fields | Contact | `c:enquiries/name`; `c:enquiries/organisation`; `c:enquiries/email`; `c:enquiries/phone`; `c:enquiries/business`; `c:enquiries/type`; `c:enquiries/message`; `c:enquiries/consent` | Written by the server action only. |
 | Hours, WhatsApp, directions | Contact | `g:site-settings/officeHours`; `g:site-settings/whatsapp`; `g:site-settings/directionsUrl` | Optional until CEMS supplies them. |
@@ -106,20 +106,21 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | `ROOMS` (4) | Hotel | `c:rooms/name`; `c:rooms/slug`; `c:rooms/location`; `c:rooms/strap`; `c:rooms/description`; `c:rooms/highlights`; `c:rooms/idealFor`; `c:rooms/suitableFor`; `c:rooms/photos`; `c:rooms/count` | Any number of photos. |
 | `FAC` (9) | Hotel | `c:facilities/name`; `c:facilities/caption`; `c:facilities/icon` | |
 | `DIFF` (6) | Hotel | `c:differentiators/title`; `c:differentiators/text`; `c:differentiators/icon` | |
-| `EXP` (3) | Hotel | `c:experiences/name`; `c:experiences/description`; `c:experiences/images` | |
+| `EXP` (3) | Hotel | `c:experiences/name`; `c:experiences/heading`; `c:experiences/description`; `c:experiences/points`; `c:experiences/images` | |
 | `KAL` (8) | Hotel | `c:kalam-places/name`; `c:kalam-places/image`; `c:kalam-places/description` | |
 | `DIST` (8) | Hotel | `c:kalam-distances/place`; `c:kalam-distances/km`; `c:kalam-distances/minutes` | |
 | Distance source and footnote | Hotel | `c:businesses/hotel.distanceSource`; `c:businesses/hotel.distanceNote` | |
-| `PKG` (4) | Hotel | `c:packages/name`; `c:packages/summary`; `c:packages/bullets`; `c:packages/enquire` | No prices. |
+| `PKG` (4) | Hotel | `c:packages/name`; `c:packages/summary`; `c:packages/bullets`; `c:packages/enquire`; `c:packages/icon` | No prices. |
 | `REV` (4) | Hotel | `c:reviews/quote`; `c:reviews/name`; `c:reviews/role`; `c:reviews/reviewDate`; `c:reviews/source`; `c:reviews/consentGiven` | |
-| Story, aim, solar, plan your visit | Hotel | `c:businesses/hotel.story`; `c:businesses/hotel.aim`; `c:businesses/hotel.solarText`; `c:businesses/hotel.visitIntro`; `c:businesses/hotel.mapsUrl` | |
+| Story, aim, solar, plan your visit | Hotel | `c:businesses/hotel.story`; `c:businesses/hotel.aim`; `c:businesses/hotel.solarText`; `c:businesses/hotel.visitIntro`; `c:businesses/hotel.mapsUrl`; `c:businesses/hotel.address`; `c:businesses/hotel.included` | |
+| Section headings, leads and extra paragraphs | Hotel, Poultry | `c:businesses/sections` | One row per section, keyed by the prototype's section id. |
 | Hotel contact (phone, email, site) | Footer, Hotel | `g:site-settings/florid` | |
 
 ## Poultry (section J)
 
 | Prototype array | Page | Target | Notes |
 | --- | --- | --- | --- |
-| `ZONES` (4) | Poultry | `c:biosecurity-zones/name`; `c:biosecurity-zones/description`; `c:biosecurity-zones/checks` | |
+| `ZONES` (4) | Poultry | `c:biosecurity-zones/name`; `c:biosecurity-zones/heading`; `c:biosecurity-zones/description`; `c:biosecurity-zones/checks` | |
 | "Between every flock" (4 steps) | Poultry | `c:businesses/farm.betweenFlocks` | |
 | Approach pillars (3) | Poultry | `c:businesses/farm.pillars` | |
 | `ENV` (6) | Poultry | `c:environment-items/title`; `c:environment-items/text`; `c:environment-items/icon` | |

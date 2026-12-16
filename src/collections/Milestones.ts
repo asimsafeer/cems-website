@@ -80,6 +80,16 @@ export const Milestones: CollectionConfig = {
       admin: { description: 'Shown with extra emphasis on the timeline.' },
     },
     {
+      name: 'contractsHeld',
+      type: 'number',
+      min: 0,
+      label: 'Contracts held after this stop (O&M road, optional)',
+      admin: {
+        step: 1,
+        description: 'For the O&M journey: how many of the three BRT contracts CEMS holds.',
+      },
+    },
+    {
       name: 'showOnAbout',
       type: 'checkbox',
       label: 'Show on the About timeline',

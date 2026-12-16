@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { iconField } from '@/fields/icon'
+
 import { orderField, publicListAccess } from '../shared'
 
 export const Packages: CollectionConfig = {
@@ -21,6 +23,7 @@ export const Packages: CollectionConfig = {
       admin: { description: 'For example "Corporate retreats".' },
     },
     { name: 'summary', type: 'textarea', label: 'Summary' },
+    iconField('hospitality', { required: false }),
     {
       name: 'bullets',
       type: 'array',

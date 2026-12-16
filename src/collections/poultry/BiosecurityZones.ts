@@ -22,6 +22,12 @@ export const BiosecurityZones: CollectionConfig = {
       label: 'Zone',
       admin: { description: 'For example "Farm gate".' },
     },
+    {
+      name: 'heading',
+      type: 'text',
+      label: 'Headline',
+      admin: { description: 'For example "Controlled entry to the farm".' },
+    },
     { name: 'description', type: 'textarea', required: true, label: 'Description' },
     {
       name: 'checks',

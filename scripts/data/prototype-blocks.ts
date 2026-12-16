@@ -31,7 +31,16 @@ export const PAGES: Record<string, BlockSpec[]> = {
     { name: 'VICON', count: 5 },
   ],
   'team.html': [{ name: 'DIR' }, { name: 'CEO' }, { name: 'UNITS', count: 8 }],
-  'energy.html': [{ name: 'D', count: 21 }],
+  'energy.html': [
+    { name: 'D', count: 21 },
+    { name: 'YIELD' },
+    { name: 'PANEL' },
+    { name: 'AREA' },
+    { name: 'CO2' },
+    { name: 'TREE' },
+    { name: 'FT', count: 6 },
+    { name: 'COV', count: 3 },
+  ],
   'mep.html': [{ name: 'D', count: 21 }],
   'om.html': [{ name: 'D', count: 21 }],
   'hospitality.html': [

@@ -18,7 +18,20 @@ export const Experiences = withCollectionHooks<CollectionConfig>({
   defaultSort: 'order',
   fields: [
     { name: 'name', type: 'text', required: true, label: 'Tab name' },
+    {
+      name: 'heading',
+      type: 'text',
+      label: 'Headline',
+      admin: { description: 'For example "Fresh food, from breakfast to dinner".' },
+    },
     { name: 'description', type: 'textarea', required: true, label: 'Description' },
+    {
+      name: 'points',
+      type: 'array',
+      label: 'Highlights',
+      admin: { description: 'A few short points under the description.' },
+      fields: [{ name: 'text', type: 'text', required: true, label: 'Point' }],
+    },
     {
       name: 'images',
       type: 'array',
