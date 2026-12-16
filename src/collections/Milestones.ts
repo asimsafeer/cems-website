@@ -11,7 +11,7 @@ export const Milestones: CollectionConfig = {
     defaultColumns: ['year', 'title', 'business', 'major'],
     listSearchableFields: ['title', 'year'],
     description:
-      'Moments in the CEMS story. Without a business it appears on the About timeline; with a business it also appears on that business page.',
+      'Moments in the CEMS story. Tick "Show on the About timeline" for the company timeline; a milestone with a business also appears on that business page.',
   },
   defaultSort: 'sortYear',
   fields: [
@@ -69,6 +69,16 @@ export const Milestones: CollectionConfig = {
       label: 'Major milestone',
       defaultValue: false,
       admin: { description: 'Shown with extra emphasis on the timeline.' },
+    },
+    {
+      name: 'showOnAbout',
+      type: 'checkbox',
+      label: 'Show on the About timeline',
+      defaultValue: false,
+      admin: {
+        description:
+          'The About page timeline lists only milestones with this ticked. Milestones with a business also appear on that business page.',
+      },
     },
   ],
 }

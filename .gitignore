@@ -36,3 +36,6 @@ tsconfig.tsbuildinfo
 
 # Local-only copy of the prototype and plan (contains unredacted client documents; never commit)
 /reference/
+
+# Optimised images written by pnpm optimise:images (rebuilt from the prototype; about 10 MB)
+/scripts/out/images/

@@ -13,6 +13,7 @@
  *   out/raw/<page>.<NAME>.json   each data constant exactly as the prototype holds it (tuples kept)
  *   out/districts.json           the 144 map entries, sorted by id
  *   out/copy.json                hard-coded copy: sections, selectors, copy written by scripts
+ *   out/image-refs.json          every image use with its alt text, credit and focal point
  *   out/index.json               source file hashes and the count of every block
  */
 import { JSDOM } from 'jsdom'
@@ -24,6 +25,7 @@ import { parseArgs } from 'node:util'
 import { COPY_SELECTORS } from './data/copy-selectors'
 import { PAGES } from './data/prototype-blocks'
 import { harvestSections, harvestSelectors } from './lib/copy'
+import { collectImageRefs, type PageData } from './lib/imageRefs'
 import { extractPageBlocks, inlineScripts, scriptCopy } from './lib/prototype'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -56,6 +58,8 @@ const index: {
   blocks: Record<string, Record<string, number>>
 } = { sources: {}, blocks: {} }
 
+const pageData: PageData[] = []
+
 for (const [file, specs] of Object.entries(PAGES)) {
   const html = fs.readFileSync(path.join(sourceDir, file), 'utf8')
   const page = file.replace('.html', '')
@@ -64,6 +68,11 @@ for (const [file, specs] of Object.entries(PAGES)) {
     html,
     specs.map((spec) => spec.name),
   )
+  pageData.push({
+    page,
+    document: new JSDOM(html).window.document,
+    data: blocks as Record<string, unknown>,
+  })
   index.blocks[page] = {}
   for (const spec of specs) {
     const value = blocks[spec.name]
@@ -112,6 +121,7 @@ for (const file of Object.keys(PAGES)) {
   }
 }
 files.set('copy.json', json(copy))
+files.set('image-refs.json', json(collectImageRefs(pageData)))
 files.set('index.json', json(index))
 
 if (values.check) {
