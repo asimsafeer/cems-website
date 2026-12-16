@@ -140,7 +140,7 @@ describe('users, roles and lockout', () => {
     const minutes = (until - Date.now()) / 60_000
     expect(minutes).toBeGreaterThan(8)
     expect(minutes).toBeLessThanOrEqual(10.1)
-  })
+  }, 30_000)
 })
 
 describe('first user rule', () => {

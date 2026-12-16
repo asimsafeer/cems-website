@@ -5,8 +5,6 @@ import { ruleOverrideField, ruleText, ruleTextarea } from '@/fields/ruleText'
 
 import { withGlobalHooks } from '@/hooks/withCommonHooks'
 
-import { revalidateGlobal } from './hooks'
-
 /**
  * Single source for every figure that repeats across the site (headcount, journeys, MW...).
  * Pages read a stat by key, so a figure is edited once. Values are numbers; the display string is
@@ -104,7 +102,6 @@ export const Stats: GlobalConfig = withGlobalHooks({
     description:
       'Every number that appears on more than one page lives here once. Change it here and every page follows.',
   },
-  hooks: { afterChange: [revalidateGlobal('stats')] },
   fields: [
     {
       name: 'items',

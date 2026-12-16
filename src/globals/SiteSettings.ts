@@ -4,14 +4,11 @@ import { isAdmin } from '@/access/roles'
 import { validateHref } from '@/fields/linkField'
 import { siteSettingsDefaults as d } from '@/lib/siteDefaults'
 
-import { revalidateGlobal } from './hooks'
-
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
   admin: { group: 'Settings' },
   access: { read: () => true, update: isAdmin },
-  hooks: { afterChange: [revalidateGlobal('site-settings')] },
   fields: [
     { name: 'companyName', type: 'text', required: true, defaultValue: d.companyName },
     {
