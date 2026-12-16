@@ -355,7 +355,10 @@ export const ContactPage = pageGlobal({
       type: 'array',
       label: 'Social cards',
       maxRows: 3,
-      admin: { description: 'One card each for LinkedIn, Facebook and Instagram. The links are in Settings.' },
+      admin: {
+        description:
+          'One card each for LinkedIn, Facebook and Instagram. The links are in Settings.',
+      },
       fields: [
         {
           name: 'platform',
