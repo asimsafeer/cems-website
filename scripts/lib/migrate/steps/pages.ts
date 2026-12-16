@@ -2,6 +2,8 @@
  * Steps 4: the figures (`stats`), the solar estimator constants, site settings and the page globals
  * (Home, About, Team, Contact, Projects). Hard-coded copy comes from scripts/out/copy.json.
  */
+import { LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
+
 import { STATS } from '../../../data/stats'
 import type { Migration } from '../context'
 import { copy, kindOf, raw, type Kind } from '../data'
@@ -409,4 +411,16 @@ export async function importProjectsPage(m: Migration): Promise<void> {
     before: '#footer (Start a project)',
     after: '/contact#enquiry',
   })
+}
+
+/** The ten old addresses, so editors can see them in the admin (next.config.ts serves them). */
+export async function importRedirects(m: Migration): Promise<void> {
+  for (const { from, to } of LEGACY_REDIRECTS) {
+    await m.upsert({
+      collection: 'redirects',
+      key: from,
+      where: { from: { equals: from } },
+      data: { from, to: { type: 'custom', url: to } },
+    })
+  }
 }

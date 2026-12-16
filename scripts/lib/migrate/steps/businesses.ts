@@ -540,7 +540,7 @@ export async function importBusinesses(m: Migration): Promise<void> {
 }
 
 /** Every section of a Hospitality or Poultry page, keyed by its id, so none of its text is left behind. */
-function pageSections(page: string) {
+export function pageSections(page: string) {
   return (copy()[page]?.sections ?? [])
     .filter((s) => s.id !== 'top' && s.id !== 'footer' && !/in-numbers$/.test(s.id))
     .map((s) => ({

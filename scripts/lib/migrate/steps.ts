@@ -13,6 +13,7 @@ import {
   importContactPage,
   importHome,
   importProjectsPage,
+  importRedirects,
   importSiteSettings,
   importSolarEstimator,
   importStats,
@@ -82,4 +83,5 @@ export const STEPS: Step[] = [
   { name: 'team-page', collections: ['team-page'], run: importTeamPage },
   { name: 'contact-page', collections: ['contact-page'], run: importContactPage },
   { name: 'projects-page', collections: ['projects-page'], run: importProjectsPage },
+  { name: 'redirects', collections: ['redirects'], run: importRedirects },
 ]
