@@ -1,0 +1,416 @@
+[
+  {
+    "b": "en",
+    "t": "Solar for 92 health and education facilities",
+    "c": "UNHCR (frame agreement)",
+    "p": "KP, Balochistan and Sindh",
+    "r": [
+      "kp",
+      "bl",
+      "sd"
+    ],
+    "y": 2023,
+    "yl": "2023 to 2025",
+    "s": "Health and education",
+    "d": "Solar system design and consultancy under a UNHCR frame agreement: assessments, designs, BOQs, tender documents and installation supervision.",
+    "f": [
+      "5.2 MW",
+      "at 16 health and 76 education facilities"
+    ],
+    "k": 1,
+    "l": [
+      "Lady Reading Hospital, Hayatabad Medical Complex and UET Peshawar",
+      "University of Balochistan, Quetta",
+      "Pak-Afghan Dosti Hospital, Chaman",
+      "NICVD, Karachi",
+      "263 kW for facilities serving people with disabilities"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Designs for 4,000 solar lamps in refugee villages",
+    "c": "UNHCR (task order 2025-002)",
+    "p": "27 villages in KP and Balochistan",
+    "r": [
+      "kp",
+      "bl"
+    ],
+    "y": 2025,
+    "yl": "2025",
+    "s": "Humanitarian",
+    "d": "Site visits, designs, drawings and BOQs to place 4,000 solar lamps in 27 refugee villages across 14 districts.",
+    "f": [
+      "4,000",
+      "solar lamps in 27 villages"
+    ],
+    "k": 1
+  },
+  {
+    "b": "en",
+    "t": "Solar street-light assessments in 22 refugee villages",
+    "c": "UNHCR",
+    "p": "22 villages in 13 districts",
+    "r": [
+      "kp"
+    ],
+    "y": 2025,
+    "yl": "2025",
+    "s": "Humanitarian",
+    "d": "Assessments of where solar street lights would make refugee villages safer after dark.",
+    "f": [
+      "22",
+      "villages assessed"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Solarisation designs for health facilities in Shangla",
+    "c": "UNHCR (task order 2025-001)",
+    "p": "Shangla, Khyber Pakhtunkhwa",
+    "r": [
+      "kp"
+    ],
+    "y": 2025,
+    "yl": "2025",
+    "s": "Health and education",
+    "d": "Energy assessments, designs, drawings and BOQs for solar at RHC Martung and SPMK Puran.",
+    "f": [
+      "2",
+      "facilities designed"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Energy baseline survey in refugee villages",
+    "c": "UNHCR",
+    "p": "Refugee villages across Pakistan",
+    "r": [
+      "multi"
+    ],
+    "y": 2020,
+    "yl": "2020",
+    "s": "Humanitarian",
+    "d": "A needs assessment of how refugee households and community facilities use energy, the basis for later solar and appliance programmes.",
+    "f": [
+      "1st",
+      "UNHCR energy assignment"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Short-term energy solutions: market surveys and tenders",
+    "c": "UNHCR",
+    "p": "Across Pakistan",
+    "r": [
+      "multi"
+    ],
+    "y": 2021,
+    "yl": "2021",
+    "s": "Humanitarian",
+    "d": "Design of energy-efficient appliances for lighting and cooking, local market surveys, bidding documents, support with procurement and monitoring of distribution.",
+    "f": [
+      "160,000",
+      "energy appliances distributed"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Vocational training and energy awareness sessions",
+    "c": "UNHCR",
+    "p": "Refugee villages, KP",
+    "r": [
+      "kp"
+    ],
+    "y": 2021,
+    "yl": "2021",
+    "s": "Humanitarian",
+    "d": "Stakeholder engagement, work plans, training materials in local languages, training of trainers and on-site training.",
+    "f": [
+      "ToT",
+      "training of trainers delivered"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Feasibility surveys for energy in refugee villages",
+    "c": "UNHCR",
+    "p": "Khazana and Naguman (Peshawar), Saranan (Pishin)",
+    "r": [
+      "kp",
+      "bl"
+    ],
+    "y": 2021,
+    "yl": "2021 to 2022",
+    "s": "Humanitarian",
+    "d": "Data collection, standalone and mini-grid designs, and household and facility energy assessments, with solar-based solutions recommended for each village.",
+    "f": [
+      "3",
+      "villages surveyed"
+    ],
+    "l": [
+      "Khazana Refugee Village, Peshawar",
+      "Naguman Refugee Village, Peshawar",
+      "Saranan Refugee Village, Pishin"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "ISO 50001 energy management at nine sites",
+    "c": "UNIDO",
+    "p": "KP and Balochistan",
+    "r": [
+      "kp",
+      "bl"
+    ],
+    "y": 2019,
+    "yl": "2019 to 2022",
+    "s": "Industry",
+    "d": "Energy reviews, baselines, procedures, training and certification support so plants and a university use less energy for the same output.",
+    "f": [
+      "9",
+      "industrial and university sites"
+    ],
+    "k": 1,
+    "l": [
+      "FF Steel, Peshawar",
+      "UET Peshawar",
+      "Qarshi Industries",
+      "English Biscuit Manufacturers",
+      "Imran Marble Industry",
+      "Gatron Industries, Balochistan",
+      "Siddiq Sons, Balochistan",
+      "Digital Dyeing, Balochistan",
+      "Shafi Gluco Chem, Balochistan"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Distributed energy and poverty research in rural KP",
+    "c": "USAID",
+    "p": "Rural Khyber Pakhtunkhwa",
+    "r": [
+      "kp"
+    ],
+    "y": null,
+    "yl": "",
+    "s": "Research and policy",
+    "d": "Energy policy and socio-technical design, with social and hydrological research on how distributed energy can do more to reduce rural poverty.",
+    "f": [
+      "USAID",
+      "funded research"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Kari Mashkur Hydropower Plant",
+    "c": "PEDO, with AGES Consultants",
+    "p": "Chitral, KP",
+    "r": [
+      "kp"
+    ],
+    "y": 2020,
+    "yl": "2020 to 2021",
+    "s": "Hydropower",
+    "d": "Auxiliary system design and consultancy.",
+    "f": [
+      "440 MW",
+      "plant capacity"
+    ],
+    "k": 1
+  },
+  {
+    "b": "en",
+    "t": "Gabral Kalam Hydropower Plant",
+    "c": "PEDO, with AGES Consultants",
+    "p": "Swat, KP",
+    "r": [
+      "kp"
+    ],
+    "y": 2020,
+    "yl": "2020 to 2021",
+    "s": "Hydropower",
+    "d": "Auxiliary system design and consultancy.",
+    "f": [
+      "110 MW",
+      "plant capacity"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Daral Khwar Hydropower Plant",
+    "c": "PEDO, with GRC",
+    "p": "Swat, KP",
+    "r": [
+      "kp"
+    ],
+    "y": 2020,
+    "yl": "2020 to 2021",
+    "s": "Hydropower",
+    "d": "Auxiliary system design and consultancy.",
+    "f": [
+      "37 MW",
+      "plant capacity"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Karora Hydropower Plant",
+    "c": "PEDO, with GRC",
+    "p": "Shangla, KP",
+    "r": [
+      "kp"
+    ],
+    "y": 2020,
+    "yl": "2020 to 2021",
+    "s": "Hydropower",
+    "d": "Auxiliary system design and consultancy.",
+    "f": [
+      "11.8 MW",
+      "plant capacity"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Solar for a crush plant",
+    "c": "Private client",
+    "p": "Khyber Pakhtunkhwa",
+    "r": [
+      "kp"
+    ],
+    "y": null,
+    "yl": "",
+    "s": "Industry",
+    "d": "Supply, installation and commissioning of an on-site solar system.",
+    "f": [
+      "150 kW",
+      "installed by CEMS"
+    ]
+  },
+  {
+    "b": "en",
+    "t": "Solar for our own farms and hotel",
+    "c": "CEMS",
+    "p": "Naguman, Chamkani and Kalam",
+    "r": [
+      "kp"
+    ],
+    "y": 2024,
+    "yl": "2024",
+    "s": "Own operations",
+    "d": "Hybrid and on-grid solar designed and installed by our own team for our poultry sheds and Florid Hotel Kalam.",
+    "f": [
+      "193 kW",
+      "across three sites"
+    ],
+    "l": [
+      "Naguman poultry sheds: 121 kW hybrid",
+      "Chamkani poultry shed: 42 kW on-grid + 6 kW hybrid",
+      "Florid Hotel Kalam: 24 kW hybrid"
+    ]
+  },
+  {
+    "b": "om",
+    "t": "Peshawar BRT: generators, dewatering pumps and fuel supply",
+    "c": "TransPeshawar",
+    "p": "Peshawar BRT",
+    "r": [
+      "kp"
+    ],
+    "y": 2020,
+    "yl": "Since November 2020, renewed June 2026",
+    "s": "Transport",
+    "d": "Operation and maintenance of the back-up power, dewatering pumps and fuel supply for the whole BRT system, with 34 flow meters fitted on the tanks.",
+    "f": [
+      "45+",
+      "generators, plus 30+ UPS units"
+    ],
+    "k": 1
+  },
+  {
+    "b": "om",
+    "t": "Peshawar BRT: platform screen doors",
+    "c": "TransPeshawar",
+    "p": "Peshawar BRT",
+    "r": [
+      "kp"
+    ],
+    "y": 2026,
+    "yl": "From May 2026, five years",
+    "s": "Transport",
+    "d": "Maintenance of the glass doors, sensors and controls on every BRT platform, and allied station systems.",
+    "f": [
+      "5 years",
+      "contract"
+    ]
+  },
+  {
+    "b": "om",
+    "t": "Peshawar BRT: elevators and escalators",
+    "c": "TransPeshawar",
+    "p": "Peshawar BRT",
+    "r": [
+      "kp"
+    ],
+    "y": 2026,
+    "yl": "From June 2026, five years",
+    "s": "Transport",
+    "d": "Planned maintenance, safety inspections and breakdown repairs for the lifts and escalators at BRT stations.",
+    "f": [
+      "5 years",
+      "contract"
+    ]
+  },
+  {
+    "b": "ho",
+    "t": "Florid Hotel Kalam",
+    "c": "CEMS Hospitality",
+    "p": "Kalam, Swat",
+    "r": [
+      "kp"
+    ],
+    "y": null,
+    "yl": "Operating today",
+    "s": "Own operations",
+    "d": "Our own solar-powered mountain hotel: 24 rooms and 9 huts on 13 kanals of lawns, run by our hospitality team.",
+    "f": [
+      "33",
+      "rooms and huts"
+    ],
+    "k": 1
+  },
+  {
+    "b": "po",
+    "t": "Naguman poultry farm",
+    "c": "CEMS Poultry",
+    "p": "Naguman, Peshawar",
+    "r": [
+      "kp"
+    ],
+    "y": 2021,
+    "yl": "Since 2021",
+    "s": "Own operations",
+    "d": "Four controlled broiler sheds of 400 × 50 ft, six flocks a year, powered by a 121 kW hybrid solar system.",
+    "f": [
+      "102,000",
+      "birds per flock"
+    ],
+    "k": 1
+  },
+  {
+    "b": "po",
+    "t": "Chamkani poultry farm",
+    "c": "CEMS Poultry",
+    "p": "Chamkani, Peshawar",
+    "r": [
+      "kp"
+    ],
+    "y": 2022,
+    "yl": "Since 2022",
+    "s": "Own operations",
+    "d": "One controlled broiler shed of 400 × 50 ft, six flocks a year, with 42 kW on-grid and 6 kW hybrid solar.",
+    "f": [
+      "26,000",
+      "birds per flock"
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "deluxe",
+    "n": "Deluxe Room",
+    "where": "Main building",
+    "strap": "Generous space, elegant finishes and valley views",
+    "d": "Our deluxe rooms are generously sized and elegantly furnished, with a private sitting area and a balcony overlooking the valley. They are our finest rooms, for guests who want a little extra.",
+    "f": [
+      "King-size bed",
+      "Private balcony with valley views",
+      "Sitting area",
+      "Round-the-clock room service"
+    ],
+    "ideal": "Couples, solo travellers and anyone seeking a premium stay.",
+    "who": [
+      "solo",
+      "couple"
+    ],
+    "pics": [
+      "A deluxe room with a king-size bed, sofa and coffee table, lit by tall windows",
+      "A deluxe room with the bed, sofa and balcony doors",
+      "The sitting area of a deluxe room, with sofas by the window",
+      "A deluxe room seen from the sitting area, with the door and mirror",
+      "A deluxe room with the bed, armchairs and wall-mounted TV unit"
+    ]
+  },
+  {
+    "id": "standard",
+    "n": "Standard Room",
+    "where": "Main building",
+    "strap": "Comfortable, well appointed and excellent value",
+    "d": "Our standard rooms are warm and comfortable, with tasteful decor, valley views and everything you need for a restful stay.",
+    "f": [
+      "King-size bed",
+      "Valley views",
+      "Free Wi-Fi",
+      "Full use of hotel facilities"
+    ],
+    "ideal": "Business travellers, couples and solo adventurers.",
+    "who": [
+      "solo",
+      "couple",
+      "business"
+    ],
+    "pics": [
+      "A standard room with a king-size bed, armchairs and tall curtained windows",
+      "A standard room with the bed, TV and sitting area",
+      "A standard room bed with cushions, facing the window",
+      "A standard room with sunlight falling across the floor",
+      "A standard room with the bed, TV unit and armchairs"
+    ]
+  },
+  {
+    "id": "single",
+    "n": "Single Hut",
+    "where": "Private huts in the gardens",
+    "strap": "Private, cosy and close to nature",
+    "d": "Each single hut stands on its own in the gardens, with a private entrance and a door that opens onto the lawn. Rustic charm meets modern comfort, for guests who value their privacy.",
+    "f": [
+      "Private entrance",
+      "King-size bed",
+      "Opens onto the lawn",
+      "Round-the-clock room service"
+    ],
+    "ideal": "Solo travellers and couples who want a quiet, private stay.",
+    "who": [
+      "solo",
+      "couple"
+    ],
+    "pics": [
+      "A row of single huts with brown walls and red roofs on a green lawn",
+      "Inside a single hut, with a king-size bed, wardrobes and armchairs",
+      "A single hut bed with an open door onto the garden",
+      "A single hut with built-in wardrobes and a sitting area",
+      "A single hut bed beside the open garden door"
+    ]
+  },
+  {
+    "id": "double",
+    "n": "Double Family Hut",
+    "where": "Private huts in the gardens",
+    "strap": "Two floors of space for the whole family",
+    "d": "Our double family huts are set over two floors, with a private entrance, a comfortable lounge and room for everyone to relax together.",
+    "f": [
+      "Two floors",
+      "Lounge with sofas",
+      "Private entrance",
+      "King-size bed"
+    ],
+    "ideal": "Families and groups who want shared space with privacy.",
+    "who": [
+      "family"
+    ],
+    "pics": [
+      "The lounge of a double family hut, with sofas, a rug and stairs to the first floor",
+      "The lounge of a double family hut, with a door onto the garden",
+      "A double family hut bedroom with a king-size bed and armchairs",
+      "A double family hut bedroom with stairs seen through the doorway",
+      "Three double family huts with wooden balconies, facing the lawn"
+    ]
+  }
+]

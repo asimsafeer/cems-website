@@ -1,0 +1,66 @@
+[
+  {
+    "t": "Dining",
+    "h": "Fresh food, from breakfast to dinner",
+    "d": "Our chefs prepare local favourites and international dishes from fresh ingredients. Every stay includes a hearty breakfast, and afternoon tea and evening snacks are always available.",
+    "l": [
+      "Breakfast included with every stay",
+      "Local and international dinners",
+      "Afternoon tea and evening snacks"
+    ],
+    "p": [
+      [
+        "dining-breakfast-view",
+        "Breakfast on a table by the restaurant windows, with mountains outside"
+      ],
+      [
+        "dining-feast",
+        "A chef serving a whole roast on a bed of rice"
+      ],
+      [
+        "dining-restaurant",
+        "The hotel restaurant, with a wooden ceiling and buffet counter"
+      ]
+    ]
+  },
+  {
+    "t": "Conference hall",
+    "h": "Meetings with a view",
+    "d": "Our conference hall is ideal for meetings, workshops and training sessions, and it doubles as a cinema for movie nights. Flexible seating and views of the valley make it an inspiring place to work.",
+    "l": [
+      "Projector, screen and multimedia system",
+      "Flexible seating layouts",
+      "Views across the valley"
+    ],
+    "p": [
+      [
+        "conference-hall",
+        "The conference hall, with tables, chairs and a projector screen"
+      ]
+    ]
+  },
+  {
+    "t": "Gardens and bonfires",
+    "h": "Open lawns and evenings by the fire",
+    "d": "Expansive lawns surround the hotel. Enjoy morning tea in the sun, host an outdoor event, or end the day around a bonfire beneath a clear, starry sky.",
+    "l": [
+      "Lawns with views across the valley",
+      "Space for outdoor events",
+      "Bonfire evenings"
+    ],
+    "p": [
+      [
+        "garden-tea",
+        "A cup of tea held up on the lawn, with the hotel behind"
+      ],
+      [
+        "garden-bonfire",
+        "Guests around a bonfire on the lawn at night"
+      ],
+      [
+        "florid-fireworks",
+        "Fireworks over the hotel during an evening event"
+      ]
+    ]
+  }
+]

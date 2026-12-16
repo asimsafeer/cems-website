@@ -1,0 +1,26 @@
+[
+  {
+    "n": "LinkedIn",
+    "h": "Creative Engineering & Management Services",
+    "u": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/",
+    "ic": "li",
+    "c": "#0A66C2",
+    "t": "Company news, projects and job openings"
+  },
+  {
+    "n": "Facebook",
+    "h": "CEMS on Facebook",
+    "u": "https://www.facebook.com/profile.php?id=61555837779068",
+    "ic": "fb",
+    "c": "#1877F2",
+    "t": "Updates from our sites and teams"
+  },
+  {
+    "n": "Instagram",
+    "h": "@cems_2019",
+    "u": "https://www.instagram.com/cems_2019/",
+    "ic": "ig",
+    "c": "#C13584",
+    "t": "Photos from our projects, hotel and farms"
+  }
+]

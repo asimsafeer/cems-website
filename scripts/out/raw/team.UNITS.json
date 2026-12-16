@@ -1,0 +1,157 @@
+[
+  {
+    "id": "energy",
+    "d": "Leads solar design, energy audits and carbon management projects for hospitals, schools and development partners.",
+    "g": "biz",
+    "n": "CEMS Energy",
+    "c": "#F2B705",
+    "logo": "assets/cems-energy.png",
+    "head": "Engr Farhan Khattak",
+    "role": "Head of CEMS Energy",
+    "team": [
+      [
+        "Engr Safi Ullah",
+        "Energy Engineer"
+      ],
+      [
+        "Abid",
+        "Energy Projects Coordinator"
+      ]
+    ]
+  },
+  {
+    "id": "mep",
+    "d": "Leads the design and installation of mechanical, electrical and plumbing systems for hospitals, airports and commercial buildings.",
+    "g": "biz",
+    "n": "CEMS MEP",
+    "c": "#EA7622",
+    "logo": "assets/cems-mep.png",
+    "head": "Sohail",
+    "role": "Head of CEMS MEP",
+    "team": [],
+    "staff": [
+      10,
+      "people across MEP projects"
+    ]
+  },
+  {
+    "id": "om",
+    "d": "Keeps the Peshawar BRT and other critical infrastructure running around the clock, with a 250-strong operations team.",
+    "g": "biz",
+    "n": "CEMS O&M",
+    "c": "#C4561A",
+    "logo": "assets/cems-om.png",
+    "head": "Engr Tanzeel Khattak",
+    "role": "Head of CEMS O&M",
+    "team": [
+      [
+        "Engr Saad Ashad",
+        "O&M Engineer"
+      ],
+      [
+        "Engr Sohail Khan",
+        "O&M Engineer"
+      ],
+      [
+        "Asim Sohail",
+        "CEMS Representative, BRT Control Centre"
+      ]
+    ],
+    "staff": [
+      250,
+      "people on the Peshawar BRT operations team"
+    ]
+  },
+  {
+    "id": "hospitality",
+    "d": "Runs Florid Hotel Kalam, the CEMS solar-powered retreat in the Kalam valley.",
+    "g": "biz",
+    "n": "CEMS Hospitality",
+    "c": "#E0A100",
+    "logo": "assets/cems-hospitality.png",
+    "head": "Hamza Khan",
+    "role": "Head of CEMS Hospitality",
+    "team": [],
+    "staff": [
+      15,
+      "people at Florid Hotel Kalam"
+    ]
+  },
+  {
+    "id": "poultry",
+    "d": "Oversees broiler production, animal health and quality across CEMS poultry operations.",
+    "g": "biz",
+    "n": "CEMS Poultry",
+    "c": "#A8782A",
+    "logo": "assets/cems-poultry.png",
+    "head": "Dr Inam",
+    "role": "Head of CEMS Poultry",
+    "team": [],
+    "staff": [
+      30,
+      "people across poultry operations"
+    ]
+  },
+  {
+    "id": "bd",
+    "d": "Leads new business, partnerships and the CEMS brand across all five businesses.",
+    "g": "corp",
+    "n": "Business Development & Marketing",
+    "short": "BD & Marketing",
+    "c": "#F08A4B",
+    "icon": "bd",
+    "head": "Muhammad Umer Khan",
+    "role": "Head of Business Development & Marketing",
+    "team": [
+      [
+        "Umaima Iftikhar",
+        "Systems & Marketing Associate"
+      ],
+      [
+        "Fatima Mustafa",
+        "Systems & Marketing Associate"
+      ]
+    ]
+  },
+  {
+    "id": "sys",
+    "d": "Builds the digital systems and automation that keep CEMS teams and sites connected.",
+    "g": "corp",
+    "n": "Systems & Automations",
+    "short": "Systems",
+    "c": "#7D8B99",
+    "icon": "sys",
+    "head": "Noor Ul Huda",
+    "role": "Head of Systems & Automations",
+    "team": [
+      [
+        "Asim Safeer",
+        "Systems & IT Officer"
+      ],
+      [
+        "Umaima Iftikhar",
+        "Systems & Marketing Associate"
+      ],
+      [
+        "Fatima Mustafa",
+        "Systems & Marketing Associate"
+      ]
+    ]
+  },
+  {
+    "id": "fin",
+    "d": "Manages the finances, accounts and reporting of the CEMS group.",
+    "g": "corp",
+    "n": "Finance & Accounts",
+    "short": "Finance",
+    "c": "#5E6B5A",
+    "icon": "fin",
+    "head": "Obaid",
+    "role": "Head of Finance & Accounts",
+    "team": [],
+    "staff": [
+      2,
+      "team members in Finance & Accounts"
+    ]
+  }
+]

@@ -1,0 +1,949 @@
+{
+  "name": "CEMS Energy",
+  "logo": "assets/cems-energy.png",
+  "accent": "#F2B705",
+  "heroFigs": [
+    [
+      "5.2",
+      " MW",
+      "of solar for health and education"
+    ],
+    [
+      "92",
+      "",
+      "hospitals, universities and schools on solar"
+    ],
+    [
+      "599",
+      " MW",
+      "of hydropower capacity supported"
+    ],
+    [
+      "9",
+      "",
+      "ISO 50001 energy management systems"
+    ]
+  ],
+  "intro": "CEMS started as an engineering consultancy focused on energy. Today CEMS Energy is the part of the group that makes power cleaner, cheaper and more reliable.",
+  "body": [
+    "Since 2019 we have worked for UN agencies, provincial government and industry. We study how a site uses energy, then design and deliver the systems that improve it: solar for hospitals, universities and refugee villages, energy management systems for factories, and auxiliary systems for hydropower plants.",
+    "We also install solar for clients and run it on our own poultry farms and hotel. Our work reaches from Chitral to Chagai, often in places where the grid is weak and every unit of power counts."
+  ],
+  "partners": [
+    "UNHCR",
+    "UNIDO",
+    "USAID",
+    "PEDO"
+  ],
+  "serve": [
+    [
+      "un",
+      "Humanitarian and development partners",
+      "UN agencies and donors that need reliable delivery in hard-to-reach districts."
+    ],
+    [
+      "gov",
+      "Government and public services",
+      "Provincial energy bodies, public hospitals and universities."
+    ],
+    [
+      "ind",
+      "Industry",
+      "Steel, food, pharmaceutical, chemical, textile and marble plants that want lower energy costs."
+    ],
+    [
+      "com",
+      "Communities",
+      "Refugee villages and host communities that need light, safety and power."
+    ]
+  ],
+  "services": [
+    {
+      "k": "solar",
+      "n": "Solar design and consultancy",
+      "s": "Designs, drawings, BOQs and supervision",
+      "d": "We design grid-tied, off-grid and hybrid solar systems for hospitals, universities, schools, offices and refugee villages, including solar lamps and street lighting. Each design starts with a site assessment. We then prepare drawings, bills of quantities (BOQs) and tender documents, and supervise installation and commissioning.",
+      "fig": [
+        "5.2",
+        " MW",
+        "installed at 92 health and education facilities"
+      ],
+      "del": [
+        "Site and load assessment",
+        "System design and single-line drawings",
+        "BOQs, cost estimates and tender documents",
+        "Installation supervision and commissioning",
+        "Solar lamps and solar street lighting"
+      ],
+      "eg": [
+        "16 health and 76 education facilities for UNHCR",
+        "4,000 solar lamps designed for 27 refugee villages",
+        "Solar street lights assessed for 22 refugee villages"
+      ]
+    },
+    {
+      "k": "build",
+      "n": "Solar installation",
+      "s": "Supply, installation and commissioning",
+      "d": "We also build solar systems ourselves, from supply and installation to commissioning, monitoring and net metering. We have installed on-grid and hybrid systems from 6 kW to 150 kW for clients and for our own poultry farms and hotel.",
+      "fig": [
+        "343",
+        " kW",
+        "installed by our own team"
+      ],
+      "del": [
+        "Load analysis and system sizing",
+        "Supply of panels, inverters and batteries",
+        "Installation and commissioning",
+        "Remote performance monitoring",
+        "Net metering applications"
+      ],
+      "eg": [
+        "Naguman poultry sheds: 121 kW hybrid",
+        "Chamkani poultry shed: 42 kW on-grid and 6 kW hybrid",
+        "Florid Hotel Kalam: 24 kW hybrid",
+        "A crush plant for a client: 150 kW"
+      ]
+    },
+    {
+      "k": "assess",
+      "n": "Energy assessments and feasibility",
+      "s": "Baselines, surveys and market studies",
+      "d": "Before any equipment is bought, we find out how energy is used and what will work. We carry out energy baseline and needs assessments, feasibility surveys, facility energy audits and market surveys, and turn the results into clear recommendations and tender-ready documents.",
+      "fig": [
+        "49",
+        "",
+        "refugee villages assessed for solar lighting"
+      ],
+      "del": [
+        "Energy baseline and needs assessments",
+        "Feasibility surveys for energy projects",
+        "Facility energy audits",
+        "Market surveys and supplier mapping",
+        "Tender documents for energy-efficient appliances"
+      ],
+      "eg": [
+        "Energy baseline survey in refugee villages for UNHCR",
+        "Feasibility surveys in Khazana, Naguman and Saranan",
+        "Energy assessments at RHC Martung and SPMK Puran, Shangla"
+      ]
+    },
+    {
+      "k": "iso",
+      "n": "Energy management (ISO 50001)",
+      "s": "Energy management systems and efficiency",
+      "d": "We help factories and campuses set up an energy management system that keeps saving year after year. With UNIDO, we implemented ISO 50001 at nine industrial and university sites in Khyber Pakhtunkhwa and Balochistan, from the first energy review to staff training and certification support.",
+      "fig": [
+        "9",
+        "",
+        "ISO 50001 systems implemented with UNIDO"
+      ],
+      "del": [
+        "Energy reviews, baselines and performance indicators",
+        "ISO 50001 policies, procedures and records",
+        "Staff training and awareness sessions",
+        "Certification readiness and internal audits",
+        "Efficiency measures and monitoring"
+      ],
+      "eg": [
+        "FF Steel, Qarshi Industries and English Biscuit Manufacturers, KP",
+        "University of Engineering and Technology, Peshawar",
+        "Four industrial units in Balochistan"
+      ]
+    },
+    {
+      "k": "hydro",
+      "n": "Hydropower auxiliary systems",
+      "s": "Design and consultancy for power plants",
+      "d": "A hydropower plant relies on its auxiliary systems to start, run and stay safe. For the Pakhtunkhwa Energy Development Organization (PEDO) and its lead consultants, we designed auxiliary systems for four plants ranging from 11.8 MW to 440 MW.",
+      "fig": [
+        "599",
+        " MW",
+        "across four hydropower plants"
+      ],
+      "del": [
+        "Auxiliary system design",
+        "Electrical and mechanical balance-of-plant consultancy",
+        "Design reviews and specifications",
+        "Support to the lead design consultant"
+      ],
+      "eg": [
+        "Kari Mashkur, 440 MW, Chitral",
+        "Gabral Kalam, 110 MW, and Daral Khwar, 37 MW, Swat",
+        "Karora, 11.8 MW, Shangla"
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "Assess",
+      "We visit the site, measure the load and talk to the people who use the building.",
+      [
+        "Site surveys and load measurement",
+        "Energy baselines and needs assessments",
+        "Roof, shading, grid and security checks"
+      ],
+      "An energy baseline survey across refugee villages for UNHCR in 2020."
+    ],
+    [
+      "Design",
+      "We turn the findings into a system that fits the site and the budget.",
+      [
+        "System sizing and design",
+        "Drawings and single-line diagrams",
+        "BOQs and cost estimates"
+      ],
+      "Designs, drawings and BOQs for solar lamps in 27 refugee villages in 2025."
+    ],
+    [
+      "Procure",
+      "We prepare the documents that buy the right equipment at the right price.",
+      [
+        "Specifications and tender documents",
+        "Market surveys",
+        "Support with bid evaluation"
+      ],
+      "Market surveys and tender documents for energy-efficient appliances in 2021."
+    ],
+    [
+      "Build and supervise",
+      "We install or supervise the installation, then test every system before handover.",
+      [
+        "Installation or installation supervision",
+        "Quality checks and testing",
+        "Commissioning and handover"
+      ],
+      "5.2 MW commissioned at 92 health and education facilities."
+    ],
+    [
+      "Operate and improve",
+      "We monitor performance and help clients keep saving.",
+      [
+        "Remote monitoring",
+        "Maintenance and after-sales service",
+        "Training and energy management"
+      ],
+      "Monitoring the solar systems on our own farms and at Florid Hotel Kalam."
+    ]
+  ],
+  "flag": {
+    "nums": [
+      [
+        "5.2",
+        " MW",
+        "of solar installed"
+      ],
+      [
+        "16",
+        "",
+        "health facilities"
+      ],
+      [
+        "76",
+        "",
+        "education facilities"
+      ],
+      [
+        "263",
+        " kW",
+        "for facilities serving people with disabilities"
+      ]
+    ],
+    "prov": [
+      [
+        "bl",
+        "Balochistan",
+        2.7,
+        "More than half of the total, including the University of Balochistan in Quetta and Pak-Afghan Dosti Hospital in Chaman."
+      ],
+      [
+        "kp",
+        "Khyber Pakhtunkhwa",
+        1.5,
+        "Including Lady Reading Hospital, Hayatabad Medical Complex and UET Peshawar."
+      ],
+      [
+        "sd",
+        "Sindh",
+        1,
+        "Including the National Institute of Cardiovascular Diseases (NICVD), Karachi."
+      ]
+    ]
+  },
+  "types": {
+    "solar": [
+      "Solar design",
+      "#EA7622"
+    ],
+    "build": [
+      "Solar installation",
+      "#C4392B"
+    ],
+    "assess": [
+      "Assessments",
+      "#2F80C1"
+    ],
+    "iso": [
+      "ISO 50001",
+      "#3F9A5A"
+    ],
+    "hydro": [
+      "Hydropower",
+      "#7A5BC7"
+    ]
+  },
+  "flagships": [
+    {
+      "t": "assess",
+      "y": "2025",
+      "c": "UNHCR",
+      "n": "Solar lighting for 49 refugee villages",
+      "f": [
+        "49",
+        "",
+        "villages in KP and Balochistan"
+      ],
+      "d": "Site visits and designs to place 4,000 solar lamps in 27 villages, and assessments for solar street lights in 22 more.",
+      "list": [
+        "Solar lamps: 27 villages in 14 districts",
+        "Street lights: 22 villages in 13 districts",
+        "Designs, drawings and BOQs for every site"
+      ]
+    },
+    {
+      "t": "iso",
+      "y": "2019",
+      "c": "UNIDO",
+      "n": "ISO 50001 for nine industrial and university sites",
+      "f": [
+        "9",
+        "",
+        "sites in KP and Balochistan"
+      ],
+      "d": "Energy management systems that help plants and a university use less energy for the same output.",
+      "list": [
+        "FF Steel, Peshawar",
+        "UET Peshawar",
+        "Qarshi Industries",
+        "English Biscuit Manufacturers",
+        "Imran Marble Industry",
+        "Gatron Industries",
+        "Siddiq Sons",
+        "Digital Dyeing",
+        "Shafi Gluco Chem"
+      ]
+    },
+    {
+      "t": "hydro",
+      "y": "2020 to 2021",
+      "c": "PEDO",
+      "n": "Auxiliary systems for four hydropower plants",
+      "f": [
+        "599",
+        " MW",
+        "of generating capacity"
+      ],
+      "d": "Auxiliary system design and consultancy for plants in Swat, Chitral and Shangla, working with lead consultants AGES and GRC.",
+      "list": [
+        "Kari Mashkur, 440 MW, Chitral",
+        "Gabral Kalam, 110 MW, Swat",
+        "Daral Khwar, 37 MW, Swat",
+        "Karora, 11.8 MW, Shangla"
+      ]
+    },
+    {
+      "t": "assess",
+      "y": "2020 to 2022",
+      "c": "UNHCR",
+      "n": "Energy surveys in refugee villages",
+      "f": [
+        "3",
+        "",
+        "feasibility studies, plus a national baseline"
+      ],
+      "d": "Surveys of how refugee households and facilities use energy, followed by market surveys, tender documents and training.",
+      "list": [
+        "Energy baseline and needs assessment, 2020",
+        "Market surveys and tender documents, 2021",
+        "Feasibility surveys in Khazana, Naguman and Saranan, 2021 to 2022"
+      ]
+    }
+  ],
+  "own": [
+    {
+      "n": "Naguman poultry sheds",
+      "w": "Naguman, Peshawar · completed 2024",
+      "ph": [
+        [
+          "assets/naguman-sheds.jpg",
+          "Solar panels on the roofs of the Naguman poultry sheds",
+          "50% 30%"
+        ],
+        [
+          "assets/naguman-shed-2.jpg",
+          "Rows of solar panels on the roof of a second Naguman poultry shed",
+          "50% 85%"
+        ]
+      ],
+      "kw": "121 kW",
+      "type": "Hybrid",
+      "d": "Solar across four poultry sheds powers ventilation, lighting and temperature control, the loads that keep birds healthy, with battery backup for outages."
+    },
+    {
+      "n": "Chamkani poultry shed",
+      "w": "Chamkani, Peshawar · completed 2024",
+      "ph": [
+        [
+          "assets/chamkani-shed.jpg",
+          "Ground-mounted solar panels beside the Chamkani poultry shed",
+          "50% 50%"
+        ]
+      ],
+      "kw": "48 kW",
+      "type": "42 kW on-grid + 6 kW hybrid",
+      "d": "A 42 kW on-grid system covers the shed’s daily load, alongside a separate 6 kW hybrid system with battery backup."
+    },
+    {
+      "n": "Florid Hotel Kalam",
+      "w": "Kalam, Swat · completed 2024",
+      "ph": [
+        [
+          "assets/florid-hotel-solar.jpg",
+          "Solar panels over the courtyard of Florid Hotel Kalam, with mountains behind",
+          "50% 50%"
+        ],
+        [
+          "assets/florid-hotel-hybrid.jpg",
+          "Inverters and battery bank of the hotel’s hybrid system",
+          "50% 50%"
+        ]
+      ],
+      "kw": "24 kW",
+      "type": "Hybrid",
+      "d": "A hybrid system with battery storage powers lighting, heating and guest services in a remote mountain valley, cutting the hotel’s use of diesel generators."
+    }
+  ],
+  "sites": [
+    [
+      "peshawar",
+      "Peshawar",
+      "kp",
+      [
+        [
+          "solar",
+          "Lady Reading Hospital, Hayatabad Medical Complex and UET Peshawar on solar"
+        ],
+        [
+          "build",
+          "Naguman poultry sheds, 121 kW hybrid"
+        ],
+        [
+          "build",
+          "Chamkani poultry shed, 42 kW on-grid and 6 kW hybrid"
+        ],
+        [
+          "assess",
+          "Feasibility surveys in Khazana and Naguman refugee villages"
+        ],
+        [
+          "solar",
+          "Solar lamps: Khurasan, Mera Kachori, Baghwanan"
+        ],
+        [
+          "assess",
+          "Street-light assessments: Badaber, Kababian, Shamshatoo"
+        ],
+        [
+          "iso",
+          "ISO 50001 at FF Steel and UET Peshawar"
+        ]
+      ]
+    ],
+    [
+      "swat",
+      "Swat",
+      "kp",
+      [
+        [
+          "build",
+          "Florid Hotel Kalam, 24 kW hybrid"
+        ],
+        [
+          "hydro",
+          "Gabral Kalam Hydro Power Plant, 110 MW"
+        ],
+        [
+          "hydro",
+          "Daral Khwar Hydro Power Plant, 37 MW"
+        ]
+      ]
+    ],
+    [
+      "chitral",
+      "Chitral",
+      "kp",
+      [
+        [
+          "hydro",
+          "Kari Mashkur Hydro Power Plant, 440 MW"
+        ],
+        [
+          "assess",
+          "Street-light assessment: Kalkatak"
+        ]
+      ]
+    ],
+    [
+      "shangla",
+      "Shangla",
+      "kp",
+      [
+        [
+          "hydro",
+          "Karora Hydro Power Plant, 11.8 MW"
+        ],
+        [
+          "assess",
+          "Energy assessments: RHC Martung, SPMK Puran"
+        ]
+      ]
+    ],
+    [
+      "nowshera",
+      "Nowshera",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Turkaman"
+        ],
+        [
+          "assess",
+          "Street-light assessments: Akora Khattak, Khairabad"
+        ]
+      ]
+    ],
+    [
+      "mardan",
+      "Mardan",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Baghicha"
+        ],
+        [
+          "assess",
+          "Street-light assessment: Jalala"
+        ]
+      ]
+    ],
+    [
+      "haripur",
+      "Haripur",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Basu Mera, Padana, Pania"
+        ]
+      ]
+    ],
+    [
+      "kohat",
+      "Kohat",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Gamkol, Oblan, Ghulam Banda, Chechana"
+        ]
+      ]
+    ],
+    [
+      "hangu",
+      "Hangu",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Kata Kanri, Lakhti Banda, Thall"
+        ],
+        [
+          "assess",
+          "Street-light assessments: Darsamand, Kahi"
+        ]
+      ]
+    ],
+    [
+      "lakki-marwat",
+      "Lakki Marwat",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Gandi Khankhel"
+        ]
+      ]
+    ],
+    [
+      "bannu",
+      "Bannu",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Bezan Khel"
+        ]
+      ]
+    ],
+    [
+      "buner",
+      "Buner",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Koga"
+        ]
+      ]
+    ],
+    [
+      "lower-dir",
+      "Lower Dir",
+      "kp",
+      [
+        [
+          "solar",
+          "Solar lamps: Chakdara, Timar"
+        ],
+        [
+          "assess",
+          "Street-light assessment: Toor"
+        ]
+      ]
+    ],
+    [
+      "upper-dir",
+      "Upper Dir",
+      "kp",
+      [
+        [
+          "assess",
+          "Street-light assessment: Barawal"
+        ]
+      ]
+    ],
+    [
+      "charsadda",
+      "Charsadda",
+      "kp",
+      [
+        [
+          "assess",
+          "Street-light assessments: Hajizai, Munda, Utmanzai"
+        ]
+      ]
+    ],
+    [
+      "dera-ismail-khan",
+      "D.I. Khan",
+      "kp",
+      [
+        [
+          "assess",
+          "Street-light assessment: Zafarabad"
+        ]
+      ]
+    ],
+    [
+      "malakand",
+      "Malakand",
+      "kp",
+      [
+        [
+          "assess",
+          "Street-light assessment: Zangal Patai"
+        ]
+      ]
+    ],
+    [
+      "mansehra",
+      "Mansehra",
+      "kp",
+      [
+        [
+          "assess",
+          "Street-light assessments: Bareri, Ichirian, Khaki"
+        ]
+      ]
+    ],
+    [
+      "swabi",
+      "Swabi",
+      "kp",
+      [
+        [
+          "assess",
+          "Street-light assessments: Barakai, Gandaf"
+        ]
+      ]
+    ],
+    [
+      "tank",
+      "Tank",
+      "kp",
+      [
+        [
+          "assess",
+          "Street-light assessment: Dabara"
+        ]
+      ]
+    ],
+    [
+      "quetta",
+      "Quetta",
+      "bl",
+      [
+        [
+          "solar",
+          "University of Balochistan on solar"
+        ]
+      ]
+    ],
+    [
+      "killa-abdullah",
+      "Chaman",
+      "bl",
+      [
+        [
+          "solar",
+          "Pak-Afghan Dosti Hospital on solar"
+        ]
+      ]
+    ],
+    [
+      "pishin",
+      "Pishin",
+      "bl",
+      [
+        [
+          "assess",
+          "Feasibility survey in Saranan refugee village"
+        ],
+        [
+          "solar",
+          "Solar lamps: Old Saranan, Surkhab"
+        ]
+      ]
+    ],
+    [
+      "loralai",
+      "Loralai",
+      "bl",
+      [
+        [
+          "solar",
+          "Solar lamps: Ghazgai Minara, Kotwai"
+        ]
+      ]
+    ],
+    [
+      "chaghai",
+      "Chagai",
+      "bl",
+      [
+        [
+          "solar",
+          "Solar lamps: Lejay Karez, Posti"
+        ]
+      ]
+    ],
+    [
+      "killa-saifullah",
+      "Qilla Saifullah",
+      "bl",
+      [
+        [
+          "solar",
+          "Solar lamps: Malgagai"
+        ]
+      ]
+    ],
+    [
+      "lasbela",
+      "Lasbela",
+      "bl",
+      [
+        [
+          "iso",
+          "ISO 50001 at four industrial units: Gatron Industries, Siddiq Sons, Digital Dyeing and Shafi Gluco Chem"
+        ]
+      ]
+    ],
+    [
+      "karachi",
+      "Karachi",
+      "sd",
+      [
+        [
+          "solar",
+          "NICVD Karachi on solar"
+        ]
+      ]
+    ]
+  ],
+  "provs": {
+    "kp": "Khyber Pakhtunkhwa",
+    "bl": "Balochistan",
+    "sd": "Sindh"
+  },
+  "journey": [
+    [
+      "2019",
+      "Energy management for industry",
+      "ISO 50001 at nine factories and a university for UNIDO, in KP and Balochistan.",
+      "ISO 50001",
+      1
+    ],
+    [
+      "2020",
+      "First UNHCR energy survey",
+      "An energy baseline and needs assessment across refugee villages.",
+      "Assessments",
+      0
+    ],
+    [
+      "2020",
+      "Hydropower auxiliary systems",
+      "Design and consultancy for PEDO plants in Swat, Chitral and Shangla, up to 440 MW.",
+      "Hydropower",
+      0
+    ],
+    [
+      "2021",
+      "From surveys to solutions",
+      "Market surveys, tender documents and feasibility studies in Khazana, Naguman and Saranan.",
+      "Assessments",
+      0
+    ],
+    [
+      "2023",
+      "UNHCR frame agreement",
+      "Selected by UNHCR for solar design and consultancy across Pakistan.",
+      "Solar design",
+      1
+    ],
+    [
+      "2024",
+      "5.2 MW of solar",
+      "16 health and 76 education facilities on solar across KP, Balochistan and Sindh.",
+      "Solar design",
+      1
+    ],
+    [
+      "2024",
+      "Solar on our own sites",
+      "Our poultry sheds in Naguman and Chamkani and Florid Hotel Kalam switch to solar.",
+      "Solar installation",
+      0
+    ],
+    [
+      "2025",
+      "Light for refugee villages",
+      "Designs for 4,000 solar lamps in 27 villages and street-light assessments in 22 more.",
+      "Solar design",
+      0
+    ]
+  ],
+  "impact": [
+    [
+      "5.2 MW",
+      "of solar for public health and education"
+    ],
+    [
+      "5,800 t",
+      "of CO₂ avoided a year"
+    ],
+    [
+      "193 kW",
+      "of solar on our own farms and hotel"
+    ],
+    [
+      "49",
+      "refugee villages planned for solar lighting"
+    ]
+  ],
+  "sdg": [
+    [
+      7,
+      "Affordable and clean energy",
+      "#FCC30B",
+      "5.2 MW of solar at 16 health and 76 education facilities, and solar lighting planned for 49 refugee villages."
+    ],
+    [
+      13,
+      "Climate action",
+      "#3F7E44",
+      "About 5,800 tonnes of CO₂ avoided each year by the solar systems we have delivered."
+    ],
+    [
+      10,
+      "Reduced inequalities",
+      "#DD1367",
+      "263 kW of solar for facilities serving people with disabilities, and energy access for refugee and host communities."
+    ],
+    [
+      9,
+      "Industry, innovation and infrastructure",
+      "#FD6925",
+      "Auxiliary systems for 599 MW of hydropower, and energy management for industry."
+    ],
+    [
+      12,
+      "Responsible consumption and production",
+      "#BF8B2E",
+      "ISO 50001 at nine industrial and university sites, so they use less energy for the same output."
+    ]
+  ],
+  "team": [
+    [
+      "Engr Farhan Khattak",
+      "Head of CEMS Energy",
+      "Leads our solar design, energy audit and energy management projects for hospitals, schools and development partners.",
+      1
+    ],
+    [
+      "Engr Safi Ullah",
+      "Energy Engineer",
+      "Carries out site assessments, system sizing, designs and BOQs."
+    ],
+    [
+      "Abid",
+      "Energy Projects Coordinator",
+      "Coordinates field teams, clients and schedules across project sites."
+    ]
+  ],
+  "others": [
+    [
+      "CEMS MEP",
+      "assets/cems-mep.png",
+      "Building services design and installation"
+    ],
+    [
+      "CEMS O&M",
+      "assets/cems-om.png",
+      "Operation and maintenance of critical infrastructure"
+    ],
+    [
+      "CEMS Hospitality",
+      "assets/cems-hospitality.png",
+      "Florid Hotel Kalam"
+    ],
+    [
+      "CEMS Poultry",
+      "assets/cems-poultry.png",
+      "Broiler production and food security"
+    ]
+  ]
+}

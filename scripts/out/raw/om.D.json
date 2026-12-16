@@ -1,0 +1,652 @@
+{
+  "name": "CEMS O&M",
+  "logo": "assets/cems-om.png",
+  "accent": "#F78F13",
+  "heroFigs": [
+    [
+      "300",
+      "M+",
+      "BRT journeys by the end of 2024"
+    ],
+    [
+      "345",
+      "K+",
+      "commuters a day"
+    ],
+    [
+      "3",
+      "/3",
+      "BRT maintenance contracts held"
+    ],
+    [
+      "250",
+      "",
+      "CEMS staff on the BRT"
+    ]
+  ],
+  "story": {
+    "2020": {
+      "when": "November 2020",
+      "h": "We start with one contract",
+      "p": [
+        "The Peshawar BRT opened in August 2020. Its operation and maintenance was split into three contracts.",
+        "We won one of them: generators, dewatering pumps and fuel supply. The award came on 27 November 2020, for five years.",
+        "The other two contracts, for lifts and escalators and for platform screen doors, were not ours."
+      ]
+    },
+    "2026": {
+      "when": "May and June 2026",
+      "h": "Today we hold all three",
+      "p": [
+        "For five years, we kept the BRT’s back-up power, pumps and fuel running.",
+        "In December 2025, TransPeshawar tendered all three contracts again. We bid for every one.",
+        "In May 2026, we won the platform screen doors. In June, we won the lifts and escalators, and our generators contract was renewed. Each contract runs for five years."
+      ]
+    }
+  },
+  "contracts": [
+    {
+      "k": "gen",
+      "n": "Generators, pumps and fuel",
+      "s": "Back-up power for the whole system",
+      "y": 2020,
+      "p": {
+        "2020": "Won in November 2020",
+        "2026": "Renewed in June 2026"
+      }
+    },
+    {
+      "k": "lift",
+      "n": "Elevators and escalators",
+      "s": "At BRT stations",
+      "y": 2026,
+      "p": {
+        "2026": "Won in June 2026"
+      }
+    },
+    {
+      "k": "door",
+      "n": "Platform screen doors",
+      "s": "The glass doors on every platform",
+      "y": 2026,
+      "p": {
+        "2026": "Won in May 2026"
+      }
+    }
+  ],
+  "journey": [
+    [
+      "Aug 2020",
+      "The BRT opens",
+      "TransPeshawar starts services on the Peshawar BRT.",
+      0
+    ],
+    [
+      "Nov 2020",
+      "Our first contract",
+      "We win generators, dewatering pumps and fuel supply. That is one contract of three.",
+      1
+    ],
+    [
+      "2020 to 2025",
+      "Five years of back-up power",
+      "We keep 45+ generators, 30+ UPS units and about 1.5 MW of back-up power running.",
+      1
+    ],
+    [
+      "2024",
+      "300 million journeys",
+      "The BRT passes 300 million journeys. 86.5 million of them came in 2024.",
+      1
+    ],
+    [
+      "May 2026",
+      "Platform screen doors",
+      "We win the platform screen doors contract, for five years.",
+      2
+    ],
+    [
+      "Jun 2026",
+      "All three contracts",
+      "We win the lifts and escalators, and our generators contract is renewed.",
+      3
+    ]
+  ],
+  "intro": "CEMS O&M keeps critical infrastructure working after it is built.",
+  "body": [
+    "Our biggest client is TransPeshawar, which runs the Peshawar BRT. About 250 CEMS staff work on the BRT.",
+    "We bring the same skills to any site that cannot stop: generators, UPS systems, pumps, lifts, escalators and electrical works."
+  ],
+  "partners": [
+    "TransPeshawar"
+  ],
+  "serve": [
+    [
+      "power",
+      "Power",
+      "Generators, UPS systems and fuel."
+    ],
+    [
+      "water",
+      "Water",
+      "Pumps that keep the system dry."
+    ],
+    [
+      "lift",
+      "Lifts and escalators",
+      "How passengers reach the platforms."
+    ],
+    [
+      "station",
+      "Stations",
+      "Screen doors and electrical works."
+    ]
+  ],
+  "services": [
+    {
+      "k": "gen",
+      "n": "Generators and back-up power",
+      "s": "Generators, UPS systems and tanks",
+      "d": "When the grid fails, the BRT switches to back-up power. We run, service and repair the generators and UPS systems that provide it.",
+      "fig": [
+        "45+",
+        "",
+        "generators, plus 30+ UPS units"
+      ],
+      "del": [
+        "Routine servicing",
+        "Repairs and spare parts",
+        "UPS and battery checks",
+        "Load tests and records"
+      ],
+      "eg": [
+        "Our contract since 2020",
+        "Renewed in June 2026",
+        "About 1.5 MW of back-up power"
+      ]
+    },
+    {
+      "k": "pump",
+      "n": "Dewatering pumps",
+      "s": "Pumps that keep the system dry",
+      "d": "Underpasses must stay dry, above all in heavy rain. We maintain the pumps that clear the water, and keep them ready to start.",
+      "fig": [
+        "2020",
+        "",
+        "on the BRT since"
+      ],
+      "del": [
+        "Pump and motor servicing",
+        "Checks before the monsoon",
+        "Repairs and rewinding",
+        "Fault records"
+      ],
+      "eg": [
+        "Part of our first contract",
+        "Pumps along the corridor"
+      ]
+    },
+    {
+      "k": "fuel",
+      "n": "Fuel supply",
+      "s": "Fuel for every generator",
+      "d": "A generator is only as good as its fuel. We supply and manage it. We also fitted flow meters on the tanks, so every litre is measured.",
+      "fig": [
+        "34",
+        "",
+        "flow meters fitted on tanks"
+      ],
+      "del": [
+        "Fuel supply and stock",
+        "Meter readings",
+        "Tank checks",
+        "Fuel safety"
+      ],
+      "eg": [
+        "Part of our first contract",
+        "Meters fitted in 2020"
+      ]
+    },
+    {
+      "k": "lift",
+      "n": "Elevators and escalators",
+      "s": "Lifts and escalators at stations",
+      "d": "Lifts and escalators take passengers from the street to the platform. For many, the lift is the only step-free way up. We keep them safe and running.",
+      "fig": [
+        "5",
+        "years",
+        "contract from June 2026"
+      ],
+      "del": [
+        "Planned maintenance",
+        "Safety inspections",
+        "Fast repairs",
+        "Spare parts"
+      ],
+      "eg": [
+        "Stations along the corridor",
+        "Our contract since 2026"
+      ]
+    },
+    {
+      "k": "door",
+      "n": "Platform screen doors",
+      "s": "Glass doors on every platform",
+      "d": "Screen doors keep passengers away from the busway. They open only when a bus is in. We maintain the doors, sensors and controls.",
+      "fig": [
+        "5",
+        "years",
+        "contract from May 2026"
+      ],
+      "del": [
+        "Door and sensor servicing",
+        "Glass and frame repairs",
+        "Fault response",
+        "Allied station systems"
+      ],
+      "eg": [
+        "Stations along the corridor",
+        "Our contract since 2026"
+      ]
+    },
+    {
+      "k": "elec",
+      "n": "Electrical works and upkeep",
+      "s": "Electrical works and facility care",
+      "d": "We also handle electrical repairs and upgrades, and the upkeep of the places we work. We work safely around passengers.",
+      "fig": [
+        "250",
+        "",
+        "CEMS staff on the BRT"
+      ],
+      "del": [
+        "Electrical repairs",
+        "Equipment upgrades",
+        "Facility upkeep",
+        "Health and safety"
+      ],
+      "eg": [
+        "Stations and depots",
+        "Available for other sites"
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "Watch",
+      "We watch every system, day and night.",
+      [
+        "A CEMS representative at the BRT Control Centre",
+        "Daily checks on power, pumps and fuel",
+        "Faults logged and shared"
+      ],
+      "Our representative at the Control Centre is the first link when a fault comes in."
+    ],
+    [
+      "Maintain",
+      "Planned maintenance stops most faults early.",
+      [
+        "Scheduled servicing",
+        "Spare parts on hand",
+        "Manufacturers’ standards"
+      ],
+      "More than 45 generators and 30 UPS units on a planned cycle."
+    ],
+    [
+      "Respond",
+      "When something fails, we fix it fast.",
+      [
+        "Field teams along the corridor",
+        "Repairs and replacements",
+        "A cause recorded for every major fault"
+      ],
+      "About 250 people on the BRT."
+    ],
+    [
+      "Comply",
+      "We follow environmental and safety rules.",
+      [
+        "Air and noise checks at generators",
+        "Safe work near passengers",
+        "Regular reports"
+      ],
+      "Environmental checks are part of our service."
+    ],
+    [
+      "Improve",
+      "We use our records to cut downtime.",
+      [
+        "Performance tracking",
+        "Upgrades that pay back",
+        "Reviews with the client"
+      ],
+      "Better performance, year on year."
+    ]
+  ],
+  "flag": {
+    "nums": [
+      [
+        "300",
+        "M+",
+        "journeys by the end of 2024"
+      ],
+      [
+        "86.5",
+        "M",
+        "journeys in 2024"
+      ],
+      [
+        "345,000",
+        "+",
+        "commuters a day"
+      ],
+      [
+        "250",
+        "",
+        "CEMS staff on the BRT"
+      ]
+    ],
+    "axis": [
+      2020,
+      2031.5
+    ],
+    "now": 2026.95,
+    "rows": [
+      [
+        "Generators and allied services",
+        2020.9,
+        2031.5,
+        "2020 to 2031",
+        "Won in November 2020. Renewed in June 2026 for five more years.",
+        [
+          "Generators and UPS systems",
+          "Dewatering pumps",
+          "Fuel supply and flow meters"
+        ]
+      ],
+      [
+        "Elevators and escalators",
+        2026.5,
+        2031.5,
+        "2026 to 2031",
+        "Won in June 2026, for five years.",
+        [
+          "Elevators",
+          "Escalators",
+          "Breakdown repairs"
+        ]
+      ],
+      [
+        "Platform screen doors",
+        2026.35,
+        2031.35,
+        "2026 to 2031",
+        "Won in May 2026, for five years.",
+        [
+          "Platform screen doors",
+          "Sensors and controls",
+          "Allied station systems"
+        ]
+      ]
+    ]
+  },
+  "gallery": [
+    {
+      "k": "gen",
+      "n": "Generators and back-up power",
+      "img": "assets/brt-generators.jpg",
+      "alt": "CEMS engineers checking the control panel of a CAT generator at a Peshawar BRT station",
+      "credit": "Photo: CEMS",
+      "since": "Since 2020",
+      "c": "Generators contract",
+      "d": "If the grid fails, our generators and UPS systems keep stations lit and systems running.",
+      "w": [
+        "45+ generators and 30+ UPS units",
+        "Servicing, repairs and load tests",
+        "About 1.5 MW of back-up power"
+      ]
+    },
+    {
+      "k": "pump",
+      "n": "Dewatering pumps",
+      "img": "assets/brt-dewatering.jpg",
+      "alt": "A CEMS team pumping water from a flooded section beside the BRT corridor",
+      "credit": "Photo: CEMS",
+      "since": "Since 2020",
+      "c": "Generators contract",
+      "d": "Our pumps keep underpasses and low sections clear of water, even in the heaviest rain.",
+      "w": [
+        "Pumps and motors serviced",
+        "Ready before the monsoon",
+        "Fast repairs when a pump fails"
+      ]
+    },
+    {
+      "k": "fuel",
+      "n": "Fuel supply",
+      "img": "assets/brt-refuelling.jpg",
+      "alt": "A CEMS engineer recording a fuel delivery from a tanker at a BRT station at night",
+      "credit": "Photo: CEMS",
+      "since": "Since 2020",
+      "c": "Generators contract",
+      "d": "We keep every generator fuelled, and we measure every litre.",
+      "w": [
+        "Fuel supplied and stocked",
+        "34 flow meters on the tanks",
+        "Tank and safety checks"
+      ]
+    },
+    {
+      "k": "lift",
+      "n": "Elevators and escalators",
+      "img": "assets/brt-escalators.jpg",
+      "alt": "An escalator and stairs at a Peshawar BRT station, under bilingual signs",
+      "credit": "Photo via SkyscraperCity",
+      "since": "Since 2026",
+      "c": "Elevators and escalators contract",
+      "d": "Our teams keep the lifts and escalators at BRT stations safe and moving.",
+      "w": [
+        "Planned maintenance",
+        "Safety inspections",
+        "Breakdown repairs"
+      ]
+    },
+    {
+      "k": "door",
+      "n": "Platform screen doors",
+      "img": "assets/brt-platform-screen-doors.jpg",
+      "alt": "CEMS technicians working on the controls of a platform screen door at a Peshawar BRT station",
+      "credit": "Photo: CEMS",
+      "since": "Since 2026",
+      "c": "Platform screen doors contract",
+      "d": "The glass doors on every BRT platform open only when a bus is in. We keep them working.",
+      "w": [
+        "Doors, sensors and controls",
+        "Glass and frame repairs",
+        "Allied station systems"
+      ]
+    },
+    {
+      "k": "elec",
+      "n": "Electrical works and upkeep",
+      "img": "assets/brt-station-night.jpg",
+      "alt": "A brightly lit Peshawar BRT station concourse in the evening",
+      "credit": "Photo via Pinterest",
+      "since": "Since 2020",
+      "c": "All three contracts",
+      "d": "Behind every bright, clean station is electrical work and daily upkeep.",
+      "w": [
+        "Electrical repairs and upgrades",
+        "Facility upkeep",
+        "Safe work near passengers"
+      ]
+    }
+  ],
+  "total": [
+    [
+      "300M+",
+      "journeys by the end of 2024"
+    ],
+    [
+      "3 of 3",
+      "BRT maintenance contracts"
+    ],
+    [
+      "250",
+      "CEMS staff on the BRT"
+    ]
+  ],
+  "where": {
+    "stats": [
+      [
+        "27",
+        "km corridor"
+      ],
+      [
+        "3",
+        "depots"
+      ],
+      [
+        "6",
+        "services"
+      ]
+    ],
+    "stations": [
+      "Karkhano",
+      "Industrial Estate",
+      "Cancer Hospital",
+      "PDA Hayatabad",
+      "Tatara Park",
+      "Hayatabad Model School",
+      "Board Bazar",
+      "Islamia College",
+      "Khyber Teaching Hospital",
+      "University Town",
+      "Abdara Road",
+      "Tambuwaan",
+      "Tehkal",
+      "Gora Qabristan",
+      "Khyber Road",
+      "Mall Road",
+      "Saddar Bazaar",
+      "State Bank",
+      "Railway Station",
+      "Dabgari Gardens",
+      "Soekarno Square",
+      "Khyber Bazaar",
+      "Hospital Road",
+      "Bala Hissar",
+      "Janazgah",
+      "Hashtnagri",
+      "Gulbahar",
+      "Sikandar Town",
+      "Bhatti Chowk",
+      "Sethi Town",
+      "Zareef Memorial",
+      "Chughal Pura",
+      "Chamkani"
+    ],
+    "depots": {
+      "Karkhano": "Hayatabad depot",
+      "Dabgari Gardens": "Dabgari depot",
+      "Chamkani": "Chamkani depot"
+    },
+    "h": "Peshawar BRT corridor",
+    "sub": "Peshawar, Khyber Pakhtunkhwa",
+    "facts": [
+      "About 27 km, from Karkhano to Chamkani",
+      "Street-level, elevated and underpass sections",
+      "Three depots: Hayatabad, Dabgari and Chamkani",
+      "All six of our services, at every station"
+    ]
+  },
+  "impact": [
+    [
+      "300M+",
+      "journeys by the end of 2024"
+    ],
+    [
+      "86.5M",
+      "journeys in 2024"
+    ],
+    [
+      "345,000+",
+      "commuters a day"
+    ],
+    [
+      "250",
+      "CEMS jobs on the BRT"
+    ]
+  ],
+  "sdg": [
+    [
+      11,
+      "Sustainable cities and communities",
+      "#FD9D24",
+      "Reliable public transport for up to 345,000 commuters a day."
+    ],
+    [
+      9,
+      "Industry, innovation and infrastructure",
+      "#FD6925",
+      "Transit systems that keep working: power, pumps, lifts and doors."
+    ],
+    [
+      8,
+      "Decent work and economic growth",
+      "#A21942",
+      "About 250 skilled jobs in Peshawar."
+    ],
+    [
+      13,
+      "Climate action",
+      "#3F7E44",
+      "The BRT avoids about 31,000 tonnes of CO₂ a year. Our work keeps it running."
+    ]
+  ],
+  "team": [
+    [
+      "Engr Tanzeel Khattak",
+      "Head of CEMS O&M",
+      "Leads our teams on the Peshawar BRT, across all three contracts.",
+      1
+    ],
+    [
+      "Engr Saad Ashad",
+      "O&M Engineer",
+      "Plans maintenance and supervises field teams."
+    ],
+    [
+      "Engr Sohail Khan",
+      "O&M Engineer",
+      "Oversees servicing, repairs and fault response."
+    ],
+    [
+      "Asim Sohail",
+      "CEMS Representative, BRT Control Centre",
+      "Our link with TransPeshawar at the Control Centre."
+    ]
+  ],
+  "others": [
+    [
+      "CEMS Energy",
+      "assets/cems-energy.png",
+      "Solar, energy efficiency and hydropower"
+    ],
+    [
+      "CEMS MEP",
+      "assets/cems-mep.png",
+      "Building services design and supervision"
+    ],
+    [
+      "CEMS Hospitality",
+      "assets/cems-hospitality.png",
+      "Florid Hotel Kalam"
+    ],
+    [
+      "CEMS Poultry",
+      "assets/cems-poultry.png",
+      "Broiler production and food security"
+    ]
+  ]
+}

@@ -1,0 +1,3128 @@
+{
+  "index": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "eyebrow": "Creative Engineering & Management Services",
+        "heading": "We design it, build it and keep it running.",
+        "lead": "CEMS is an engineering and management company based in Peshawar. Through five businesses, we design solar power and building services, operate and maintain the Peshawar BRT, run Florid Hotel in Kalam and raise broilers on solar-powered farms.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Explore our businesses",
+            "href": "#businesses"
+          },
+          {
+            "text": "See our work",
+            "href": "#projects"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Explore our businesses",
+            "href": "#businesses"
+          },
+          {
+            "text": "See our work",
+            "href": "#projects"
+          }
+        ]
+      },
+      {
+        "id": "businesses",
+        "tag": "section",
+        "eyebrow": "Our businesses",
+        "heading": "Five businesses, one standard",
+        "lead": "Each business has its own specialist team, and all five share the same engineers, systems and values.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "about",
+        "tag": "section",
+        "eyebrow": "Who we are",
+        "heading": "An engineering company that also runs what it builds",
+        "paragraphs": [
+          "CEMS started as an engineering consultancy in Peshawar. It has since grown into five businesses with more than 320 people, working in energy, building services, operation and maintenance, hospitality and poultry. Our clients include UN agencies, the provincial government and leading consultants in Pakistan and the Gulf."
+        ],
+        "subheadings": [],
+        "listItems": [
+          "IntegrityWe do what we say, and we say what we do.",
+          "InnovationWe look for better ways to solve familiar problems.",
+          "ExcellenceWe hold every job to the same high standard.",
+          "SustainabilityWe design for the long term, with care for the environment."
+        ],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Read our story →",
+            "href": "about.html"
+          }
+        ]
+      },
+      {
+        "id": "projects",
+        "tag": "section",
+        "eyebrow": "Featured work",
+        "heading": "Selected projects",
+        "lead": "A few of the projects behind these numbers. The Projects page lists every project, with case studies, work orders and certificates.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "View all projects",
+            "href": "projects.html"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "View all projects",
+            "href": "projects.html"
+          }
+        ]
+      },
+      {
+        "id": "brt",
+        "tag": "section",
+        "eyebrow": "Spotlight · CEMS O&M",
+        "heading": "Keeping the Peshawar BRT moving, every day",
+        "lead": "Since 2020, our teams have operated and maintained the systems that keep the Peshawar Bus Rapid Transit running: back-up power, dewatering pumps, fuel supply, platform screen doors, lifts and escalators.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Discover CEMS O&M",
+            "href": "om.html"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Discover CEMS O&M",
+            "href": "om.html"
+          }
+        ]
+      },
+      {
+        "id": "ventures",
+        "tag": "section",
+        "eyebrow": "Our own ventures",
+        "heading": "Businesses we own and run",
+        "lead": "Alongside our client work, we run two businesses of our own. Both run on the same kind of solar systems we design for our clients.",
+        "paragraphs": [
+          "A solar-powered mountain hotel in Kalam, Swat, with rooms, family huts and 13 kanals of lawns.",
+          "Five controlled, biosecure broiler sheds near Peshawar, with capacity for 768,000 birds a year."
+        ],
+        "subheadings": [
+          "Florid Hotel Kalam",
+          "CEMS Poultry"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Florid Hotel Kalam A solar-powered mountain hotel in Kalam, Swat, with rooms, family huts and 13 kanals of lawns. Discover CEMS Hospitality →",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry Five controlled, biosecure broiler sheds near Peshawar, with capacity for 768,000 birds a year. Discover CEMS Poultry →",
+            "href": "poultry.html"
+          }
+        ]
+      },
+      {
+        "id": "recognition",
+        "tag": "section",
+        "eyebrow": "Recognition",
+        "heading": "Recognised by our clients",
+        "lead": "Awards and certificates of appreciation from UNHCR and TransPeshawar. Select any certificate to see it in full.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "clients",
+        "tag": "section",
+        "eyebrow": "Clients and partners",
+        "heading": "Trusted by the organisations we serve",
+        "lead": "We work for UN agencies, government bodies, international consultants, industry and property developers.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "sdgs",
+        "tag": "section",
+        "eyebrow": "Our contribution",
+        "heading": "Supporting the UN Sustainable Development Goals",
+        "lead": "Our work contributes to ten of the seventeen goals, from clean energy and clean water to decent work and climate action.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "heading": "Let’s build something together",
+        "paragraphs": [
+          "Tell us about your project or ask a question, and we will put you in touch with the right CEMS team."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Contact us",
+            "href": "contact.html#enquiry"
+          },
+          {
+            "text": "Call 091 7086780",
+            "href": "tel:+92917086780"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Contact us",
+            "href": "contact.html#enquiry"
+          },
+          {
+            "text": "Call 091 7086780",
+            "href": "tel:+92917086780"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "We design it, build it and <em>keep it running.</em>"
+    },
+    "script": [
+      {
+        "id": "scap",
+        "property": "innerHTML",
+        "template": "<b>{esc(SLIDES[i][1])}</b> · {esc(SLIDES[i][2])}",
+        "text": "{esc(SLIDES[i][1])} · {esc(SLIDES[i][2])}"
+      },
+      {
+        "id": "lbs",
+        "property": "textContent",
+        "template": "{r.w} · {r.y}. {r.d}",
+        "text": "{r.w} · {r.y}. {r.d}"
+      }
+    ]
+  },
+  "about": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Five businesses. One engineering mind.",
+        "lead": "Creative Engineering & Management Services (CEMS) is a Peshawar-based group that designs, builds, powers and runs the things communities depend on: hospitals, schools, transit, hotels and food supply, across every province of Pakistan.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "story",
+        "tag": "section",
+        "heading": "Who we are",
+        "paragraphs": [
+          "CEMS aims to lead innovation in Pakistan’s energy, engineering, enterprise and social development.",
+          "We are a multidisciplinary engineering and management company. Our teams cover MEP design and implementation, operation and maintenance, renewable energy, environmental conservation, poultry, agricultural development and social development, so one partner can take a project from survey to daily operation.",
+          "We are guided by inclusivity, equality, integrity and social responsibility. We hire locally, work in remote and culturally diverse districts, and judge ourselves by the communities we leave better served.",
+          "To lead Pakistan into an era of innovation in energy, engineering, entrepreneurship and construction technology, through a culture of inclusion, equality and integrity that meets its social responsibilities.",
+          "We aim for excellence in everything we do through:"
+        ],
+        "subheadings": [
+          "Our vision",
+          "Our mission"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "values",
+        "tag": "section",
+        "heading": "Our values",
+        "lead": "Five principles shape how every CEMS business works.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "businesses",
+        "tag": "section",
+        "heading": "Our businesses",
+        "lead": "Five specialist companies, one set of engineers, standards and values. Each has its own page with full details.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "journey",
+        "tag": "section",
+        "heading": "Our journey",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "outreach",
+        "tag": "section",
+        "heading": "Our outreach",
+        "lead": "CEMS has delivered projects in 25 areas across every province and region, from Gilgit and Chitral in the north to Karachi and Lasbela in the south.",
+        "paragraphs": [
+          "District boundaries are simplified for display. Highlighted districts contain CEMS project sites listed in the company profile."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "impact",
+        "tag": "section",
+        "heading": "Our impact",
+        "lead": "Measured in megawatts, journeys, people fed and tonnes of carbon avoided. Select a goal to see how CEMS contributes.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "heading": "Want to know more about CEMS?",
+        "paragraphs": [
+          "Talk to our team about any of our five businesses, a project or a partnership."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Talk to our team",
+            "href": "contact.html#enquiry"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Talk to our team",
+            "href": "contact.html#enquiry"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Five businesses. <span>One engineering mind.</span>"
+    },
+    "script": [
+      {
+        "id": "mission",
+        "property": "innerHTML",
+        "template": "Partnership for progress\nInnovation through an interdisciplinary approach\nA \"leave no one behind\" philosophy\nPrecision in design and implementation\nEntrepreneurial spirit and diversification of services\nContinual improvement in quality, knowledge and service",
+        "text": "Partnership for progress | Innovation through an interdisciplinary approach | A \"leave no one behind\" philosophy | Precision in design and implementation | Entrepreneurial spirit and diversification of services | Continual improvement in quality, knowledge and service",
+        "items": [
+          "Partnership for progress",
+          "Innovation through an interdisciplinary approach",
+          "A \"leave no one behind\" philosophy",
+          "Precision in design and implementation",
+          "Entrepreneurial spirit and diversification of services",
+          "Continual improvement in quality, knowledge and service"
+        ]
+      },
+      {
+        "id": "info",
+        "property": "textContent",
+        "template": "The map could not load.",
+        "text": "The map could not load."
+      },
+      {
+        "id": "sdgout",
+        "property": "innerHTML",
+        "template": "<div class=\"num\">Goal {s[0]}</div><h3>{esc(s[1])}</h3><p>{esc(s[3])}</p><div class=\"by\"><img src=\"{b.logo}\" alt=\"\">Delivered through {esc(b.n)}</div>",
+        "text": "Goal {s[0]} {esc(s[1])} {esc(s[3])} Delivered through {esc(b.n)}"
+      }
+    ]
+  },
+  "team": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Every gear in the machine.",
+        "lead": "Engineers, managers and specialists across five businesses and three company-wide functions, led from our head office in Peshawar.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "leadership",
+        "tag": "section",
+        "heading": "Leadership",
+        "lead": "The director, chief executive and the heads of our businesses and functions. Select a card to see what each one leads.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "organogram",
+        "tag": "section",
+        "heading": "How we're organised",
+        "lead": "The chief executive oversees five businesses and three company-wide functions. Select a gear to see who leads it and who works in it.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "everyone",
+        "tag": "section",
+        "heading": "Everyone at CEMS",
+        "lead": "One dot for each of the 325 people in the company. Select a leader to light up the people they lead.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "join",
+        "tag": "section",
+        "heading": "Want to be part of the machine?",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Get in touch",
+            "href": "#footer"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Get in touch",
+            "href": "#footer"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Every gear <span>in the machine.</span>"
+    },
+    "script": [
+      {
+        "id": "dirnode",
+        "property": "innerHTML",
+        "template": "<div class=\"av\">{leadAv(true)}</div><div><small>Director</small><strong>{esc(DIR.n)}</strong></div>",
+        "text": "{leadAv(true)} Director {esc(DIR.n)}"
+      },
+      {
+        "id": "wheel",
+        "property": "innerHTML",
+        "template": "<svg class=\"links2\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"lk dir\" d=\"M50 0 L50 35\"/>{POS.map((p, i) => `<path class=\"lk\" data-i=\"${i}\" d=\"M50 52 L${p[0]} ${p[1]}\"/>`).join(\"\")}</svg>\n <div class=\"hub\" style=\"top:52%\"><svg class=\"ga big\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"{G16}\" fill=\"#EA7622\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#262626\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"#3a3a3a\"/></svg><div class=\"who\"><small>Chief Executive Officer</small><strong>{esc(CEO.n)}</strong></div></div>\n {UNITS.map((u, i) => `<button type=\"button\" class=\"unit spin\" data-i=\"${i}\" aria-pressed=\"false\" style=\"left:${POS[i][0]}%;top:${POS[i][1]}%\"><div class=\"gw\"><svg class=\"ga\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path class=\"teeth\" d=\"${G12}\" fill=\"${u.c}\"/><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#2a2a2a\"/></svg>${u.logo ? `<img src=\"${u.logo}\" alt=\"\">` : `<svg class=\"ic\" viewBox=\"0 0 48 48\" color=\"#fff\" aria-hidden=\"true\">${ICON[u.icon]}</svg>`}</div><span class=\"lbl\">${esc(u.short || u.n)}</span></button>`).join(\"\")}",
+        "text": "{POS.map((p, i) => ` `).join(\"\")} Chief Executive Officer {esc(CEO.n)} {UNITS.map((u, i) => ` ${u.logo ? ` ` : ` ${ICON[u.icon]} `} ${esc(u.short || u.n)} `).join(\"\")}"
+      },
+      {
+        "id": "opanel",
+        "property": "innerHTML",
+        "template": "<div class=\"ohead\"><div class=\"av\">{avatar(u.c, { dark: true, badge: badge(u) })}</div><div><div class=\"role\">{esc(u.role)}</div><h3>{esc(u.head)}</h3><div class=\"oname\">{size(u)} {size(u) > 1 ? \"people\" : \"person\"} in {esc(u.n)}</div></div></div>{team}{staff}",
+        "text": "{avatar(u.c, { dark: true, badge: badge(u) })} {esc(u.role)} {esc(u.head)} {size(u)} {size(u) > 1 ? \"people\" : \"person\"} in {esc(u.n)} {team}{staff}"
+      }
+    ]
+  },
+  "energy": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Clean, reliable power for the places that matter.",
+        "lead": "We plan, design and install solar and energy systems for hospitals, schools, refugee villages, industry and hydropower plants across Pakistan. UN agencies and government are among our long-standing clients.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Size a solar system",
+            "href": "#estimate"
+          },
+          {
+            "text": "See our projects",
+            "href": "#flagship"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Size a solar system",
+            "href": "#estimate"
+          },
+          {
+            "text": "See our projects",
+            "href": "#flagship"
+          }
+        ]
+      },
+      {
+        "id": "overview",
+        "tag": "section",
+        "eyebrow": "Overview",
+        "heading": "Energy is where CEMS began",
+        "paragraphs": [],
+        "subheadings": [
+          "Who we work for"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "services",
+        "tag": "section",
+        "eyebrow": "Services",
+        "heading": "What we do",
+        "lead": "Five services that take a project from the first site visit to a working system. Choose one to see what it includes and where we have delivered it.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "approach",
+        "tag": "section",
+        "eyebrow": "How we work",
+        "heading": "From site survey to switch-on",
+        "lead": "One team stays with each project through all five stages, so nothing is lost between the people who measure, design, build and maintain.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "flagship",
+        "tag": "section",
+        "eyebrow": "Flagship projects",
+        "heading": "Our flagship projects",
+        "lead": "A selection of our largest and most important energy work. The full list of CEMS projects is on the Projects page.",
+        "paragraphs": [
+          "Under a frame agreement with UNHCR, we assessed, designed and supervised solar systems for public health and education facilities that serve refugee and host communities in three provinces.",
+          "Select a province to see some of the facilities."
+        ],
+        "subheadings": [
+          "Solar power for 92 hospitals, universities and schools",
+          "Solar installed by province"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "View all CEMS projects →",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "own",
+        "tag": "section",
+        "eyebrow": "Our own solar",
+        "heading": "Solar we built and run ourselves",
+        "lead": "Our own poultry farms and hotel run on solar systems we designed and installed. Each one shows clients what our systems deliver day to day.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "where",
+        "tag": "section",
+        "eyebrow": "Where we work",
+        "heading": "Energy work in 28 districts",
+        "lead": "Orange districts have CEMS Energy sites. Filter by service, then select a district to see the villages, facilities and plants there.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "journey",
+        "tag": "section",
+        "eyebrow": "Journey",
+        "heading": "Our energy journey",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "impact",
+        "tag": "section",
+        "eyebrow": "Impact",
+        "heading": "What the work adds up to",
+        "lead": "CEMS Energy contributes to five of the UN Sustainable Development Goals. Select a goal to see how.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "team",
+        "tag": "section",
+        "eyebrow": "Team",
+        "heading": "The people behind CEMS Energy",
+        "lead": "A focused engineering team, backed by CEMS’s MEP, O&M and systems specialists when a project needs them.",
+        "paragraphs": [
+          "Meet everyone at CEMS →"
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Meet everyone at CEMS →",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "estimate",
+        "tag": "section",
+        "eyebrow": "Solar estimator",
+        "heading": "How much solar would your building need?",
+        "lead": "Tell us roughly how much electricity you use. We will show an indicative system size, then our engineers can confirm it with a site assessment.",
+        "paragraphs": [
+          "The “units” figure on your electricity bill.",
+          "Indicative only. Based on about 1,450 kWh a year per kW installed in Khyber Pakhtunkhwa and the CO₂ rate behind CEMS’s solar portfolio. Real designs depend on roof space, shading, load profile and grid or battery needs."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Request a site assessment",
+            "href": "#contact"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Request a site assessment",
+            "href": "#contact"
+          }
+        ]
+      },
+      {
+        "id": "others",
+        "tag": "section",
+        "heading": "Other CEMS businesses",
+        "lead": "Energy projects often draw on our other teams. Explore the rest of CEMS.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "heading": "Planning an energy project?",
+        "paragraphs": [
+          "Talk to the CEMS Energy team about an assessment, a design or a frame agreement."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Contact CEMS Energy",
+            "href": "contact.html#enquiry"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Contact CEMS Energy",
+            "href": "contact.html#enquiry"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Clean, reliable power <span>for the places that matter.</span>"
+    },
+    "script": [
+      {
+        "id": "ocap",
+        "property": "innerHTML",
+        "template": "<b>{esc(s.n)}</b><span>{esc(s.s)}</span><a href=\"#services\" data-go=\"{i}\">Explore this service &rarr;</a>",
+        "text": "{esc(s.n)} {esc(s.s)} Explore this service &rarr;"
+      },
+      {
+        "id": "svcpanel",
+        "property": "innerHTML",
+        "template": "<h3>{esc(s.n)}</h3><p>{esc(s.d)}</p><div class=\"proof\"><div class=\"fig\">{esc(s.fig[0])}<i>{esc(s.fig[1])}</i></div><span>{esc(s.fig[2])}</span></div><div class=\"cols\"><div><h4>What we deliver</h4><ul class=\"tick\">{s.del.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul></div><div><h4>Where we have done it</h4><ul class=\"tick\">{s.eg.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul></div></div><div class=\"linkrow\"><button type=\"button\" data-mtype=\"{s.k}\">Show on the map &rarr;</button>{s.k === \"build\" ? '<a href=\"#own\">See our own solar sites &rarr;</a>' : '<a href=\"#flagship\">See flagship projects &rarr;</a>'}</div>",
+        "text": "{esc(s.n)} {esc(s.d)} {esc(s.fig[0])} {esc(s.fig[1])} {esc(s.fig[2])} What we deliver {s.del.map((x) => ` ${esc(x)} `).join(\"\")} Where we have done it {s.eg.map((x) => ` ${esc(x)} `).join(\"\")} Show on the map &rarr; {s.k === \"build\" ? ' See our own solar sites &rarr; ' : ' See flagship projects &rarr; '}"
+      },
+      {
+        "id": "stepout",
+        "property": "innerHTML",
+        "template": "<div><span class=\"eyebrow\">Stage {i + 1} of {D.steps.length}</span><h3>{esc(s[0])}</h3><p>{esc(s[1])}</p><p class=\"eg\"><b>Example:</b> {esc(s[3])}</p></div><ul class=\"tick\">{s[2].map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul>",
+        "text": "Stage {i + 1} of {D.steps.length} {esc(s[0])} {esc(s[1])} Example: {esc(s[3])} {s[2].map((x) => ` ${esc(x)} `).join(\"\")}"
+      },
+      {
+        "id": "pout",
+        "property": "innerHTML",
+        "template": "<h3>{esc(p[1])}: {p[2].toFixed(1)} MW</h3><p class=\"small\" style=\"margin:0\">{esc(p[3])}</p>",
+        "text": "{esc(p[1])}: {p[2].toFixed(1)} MW {esc(p[3])}"
+      },
+      {
+        "id": "ocard",
+        "property": "innerHTML",
+        "template": "<h3>{esc(o.n)}</h3><div class=\"where\">{esc(o.w)}</div><div class=\"ospec\"><div><b>{esc(o.kw)}</b><span>system size</span></div><div><b style=\"font-size:18px;white-space:normal\">{esc(o.type)}</b><span>system type</span></div></div><p>{esc(o.d)}</p>",
+        "text": "{esc(o.n)} {esc(o.w)} {esc(o.kw)} system size {esc(o.type)} system type {esc(o.d)}"
+      },
+      {
+        "id": "ototal",
+        "property": "innerHTML",
+        "template": "<div><b>193<i> kW</i></b><span>installed at our own sites</span></div><div><b>{D.own.length}</b><span>sites: two poultry farms and a hotel</span></div><div><b>2024</b><span>first systems switched on</span></div>",
+        "text": "193 kW installed at our own sites {D.own.length} sites: two poultry farms and a hotel 2024 first systems switched on"
+      },
+      {
+        "id": "mstats",
+        "property": "innerHTML",
+        "template": "<div><b>{D.sites.length}</b><span>districts</span></div><div><b>{Object.keys(D.provs).length}</b><span>provinces</span></div><div><b>49</b><span>refugee villages</span></div>",
+        "text": "{D.sites.length} districts {Object.keys(D.provs).length} provinces 49 refugee villages"
+      },
+      {
+        "id": "sdgout",
+        "property": "innerHTML",
+        "template": "<div class=\"num\">Goal {s[0]}</div><h3>{esc(s[1])}</h3><p>{esc(s[3])}</p>",
+        "text": "Goal {s[0]} {esc(s[1])} {esc(s[3])}"
+      }
+    ]
+  },
+  "mep": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Air, water, power and safety for every building.",
+        "lead": "We design and supervise mechanical, electrical and plumbing (MEP) systems for hospitals, hydropower plants, shopping malls, towers and townships, in Pakistan, Saudi Arabia and Oman.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Talk to our engineers",
+            "href": "#contact"
+          },
+          {
+            "text": "See our projects",
+            "href": "#flagship"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Talk to our engineers",
+            "href": "#contact"
+          },
+          {
+            "text": "See our projects",
+            "href": "#flagship"
+          }
+        ]
+      },
+      {
+        "id": "overview",
+        "tag": "section",
+        "eyebrow": "Overview",
+        "heading": "Building services, from first drawing to handover",
+        "paragraphs": [
+          "Lead consultants and clients we have worked with"
+        ],
+        "subheadings": [
+          "Who we work for"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "services",
+        "tag": "section",
+        "eyebrow": "Services",
+        "heading": "What we do",
+        "lead": "Five engineering services that cover everything a building needs to run safely. Choose one to see what it includes and where we have delivered it.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "approach",
+        "tag": "section",
+        "eyebrow": "How we work",
+        "heading": "From site visit to handover",
+        "lead": "The engineers who design a system also supervise it on site, so the building gets what was drawn.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "flagship",
+        "tag": "section",
+        "eyebrow": "Flagship projects",
+        "heading": "Our flagship projects",
+        "lead": "A selection of our largest and most important MEP work. The full list of CEMS projects is on the Projects page.",
+        "paragraphs": [
+          "Hospitals ask more of their building services than any other building: clean air, controlled pressure, medical gases at every bed and fire safety that cannot fail. We have designed these systems for hospitals from Peshawar to Tabuk in Saudi Arabia and for a cancer care centre in Oman.",
+          "Select a country to see the hospitals."
+        ],
+        "subheadings": [
+          "MEP design for 17 hospitals in three countries",
+          "Hospitals by country"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "View all CEMS projects →",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "gallery",
+        "tag": "section",
+        "eyebrow": "Project gallery",
+        "heading": "Projects we have contributed to",
+        "lead": "Six projects where CEMS delivered MEP services, from an international airport to a car showroom in Peshawar.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "where",
+        "tag": "section",
+        "eyebrow": "Where we work",
+        "heading": "MEP work in 17 districts and two countries abroad",
+        "lead": "Orange districts have CEMS MEP projects. Filter by sector, then select a district or country to see the projects there.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "journey",
+        "tag": "section",
+        "eyebrow": "Journey",
+        "heading": "Our MEP journey",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "impact",
+        "tag": "section",
+        "eyebrow": "Impact",
+        "heading": "What the work adds up to",
+        "lead": "CEMS MEP contributes to four of the UN Sustainable Development Goals. Select a goal to see how.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "team",
+        "tag": "section",
+        "eyebrow": "Team",
+        "heading": "The people behind CEMS MEP",
+        "lead": "A team of mechanical, electrical and plumbing engineers, backed by CEMS’s Energy and O&M specialists when a project needs them.",
+        "paragraphs": [
+          "Meet everyone at CEMS →"
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Meet everyone at CEMS →",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "others",
+        "tag": "section",
+        "heading": "Other CEMS businesses",
+        "lead": "MEP projects often draw on our other teams. Explore the rest of CEMS.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "heading": "Planning a building?",
+        "paragraphs": [
+          "Talk to the CEMS MEP team about a new design, a review of existing systems or site supervision."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Contact CEMS MEP",
+            "href": "contact.html#enquiry"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Contact CEMS MEP",
+            "href": "contact.html#enquiry"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Air, water, power and safety <span>for every building.</span>"
+    },
+    "script": [
+      {
+        "id": "ocap",
+        "property": "innerHTML",
+        "template": "<b>{esc(s.n)}</b><span>{esc(s.s)}</span><a href=\"#services\" data-go=\"{i}\">Explore this service &rarr;</a>",
+        "text": "{esc(s.n)} {esc(s.s)} Explore this service &rarr;"
+      },
+      {
+        "id": "svcpanel",
+        "property": "innerHTML",
+        "template": "<h3>{esc(s.n)}</h3><p>{esc(s.d)}</p><div class=\"proof\"><div class=\"fig\">{esc(s.fig[0])}<i>{esc(s.fig[1])}</i></div><span>{esc(s.fig[2])}</span></div><div class=\"cols\"><div><h4>What we deliver</h4><ul class=\"tick\">{s.del.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul></div><div><h4>Where we have done it</h4><ul class=\"tick\">{s.eg.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul></div></div><div class=\"linkrow\"><a href=\"#flagship\">See flagship projects &rarr;</a><a href=\"#gallery\">See the project gallery &rarr;</a></div>",
+        "text": "{esc(s.n)} {esc(s.d)} {esc(s.fig[0])} {esc(s.fig[1])} {esc(s.fig[2])} What we deliver {s.del.map((x) => ` ${esc(x)} `).join(\"\")} Where we have done it {s.eg.map((x) => ` ${esc(x)} `).join(\"\")} See flagship projects &rarr; See the project gallery &rarr;"
+      },
+      {
+        "id": "stepout",
+        "property": "innerHTML",
+        "template": "<div><span class=\"eyebrow\">Stage {i + 1} of {D.steps.length}</span><h3>{esc(s[0])}</h3><p>{esc(s[1])}</p><p class=\"eg\"><b>Example:</b> {esc(s[3])}</p></div><ul class=\"tick\">{s[2].map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul>",
+        "text": "Stage {i + 1} of {D.steps.length} {esc(s[0])} {esc(s[1])} Example: {esc(s[3])} {s[2].map((x) => ` ${esc(x)} `).join(\"\")}"
+      },
+      {
+        "id": "pout",
+        "property": "innerHTML",
+        "template": "<h3>{esc(p[1])}: {esc(unit(p[2]))}</h3><p class=\"small\" style=\"margin:0\">{esc(p[3])}</p>",
+        "text": "{esc(p[1])}: {esc(unit(p[2]))} {esc(p[3])}"
+      },
+      {
+        "id": "ophoto",
+        "property": "innerHTML",
+        "template": "<img src=\"{o.img}\" alt=\"{esc(o.alt)}\" width=\"1200\" height=\"675\"><span class=\"credit\">{esc(o.credit || \"Photo from the CEMS company profile\")}</span>",
+        "text": "{esc(o.credit || \"Photo from the CEMS company profile\")}"
+      },
+      {
+        "id": "ocard",
+        "property": "innerHTML",
+        "template": "<h3>{esc(o.n)}</h3><div class=\"where\">{esc(o.w)}</div><div class=\"ospec\"><div><b style=\"font-size:18px;white-space:normal\">{esc(o.a)}</b><span>sector</span></div><div><b style=\"font-size:18px;white-space:normal\">{esc(o.b)}</b><span>our scope</span></div></div><p>{esc(o.d)}</p>",
+        "text": "{esc(o.n)} {esc(o.w)} {esc(o.a)} sector {esc(o.b)} our scope {esc(o.d)}"
+      },
+      {
+        "id": "ototal",
+        "property": "innerHTML",
+        "template": "<div><b>17</b><span>hospitals and medical complexes</span></div><div><b>8</b><span>hydropower plants</span></div><div><b>13</b><span>malls, towers and showrooms</span></div>",
+        "text": "17 hospitals and medical complexes 8 hydropower plants 13 malls, towers and showrooms"
+      },
+      {
+        "id": "mstats",
+        "property": "innerHTML",
+        "template": "<div><b>{local.length}</b><span>districts</span></div><div><b>{new Set(local.map((s) => s[2])).size}</b><span>provinces and territories</span></div><div><b>{D.sites.length - local.length}</b><span>countries abroad</span></div>",
+        "text": "{local.length} districts {new Set(local.map((s) => s[2])).size} provinces and territories {D.sites.length - local.length} countries abroad"
+      },
+      {
+        "id": "sdgout",
+        "property": "innerHTML",
+        "template": "<div class=\"num\">Goal {s[0]}</div><h3>{esc(s[1])}</h3><p>{esc(s[3])}</p>",
+        "text": "Goal {s[0]} {esc(s[1])} {esc(s[3])}"
+      }
+    ]
+  },
+  "om": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Keeping Peshawar’s BRT running, every hour of every day.",
+        "lead": "We run and maintain the systems the Peshawar BRT depends on: back-up power, pumps, fuel, lifts, escalators and platform screen doors. Since 2020, our work has helped the BRT carry more than 300 million journeys.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Read our BRT story",
+            "href": "#story"
+          },
+          {
+            "text": "See our services",
+            "href": "#services"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Read our BRT story",
+            "href": "#story"
+          },
+          {
+            "text": "See our services",
+            "href": "#services"
+          }
+        ]
+      },
+      {
+        "id": "story",
+        "tag": "section",
+        "eyebrow": "Our BRT story",
+        "heading": "One contract in 2020. All three in 2026.",
+        "lead": "Three contracts keep the BRT running. Switch the year to see how our share grew.",
+        "paragraphs": [
+          "All three contracts are awarded by TransPeshawar, the company that runs the BRT."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "journey",
+        "tag": "section",
+        "eyebrow": "Our journey",
+        "heading": "From one contract to all three",
+        "lead": "Ride along from 2020 to today. Pick any stop on the road.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "overview",
+        "tag": "section",
+        "eyebrow": "Overview",
+        "heading": "Infrastructure that works every day",
+        "paragraphs": [
+          "Client"
+        ],
+        "subheadings": [
+          "What we look after"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "services",
+        "tag": "section",
+        "eyebrow": "Services",
+        "heading": "What we do",
+        "lead": "Six services keep a transit system safe, powered and moving. Pick one to see what it includes.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "approach",
+        "tag": "section",
+        "eyebrow": "How we work",
+        "heading": "Watch, maintain, respond",
+        "lead": "Good maintenance is invisible. Passengers should only notice that everything works.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "flagship",
+        "tag": "section",
+        "eyebrow": "Flagship project",
+        "heading": "Peshawar Bus Rapid Transit",
+        "lead": "Our largest O&M work. All CEMS projects are on the Projects page.",
+        "paragraphs": [
+          "The BRT crosses Peshawar on its own lanes. Every station needs power, pumps, lifts, escalators and screen doors. Our teams keep them all working.",
+          "Each contract runs for five years. Pick one to see its scope."
+        ],
+        "subheadings": [
+          "The systems behind 300 million journeys",
+          "Our three contracts"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "View all CEMS projects →",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "gallery",
+        "tag": "section",
+        "eyebrow": "What we look after",
+        "heading": "The BRT we look after",
+        "lead": "Six services, one transit system. Pick a service to see what our teams do on the BRT.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "where",
+        "tag": "section",
+        "eyebrow": "Where we work",
+        "heading": "Along the whole BRT route",
+        "lead": "Our teams work at every station and depot, from Karkhano in the west to Chamkani in the east.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "impact",
+        "tag": "section",
+        "eyebrow": "Impact",
+        "heading": "What the work makes possible",
+        "lead": "Our work supports four UN Sustainable Development Goals. Pick one to see how.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "team",
+        "tag": "section",
+        "eyebrow": "Team",
+        "heading": "The people behind CEMS O&M",
+        "lead": "About 250 engineers and field staff keep the Peshawar BRT running.",
+        "paragraphs": [
+          "Meet everyone at CEMS →"
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Meet everyone at CEMS →",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "others",
+        "tag": "section",
+        "heading": "Other CEMS businesses",
+        "lead": "Our O&M teams work alongside the rest of CEMS. Explore our other businesses.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "heading": "Need critical systems kept running?",
+        "paragraphs": [
+          "Talk to CEMS O&M about the operation and maintenance of power, pumps, lifts, escalators and station systems."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Contact CEMS O&M",
+            "href": "contact.html#enquiry"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Contact CEMS O&M",
+            "href": "contact.html#enquiry"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Keeping Peshawar’s BRT running, <span>every hour of every day.</span>"
+    },
+    "script": [
+      {
+        "id": "ocap",
+        "property": "innerHTML",
+        "template": "<b>{esc(s.n)}</b><span>{esc(s.s)}</span><a href=\"#services\" data-go=\"{i}\">Explore this service &rarr;</a>",
+        "text": "{esc(s.n)} {esc(s.s)} Explore this service &rarr;"
+      },
+      {
+        "id": "sfig",
+        "property": "innerHTML",
+        "template": "{held}<i> of 3</i>",
+        "text": "{held} of 3"
+      },
+      {
+        "id": "snar",
+        "property": "innerHTML",
+        "template": "<div class=\"when\">{esc(s.when)}</div><h3>{esc(s.h)}</h3>{s.p.map((p) => `<p>${esc(p)}</p>`).join(\"\")}",
+        "text": "{esc(s.when)} {esc(s.h)} {s.p.map((p) => ` ${esc(p)} `).join(\"\")}"
+      },
+      {
+        "id": "jcard",
+        "property": "innerHTML",
+        "template": "<div class=\"jl\"><div class=\"when\">{esc(m[0])}</div><h3>{esc(m[1])}</h3><p>{esc(m[2])}</p></div><div class=\"jc\"><div class=\"cogs\">{[0, 1, 2].map((i) => `<svg viewBox=\"0 0 30 30\" class=\"${i < m[3] ? \"on\" : \"off\"}\">${cog}</svg>`).join(\"\")}</div><b>{m[3]} of 3</b><span>BRT contracts held</span></div>",
+        "text": "{esc(m[0])} {esc(m[1])} {esc(m[2])} {[0, 1, 2].map((i) => ` ${cog} `).join(\"\")} {m[3]} of 3 BRT contracts held"
+      },
+      {
+        "id": "svcpanel",
+        "property": "innerHTML",
+        "template": "<h3>{esc(s.n)}</h3><p>{esc(s.d)}</p><div class=\"proof\"><div class=\"fig\">{esc(s.fig[0])}<i>{s.fig[1] ? \" \" + esc(s.fig[1]) : \"\"}</i></div><span>{esc(s.fig[2])}</span></div><div class=\"cols\"><div><h4>What we deliver</h4><ul class=\"tick\">{s.del.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul></div><div><h4>On the Peshawar BRT</h4><ul class=\"tick\">{s.eg.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul></div></div><div class=\"linkrow\"><a href=\"#story\">Read our BRT story &rarr;</a><a href=\"#flagship\">See the flagship project &rarr;</a></div>",
+        "text": "{esc(s.n)} {esc(s.d)} {esc(s.fig[0])} {s.fig[1] ? \" \" + esc(s.fig[1]) : \"\"} {esc(s.fig[2])} What we deliver {s.del.map((x) => ` ${esc(x)} `).join(\"\")} On the Peshawar BRT {s.eg.map((x) => ` ${esc(x)} `).join(\"\")} Read our BRT story &rarr; See the flagship project &rarr;"
+      },
+      {
+        "id": "stepout",
+        "property": "innerHTML",
+        "template": "<div><span class=\"eyebrow\">Step {i + 1} of {D.steps.length}</span><h3>{esc(s[0])}</h3><p>{esc(s[1])}</p><p class=\"eg\"><b>On the BRT:</b> {esc(s[3])}</p></div><ul class=\"tick\">{s[2].map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul>",
+        "text": "Step {i + 1} of {D.steps.length} {esc(s[0])} {esc(s[1])} On the BRT: {esc(s[3])} {s[2].map((x) => ` ${esc(x)} `).join(\"\")}"
+      },
+      {
+        "id": "pout",
+        "property": "innerHTML",
+        "template": "<h3>{esc(r[0])}</h3><p class=\"small\" style=\"margin:0 0 10px\">{esc(r[4])}</p><ul class=\"tick\">{r[5].map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul>",
+        "text": "{esc(r[0])} {esc(r[4])} {r[5].map((x) => ` ${esc(x)} `).join(\"\")}"
+      },
+      {
+        "id": "ophoto",
+        "property": "innerHTML",
+        "template": "<img src=\"{o.img}\" alt=\"{esc(o.alt)}\" width=\"1200\" height=\"675\"><span class=\"credit\">{esc(o.credit)}</span>",
+        "text": "{esc(o.credit)}"
+      },
+      {
+        "id": "ocard",
+        "property": "innerHTML",
+        "template": "<div class=\"gtag\"><span>{esc(o.since)}</span><span>{esc(o.c)}</span></div><h3>{esc(o.n)}</h3><p>{esc(o.d)}</p><h4>What we do</h4><ul class=\"tick\">{o.w.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul>",
+        "text": "{esc(o.since)} {esc(o.c)} {esc(o.n)} {esc(o.d)} What we do {o.w.map((x) => ` ${esc(x)} `).join(\"\")}"
+      },
+      {
+        "id": "info",
+        "property": "innerHTML",
+        "template": "<h3>{esc(W.h)}</h3><div class=\"prov\">{esc(W.sub)}</div><ul class=\"facts\">{W.facts.map((f) => `<li><i></i><span>${esc(f)}</span></li>`).join(\"\")}</ul>",
+        "text": "{esc(W.h)} {esc(W.sub)} {W.facts.map((f) => ` ${esc(f)} `).join(\"\")}"
+      },
+      {
+        "id": "sdgout",
+        "property": "innerHTML",
+        "template": "<div class=\"num\">Goal {s[0]}</div><h3>{esc(s[1])}</h3><p>{esc(s[3])}</p>",
+        "text": "Goal {s[0]} {esc(s[1])} {esc(s[3])}"
+      }
+    ]
+  },
+  "hospitality": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Florid Hotel, Kalam Where nature meets comfort",
+        "lead": "Set in the heart of the Kalam Valley, Florid Hotel brings modern comfort to the calm of the mountains. Choose an elegant room or a private hut, enjoy fresh food and warm hospitality, and wake to views of pine forests and snow-capped peaks.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Find your room",
+            "href": "#stay"
+          },
+          {
+            "text": "Contact the hotel",
+            "href": "#visit"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Find your room",
+            "href": "#stay"
+          },
+          {
+            "text": "Contact the hotel",
+            "href": "#visit"
+          }
+        ]
+      },
+      {
+        "id": "story",
+        "tag": "section",
+        "eyebrow": "Our story",
+        "heading": "Why CEMS entered hospitality",
+        "paragraphs": [
+          "We believe a remote mountain valley should never mean a compromise on comfort.",
+          "Pakistan’s north is among the most beautiful places on earth, yet good places to stay there are hard to find. CEMS entered hospitality to change that: to offer a premium experience in remote destinations, with the same care and reliability we bring to our engineering work.",
+          "Florid Hotel in Kalam is our first step. Our ambition is to become a leader in hospitality in the north, and to open more properties across the region under the Florid name."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "different",
+        "tag": "section",
+        "eyebrow": "Why Florid",
+        "heading": "What makes Florid different",
+        "lead": "Florid was planned from the ground up for comfort in the mountains. Here is what sets it apart in Kalam.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "stay",
+        "tag": "section",
+        "eyebrow": "Rooms and huts",
+        "heading": "Find your stay",
+        "lead": "Choose from 24 rooms in the main building or 9 private huts set in the gardens. Tell us who is travelling, and we will suggest the best fit.",
+        "paragraphs": [],
+        "subheadings": [
+          "Included in every stay"
+        ],
+        "listItems": [
+          "King-size bed and room heater",
+          "Free breakfast and free Wi-Fi",
+          "Full use of all hotel facilities"
+        ],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Ask about availability →",
+            "href": "#visit"
+          }
+        ]
+      },
+      {
+        "id": "facilities",
+        "tag": "section",
+        "eyebrow": "Facilities",
+        "heading": "Comfort, taken care of",
+        "lead": "Everything you need is looked after, day and night, so you can simply enjoy the mountains.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "experiences",
+        "tag": "section",
+        "eyebrow": "Dining and events",
+        "heading": "More than a place to stay",
+        "lead": "Fresh food, a space to meet and open lawns for long evenings outdoors.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "kalam",
+        "tag": "section",
+        "eyebrow": "Explore Kalam",
+        "heading": "Kalam on your doorstep",
+        "lead": "Kalam lies high in the Swat Valley, surrounded by pine forests, rushing rivers and alpine lakes. Many of its finest sights are a short drive from the hotel.",
+        "paragraphs": [
+          "Approximate distances and drive times from the hotel to popular places nearby. Choose how much time you have.",
+          "Times are approximate and depend on road and weather conditions."
+        ],
+        "subheadings": [
+          "How far from Florid?"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "power",
+        "tag": "section",
+        "eyebrow": "Solar power",
+        "heading": "Powered by the mountain sun",
+        "lead": "Florid is one of the only solar-powered hotels in Kalam. Our hybrid solar system, installed by CEMS Energy, stores energy in batteries to keep the power steady when the grid fails, and it reduces our reliance on diesel generators.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [
+          "Steady power, even when the grid fails",
+          "Clean energy from the mountain sun",
+          "Less generator noise and fewer fumes"
+        ],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "See CEMS Energy →",
+            "href": "#others"
+          }
+        ]
+      },
+      {
+        "id": "packages",
+        "tag": "section",
+        "eyebrow": "Packages",
+        "heading": "Packages for every kind of trip",
+        "lead": "Every package is tailored to your group. Tell us what you have in mind, and we will plan it with you.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "reviews",
+        "tag": "section",
+        "eyebrow": "Guest reviews",
+        "heading": "What our guests say",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "team",
+        "tag": "section",
+        "eyebrow": "Team",
+        "heading": "The people behind Florid",
+        "lead": "A dedicated team looks after every guest, from the front desk to the kitchen.",
+        "paragraphs": [
+          "Leads Florid Hotel and its team in Kalam."
+        ],
+        "subheadings": [
+          "Hamza Khan"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "visit",
+        "tag": "section",
+        "eyebrow": "Visit us",
+        "heading": "Plan your stay at Florid",
+        "lead": "Call or email us to book a room, plan a package or ask a question. Our team will be glad to help.",
+        "paragraphs": [
+          "Bookings are confirmed by phone or email."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Call0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "Emailinquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          },
+          {
+            "text": "Websitefloridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "AddressJalbanr Road, near Tehsil Road, Kalam, Swat",
+            "href": "https://www.google.com/maps/search/?api=1&query=Florid+Hotel+Kalam"
+          }
+        ]
+      },
+      {
+        "id": "others",
+        "tag": "section",
+        "heading": "Other CEMS businesses",
+        "lead": "Florid Hotel is one of five CEMS businesses. Explore the others.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "CEMS EnergySolar, energy efficiency and hydropower",
+            "href": "#top"
+          },
+          {
+            "text": "CEMS MEPBuilding services design and supervision",
+            "href": "#top"
+          },
+          {
+            "text": "CEMS O&MOperation and maintenance of the Peshawar BRT",
+            "href": "#top"
+          },
+          {
+            "text": "CEMS PoultryBroiler production and food security",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Florid Hotel, Kalam <span>Where nature meets comfort</span>"
+    },
+    "script": [
+      {
+        "id": "scount",
+        "property": "textContent",
+        "template": "{pic + 1} / 5",
+        "text": "{pic + 1} / 5"
+      },
+      {
+        "id": "rinfo",
+        "property": "innerHTML",
+        "template": "<span class=\"tag\">{esc(r.where)}</span><h3>{esc(r.n)}</h3><div class=\"strap\">{esc(r.strap)}</div><p>{esc(r.d)}</p><div class=\"rcols\"><div><h4>Highlights</h4><ul class=\"tick\">{r.f.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul></div><div><h4>Ideal for</h4><p>{esc(r.ideal)}</p></div></div>",
+        "text": "{esc(r.where)} {esc(r.n)} {esc(r.strap)} {esc(r.d)} Highlights {r.f.map((x) => ` ${esc(x)} `).join(\"\")} Ideal for {esc(r.ideal)}"
+      },
+      {
+        "id": "lbcap",
+        "property": "textContent",
+        "template": "{r.n} · {r.pics[pic]} · {pic + 1} of 5",
+        "text": "{r.n} · {r.pics[pic]} · {pic + 1} of 5"
+      },
+      {
+        "id": "hav",
+        "property": "innerHTML",
+        "template": "<svg class=\"ga\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path class=\"teeth\" d=\"{gearPath(50, 50, 49, 44.5, 16)}\" fill=\"#EA7622\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#2f2f2f\"/><clipPath id=\"hc\"><circle cx=\"50\" cy=\"50\" r=\"40\"/></clipPath><g clip-path=\"url(#hc)\" fill=\"#8d8d8d\"><circle cx=\"50\" cy=\"42\" r=\"14\"/><path d=\"M20 92 C20 66 80 66 80 92 Z\"/></g><circle cx=\"80\" cy=\"80\" r=\"15\" fill=\"#fff\" stroke=\"#EA7622\" stroke-width=\"3\"/><image href=\"assets/cems-hospitality.png\" x=\"72\" y=\"69\" width=\"16\" height=\"22\"/></svg>",
+        "text": ""
+      }
+    ]
+  },
+  "poultry": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Healthy broilers from controlled, biosecure sheds.",
+        "lead": "CEMS Poultry raises broiler chickens in five climate-controlled sheds at Naguman and Chamkani, near Peshawar. Strict biosecurity protects every flock, and solar power keeps the sheds running.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "How we protect our flocks",
+            "href": "#biosecurity"
+          },
+          {
+            "text": "Talk to CEMS Poultry",
+            "href": "#contact"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "How we protect our flocks",
+            "href": "#biosecurity"
+          },
+          {
+            "text": "Talk to CEMS Poultry",
+            "href": "#contact"
+          }
+        ]
+      },
+      {
+        "id": "approach",
+        "tag": "section",
+        "eyebrow": "Our approach",
+        "heading": "Farming with an engineer’s discipline",
+        "paragraphs": [
+          "Chicken is the most affordable source of protein for millions of families in Pakistan. We produce it the way we run our engineering work: with clear standards, careful records and reliable systems.",
+          "We began farming at Naguman in 2021 and opened our Chamkani shed in 2022. Every shed is closed to the outside, so we set the conditions inside rather than the weather. The result is healthier birds, steadier growth and less waste.",
+          "Layers of protection, from the farm gate to the shed floor, keep disease away from our birds.",
+          "Temperature, fresh air, humidity, light, feed and water are managed every day of the flock.",
+          "169 kW of solar, with battery backup, keeps fans, lights and controls running through power cuts."
+        ],
+        "subheadings": [
+          "Biosecure by design",
+          "A controlled climate",
+          "Power that stays on"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "biosecurity",
+        "tag": "section",
+        "eyebrow": "Biosecurity",
+        "heading": "Four layers of protection around every flock",
+        "lead": "Disease spreads through people, vehicles, equipment, pests and wild birds. Our biosecurity works in layers, so each one stops what the last one missed. Select a layer to see what we do.",
+        "paragraphs": [
+          "We place and remove each shed’s birds together, in a system known as all in, all out. Once a flock leaves, the shed is fully cleaned before the next one arrives."
+        ],
+        "subheadings": [
+          "A clean start for every new flock"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "environment",
+        "tag": "section",
+        "eyebrow": "A controlled climate",
+        "heading": "What a controlled shed manages",
+        "lead": "In an open shed, the weather decides how birds feel. In a controlled shed, we do. Sensors, fans, cooling pads and heaters work together so conditions suit the age of the flock.",
+        "paragraphs": [
+          "Targets for each stage of the flock are set by our animal health team and adjusted as the birds grow."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "farms",
+        "tag": "section",
+        "eyebrow": "Our farms",
+        "heading": "Two farms, five sheds",
+        "lead": "Every shed measures 400 by 50 feet, about 122 by 15 metres. Together our sheds have room for 128,000 birds in each flock.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "cycle",
+        "tag": "section",
+        "eyebrow": "The flock cycle",
+        "heading": "From day-old chick to market",
+        "lead": "Each shed runs six flocks a year. Every cycle follows the same five steps, which keeps our standards the same from one flock to the next.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "solar",
+        "tag": "section",
+        "eyebrow": "Solar power",
+        "heading": "Powered by the sun",
+        "lead": "A controlled shed depends on electricity. If the fans stop on a summer afternoon, birds can suffer within minutes. Our sister company, CEMS Energy, designed and installed solar systems at both farms, with batteries for backup.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "team",
+        "tag": "section",
+        "eyebrow": "Our team",
+        "heading": "The people behind our flocks",
+        "lead": "Farm managers, animal health staff and shed teams, supported by CEMS engineers for power, ventilation and controls.",
+        "paragraphs": [
+          "Leads farm operations and animal health across both farms.",
+          "Shed staff, supervisors and support teams at Naguman and Chamkani."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "others",
+        "tag": "section",
+        "heading": "Other CEMS businesses",
+        "lead": "Our farms draw on the rest of CEMS for solar power, building services and maintenance.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "heading": "Interested in working with CEMS Poultry?",
+        "paragraphs": [
+          "We welcome enquiries from buyers, suppliers and partners. Tell us what you need and our team will reply."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Email CEMS Poultry",
+            "href": "mailto:connect@cemsglobal.org?subject=CEMS%20Poultry%20enquiry"
+          },
+          {
+            "text": "Call 091 7086780",
+            "href": "tel:+92917086780"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Email CEMS Poultry",
+            "href": "mailto:connect@cemsglobal.org?subject=CEMS%20Poultry%20enquiry"
+          },
+          {
+            "text": "Call 091 7086780",
+            "href": "tel:+92917086780"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Healthy broilers from <em>controlled, biosecure</em> sheds."
+    },
+    "script": [
+      {
+        "id": "zout",
+        "property": "innerHTML",
+        "template": "<span class=\"k\">Layer {i + 1} of 4 · {esc(z.n)}</span><h3>{esc(z.t)}</h3><p>{esc(z.d)}</p><ul>{z.l.map((x) => `<li>${TICK}<span>${esc(x)}</span></li>`).join(\"\")}</ul>",
+        "text": "Layer {i + 1} of 4 · {esc(z.n)} {esc(z.t)} {esc(z.d)} {z.l.map((x) => ` ${TICK} ${esc(x)} `).join(\"\")}"
+      }
+    ]
+  },
+  "projects": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "eyebrow": "Our portfolio at a glance",
+        "heading": "Projects that make a lasting difference.",
+        "lead": "From solar power for refugee schools to the Peshawar BRT, and from hospital design in Saudi Arabia to our own hotel and farms, these are the projects behind CEMS. Read five case studies, search every project, or download the work orders we hold.",
+        "paragraphs": [
+          "Select a business to filter the list. Some entries are programmes that cover many sites, such as nine ISO 50001 sites or 92 solar-powered facilities."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Read the case studies",
+            "href": "#cases"
+          },
+          {
+            "text": "Explore all projects",
+            "href": "#explore"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Read the case studies",
+            "href": "#cases"
+          },
+          {
+            "text": "Explore all projects",
+            "href": "#explore"
+          }
+        ]
+      },
+      {
+        "id": "clients",
+        "tag": "section",
+        "eyebrow": "Clients and partners",
+        "heading": "Trusted by the organisations we serve",
+        "lead": "We work for UN agencies, government bodies, international consultants, industry and property developers in Pakistan and the Gulf.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "cases",
+        "tag": "section",
+        "eyebrow": "Case studies",
+        "heading": "Five stories that show what CEMS does",
+        "lead": "One flagship project from each business: the challenge, what we did and what changed.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "explore",
+        "tag": "section",
+        "eyebrow": "All projects",
+        "heading": "Explore every project",
+        "lead": "Filter by business, sector, region or year, or search for a client or place. Select a project to read more and, where we hold one, download its work order.",
+        "paragraphs": [],
+        "subheadings": [
+          "Business",
+          "Sector",
+          "Region",
+          "Documents"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "documents",
+        "tag": "section",
+        "eyebrow": "Work orders",
+        "heading": "Work orders and certificates",
+        "lead": "Copies of the work orders, task orders and performance certificates our clients have issued to CEMS. Each file is a PDF. Contract values and personal contact details have been removed.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "years",
+        "tag": "section",
+        "eyebrow": "By year and region",
+        "heading": "Ten years of growth, three countries",
+        "lead": "Bars show the projects with a known start year, coloured by business. Select a year or a region to filter the project list.",
+        "paragraphs": [
+          "Projects without a recorded start year appear in the list above but not in this chart."
+        ],
+        "subheadings": [
+          "Where the work is"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "recognition",
+        "tag": "section",
+        "paragraphs": [
+          "UNHCR has issued five certificates of appreciation for our energy work, and TransPeshawar has honoured our BRT teams with awards in 2021–22 and 2023–24."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "See our recognition",
+            "href": "#top"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "See our recognition",
+            "href": "#top"
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "heading": "Have a project in mind?",
+        "paragraphs": [
+          "Tell us what you are planning, and we will put you in touch with the right CEMS team."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Start a project",
+            "href": "#footer"
+          },
+          {
+            "text": "Browse work orders",
+            "href": "#documents"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "Start a project",
+            "href": "#footer"
+          },
+          {
+            "text": "Browse work orders",
+            "href": "#documents"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Projects that make a <span>lasting difference.</span>"
+    },
+    "script": [
+      {
+        "id": "ptot",
+        "property": "innerHTML",
+        "template": "<span class=\"cnt\" data-to=\"{P.length}\">{P.length}</span>",
+        "text": "{P.length}"
+      },
+      {
+        "id": "case",
+        "property": "innerHTML",
+        "template": "<div class=\"cimg\">{c.img ? `<img src=\"${c.img}\" alt=\"${esc(c.alt)}\"><span class=\"credit\">${esc(c.credit)}</span>` : `<div class=\"gfx\">${gfxUNHCR()}</div>`}</div>\n <div class=\"cbody\"><div class=\"meta\">{tag(c)}{c.meta.map((m) => `<span>${esc(m)}</span>`).join(\"\")}</div><h3>{esc(c.t)}</h3><p class=\"q\">{esc(c.q)}</p>\n <div class=\"cnums\">{c.nums.map((n) => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join(\"\")}</div>\n <div class=\"cstory\">{c.st.map((s) => `<div><b>${s[0]}</b><p>${esc(s[1])}</p></div>`).join(\"\")}</div>\n <div class=\"more\"><a href=\"#top\">Visit {esc(BIZ[c.b][0])} &rarr;</a><button type=\"button\" data-fb=\"{c.b}\">See all {esc(BIZ[c.b][0])} projects &darr;</button></div></div>",
+        "text": "{c.img ? ` ${esc(c.credit)} ` : ` ${gfxUNHCR()} `} {tag(c)}{c.meta.map((m) => ` ${esc(m)} `).join(\"\")} {esc(c.t)} {esc(c.q)} {c.nums.map((n) => ` ${esc(n[0])} ${esc(n[1])} `).join(\"\")} {c.st.map((s) => ` ${s[0]} ${esc(s[1])} `).join(\"\")} Visit {esc(BIZ[c.b][0])} &rarr; See all {esc(BIZ[c.b][0])} projects &darr;"
+      },
+      {
+        "id": "count",
+        "property": "innerHTML",
+        "template": "{r.length} {r.length === 1 ? \"project\" : \"projects\"} <span>{desc.length ? \"· \" + esc(desc.join(\", \")) : \"· all businesses\"}</span>",
+        "text": "{r.length} {r.length === 1 ? \"project\" : \"projects\"} {desc.length ? \"· \" + esc(desc.join(\", \")) : \"· all businesses\"}"
+      },
+      {
+        "id": "results",
+        "property": "innerHTML",
+        "template": "<div class=\"empty\">No projects match these filters. <button type=\"button\" class=\"reset\" data-reset>Clear all filters</button></div>",
+        "text": "No projects match these filters. Clear all filters"
+      },
+      {
+        "id": "results",
+        "property": "innerHTML",
+        "template": "<div class=\"grid\">{show.map((p) => `<button type=\"button\" class=\"pc\" data-i=\"${p.i}\"><span class=\"top\">${tag(p)}<span>${p.k ? '<span class=\"star\" title=\"Flagship\">★</span> ' : \"\"}${esc(p.y ? String(p.y) : \"\")}</span></span><h3>${esc(p.t)}</h3><span class=\"cl\">${p.c ? esc(p.c) + \"<br>\" : \"\"}${esc(p.p)}</span>${p.docs ? `<span class=\"wob\">${DL}${p.docs[0][4]} available</span>` : \"\"}${p.f ? `<span class=\"fg\"><b>${esc(p.f[0])}</b><span>${esc(p.f[1])}</span></span>` : `<span class=\"fg\"><span style=\"text-align:left\">${esc(p.s)}</span><span>Details &rarr;</span></span>`}</button>`).join(\"\")}</div>",
+        "text": "{show.map((p) => ` ${tag(p)} ${p.k ? ' ★ ' : \"\"}${esc(p.y ? String(p.y) : \"\")} ${esc(p.t)} ${p.c ? esc(p.c) + \" \" : \"\"}${esc(p.p)} ${p.docs ? ` ${DL}${p.docs[0][4]} available ` : \"\"}${p.f ? ` ${esc(p.f[0])} ${esc(p.f[1])} ` : ` ${esc(p.s)} Details &rarr; `} `).join(\"\")}"
+      },
+      {
+        "id": "results",
+        "property": "innerHTML",
+        "template": "<table class=\"tbl\"><thead><tr><th>Project</th><th class=\"hide-m\">Business</th><th class=\"hide-s\">Client</th><th>Place</th><th class=\"hide-m\">Year</th></tr></thead><tbody>{show.map((p) => `<tr data-i=\"${p.i}\" tabindex=\"0\"><td>${p.k ? '<span class=\"star\" style=\"color:var(--or)\">★</span> ' : \"\"}${esc(p.t)}${p.docs ? ` <span class=\"wob\">${DL}PDF</span>` : \"\"}</td><td class=\"hide-m\">${tag(p)}</td><td class=\"hide-s\">${esc(p.c)}</td><td>${esc(p.p)}</td><td class=\"hide-m\">${esc(p.y ? p.y : \"—\")}</td></tr>`).join(\"\")}</tbody></table>",
+        "text": "Project Business Client Place Year {show.map((p) => ` ${p.k ? ' ★ ' : \"\"}${esc(p.t)}${p.docs ? ` ${DL}PDF ` : \"\"} ${tag(p)} ${esc(p.c)} ${esc(p.p)} ${esc(p.y ? p.y : \"—\")} `).join(\"\")}"
+      },
+      {
+        "id": "drawer",
+        "property": "innerHTML",
+        "template": "<button type=\"button\" class=\"x\" id=\"dx\" aria-label=\"Close\">&times;</button><div class=\"biz\"><img src=\"{BIZ[p.b][3]}\" alt=\"\">{esc(BIZ[p.b][0])}{p.k ? ' · <span style=\"color:var(--ort)\">Flagship</span>' : \"\"}</div><h3 id=\"dh\">{esc(p.t)}</h3><p style=\"color:var(--mute)\">{esc(p.d)}</p>\n {p.f ? `<div class=\"dfig\"><b>${esc(p.f[0])}</b><span>${esc(p.f[1])}</span></div>` : \"\"}\n <dl class=\"dl\">{p.c ? `<dt>Client</dt><dd>${esc(p.c)}</dd>` : \"\"}<dt>Location</dt><dd>{esc(p.p)}</dd><dt>Region</dt><dd>{p.r.map((r) => REG[r]).join(\", \")}</dd><dt>Sector</dt><dd>{esc(p.s)}</dd>{p.yl ? `<dt>When</dt><dd>${esc(p.yl)}</dd>` : \"\"}</dl>\n {p.docs ? `<h4 style=\"margin:0 0 8px\">Documents</h4><div class=\"ddocs\">${p.docs.map((d) => `<a href=\"assets/docs/${d[3]}\" download><span class=\"pdf\">PDF</span><span><b>${esc(d[1])}</b><span>${esc(d[2])}</span></span><em>Download</em></a>`).join(\"\")}</div>` : \"\"}\n {p.l ? `<h4 style=\"margin:0 0 6px\">Sites and parts</h4><ul>${p.l.map((x) => `<li>${esc(x)}</li>`).join(\"\")}</ul>` : \"\"}\n <p style=\"margin-top:22px\"><a class=\"btn\" href=\"#top\">Visit {esc(BIZ[p.b][0])}</a></p>",
+        "text": "&times; {esc(BIZ[p.b][0])}{p.k ? ' · Flagship ' : \"\"} {esc(p.t)} {esc(p.d)} {p.f ? ` ${esc(p.f[0])} ${esc(p.f[1])} ` : \"\"} {p.c ? ` Client ${esc(p.c)} ` : \"\"} Location {esc(p.p)} Region {p.r.map((r) => REG[r]).join(\", \")} Sector {esc(p.s)} {p.yl ? ` When ${esc(p.yl)} ` : \"\"} {p.docs ? ` Documents ${p.docs.map((d) => ` PDF ${esc(d[1])} ${esc(d[2])} Download `).join(\"\")} ` : \"\"} {p.l ? ` Sites and parts ${p.l.map((x) => ` ${esc(x)} `).join(\"\")} ` : \"\"} Visit {esc(BIZ[p.b][0])}"
+      }
+    ]
+  },
+  "contact": {
+    "sections": [
+      {
+        "id": "top",
+        "tag": "header",
+        "heading": "Let’s talk about your project.",
+        "lead": "Whether you are planning a solar system, designing a building or looking for a maintenance partner, we will connect you with the right CEMS team.",
+        "paragraphs": [
+          "Planning a stay in Kalam? Contact Florid Hotel Kalam directly.",
+          "Follow us on LinkedIn, Facebook and Instagram."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Contact Florid Hotel Kalam directly",
+            "href": "#florid"
+          },
+          {
+            "text": "Call our office091 7086780→",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "Email usconnect@cemsglobal.org→",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "Visit usTasneem Plaza, Peshawar Cantt→",
+            "href": "#office"
+          },
+          {
+            "text": "LinkedIn",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "Facebook",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "Instagram",
+            "href": "https://www.instagram.com/cems_2019/"
+          }
+        ]
+      },
+      {
+        "id": "enquiry",
+        "tag": "section",
+        "eyebrow": "Send an enquiry",
+        "heading": "Tell us what you need",
+        "lead": "A few details help us send your message to the right person straight away. Fields marked * are required.",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, near Deans Trade CentrePeshawar Cantt, Khyber Pakhtunkhwa, Pakistan"
+        ],
+        "subheadings": [
+          "Thank you"
+        ],
+        "listItems": [],
+        "buttons": [
+          {
+            "text": "Send enquiry",
+            "href": ""
+          },
+          {
+            "text": "Get directions",
+            "href": "https://www.google.com/maps/search/?api=1&query=Tasneem+Plaza+Fakhr-e-Alam+Road+Peshawar+Cantt"
+          }
+        ],
+        "figures": [],
+        "links": [
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "Get directions",
+            "href": "https://www.google.com/maps/search/?api=1&query=Tasneem+Plaza+Fakhr-e-Alam+Road+Peshawar+Cantt"
+          }
+        ]
+      },
+      {
+        "id": "social",
+        "tag": "section",
+        "eyebrow": "Follow CEMS",
+        "heading": "Stay up to date with our work",
+        "lead": "News, project updates and job openings from across our five businesses.",
+        "paragraphs": [],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": []
+      },
+      {
+        "id": "florid",
+        "tag": "section",
+        "heading": "Planning a stay in Kalam?",
+        "paragraphs": [
+          "Florid Hotel Kalam has its own reservations team. Contact the hotel directly for bookings, events and group stays."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "0315 2006466Reservations",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.comEmail",
+            "href": "mailto:inquiries@floridhotels.com"
+          },
+          {
+            "text": "floridhotels.comWebsite",
+            "href": "https://www.floridhotels.com"
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "tag": "section",
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions",
+        "lead": "Quick answers to the questions people ask us most. Don’t see your question? Send us a message.",
+        "paragraphs": [
+          "Our head office is in Peshawar. We work across Pakistan, from Chitral and Gilgit to Karachi and Chagai, and our MEP team has designed projects in Saudi Arabia and Oman.",
+          "Choose CEMS Energy for solar, energy audits and energy management; CEMS MEP for building services design; CEMS O&M for operation and maintenance; CEMS Hospitality for Florid Hotel Kalam; and CEMS Poultry for broiler supply and controlled sheds. If you are not sure, choose “Not sure” in the form and we will pass your message to the right team.",
+          "Yes. We have worked with UNHCR, UNIDO and USAID, including a UNHCR frame agreement for solar design and consultancy. We are happy to discuss frame agreements and task orders.",
+          "Yes. CEMS Energy designs and installs on-grid and hybrid solar systems. Send us your monthly electricity use and location, and our engineers will suggest a system and arrange a site assessment.",
+          "Call the hotel on 0315 2006466 or email inquiries@floridhotels.com. The reservations team will confirm availability and rates.",
+          "We grow with our projects and advertise openings as they arise. Follow us on LinkedIn for vacancies, or send us your CV through the enquiry form by choosing “Careers”."
+        ],
+        "subheadings": [],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "Send us a message",
+            "href": "#enquiry"
+          }
+        ]
+      },
+      {
+        "id": "footer",
+        "tag": "footer",
+        "paragraphs": [
+          "Tasneem Plaza, 7th floor, Office 7/3Fakhr-e-Alam Road, Peshawar Cantt",
+          "connect@cemsglobal.org091 7086780"
+        ],
+        "subheadings": [
+          "Businesses",
+          "Company",
+          "Florid Hotel Kalam"
+        ],
+        "listItems": [],
+        "buttons": [],
+        "figures": [],
+        "links": [
+          {
+            "text": "connect@cemsglobal.org",
+            "href": "mailto:connect@cemsglobal.org"
+          },
+          {
+            "text": "091 7086780",
+            "href": "tel:+92917086780"
+          },
+          {
+            "text": "",
+            "href": "https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+          },
+          {
+            "text": "",
+            "href": "https://www.facebook.com/profile.php?id=61555837779068"
+          },
+          {
+            "text": "",
+            "href": "https://www.instagram.com/cems_2019/"
+          },
+          {
+            "text": "CEMS Energy",
+            "href": "energy.html"
+          },
+          {
+            "text": "CEMS MEP",
+            "href": "mep.html"
+          },
+          {
+            "text": "CEMS O&M",
+            "href": "om.html"
+          },
+          {
+            "text": "CEMS Hospitality",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "CEMS Poultry",
+            "href": "poultry.html"
+          },
+          {
+            "text": "About us",
+            "href": "about.html"
+          },
+          {
+            "text": "Our team",
+            "href": "team.html"
+          },
+          {
+            "text": "Projects",
+            "href": "projects.html"
+          },
+          {
+            "text": "Recognition",
+            "href": "index.html#recognition"
+          },
+          {
+            "text": "Contact us",
+            "href": "contact.html"
+          },
+          {
+            "text": "Visit the hotel page",
+            "href": "hospitality.html"
+          },
+          {
+            "text": "floridhotels.com",
+            "href": "https://www.floridhotels.com"
+          },
+          {
+            "text": "0315 2006466",
+            "href": "tel:+923152006466"
+          },
+          {
+            "text": "inquiries@floridhotels.com",
+            "href": "mailto:inquiries@floridhotels.com"
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "h1Html": "Let’s talk about <span>your project.</span>",
+      "faqQuestions": [
+        "Where does CEMS work?",
+        "Which business should I contact?",
+        "Do you work with UN agencies and development partners?",
+        "Can you install solar for my home, factory or farm?",
+        "How do I book a room at Florid Hotel Kalam?",
+        "Are you hiring?"
+      ],
+      "faqAnswersHtml": [
+        "Our head office is in Peshawar. We work across Pakistan, from Chitral and Gilgit to Karachi and Chagai, and our MEP team has designed projects in Saudi Arabia and Oman.",
+        "Choose CEMS Energy for solar, energy audits and energy management; CEMS MEP for building services design; CEMS O&amp;M for operation and maintenance; CEMS Hospitality for Florid Hotel Kalam; and CEMS Poultry for broiler supply and controlled sheds. If you are not sure, choose “Not sure” in the form and we will pass your message to the right team.",
+        "Yes. We have worked with UNHCR, UNIDO and USAID, including a UNHCR frame agreement for solar design and consultancy. We are happy to discuss frame agreements and task orders.",
+        "Yes. CEMS Energy designs and installs on-grid and hybrid solar systems. Send us your monthly electricity use and location, and our engineers will suggest a system and arrange a site assessment.",
+        "Call the hotel on 0315 2006466 or email inquiries@floridhotels.com. The reservations team will confirm availability and rates.",
+        "We grow with our projects and advertise openings as they arise. Follow us on LinkedIn for vacancies, or send us your CV through the enquiry form by choosing “Careers”."
+      ],
+      "faqOpenByDefault": "Where does CEMS work?"
+    },
+    "script": []
+  }
+}

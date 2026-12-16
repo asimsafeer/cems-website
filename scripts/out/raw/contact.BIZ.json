@@ -1,0 +1,51 @@
+[
+  {
+    "k": "en",
+    "n": "CEMS Energy",
+    "logo": "assets/cems-energy.png",
+    "d": "Solar design and installation, energy audits, ISO 50001 and hydropower auxiliary systems.",
+    "subj": "CEMS Energy enquiry",
+    "hint": "Tell us your location, the type of building and, for solar, your monthly electricity use in units (kWh)."
+  },
+  {
+    "k": "mep",
+    "n": "CEMS MEP",
+    "logo": "assets/cems-mep.png",
+    "d": "HVAC, plumbing, fire protection, electrical and medical gas design and supervision.",
+    "subj": "CEMS MEP enquiry",
+    "hint": "Tell us the type and size of the building, its location and the stage of design."
+  },
+  {
+    "k": "om",
+    "n": "CEMS O&M",
+    "logo": "assets/cems-om.png",
+    "d": "Operation and maintenance of generators, pumps, doors, lifts and escalators for critical infrastructure.",
+    "subj": "CEMS O&M enquiry",
+    "hint": "Tell us the site, the equipment to be maintained and the contract period you have in mind."
+  },
+  {
+    "k": "ho",
+    "n": "Florid Hotel Kalam",
+    "logo": "assets/cems-hospitality.png",
+    "d": "Florid Hotel Kalam has its own reservations team for bookings, events and group stays.",
+    "subj": "Florid Hotel Kalam enquiry",
+    "hint": "For bookings, the fastest way is to call the hotel on 0315 2006466. Include your dates and number of guests.",
+    "hotel": 1
+  },
+  {
+    "k": "po",
+    "n": "CEMS Poultry",
+    "logo": "assets/cems-poultry.png",
+    "d": "Broiler supply and partnerships.",
+    "subj": "CEMS Poultry enquiry",
+    "hint": "Tell us what you need, for example supply volumes or a partnership."
+  },
+  {
+    "k": "any",
+    "n": "Not sure",
+    "logo": "",
+    "d": "Not sure who to ask? Write to our head office and we will pass your message to the right team.",
+    "subj": "Enquiry for CEMS",
+    "hint": "Describe what you need in a few lines, and we will pass it to the right team."
+  }
+]

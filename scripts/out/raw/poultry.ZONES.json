@@ -1,0 +1,47 @@
+[
+  {
+    "n": "Farm gate",
+    "t": "Controlled entry to the farm",
+    "d": "The first layer keeps disease from reaching the farm at all.",
+    "l": [
+      "A single entrance, kept closed and staffed",
+      "Vehicles are cleaned and their wheels disinfected before they enter",
+      "No unnecessary visitors, and every visit is recorded",
+      "Deliveries are unloaded away from the sheds"
+    ]
+  },
+  {
+    "n": "Farm grounds",
+    "t": "A clean, controlled site",
+    "d": "Around the sheds, we remove the places where pests and disease can settle.",
+    "l": [
+      "A fenced boundary around the farm",
+      "Ground around the sheds kept clear and tidy",
+      "Year-round control of rodents, insects and wild birds",
+      "Dead birds collected daily and disposed of safely, away from the sheds"
+    ]
+  },
+  {
+    "n": "Shed door",
+    "t": "Clean in, clean out",
+    "d": "Every person who enters a shed must leave the outside world behind.",
+    "l": [
+      "A disinfectant footbath at every shed door",
+      "Hands washed and sanitised before entry",
+      "Clean farm clothing, caps, masks and boots for all staff",
+      "Each team works in its own shed and does not move between sheds"
+    ]
+  },
+  {
+    "n": "Inside the shed",
+    "t": "Daily care for every bird",
+    "d": "Inside, our team watches the flock closely and acts early.",
+    "l": [
+      "Birds of one age in each shed, placed and harvested together",
+      "Daily health checks, with records of feed, water, growth and mortality",
+      "A vaccination plan set by our veterinarian",
+      "Clean feed and fresh water through closed feeder and drinker lines",
+      "Dry litter, kept that way by controlled ventilation"
+    ]
+  }
+]

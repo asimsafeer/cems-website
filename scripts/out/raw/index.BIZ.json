@@ -1,0 +1,37 @@
+[
+  [
+    "CEMS Energy",
+    "assets/cems-energy-dark.png",
+    "assets/naguman-sheds.jpg",
+    "Solar power systems, energy audits, ISO 50001 energy management and auxiliary systems for hydropower plants.",
+    "energy.html"
+  ],
+  [
+    "CEMS MEP",
+    "assets/cems-mep.png",
+    "assets/kkia-riyadh-aerial.jpg",
+    "Mechanical, electrical and plumbing design and site supervision for hospitals, airports, malls and towers.",
+    "mep.html"
+  ],
+  [
+    "CEMS O&M",
+    "assets/cems-om.png",
+    "assets/brt-generators.jpg",
+    "Operation and maintenance of critical infrastructure, including the Peshawar BRT.",
+    "om.html"
+  ],
+  [
+    "CEMS Hospitality",
+    "assets/cems-hospitality.png",
+    "assets/florid-day.jpg",
+    "Florid Hotel Kalam, a solar-powered mountain hotel in Swat.",
+    "hospitality.html"
+  ],
+  [
+    "CEMS Poultry",
+    "assets/cems-poultry.png",
+    "assets/chicks.jpg",
+    "Broiler chickens raised in controlled, biosecure sheds that run on solar power.",
+    "poultry.html"
+  ]
+]
