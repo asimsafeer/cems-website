@@ -3,11 +3,11 @@
  * cache disabled and the network throttled to a 4G profile, counting what was really transferred.
  * Fails if Hospitality is over 3 MB, if any image other than the hero loads eagerly, or if an image
  * is served at more than twice its display size. Run it against a built site:
- *   pnpm build && pnpm start &  BASE_URL=http://localhost:3000 pnpm check:weight
+ *   pnpm build && pnpm start &  pnpm check:weight http://localhost:3000
  */
 import { chromium } from '@playwright/test'
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:3000'
+const BASE = process.argv[2] ?? 'http://localhost:3000'
 const LIMITS: Record<string, number> = { '/businesses/hospitality': 3 * 1024 * 1024 }
 const ROUTES = ['/businesses/hospitality', '/businesses/poultry']
 // "Regular 4G": 9 Mbit/s down, 170 ms round trip (Lighthouse mobile uses a slower profile).
