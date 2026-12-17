@@ -9,6 +9,7 @@ import type { BusinessPageData } from '@/lib/pages/business'
 type RouteData = NonNullable<NonNullable<BusinessPageData['om']>['route']>
 
 import { Head } from './Head'
+import { LABELS } from './labels'
 
 const NARROW = '(max-width: 700px)'
 
@@ -91,7 +92,7 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
                   ref={(el) => {
                     refs.current[placed.index] = el
                   }}
-                  aria-label={`${s.name}, station ${position} of ${of}${s.depot ? `, ${s.depot}` : ''}`}
+                  aria-label={`${s.name}${s.depot ? ` ${s.depot}` : ''}, station ${position} of ${of}`}
                   aria-pressed={on}
                   className="stn"
                   data-key={placed.key ? 'true' : 'false'}
@@ -136,7 +137,7 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
                           x={placed.depot.x}
                           y={placed.depot.y + 18}
                         >
-                          {placed.depot.name}
+                          {` ${placed.depot.name}`}
                         </text>
                       </>
                     ) : (
@@ -146,7 +147,7 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
                         x={placed.depot.x}
                         y={placed.depot.y}
                       >
-                        {placed.depot.name}
+                        {` ${placed.depot.name}`}
                       </text>
                     )
                   ) : null}
@@ -175,12 +176,12 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
               <span className="route__swatch" data-kind="station" /> Station
             </li>
             <li>
-              <span className="route__swatch" data-kind="end" /> End or depot station
+              <span className="route__swatch" data-kind="end" /> {LABELS.route.endStation}
             </li>
             <li>
               <span className="route__swatch" data-kind="depot" /> Depot
             </li>
-            <li>Schematic, not to scale</li>
+            <li>{LABELS.route.notToScale}</li>
           </ul>
         </div>
         <div className="route__side">
@@ -214,7 +215,7 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
                   type="button"
                   onClick={() => setSelected(null)}
                 >
-                  Show the whole route
+                  {LABELS.route.wholeRoute}
                 </button>
               </>
             ) : (

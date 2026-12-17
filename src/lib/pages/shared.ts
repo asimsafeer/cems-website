@@ -112,7 +112,8 @@ export function businessView(value: unknown): BusinessView | null {
     aboutDescription?: Maybe<string>
   }>(value)
   if (!b) return null
-  const slug = b.slug || b.kind
+  // The address of a business is its kind (/businesses/energy), whatever the record's own slug says.
+  const slug = b.kind
   const logo = mediaView(b.logoLight)
   return {
     id: b.id,

@@ -9,6 +9,7 @@ import { type FigureView, resolveFigure, splitDisplay, statMap } from '@/lib/fig
 import { type GanttScale, ganttScale, tickPositions } from '@/lib/gantt'
 import type { MapDistrict, MapFacet, MapLocation } from '@/lib/map'
 import type { SolarConfig } from '@/lib/solar'
+import { solarDefaults as d } from '@/lib/solarDefaults'
 
 import { PROVINCE_LABELS, type SdgContributionView, mapDistricts } from './about'
 import {
@@ -419,7 +420,7 @@ async function loadBusinessPage(slug: string, draft: boolean): Promise<BusinessP
     depth: 2,
     limit: 1,
     pagination: false,
-    where: { slug: { equals: slug } },
+    where: { kind: { equals: slug } },
     ...access,
   })
   const b = found.docs[0]
@@ -784,28 +785,33 @@ async function loadBusinessPage(slug: string, draft: boolean): Promise<BusinessP
           heading: text(est?.heading),
           lead: text(est?.lead),
           ctaLabel: text(est?.ctaLabel),
+          // A global that was never saved has no values yet: fall back to the approved defaults.
           config: {
-            yieldKwhPerKwYear: solar.yieldKwhPerKwYear,
-            panelKw: solar.panelKw,
-            areaM2PerKw: solar.areaM2PerKw,
-            co2TonnesPerKwYear: solar.co2TonnesPerKwYear,
-            treeTonnesPerYear: solar.treeTonnesPerYear,
-            inputMin: solar.inputMin,
-            inputMax: solar.inputMax,
+            yieldKwhPerKwYear: solar.yieldKwhPerKwYear ?? d.yieldKwhPerKwYear,
+            panelKw: solar.panelKw ?? d.panelKw,
+            areaM2PerKw: solar.areaM2PerKw ?? d.areaM2PerKw,
+            co2TonnesPerKwYear: solar.co2TonnesPerKwYear ?? d.co2TonnesPerKwYear,
+            treeTonnesPerYear: solar.treeTonnesPerYear ?? d.treeTonnesPerYear,
+            inputMin: solar.inputMin ?? d.input.min,
+            inputMax: solar.inputMax ?? d.input.max,
           },
-          presets: (solar.presets ?? []).map((p) => ({
+          presets: (solar.presets?.length ? solar.presets : d.presets).map((p) => ({
             key: p.key,
             label: p.label,
             monthlyKwh: p.monthlyKwh,
             isDefault: Boolean(p.isDefault),
           })),
-          covers: (solar.covers ?? []).map((c) => ({
+          covers: (solar.covers?.length ? solar.covers : d.covers).map((c) => ({
             label: c.label,
             fraction: c.fraction,
             isDefault: Boolean(c.isDefault),
           })),
-          slider: { min: solar.sliderMin, max: solar.sliderMax, step: solar.sliderStep },
-          note: solar.noteText,
+          slider: {
+            min: solar.sliderMin ?? d.slider.min,
+            max: solar.sliderMax ?? d.slider.max,
+            step: solar.sliderStep ?? d.slider.step,
+          },
+          note: solar.noteText ?? d.noteText,
         }
       : null
 

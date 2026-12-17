@@ -52,6 +52,7 @@ export function routeLayout(stations: readonly RouteStationInput[], mode: RouteM
     const y = 250
     const dx = n > 1 ? (x1 - x0) / (n - 1) : 0
     let maxRight = 1200
+    let minLeft = 0
     let minTop = 70
     const placed = stations.map((s, k): PlacedStation => {
       const x = x0 + k * dx
@@ -59,6 +60,12 @@ export function routeLayout(stations: readonly RouteStationInput[], mode: RouteM
       // The label starts at (x + 4, y - 18) and rises to the right at 50 degrees.
       maxRight = Math.max(maxRight, x + 4 + length * Math.cos(ANGLE) + EDGE_GAP)
       minTop = Math.min(minTop, y - 18 - length * Math.sin(ANGLE) - EDGE_GAP)
+      if (s.depot) {
+        // The depot name is centred under its station, so it can reach past either end.
+        const half = labelLength(s.depot) / 2
+        minLeft = Math.min(minLeft, x - half - EDGE_GAP)
+        maxRight = Math.max(maxRight, x + half + EDGE_GAP)
+      }
       return {
         index: k,
         x,
@@ -70,7 +77,7 @@ export function routeLayout(stations: readonly RouteStationInput[], mode: RouteM
     })
     return {
       mode,
-      viewBox: { x: 0, y: minTop, width: maxRight, height: y + 100 - minTop },
+      viewBox: { x: minLeft, y: minTop, width: maxRight - minLeft, height: y + 100 - minTop },
       line: { x1: x0, y1: y, x2: x1, y2: y },
       stations: placed,
       captions: {

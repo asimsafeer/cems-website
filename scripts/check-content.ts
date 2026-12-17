@@ -19,6 +19,12 @@ const SCOPES = [
   'src/components/home',
   'src/components/about',
   'src/components/map',
+  'src/components/business',
+  'src/app/(frontend)/(site)/businesses',
+  'src/lib/solar.ts',
+  'src/lib/gantt.ts',
+  'src/lib/route.ts',
+  'src/lib/businessTotals.ts',
   'src/components/ui/Orbit.tsx',
   'src/lib/pages',
 ]

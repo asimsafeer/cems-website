@@ -21,4 +21,22 @@ export const LABELS = {
   approachStages: 'Project stages',
   systemSize: 'System size',
   systemType: 'System type',
+  estimator: {
+    building: 'Building type',
+    monthlyRange: 'Monthly electricity use',
+    monthlyKwh: 'Monthly use in kWh',
+    cover: 'How much to cover',
+    kw: 'kW of solar',
+    panels: 'panels',
+    area: 'm² of roof',
+    generation: 'kWh a year',
+    co2: 'tonnes of CO₂ saved a year',
+    trees: 'trees’ worth of CO₂ a year',
+    share: 'of your use covered',
+  },
+  route: {
+    endStation: 'End or depot station',
+    notToScale: 'Schematic, not to scale',
+    wholeRoute: 'Show the whole route',
+  },
 } as const

@@ -30,6 +30,14 @@ describe('horizontal layout', () => {
       expect(top).toBeGreaterThanOrEqual(viewBox.y)
     }
   })
+  it('keeps a depot name that is centred under an end station inside the drawing', () => {
+    const layout = routeLayout(names(33, true), 'horizontal')
+    const first = layout.stations[0]!
+    const half = ('Hayatabad depot'.length * 7.4) / 2
+    expect(layout.viewBox.x).toBeLessThanOrEqual(first.x - half)
+    const last = layout.stations[32]!
+    expect(layout.viewBox.x + layout.viewBox.width).toBeGreaterThanOrEqual(last.x + half)
+  })
   it('marks end and depot stations as key stations', () => {
     const layout = routeLayout(names(5), 'horizontal')
     expect(layout.stations.map((s) => s.key)).toEqual([true, false, false, false, true])

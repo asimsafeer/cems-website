@@ -15,6 +15,7 @@ import {
 import type { BusinessPageData } from '@/lib/pages/business'
 
 import { Head } from './Head'
+import { LABELS } from './labels'
 
 type EstimatorData = NonNullable<BusinessPageData['estimator']>
 
@@ -90,7 +91,7 @@ export function Estimator({ data }: { data: EstimatorData }) {
         <div className="est">
           <div className="est__controls">
             <fieldset className="est__group">
-              <legend>Building type</legend>
+              <legend>{LABELS.estimator.building}</legend>
               <div className="est__buttons">
                 {presets.map((preset) => (
                   <button
@@ -113,7 +114,7 @@ export function Estimator({ data }: { data: EstimatorData }) {
             </fieldset>
 
             <div className="est__field">
-              <label htmlFor={`${uid}-range`}>Monthly electricity use</label>
+              <label htmlFor={`${uid}-range`}>{LABELS.estimator.monthlyRange}</label>
               <input
                 id={`${uid}-range`}
                 className="est__range"
@@ -136,7 +137,7 @@ export function Estimator({ data }: { data: EstimatorData }) {
             </div>
 
             <div className="est__field">
-              <label htmlFor={`${uid}-kwh`}>Monthly use in kWh</label>
+              <label htmlFor={`${uid}-kwh`}>{LABELS.estimator.monthlyKwh}</label>
               <input
                 id={`${uid}-kwh`}
                 aria-describedby={message ? `${uid}-msg` : undefined}
@@ -162,7 +163,7 @@ export function Estimator({ data }: { data: EstimatorData }) {
             </div>
 
             <fieldset className="est__group">
-              <legend>How much to cover</legend>
+              <legend>{LABELS.estimator.cover}</legend>
               <div className="est__buttons">
                 {covers.map((option, i) => (
                   <button
@@ -186,31 +187,31 @@ export function Estimator({ data }: { data: EstimatorData }) {
             <dl className="est__grid">
               <div>
                 <dd>{shown.kw}</dd>
-                <dt>kW of solar</dt>
+                <dt>{LABELS.estimator.kw}</dt>
               </div>
               <div>
                 <dd>{shown.panels}</dd>
-                <dt>panels</dt>
+                <dt>{LABELS.estimator.panels}</dt>
               </div>
               <div>
                 <dd>{shown.area}</dd>
-                <dt>m² of roof</dt>
+                <dt>{LABELS.estimator.area}</dt>
               </div>
               <div>
                 <dd>{shown.generation}</dd>
-                <dt>kWh a year</dt>
+                <dt>{LABELS.estimator.generation}</dt>
               </div>
               <div>
                 <dd>{shown.co2}</dd>
-                <dt>tonnes of CO₂ saved a year</dt>
+                <dt>{LABELS.estimator.co2}</dt>
               </div>
               <div>
                 <dd>{shown.trees}</dd>
-                <dt>trees’ worth of CO₂ a year</dt>
+                <dt>{LABELS.estimator.trees}</dt>
               </div>
               <div>
                 <dd>{shown.share}</dd>
-                <dt>of your use covered</dt>
+                <dt>{LABELS.estimator.share}</dt>
               </div>
             </dl>
             <div aria-hidden="true" className="est__panels">

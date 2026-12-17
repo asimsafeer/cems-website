@@ -438,7 +438,7 @@
   gap: 20px;
 }
 
-.fcard {
+.flagcard {
   display: grid;
   align-content: start;
   gap: 10px;
@@ -448,37 +448,37 @@
   background: var(--bg);
 }
 
-.fcard h3,
-.fcard p {
+.flagcard h3,
+.flagcard p {
   margin: 0;
 }
 
-.fcard__meta {
+.flagcard__meta {
   color: var(--mute);
   font-size: var(--small);
 }
 
-.fcard__fig .fig__value {
+.flagcard__fig .fig__value {
   font-size: var(--fig);
   font-weight: 800;
 }
 
-.fcard__fig .fig__label {
+.flagcard__fig .fig__label {
   display: block;
   color: var(--mute);
   font-size: var(--small);
 }
 
-.fcard__more summary {
+.flagcard__more summary {
   cursor: pointer;
   font-weight: 700;
 }
 
-.fcard__more ul {
+.flagcard__more ul {
   margin-top: 10px;
 }
 
-.fcard__go {
+.flagcard__go {
   color: var(--orange-text);
   font-weight: 700;
 }
@@ -1352,8 +1352,7 @@
 }
 
 .grow[aria-pressed='true'] .grow__bar {
-  background: var(--orange-deep);
-  color: var(--white);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 .grow__now {

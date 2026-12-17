@@ -5,6 +5,7 @@ import {
   createUser,
   deleteAllUsers,
   deleteWalkthroughData,
+  restoreSeededPages,
 } from '../helpers/db'
 import { loginToAdmin } from '../helpers/login'
 
@@ -85,6 +86,7 @@ test.describe('Editor walkthrough', () => {
   })
   test.afterAll(async () => {
     await deleteWalkthroughData()
+    restoreSeededPages()
     await deleteAllUsers()
   })
 

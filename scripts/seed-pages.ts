@@ -1,5 +1,5 @@
 /**
- * Content for the Home and About pages, for Playwright and for looking at the pages on a throwaway
+ * Content for the Home, About and business (Energy, MEP, O&M) pages, for Playwright and for looking at the pages on a throwaway
  * database. Small and complete: every section of both pages has something to show. Idempotent
  * (records are found by a stable key and rewritten) and uses only images shipped in /public/brand,
  * so it needs no storage bucket.
@@ -20,6 +20,7 @@ import { join } from 'node:path'
 
 import config from '@payload-config'
 import { assertSafeToSeed } from '../src/lib/seedGuard'
+import { seedBusinessPages } from './lib/seedBusinesses'
 
 assertSafeToSeed({
   NODE_ENV: process.env.NODE_ENV,
@@ -482,6 +483,9 @@ async function main() {
       ...published,
     } as never,
   })
+
+  // The Energy, MEP and O&M pages (Phase 5).
+  await seedBusinessPages(payload, { m, biz, goals, districts, upsert, ctx })
 
   // Rows from an earlier version of this script that used another filename.
   const db = (payload.db as unknown as { drizzle: Execute }).drizzle

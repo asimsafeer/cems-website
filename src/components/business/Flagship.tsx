@@ -11,11 +11,11 @@ import { LABELS } from './labels'
 
 function Card({ card }: { card: FlagCard }) {
   return (
-    <article className="fcard">
-      {card.meta.length > 0 ? <p className="fcard__meta">{card.meta.join(' · ')}</p> : null}
+    <article className="flagcard">
+      {card.meta.length > 0 ? <p className="flagcard__meta">{card.meta.join(' · ')}</p> : null}
       <h3>{card.title}</h3>
       {card.figure ? (
-        <div className="fcard__fig">
+        <div className="flagcard__fig">
           <span className="fig__value">
             {card.figure.value}
             {card.figure.suffix ? <i className="fig__suffix">{card.figure.suffix}</i> : null}
@@ -25,7 +25,7 @@ function Card({ card }: { card: FlagCard }) {
       ) : null}
       {card.description ? <p>{card.description}</p> : null}
       {card.points.length > 0 ? (
-        <details className="fcard__more">
+        <details className="flagcard__more">
           <summary>{LABELS.sitesAndScope}</summary>
           <ul className="tick">
             {card.points.map((text) => (
@@ -35,7 +35,7 @@ function Card({ card }: { card: FlagCard }) {
         </details>
       ) : null}
       {card.href ? (
-        <Link className="fcard__go" href={card.href}>
+        <Link className="flagcard__go" href={card.href}>
           {LABELS.viewProject} →
         </Link>
       ) : null}
