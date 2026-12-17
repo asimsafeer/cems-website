@@ -144,7 +144,7 @@ sets.push({
 const environment = literalAfter(read('poultry.html'), /const IC = /) as Record<string, string>
 sets.push({
   id: 'environment',
-  viewBox: '0 0 48 48',
+  viewBox: '0 0 24 24', // the prototype draws these on a 24 x 24 grid
   entries: fromMap(environment, {
     temp: 'Temperature',
     air: 'Fresh air',

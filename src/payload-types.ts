@@ -855,6 +855,7 @@ export interface Business {
       };
       [k: string]: unknown;
     } | null;
+    distanceHeading?: string | null;
     /**
      * For example "Google Maps, checked January 2026".
      */
@@ -885,8 +886,10 @@ export interface Business {
           id?: string | null;
         }[]
       | null;
+    betweenEyebrow?: string | null;
+    betweenHeading?: string | null;
     /**
-     * Four short steps.
+     * Four short steps. Write each as "Name: what happens", for example "Empty: All birds leave the shed together." The part before the colon is shown in bold.
      */
     betweenFlocks?:
       | {
@@ -913,6 +916,23 @@ export interface Business {
      * For example "About 30 people".
      */
     teamNote?: string | null;
+    /**
+     * For example "Farm and animal health teams".
+     */
+    teamNoteRole?: string | null;
+    heroCaptionTitle?: string | null;
+    heroCaptionText?: string | null;
+    stripLabels?: {
+      sheds?: string | null;
+      farms?: string | null;
+      birdsPerFlock?: string | null;
+      flocksPerYear?: string | null;
+      birdsPerYear?: string | null;
+      solar?: string | null;
+    };
+    timelineToday?: string | null;
+    cycleNote?: string | null;
+    solarTotalNote?: string | null;
   };
   /**
    * The small heading, heading, intro and any extra paragraphs of each section of this page. The key says which section.
@@ -923,9 +943,22 @@ export interface Business {
         eyebrow?: string | null;
         heading?: string | null;
         lead?: string | null;
+        /**
+         * Used in the order the section shows them. Keep the order: for example the first paragraph under "Kalam" is the text above the drive-time buttons and the second is the note under the distances.
+         */
         paragraphs?:
           | {
               text: string;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Photos that sit beside the text of this section, in order. Each needs alt text in the Media library.
+         */
+        images?:
+          | {
+              image: number | Media;
+              caption?: string | null;
               id?: string | null;
             }[]
           | null;
@@ -2045,7 +2078,14 @@ export interface Room {
    */
   name: string;
   slug: string;
+  /**
+   * Leave empty until known.
+   */
   count?: number | null;
+  /**
+   * Used to add up rooms and huts.
+   */
+  kind: 'room' | 'hut';
   /**
    * For example "Main building, upper floor".
    */
@@ -2370,6 +2410,10 @@ export interface Farm {
   solarNote?: string | null;
   since?: number | null;
   description?: string | null;
+  /**
+   * Shown on the timeline under the year this farm started, for example "CEMS begins operating four controlled sheds at Naguman."
+   */
+  milestone?: string | null;
   /**
    * Lower numbers come first. Leave as it is to put new items at the end.
    */
@@ -3780,6 +3824,7 @@ export interface BusinessesSelect<T extends boolean = true> {
         aim?: T;
         solarTitle?: T;
         solarText?: T;
+        distanceHeading?: T;
         distanceSource?: T;
         distanceNote?: T;
         visitIntro?: T;
@@ -3803,6 +3848,8 @@ export interface BusinessesSelect<T extends boolean = true> {
               text?: T;
               id?: T;
             };
+        betweenEyebrow?: T;
+        betweenHeading?: T;
         betweenFlocks?:
           | T
           | {
@@ -3811,6 +3858,22 @@ export interface BusinessesSelect<T extends boolean = true> {
             };
         solarText?: T;
         teamNote?: T;
+        teamNoteRole?: T;
+        heroCaptionTitle?: T;
+        heroCaptionText?: T;
+        stripLabels?:
+          | T
+          | {
+              sheds?: T;
+              farms?: T;
+              birdsPerFlock?: T;
+              flocksPerYear?: T;
+              birdsPerYear?: T;
+              solar?: T;
+            };
+        timelineToday?: T;
+        cycleNote?: T;
+        solarTotalNote?: T;
       };
   sections?:
     | T
@@ -3823,6 +3886,13 @@ export interface BusinessesSelect<T extends boolean = true> {
           | T
           | {
               text?: T;
+              id?: T;
+            };
+        images?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
               id?: T;
             };
         id?: T;
@@ -4307,6 +4377,7 @@ export interface RoomsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   count?: T;
+  kind?: T;
   location?: T;
   strap?: T;
   description?: T;
@@ -4454,6 +4525,7 @@ export interface FarmsSelect<T extends boolean = true> {
   solarNote?: T;
   since?: T;
   description?: T;
+  milestone?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

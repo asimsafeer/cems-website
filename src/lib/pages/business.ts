@@ -11,6 +11,16 @@ import type { MapDistrict, MapFacet, MapLocation } from '@/lib/map'
 import type { SolarConfig } from '@/lib/solar'
 import { solarDefaults as d } from '@/lib/solarDefaults'
 
+import {
+  type OtherBusiness,
+  type PersonView,
+  buildOthers,
+  buildPerson,
+  list,
+  mayShow,
+  text,
+  unclearedAllowed,
+} from './common'
 import { PROVINCE_LABELS, type SdgContributionView, mapDistricts } from './about'
 import {
   type LinkView,
@@ -45,16 +55,10 @@ export const BUSINESS_TAGS = [
 
 type Maybe<T> = T | null | undefined
 
+export { mayShow }
+export type { OtherBusiness, PersonView }
+
 export type NavItem = { id: string; label: string }
-/** A card for another business. Only what the card shows: nothing else leaves the server. */
-export type OtherBusiness = {
-  id: number
-  slug: string
-  name: string
-  href: string
-  logoOnDark: MediaView | null
-  subtitle: string
-}
 export type ServiceView = {
   key: string
   icon: string
@@ -102,15 +106,6 @@ export type MilestoneItem = {
   tag: string
   major: boolean
   held: number | null
-}
-export type PersonView = {
-  id: number
-  name: string
-  title: string
-  bio: string
-  initials: string
-  photo: MediaView | null
-  isHead: boolean
 }
 export type StoryYear = { year: number; held: number; of: number; heading: string; text: string }
 export type ContractView = {
@@ -228,10 +223,6 @@ export type BusinessPageData = {
   cta: { heading: string; text: string; button: LinkView } | null
 }
 
-const text = (value: Maybe<string>): string => value?.trim() ?? ''
-const list = (rows: Maybe<{ text?: Maybe<string> }[]>): string[] =>
-  (rows ?? []).map((row) => text(row.text)).filter(Boolean)
-
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 const numberWord = (n: number): string => WORDS[n] ?? String(n)
 
@@ -244,15 +235,6 @@ function section(
 const navLabelOf = (
   value: Maybe<{ navLabel?: Maybe<string>; eyebrow?: Maybe<string>; heading?: Maybe<string> }>,
 ): string => text(value?.navLabel) || text(value?.eyebrow) || text(value?.heading)
-
-const INITIAL_SKIP = new Set(['engr', 'dr', 'ms', 'mr', 'mrs'])
-function initials(name: string): string {
-  const parts = name.split(/\s+/).filter((part) => part && !INITIAL_SKIP.has(part.toLowerCase()))
-  const letters = (parts.length > 1 ? [parts[0], parts[parts.length - 1]] : parts).map(
-    (part) => part?.[0] ?? '',
-  )
-  return letters.join('').toUpperCase() || name.slice(0, 1).toUpperCase()
-}
 
 type FigureRow = Maybe<{
   stat?: Maybe<string>
@@ -282,21 +264,6 @@ export function figureRow(
     label: text(row.label),
   }
 }
-
-/**
- * Whether an image may be shown. An image still marked "needs clearing" is blocked on the live site;
- * on a preview or in draft mode it shows, and the build prints a warning so it is not forgotten.
- */
-export function mayShow(media: MediaView | null, allowUnclear: boolean, where: string): boolean {
-  if (!media) return false
-  if (media.rights !== 'needs-clearing') return true
-  if (!allowUnclear) return false
-  console.warn(`Image ${media.url} (${where}) still needs its rights cleared.`)
-  return true
-}
-
-const unclearedAllowed = (draft: boolean): boolean =>
-  draft || process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV !== 'production'
 
 type LocationDoc = {
   id: number
@@ -748,27 +715,8 @@ async function loadBusinessPage(slug: string, draft: boolean): Promise<BusinessP
       : null
 
   // ---- team ---------------------------------------------------------------------------------------
-  const personView = (value: unknown, isHead: boolean): PersonView | null => {
-    const p = populated<{
-      id: number
-      name: string
-      title?: Maybe<string>
-      bio?: Maybe<string>
-      photo?: unknown
-      consentToPublish?: Maybe<boolean>
-    }>(value)
-    if (!p) return null
-    return {
-      id: p.id,
-      name: p.name,
-      title: text(p.title),
-      bio: text(p.bio),
-      initials: initials(p.name),
-      // A photo needs the person's recorded consent.
-      photo: p.consentToPublish ? show(p.photo, `person ${p.name}`) : null,
-      isHead,
-    }
-  }
+  const personView = (value: unknown, isHead: boolean): PersonView | null =>
+    buildPerson(value, isHead, show)
   const head = personView(b.head, true)
   const members = (b.team ?? [])
     .map((p) => personView(p, false))
@@ -880,22 +828,7 @@ async function loadBusinessPage(slug: string, draft: boolean): Promise<BusinessP
   }
 
   // ---- other businesses (never typed; the menu subtitle is neutral, the card text may not be) -------
-  const others = all.docs
-    .filter((doc) => doc.id !== b.id)
-    .map((doc): OtherBusiness | null => {
-      const view = businessView(doc)
-      return view
-        ? {
-            id: view.id,
-            slug: view.slug,
-            name: view.name,
-            href: view.href,
-            logoOnDark: view.logoOnDark,
-            subtitle: text(doc.navSubtitle),
-          }
-        : null
-    })
-    .filter((v): v is OtherBusiness => v !== null)
+  const others = buildOthers(all.docs, b.id)
 
   const cta =
     text(b.cta?.heading) && b.cta?.button?.label

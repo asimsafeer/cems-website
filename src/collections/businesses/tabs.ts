@@ -926,6 +926,7 @@ export const hotelSection: CollapsibleField = section('Hotel', kindIs('hospitali
       ruleTextarea({ name: 'aim', label: 'Our aim' }),
       ruleText({ name: 'solarTitle', label: 'Solar section heading' }),
       ruleRichText({ name: 'solarText', label: 'Solar section text' }),
+      ruleText({ name: 'distanceHeading', label: 'Distances: heading' }),
       ruleText({
         name: 'distanceSource',
         label: 'Where the distances come from',
@@ -971,13 +972,53 @@ export const poultrySection: CollapsibleField = section('Poultry', kindIs('poult
           ruleTextarea({ name: 'text', required: true, label: 'Text' }),
         ],
       },
-      bullets('betweenFlocks', 'Between every flock', 'Four short steps.'),
+      ruleText({ name: 'betweenEyebrow', label: 'Between every flock: small heading' }),
+      ruleText({ name: 'betweenHeading', label: 'Between every flock: heading' }),
+      bullets(
+        'betweenFlocks',
+        'Between every flock: steps',
+        'Four short steps. Write each as "Name: what happens", for example "Empty: All birds leave the shed together." The part before the colon is shown in bold.',
+      ),
       ruleRichText({ name: 'solarText', label: 'Solar section text' }),
       ruleText({
         name: 'teamNote',
         label: 'Team size line',
         admin: { description: 'For example "About 30 people".' },
       }),
+      ruleText({
+        name: 'teamNoteRole',
+        label: 'Team size: what the team is',
+        admin: { description: 'For example "Farm and animal health teams".' },
+      }),
+      {
+        type: 'collapsible',
+        label: 'Wording that includes numbers',
+        admin: {
+          initCollapsed: true,
+          description:
+            'The numbers are added up from the farms. Type {sheds}, {farms}, {birds}, {flocks}, {birdsYear} or {kw} where a number belongs. Add Word for words ({shedsWord} gives "five", {ShedsWord} gives "Five").',
+        },
+        fields: [
+          ruleText({ name: 'heroCaptionTitle', label: 'Photo caption: title' }),
+          ruleText({ name: 'heroCaptionText', label: 'Photo caption: text' }),
+          {
+            name: 'stripLabels',
+            type: 'group',
+            label: 'Labels under the numbers',
+            fields: [
+              ruleText({ name: 'sheds', label: 'Sheds' }),
+              ruleText({ name: 'farms', label: 'Farms' }),
+              ruleText({ name: 'birdsPerFlock', label: 'Birds in each flock' }),
+              ruleText({ name: 'flocksPerYear', label: 'Flocks a year' }),
+              ruleText({ name: 'birdsPerYear', label: 'Birds a year' }),
+              ruleText({ name: 'solar', label: 'Solar power' }),
+            ],
+          },
+          ruleText({ name: 'timelineToday', label: 'Timeline: "Today" line' }),
+          ruleText({ name: 'cycleNote', label: 'Under the flock cycle' }),
+          ruleText({ name: 'solarTotalNote', label: 'Solar total: note' }),
+        ],
+      },
     ],
   },
 ])
@@ -1013,7 +1054,24 @@ export const pageTextSection: CollapsibleField = section(
           name: 'paragraphs',
           type: 'array',
           label: 'Extra paragraphs',
+          admin: {
+            description:
+              'Used in the order the section shows them. Keep the order: for example the first paragraph under "Kalam" is the text above the drive-time buttons and the second is the note under the distances.',
+          },
           fields: [ruleTextarea({ name: 'text', required: true, label: 'Paragraph' })],
+        },
+        {
+          name: 'images',
+          type: 'array',
+          label: 'Photos in this section',
+          admin: {
+            description:
+              'Photos that sit beside the text of this section, in order. Each needs alt text in the Media library.',
+          },
+          fields: [
+            mediaField({ name: 'image', label: 'Photo', required: true }),
+            ruleText({ name: 'caption', label: 'Caption (optional)' }),
+          ],
         },
       ],
     },

@@ -9,8 +9,6 @@ export const UNBUILT_ROUTES = [
   '/team',
   '/projects',
   '/contact',
-  '/businesses/hospitality',
-  '/businesses/poultry',
 ]
 
 const isUnbuilt = (url: string) => {

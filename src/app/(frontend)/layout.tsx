@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { Analytics } from '@vercel/analytics/next'
 import { Archivo } from 'next/font/google'
-import { GeistMono } from 'geist/font/mono'
 import React from 'react'
 
 import { Providers } from '@/providers'
@@ -23,7 +22,7 @@ const archivo = Archivo({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html className={cn(archivo.variable, GeistMono.variable)} lang="en" suppressHydrationWarning>
+    <html className={cn(archivo.variable)} lang="en" suppressHydrationWarning>
       <head>
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />

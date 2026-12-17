@@ -11,6 +11,12 @@ const needIcon = (set: IconSet, key: string, where: string): string => {
   return key
 }
 
+/** The timeline line under each farm's start year (from the prototype's "tl" block). */
+const FARM_MILESTONES: Record<string, string> = {
+  Naguman: 'CEMS begins operating four controlled sheds at Naguman.',
+  Chamkani: 'Our fifth shed opens at Chamkani.',
+}
+
 export async function importHotel(m: Migration): Promise<void> {
   const pic = raw<Record<string, string>>('hospitality', 'PIC')
   for (const [index, room] of raw<
@@ -42,6 +48,7 @@ export async function importHotel(m: Migration): Promise<void> {
         highlights: room.f.map((text) => ({ text })),
         idealFor: room.ideal,
         suitableFor: room.who,
+        kind: /hut/i.test(room.n) ? 'hut' : 'room',
         photos: room.pics.map((_alt, i) => ({ photo: mediaId(m, `hosp/${prefix}-${i + 1}.jpg`) })),
         order: (index + 1) * 10,
       },
@@ -211,6 +218,7 @@ export async function importPoultry(m: Migration): Promise<void> {
         solarNote: sol?.note,
         ...(since ? { since: Number(since) } : {}),
         description: farm.d,
+        milestone: FARM_MILESTONES[key],
         order: (index + 1) * 10,
       },
     })

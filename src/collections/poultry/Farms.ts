@@ -99,6 +99,15 @@ export const Farms = withCollectionHooks<CollectionConfig>({
       admin: { step: 1 },
     },
     { name: 'description', type: 'textarea', label: 'Description' },
+    {
+      name: 'milestone',
+      type: 'text',
+      label: 'Timeline line',
+      admin: {
+        description:
+          'Shown on the timeline under the year this farm started, for example "CEMS begins operating four controlled sheds at Naguman."',
+      },
+    },
     orderField(),
   ],
 })

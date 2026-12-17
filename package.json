@@ -25,6 +25,7 @@
     "check:env": "tsx scripts/check-env-example.ts",
     "ci": "payload migrate && pnpm build",
     "check:tokens": "tsx scripts/check-tokens.ts",
+    "check:weight": "tsx scripts/check-page-weight.ts",
     "seed:test": "tsx scripts/seed-test.ts",
     "seed:pages": "tsx scripts/seed-pages.ts",
     "check:migrations": "tsx scripts/check-migrations.ts",

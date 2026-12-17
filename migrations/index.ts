@@ -14,6 +14,8 @@ import * as migration_20261216_094850_phase4_page_copy from './20261216_094850_p
 import * as migration_20261216_095159_phase4_home_links from './20261216_095159_phase4_home_links';
 import * as migration_20261217_034752_phase5_business_template from './20261217_034752_phase5_business_template';
 import * as migration_20261217_035900_phase5_section_nav_labels from './20261217_035900_phase5_section_nav_labels';
+import * as migration_20261217_095741_phase6_venues from './20261217_095741_phase6_venues';
+import * as migration_20261217_100341_phase6_hotel_distance_heading from './20261217_100341_phase6_hotel_distance_heading';
 
 export const migrations = [
   {
@@ -94,6 +96,16 @@ export const migrations = [
   {
     up: migration_20261217_035900_phase5_section_nav_labels.up,
     down: migration_20261217_035900_phase5_section_nav_labels.down,
-    name: '20261217_035900_phase5_section_nav_labels'
+    name: '20261217_035900_phase5_section_nav_labels',
+  },
+  {
+    up: migration_20261217_095741_phase6_venues.up,
+    down: migration_20261217_095741_phase6_venues.down,
+    name: '20261217_095741_phase6_venues',
+  },
+  {
+    up: migration_20261217_100341_phase6_hotel_distance_heading.up,
+    down: migration_20261217_100341_phase6_hotel_distance_heading.down,
+    name: '20261217_100341_phase6_hotel_distance_heading'
   },
 ];
