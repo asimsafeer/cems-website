@@ -50,7 +50,10 @@ export type CountedRoom = { kind: 'room' | 'hut'; count: number | null }
  * Totals for the "Find your stay" lead. A kind only has a total when every room of that kind has a
  * count, so a half-filled list never shows a wrong number.
  */
-export function roomTotals(rooms: readonly CountedRoom[]): { rooms: number | null; huts: number | null } {
+export function roomTotals(rooms: readonly CountedRoom[]): {
+  rooms: number | null
+  huts: number | null
+} {
   const total = (kind: CountedRoom['kind']): number | null => {
     const of = rooms.filter((room) => room.kind === kind)
     if (of.length === 0 || of.some((room) => room.count === null)) return null

@@ -99,7 +99,10 @@ export type HotelPageData = {
     items: { icon: string; title: string; text: string }[]
   } | null
   stay: { section: SectionCopy; rooms: RoomView[]; included: string[] } | null
-  facilities: { section: SectionCopy; items: { icon: string; name: string; caption: string }[] } | null
+  facilities: {
+    section: SectionCopy
+    items: { icon: string; name: string; caption: string }[]
+  } | null
   experiences: { section: SectionCopy; items: ExperienceView[] } | null
   kalam: {
     section: SectionCopy
@@ -110,10 +113,20 @@ export type HotelPageData = {
     source: string
     note: string
   } | null
-  power: { heading: string; eyebrow: string; lead: string; text: DefaultTypedEditorState | null; image: { media: MediaView; caption: string } | null } | null
+  power: {
+    heading: string
+    eyebrow: string
+    lead: string
+    text: DefaultTypedEditorState | null
+    image: { media: MediaView; caption: string } | null
+  } | null
   packages: { section: SectionCopy; items: PackageView[] } | null
   reviews: { section: SectionCopy; items: ReviewView[]; image: MediaView | null } | null
-  team: { section: SectionCopy; head: PersonView | null; photo: { media: MediaView; caption: string } | null } | null
+  team: {
+    section: SectionCopy
+    head: PersonView | null
+    photo: { media: MediaView; caption: string } | null
+  } | null
   visit: {
     section: SectionCopy
     note: string
@@ -148,25 +161,48 @@ async function loadHotelPage(draft: boolean): Promise<HotelPageData | null> {
   const b = found.docs[0]
   if (!b) return null
 
-  const [all, rooms, facilities, differentiators, experiences, packages, reviews, places, distances, chrome] =
-    await Promise.all([
-      payload.find({ collection: 'businesses', depth: 1, limit: 20, pagination: false, sort: 'order', ...access }),
-      payload.find({ collection: 'rooms', ...ordered }),
-      payload.find({ collection: 'facilities', ...ordered }),
-      payload.find({ collection: 'differentiators', ...ordered }),
-      payload.find({ collection: 'experiences', ...ordered }),
-      payload.find({ collection: 'packages', ...ordered }),
-      // Only reviews with recorded consent, and only published ones on the live site.
-      payload.find({
-        collection: 'reviews',
-        ...ordered,
-        where: { consentGiven: { equals: true } },
-        ...access,
-      }),
-      payload.find({ collection: 'kalam-places', ...ordered }),
-      payload.find({ collection: 'kalam-distances', depth: 0, limit: 200, pagination: false, sort: 'km' }),
-      getSiteChrome(),
-    ])
+  const [
+    all,
+    rooms,
+    facilities,
+    differentiators,
+    experiences,
+    packages,
+    reviews,
+    places,
+    distances,
+    chrome,
+  ] = await Promise.all([
+    payload.find({
+      collection: 'businesses',
+      depth: 1,
+      limit: 20,
+      pagination: false,
+      sort: 'order',
+      ...access,
+    }),
+    payload.find({ collection: 'rooms', ...ordered }),
+    payload.find({ collection: 'facilities', ...ordered }),
+    payload.find({ collection: 'differentiators', ...ordered }),
+    payload.find({ collection: 'experiences', ...ordered }),
+    payload.find({ collection: 'packages', ...ordered }),
+    // Only reviews with recorded consent, and only published ones on the live site.
+    payload.find({
+      collection: 'reviews',
+      ...ordered,
+      where: { consentGiven: { equals: true } },
+      ...access,
+    }),
+    payload.find({ collection: 'kalam-places', ...ordered }),
+    payload.find({
+      collection: 'kalam-distances',
+      depth: 0,
+      limit: 200,
+      pagination: false,
+      sort: 'km',
+    }),
+    getSiteChrome(),
+  ])
 
   const hotel = b.hotel ?? {}
   const sec = (key: string, fill?: (value: string) => string) =>
@@ -264,7 +300,11 @@ async function loadHotelPage(draft: boolean): Promise<HotelPageData | null> {
       differentiators.docs.length > 0
         ? {
             section: different,
-            items: differentiators.docs.map((d) => ({ icon: d.icon, title: d.title, text: d.text })),
+            items: differentiators.docs.map((d) => ({
+              icon: d.icon,
+              title: d.title,
+              text: d.text,
+            })),
           }
         : null,
     stay:
@@ -275,7 +315,11 @@ async function loadHotelPage(draft: boolean): Promise<HotelPageData | null> {
       facilities.docs.length > 0
         ? {
             section: facilitiesCopy,
-            items: facilities.docs.map((f) => ({ icon: f.icon, name: f.name, caption: text(f.caption) })),
+            items: facilities.docs.map((f) => ({
+              icon: f.icon,
+              name: f.name,
+              caption: text(f.caption),
+            })),
           }
         : null,
     experiences:
@@ -326,7 +370,9 @@ async function loadHotelPage(draft: boolean): Promise<HotelPageData | null> {
             heading: text(hotel.solarTitle) || power.heading,
             lead: power.lead,
             text: (hotel.solarText as DefaultTypedEditorState | null | undefined) ?? null,
-            image: power.images[0] ? { media: power.images[0].image, caption: power.images[0].caption } : null,
+            image: power.images[0]
+              ? { media: power.images[0].image, caption: power.images[0].caption }
+              : null,
           }
         : null,
     packages:
@@ -348,7 +394,12 @@ async function loadHotelPage(draft: boolean): Promise<HotelPageData | null> {
         ? {
             section: reviewsCopy,
             image: reviewsCopy.images[0]?.image ?? null,
-            items: reviewItems.map((r) => ({ id: r.id, quote: r.quote, name: r.name, meta: reviewMeta(r) })),
+            items: reviewItems.map((r) => ({
+              id: r.id,
+              quote: r.quote,
+              name: r.name,
+              meta: reviewMeta(r),
+            })),
           }
         : null,
     team:
@@ -356,7 +407,9 @@ async function loadHotelPage(draft: boolean): Promise<HotelPageData | null> {
         ? {
             section: team,
             head: head ? { ...head, bio: head.bio || team.paragraphs[0] || '' } : null,
-            photo: team.images[0] ? { media: team.images[0].image, caption: team.images[0].caption } : null,
+            photo: team.images[0]
+              ? { media: team.images[0].image, caption: team.images[0].caption }
+              : null,
           }
         : null,
     visit: {
@@ -378,8 +431,14 @@ async function loadHotelPage(draft: boolean): Promise<HotelPageData | null> {
     view.story && { id: 'story', label: story.eyebrow || story.heading },
     view.different && { id: 'different', label: different.eyebrow || different.heading },
     view.stay && { id: 'stay', label: stay.eyebrow || stay.heading },
-    view.facilities && { id: 'facilities', label: facilitiesCopy.eyebrow || facilitiesCopy.heading },
-    view.experiences && { id: 'experiences', label: experiencesCopy.eyebrow || experiencesCopy.heading },
+    view.facilities && {
+      id: 'facilities',
+      label: facilitiesCopy.eyebrow || facilitiesCopy.heading,
+    },
+    view.experiences && {
+      id: 'experiences',
+      label: experiencesCopy.eyebrow || experiencesCopy.heading,
+    },
     view.kalam && { id: 'kalam', label: kalam.eyebrow || kalam.heading },
     view.power && { id: 'power', label: power.eyebrow || power.heading },
     view.packages && { id: 'packages', label: packagesCopy.eyebrow || packagesCopy.heading },

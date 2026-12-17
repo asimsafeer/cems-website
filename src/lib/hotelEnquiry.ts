@@ -21,7 +21,8 @@ export function localIsoDay(now = new Date()): string {
   return `${now.getFullYear()}-${month}-${day}`
 }
 
-export type StayProblem = 'check-in-missing' | 'check-out-missing' | 'check-in-past' | 'check-out-before' | 'too-long'
+export type StayProblem =
+  'check-in-missing' | 'check-out-missing' | 'check-in-past' | 'check-out-before' | 'too-long'
 
 /** Checks the dates of a stay. Returns the first problem per field, or an empty object. */
 export function validateStay(
@@ -50,7 +51,12 @@ export const hotelEnquirySchema = z.object({
   packageKey: z.string().max(80).default(''),
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().max(254).email(),
-  phone: z.string().trim().max(40).regex(/^[0-9 +()\-.]*$/).default(''),
+  phone: z
+    .string()
+    .trim()
+    .max(40)
+    .regex(/^[0-9 +()\-.]*$/)
+    .default(''),
   message: z.string().trim().max(5000).default(''),
   consent: z.literal(true),
   /** Honeypot: people never see it, so it must stay empty. */

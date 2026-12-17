@@ -2,13 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { layerHeading, layerInsets, layerLabel } from '@/lib/biosecurity'
-import {
-  barPercent,
-  countLine,
-  filterByLimit,
-  formatDuration,
-  maxKm,
-} from '@/lib/hotel-distances'
+import { barPercent, countLine, filterByLimit, formatDuration, maxKm } from '@/lib/hotel-distances'
 import {
   fillRoomCounts,
   fitFor,
@@ -131,7 +125,12 @@ describe('rooms', () => {
         { kind: 'hut', count: 4 },
       ]),
     ).toEqual({ rooms: 24, huts: 9 })
-    expect(roomTotals([{ kind: 'room', count: 14 }, { kind: 'room', count: null }]).rooms).toBeNull()
+    expect(
+      roomTotals([
+        { kind: 'room', count: 14 },
+        { kind: 'room', count: null },
+      ]).rooms,
+    ).toBeNull()
     expect(roomTotals([]).huts).toBeNull()
   })
   it('fills tokens and drops a sentence it cannot fill', () => {
@@ -161,9 +160,13 @@ describe('reviews', () => {
   it('writes only the meta that exists', () => {
     expect(reviewMeta({})).toBe('')
     expect(reviewMeta({ role: 'Colonel' })).toBe('Colonel')
-    expect(reviewMeta({ role: 'Colonel', source: 'Google Reviews', reviewDate: '2026-03-15T00:00:00.000Z' })).toBe(
-      'Colonel · Google Reviews, March 2026',
-    )
+    expect(
+      reviewMeta({
+        role: 'Colonel',
+        source: 'Google Reviews',
+        reviewDate: '2026-03-15T00:00:00.000Z',
+      }),
+    ).toBe('Colonel · Google Reviews, March 2026')
     expect(reviewMeta({ source: 'Email', reviewDate: 'garbage' })).toBe('Email')
   })
 })
@@ -212,13 +215,30 @@ describe('hotel enquiry', () => {
   })
   it('has no success path until Phase 8', async () => {
     expect(await submitHotelEnquiry(valid)).toEqual({ ok: false, code: 'not-available' })
-    expect(await submitHotelEnquiry({ ...valid, email: 'x' })).toEqual({ ok: false, code: 'invalid' })
+    expect(await submitHotelEnquiry({ ...valid, email: 'x' })).toEqual({
+      ok: false,
+      code: 'invalid',
+    })
   })
 })
 
 describe('poultry totals', () => {
-  const naguman = { name: 'Naguman', sheds: 4, birdsPerFlock: 102000, flocksPerYear: 6, solarKw: 121, since: 2021 }
-  const chamkani = { name: 'Chamkani', sheds: 1, birdsPerFlock: 26000, flocksPerYear: 6, solarKw: 48, since: 2022 }
+  const naguman = {
+    name: 'Naguman',
+    sheds: 4,
+    birdsPerFlock: 102000,
+    flocksPerYear: 6,
+    solarKw: 121,
+    since: 2021,
+  }
+  const chamkani = {
+    name: 'Chamkani',
+    sheds: 1,
+    birdsPerFlock: 26000,
+    flocksPerYear: 6,
+    solarKw: 48,
+    since: 2022,
+  }
   it('adds up the approved figures', () => {
     const t = farmTotals([naguman, chamkani])
     expect(t.farms).toBe(2)
@@ -230,7 +250,11 @@ describe('poultry totals', () => {
     expect(t.solarKw).toBe(169)
   })
   it('changes with the data', () => {
-    const t = farmTotals([{ ...naguman, birdsPerFlock: 100000 }, chamkani, { ...chamkani, name: 'Third', flocksPerYear: 5 }])
+    const t = farmTotals([
+      { ...naguman, birdsPerFlock: 100000 },
+      chamkani,
+      { ...chamkani, name: 'Third', flocksPerYear: 5 },
+    ])
     expect(t.farms).toBe(3)
     expect(t.flocksPerYear).toBeNull()
     expect(t.flocksRange).toEqual({ min: 5, max: 6 })
@@ -238,7 +262,14 @@ describe('poultry totals', () => {
   })
   it('copes with no farms and missing numbers', () => {
     const t = farmTotals([])
-    expect(t).toMatchObject({ farms: 0, sheds: 0, birdsPerFlock: 0, birdsPerYear: 0, solarKw: 0, flocksPerYear: null })
+    expect(t).toMatchObject({
+      farms: 0,
+      sheds: 0,
+      birdsPerFlock: 0,
+      birdsPerYear: 0,
+      solarKw: 0,
+      flocksPerYear: null,
+    })
     expect(farmTotals([{ ...naguman, solarKw: null }]).solarKw).toBe(0)
   })
   it('shares and bars use the data, not 169', () => {
@@ -250,7 +281,10 @@ describe('poultry totals', () => {
     expect(bars[0]!.percent).toBeCloseTo(71.6, 1)
     expect(bars.at(-1)).toMatchObject({ percent: 100, total: true })
     expect(kwBars([{ name: 'x', solarKw: null }], 'Total')).toEqual([])
-    expect(kwBars([naguman, { ...chamkani, solarKw: 0 }], 'Total').map((b) => b.label)).toEqual(['Naguman', 'Total'])
+    expect(kwBars([naguman, { ...chamkani, solarKw: 0 }], 'Total').map((b) => b.label)).toEqual([
+      'Naguman',
+      'Total',
+    ])
   })
   it('timeline years, cycle dashes and number words', () => {
     expect(startYears([chamkani, naguman, { since: 2021 }, { since: null }])).toEqual([2021, 2022])
@@ -287,15 +321,31 @@ describe('biosecurity layers', () => {
 
 describe('poultry wording tokens', () => {
   const farms = [
-    { name: 'Naguman farm', sheds: 4, birdsPerFlock: 102000, flocksPerYear: 6, solarKw: 121, since: 2021 },
-    { name: 'Chamkani farm', sheds: 1, birdsPerFlock: 26000, flocksPerYear: 6, solarKw: 48, since: 2022 },
+    {
+      name: 'Naguman farm',
+      sheds: 4,
+      birdsPerFlock: 102000,
+      flocksPerYear: 6,
+      solarKw: 121,
+      since: 2021,
+    },
+    {
+      name: 'Chamkani farm',
+      sheds: 1,
+      birdsPerFlock: 26000,
+      flocksPerYear: 6,
+      solarKw: 48,
+      since: 2022,
+    },
   ]
   it('fills the approved wording from the farms', async () => {
     const { poultryTokens } = await import('@/lib/poultry-stats')
     const { fillTokens } = await import('@/lib/pages/shared')
     const tokens = poultryTokens(farms)
     expect(fillTokens('{FarmsWord} farms, {shedsWord} sheds', tokens)).toBe('Two farms, five sheds')
-    expect(fillTokens('room for {birds} birds in each flock', tokens)).toBe('room for 128,000 birds in each flock')
+    expect(fillTokens('room for {birds} birds in each flock', tokens)).toBe(
+      'room for 128,000 birds in each flock',
+    )
     expect(fillTokens('{FlocksWord} cycles a year', tokens)).toBe('Six cycles a year')
     expect(fillTokens('{kw} kW of solar', tokens)).toBe('169 kW of solar')
     expect(fillTokens('{birdsYear} birds a year', tokens)).toBe('768,000 birds a year')

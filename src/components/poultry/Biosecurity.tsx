@@ -36,9 +36,13 @@ export function Biosecurity({ data }: { data: NonNullable<PoultryPageData['biose
                   key={z.key}
                   aria-label={layerLabel(i, count, z.name)}
                   aria-pressed={i === selected}
-                  className={['zn', i === count - 1 && count > 1 ? 'zn--core' : ''].filter(Boolean).join(' ')}
+                  className={['zn', i === count - 1 && count > 1 ? 'zn--core' : '']
+                    .filter(Boolean)
+                    .join(' ')}
                   style={{
-                    inset: inset ? `${inset.top}% ${inset.side}% ${inset.bottom}% ${inset.side}%` : 0,
+                    inset: inset
+                      ? `${inset.top}% ${inset.side}% ${inset.bottom}% ${inset.side}%`
+                      : 0,
                   }}
                   type="button"
                   onClick={() => setSelected(i)}

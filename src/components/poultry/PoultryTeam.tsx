@@ -14,7 +14,11 @@ export function PoultryTeam({ data }: { data: NonNullable<PoultryPageData['team'
         {head ? (
           <article className="ptc">
             <div className="ptc__av">
-              {head.photo ? <Media media={head.photo} sizes="88px" /> : <Gear initials={head.initials} teeth={16} />}
+              {head.photo ? (
+                <Media media={head.photo} sizes="88px" />
+              ) : (
+                <Gear initials={head.initials} teeth={16} />
+              )}
             </div>
             <div>
               <b>{head.name}</b>

@@ -17,7 +17,11 @@ export function PoultrySolar({ data }: { data: NonNullable<PoultryPageData['sola
         <div>
           {section.eyebrow ? <span className="eyebrow">{section.eyebrow}</span> : null}
           <h2 id="solar-h">{section.heading}</h2>
-          {text ? <RichText className="sol__text" data={text} /> : section.lead ? <p className="lead">{section.lead}</p> : null}
+          {text ? (
+            <RichText className="sol__text" data={text} />
+          ) : section.lead ? (
+            <p className="lead">{section.lead}</p>
+          ) : null}
           {bars.length > 0 ? (
             <ul className="kw">
               {bars.map((bar) => (

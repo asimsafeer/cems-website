@@ -69,7 +69,11 @@ export function RoomSelector({ section, rooms, included }: Props) {
     setStatus(
       fits === 0
         ? L.noFit
-        : fill(L.fitSummary, { who: L.travellers[value].toLowerCase(), n: fits, total: rooms.length }),
+        : fill(L.fitSummary, {
+            who: L.travellers[value].toLowerCase(),
+            n: fits,
+            total: rooms.length,
+          }),
     )
   }
 
@@ -144,12 +148,18 @@ export function RoomSelector({ section, rooms, included }: Props) {
                   type="button"
                   onClick={() => selectRoom(i)}
                 >
-                  {cover ? <Media decorative media={cover} sizes="96px" /> : <span className="rtab__blank" />}
+                  {cover ? (
+                    <Media decorative media={cover} sizes="96px" />
+                  ) : (
+                    <span className="rtab__blank" />
+                  )}
                   <span className="rtab__text">
                     <b>{r.name}</b>
                     {r.where ? <small>{r.where}</small> : null}
                     {fit === 'fit' ? <span className="match">{L.goodFit}</span> : null}
-                    {fit === 'not-fit' ? <span className="match match--no">{L.notBestFit}</span> : null}
+                    {fit === 'not-fit' ? (
+                      <span className="match match--no">{L.notBestFit}</span>
+                    ) : null}
                   </span>
                 </button>
               )
@@ -182,11 +192,7 @@ export function RoomSelector({ section, rooms, included }: Props) {
               onPointerDown={onPointerDown}
               onPointerUp={onPointerUp}
             >
-              <Media
-                key={photo.url}
-                media={photo}
-                sizes="(min-width: 1100px) 700px, 100vw"
-              />
+              <Media key={photo.url} media={photo} sizes="(min-width: 1100px) 700px, 100vw" />
               {photoCount > 1 ? (
                 <>
                   <button

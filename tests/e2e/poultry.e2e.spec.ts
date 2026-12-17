@@ -66,9 +66,11 @@ test.describe('Numbers strip', () => {
     test(`figures wrap safely at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await open(page)
-      const overflowing = await page.locator('.facts > li').evaluateAll((els) =>
-        els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
-      )
+      const overflowing = await page
+        .locator('.facts > li')
+        .evaluateAll((els) =>
+          els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
+        )
       expect(overflowing).toEqual([])
     })
   }
@@ -83,7 +85,9 @@ test.describe('Numbers strip', () => {
 })
 
 test.describe('Biosecurity', () => {
-  test('wide screens: the diagram is the only control set and says "Layer N of 4"', async ({ page }) => {
+  test('wide screens: the diagram is the only control set and says "Layer N of 4"', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await open(page)
     const diagram = page.getByRole('group', { name: 'Biosecurity layers' })
@@ -95,7 +99,10 @@ test.describe('Biosecurity', () => {
     await expect(diagram.getByRole('button').first()).toHaveAccessibleName(/^Layer 1 of 4: /)
     await expect(diagram.getByRole('button').nth(3)).toHaveAccessibleName(/^Layer 4 of 4: /)
     // Layers are nested, so click the ring of layer 3 near its corner, not its middle (layer 4 sits there).
-    await diagram.getByRole('button').nth(2).click({ position: { x: 24, y: 24 } })
+    await diagram
+      .getByRole('button')
+      .nth(2)
+      .click({ position: { x: 24, y: 24 } })
     await expect(diagram.getByRole('button').nth(2)).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('#biosecurity .zout .k')).toContainText('Layer 3 of 4 · ')
     await expect(page.locator('#biosecurity .zout li')).toHaveCount(4)
@@ -120,7 +127,9 @@ test.describe('Biosecurity', () => {
       const els = [...document.querySelectorAll('#biosecurity .zones .zn')]
       const last = els.at(-1) as HTMLElement
       const r = last.getBoundingClientRect()
-      return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.zn') === last
+      return (
+        document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.zn') === last
+      )
     })
     expect(top).toBe(true)
   })
@@ -172,9 +181,18 @@ test.describe('Biosecurity', () => {
 test.describe('Farms, cycle and solar', () => {
   test('share bar, timeline, cycle dashes and solar bars are computed', async ({ page }) => {
     await open(page)
-    const share = await page.locator('.share__bar i').evaluateAll((els) =>
-      els.map((el) => Math.round((el.getBoundingClientRect().width / (el.parentElement as HTMLElement).getBoundingClientRect().width) * 1000) / 10),
-    )
+    const share = await page
+      .locator('.share__bar i')
+      .evaluateAll((els) =>
+        els.map(
+          (el) =>
+            Math.round(
+              (el.getBoundingClientRect().width /
+                (el.parentElement as HTMLElement).getBoundingClientRect().width) *
+                1000,
+            ) / 10,
+        ),
+      )
     expect(share).toEqual([79.7, 20.3])
     await expect(page.locator('.share')).toContainText('80%')
     await expect(page.locator('.share')).toContainText('20%')
@@ -189,7 +207,9 @@ test.describe('Farms, cycle and solar', () => {
       els.map((el) => {
         const bar = el.querySelector('.tr i') as HTMLElement
         const track = el.querySelector('.tr') as HTMLElement
-        return Math.round((bar.getBoundingClientRect().width / track.getBoundingClientRect().width) * 100)
+        return Math.round(
+          (bar.getBoundingClientRect().width / track.getBoundingClientRect().width) * 100,
+        )
       }),
     )
     expect(kw).toEqual([72, 28, 100]) // 121/169, 48/169, total
@@ -233,7 +253,8 @@ test.describe('CMS round trip', () => {
       const { token } = (await login.json()) as { token: string }
       const headers = { Authorization: `JWT ${token}` }
       const found = await api.get('/api/farms?where[name][like]=Chamkani&limit=1', { headers })
-      const farm = ((await found.json()) as { docs: { id: number; birdsPerFlock: number }[] }).docs[0]!
+      const farm = ((await found.json()) as { docs: { id: number; birdsPerFlock: number }[] })
+        .docs[0]!
       const original = farm.birdsPerFlock
       try {
         const edit = await api.patch(`/api/farms/${farm.id}`, {
@@ -242,12 +263,18 @@ test.describe('CMS round trip', () => {
         })
         expect(edit.ok()).toBe(true)
         await expect
-          .poll(async () => {
-            await page.goto(URL)
-            return ((await page.locator('.facts').textContent()) ?? '').replace(/\s+/g, ' ')
-          }, { timeout: 30_000 })
+          .poll(
+            async () => {
+              await page.goto(URL)
+              return ((await page.locator('.facts').textContent()) ?? '').replace(/\s+/g, ' ')
+            },
+            { timeout: 30_000 },
+          )
           .toContain('132,000')
-        const text = ((await page.locator('main, body').first().textContent()) ?? '').replace(/\s+/g, ' ')
+        const text = ((await page.locator('main, body').first().textContent()) ?? '').replace(
+          /\s+/g,
+          ' ',
+        )
         expect(text).toContain('792,000') // (102,000 + 30,000) x 6
         expect(text).toContain('room for 132,000 birds')
       } finally {
@@ -264,12 +291,19 @@ test.describe('Accessibility', () => {
   for (const scheme of ['light', 'dark'] as const) {
     for (const width of [1280, 360]) {
       test(`no serious or critical axe issues (${scheme}, ${width}px)`, async ({ browser }) => {
-        const context = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 } })
+        const context = await browser.newContext({
+          colorScheme: scheme,
+          viewport: { width, height: 900 },
+        })
         const page = await context.newPage()
         await page.goto(URL)
         const results = await new AxeBuilder({ page }).analyze()
-        const bad = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))
-        expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+        const bad = results.violations.filter((v) =>
+          ['serious', 'critical'].includes(v.impact ?? ''),
+        )
+        expect(
+          bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+        ).toEqual([])
         await context.close()
       })
     }

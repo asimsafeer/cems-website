@@ -525,7 +525,10 @@ export async function importBusinesses(m: Migration): Promise<void> {
         // `*...*` marks the words shown in italics.
         titleLine2: '*controlled, biosecure* sheds.',
         // The shed count is added up from the farms.
-        lead: (hero.lead ?? '').replace('five climate-controlled sheds', '{shedsWord} climate-controlled sheds'),
+        lead: (hero.lead ?? '').replace(
+          'five climate-controlled sheds',
+          '{shedsWord} climate-controlled sheds',
+        ),
         photos: sel.heroImages?.map((s) => ({ photo: mediaId(m, s.replace(/^assets\//, '')) })),
       }
       if (!String((data.hero as { lead: string }).lead).includes('{shedsWord}'))
@@ -634,7 +637,8 @@ export function pageSections(
 ) {
   const swapAll = (text: string | undefined): string | undefined => {
     let out = text
-    for (const [from, to] of options.swaps ?? []) if (out?.includes(from)) out = out.replace(from, to)
+    for (const [from, to] of options.swaps ?? [])
+      if (out?.includes(from)) out = out.replace(from, to)
     return out
   }
   const result = (copy()[page]?.sections ?? [])

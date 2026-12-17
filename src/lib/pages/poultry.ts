@@ -54,7 +54,13 @@ export const POULTRY_TAGS = [
 ]
 
 export type StripItem = { key: string; value: string; suffix: string; label: string }
-export type ZoneView = { key: string; name: string; heading: string; description: string; checks: string[] }
+export type ZoneView = {
+  key: string
+  name: string
+  heading: string
+  description: string
+  checks: string[]
+}
 export type FarmView = {
   key: string
   name: string
@@ -80,13 +86,26 @@ export type PoultryPageData = {
     caption: { title: string; text: string } | null
   }
   strip: StripItem[]
-  approach: { section: SectionCopy; pillars: { number: string; title: string; text: string }[] } | null
+  approach: {
+    section: SectionCopy
+    pillars: { number: string; title: string; text: string }[]
+  } | null
   biosecurity: {
     section: SectionCopy
     zones: ZoneView[]
-    between: { eyebrow: string; heading: string; text: string; steps: { title: string; text: string }[]; image: MediaView | null }
+    between: {
+      eyebrow: string
+      heading: string
+      text: string
+      steps: { title: string; text: string }[]
+      image: MediaView | null
+    }
   } | null
-  environment: { section: SectionCopy; items: { icon: string; title: string; text: string }[]; note: string } | null
+  environment: {
+    section: SectionCopy
+    items: { icon: string; title: string; text: string }[]
+    note: string
+  } | null
   farms: {
     section: SectionCopy
     items: FarmView[]
@@ -144,7 +163,14 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
   if (!b) return null
 
   const [all, farmDocs, zoneDocs, envDocs, cycleDocs, chrome] = await Promise.all([
-    payload.find({ collection: 'businesses', depth: 1, limit: 20, pagination: false, sort: 'order', ...access }),
+    payload.find({
+      collection: 'businesses',
+      depth: 1,
+      limit: 20,
+      pagination: false,
+      sort: 'order',
+      ...access,
+    }),
     payload.find({ collection: 'farms', ...ordered }),
     payload.find({ collection: 'biosecurity-zones', ...ordered }),
     payload.find({ collection: 'environment-items', ...ordered }),
@@ -172,18 +198,46 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
     farmDocs.docs.length === 0
       ? []
       : [
-          { key: 'sheds', value: fmt(totals.sheds), suffix: '', label: text(labels.sheds) || L.stripSheds },
-          { key: 'farms', value: fmt(totals.farms), suffix: '', label: text(labels.farms) || L.stripFarms },
-          { key: 'birds', value: fmt(totals.birdsPerFlock), suffix: '', label: text(labels.birdsPerFlock) || L.stripBirdsPerFlock },
+          {
+            key: 'sheds',
+            value: fmt(totals.sheds),
+            suffix: '',
+            label: text(labels.sheds) || L.stripSheds,
+          },
+          {
+            key: 'farms',
+            value: fmt(totals.farms),
+            suffix: '',
+            label: text(labels.farms) || L.stripFarms,
+          },
+          {
+            key: 'birds',
+            value: fmt(totals.birdsPerFlock),
+            suffix: '',
+            label: text(labels.birdsPerFlock) || L.stripBirdsPerFlock,
+          },
           {
             key: 'flocks',
-            value: totals.flocksPerYear !== null ? fmt(totals.flocksPerYear) : tokens.flocks ?? '',
+            value:
+              totals.flocksPerYear !== null ? fmt(totals.flocksPerYear) : (tokens.flocks ?? ''),
             suffix: '',
             label: text(labels.flocksPerYear) || L.stripFlocksPerYear,
           },
-          { key: 'birds-year', value: fmt(totals.birdsPerYear), suffix: '', label: text(labels.birdsPerYear) || L.stripBirdsPerYear },
+          {
+            key: 'birds-year',
+            value: fmt(totals.birdsPerYear),
+            suffix: '',
+            label: text(labels.birdsPerYear) || L.stripBirdsPerYear,
+          },
           ...(totals.solarKw > 0
-            ? [{ key: 'solar', value: fmt(Math.round(totals.solarKw * 10) / 10), suffix: 'kW', label: text(labels.solar) || L.stripSolar }]
+            ? [
+                {
+                  key: 'solar',
+                  value: fmt(Math.round(totals.solarKw * 10) / 10),
+                  suffix: 'kW',
+                  label: text(labels.solar) || L.stripSolar,
+                },
+              ]
             : []),
         ]
 
@@ -191,7 +245,9 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
   const farmViews: FarmView[] = farmDocs.docs.map((farm) => {
     const specs: { value: string; label: string }[] = [
       { value: fmt(farm.sheds), label: L.specSheds(farm.sheds) },
-      ...(text(farm.shedSizeFt) ? [{ value: text(farm.shedSizeFt), label: L.specSize(farm.sheds) }] : []),
+      ...(text(farm.shedSizeFt)
+        ? [{ value: text(farm.shedSizeFt), label: L.specSize(farm.sheds) }]
+        : []),
       { value: fmt(farm.birdsPerFlock), label: L.specBirds },
       { value: fmt(farm.flocksPerYear), label: L.specFlocks },
       { value: fmt(birdsPerYear(farm)), label: L.specBirdsYear },
@@ -199,7 +255,9 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
         ? [
             {
               value: `${fmt(farm.solarKw)} kW`,
-              label: text(farm.solarNote) ? `${L.specSolar} (${text(farm.solarNote)})` : L.specSolar,
+              label: text(farm.solarNote)
+                ? `${L.specSolar} (${text(farm.solarNote)})`
+                : L.specSolar,
             },
           ]
         : []),
@@ -221,7 +279,9 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
         .filter((farm) => farm.since === year && text(farm.milestone))
         .map((farm) => ({ when: String(year), text: text(farm.milestone) })),
     ),
-    ...(text(farmCopy.timelineToday) ? [{ when: L.today, text: fill(text(farmCopy.timelineToday)) }] : []),
+    ...(text(farmCopy.timelineToday)
+      ? [{ when: L.today, text: fill(text(farmCopy.timelineToday)) }]
+      : []),
   ]
 
   // ---- the rest ----------------------------------------------------------------------------------
@@ -261,7 +321,10 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
         .map((row) => show(row.photo, 'poultry hero'))
         .filter((m): m is MediaView => m !== null),
       caption: text(farmCopy.heroCaptionTitle)
-        ? { title: fill(text(farmCopy.heroCaptionTitle)), text: fill(text(farmCopy.heroCaptionText)) }
+        ? {
+            title: fill(text(farmCopy.heroCaptionTitle)),
+            text: fill(text(farmCopy.heroCaptionText)),
+          }
         : null,
     },
     strip,
@@ -328,7 +391,11 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
       cycleDocs.docs.length > 0
         ? {
             section: cycle,
-            steps: cycleDocs.docs.map((c) => ({ timing: text(c.timing), title: c.title, text: c.text })),
+            steps: cycleDocs.docs.map((c) => ({
+              timing: text(c.timing),
+              title: c.title,
+              text: c.text,
+            })),
             dashes: cycleDashes(totals.flocksPerYear),
             note: fill(text(farmCopy.cycleNote)),
           }
@@ -348,7 +415,11 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
             section: team,
             head: head ? { ...head, bio: head.bio || team.paragraphs[0] || '' } : null,
             group: text(farmCopy.teamNote)
-              ? { title: text(farmCopy.teamNote), role: text(farmCopy.teamNoteRole), text: team.paragraphs[1] ?? '' }
+              ? {
+                  title: text(farmCopy.teamNote),
+                  role: text(farmCopy.teamNoteRole),
+                  text: team.paragraphs[1] ?? '',
+                }
               : null,
           }
         : null,
@@ -356,14 +427,18 @@ async function loadPoultryPage(draft: boolean): Promise<PoultryPageData | null> 
     cta: {
       heading: contactCopy.heading,
       text: contactCopy.paragraphs[0] ?? '',
-      email: email ? { label: email, href: `mailto:${email}?subject=${encodeURIComponent(`${name} enquiry`)}` } : null,
+      email: email
+        ? { label: email, href: `mailto:${email}?subject=${encodeURIComponent(`${name} enquiry`)}` }
+        : null,
       phone: chrome.phoneDisplay ? { label: chrome.phoneDisplay, href: phoneHref } : null,
       form: { href: '/contact?business=poultry' },
     },
   }
 }
 
-const cached = unstable_cache(() => loadPoultryPage(false), ['page-poultry'], { tags: POULTRY_TAGS })
+const cached = unstable_cache(() => loadPoultryPage(false), ['page-poultry'], {
+  tags: POULTRY_TAGS,
+})
 
 /** The data for the CEMS Poultry page. Draft mode reads drafts and is never cached. */
 export const getPoultryPage = (draft = false): Promise<PoultryPageData | null> =>

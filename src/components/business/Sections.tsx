@@ -98,13 +98,7 @@ export function Others({ data }: { data: BusinessPageData }) {
   return <OthersBand items={data.others.items} section={data.others.section} />
 }
 
-export function OthersBand({
-  section,
-  items,
-}: {
-  section: SectionView
-  items: OtherBusiness[]
-}) {
+export function OthersBand({ section, items }: { section: SectionView; items: OtherBusiness[] }) {
   if (items.length === 0) return null
   return (
     <Band aria-labelledby="others-h" id="others" tone="dark">

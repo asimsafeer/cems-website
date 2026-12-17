@@ -13,7 +13,9 @@ import { Biosecurity } from '@/components/poultry/Biosecurity'
 import type { ContactView, DistanceView, RoomView } from '@/lib/pages/hotel'
 import type { MediaView } from '@/lib/pages/shared'
 
-vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams('package=couples') }))
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams('package=couples'),
+}))
 
 afterEach(() => {
   cleanup()
@@ -38,11 +40,19 @@ const room = (n: number, photos: number, who: string[] = ['solo']): RoomView => 
   suitableFor: who,
   photos: Array.from({ length: photos }, (_, i) => photo(i + 1)),
 })
-const section = { eyebrow: 'Rooms', heading: 'Find your stay', lead: '', paragraphs: [], images: [] }
+const section = {
+  eyebrow: 'Rooms',
+  heading: 'Find your stay',
+  lead: '',
+  paragraphs: [],
+  images: [],
+}
 
 describe('RoomSelector', () => {
   it('works with 1 room and with 8 rooms', () => {
-    const { unmount } = render(<RoomSelector included={[]} rooms={[room(1, 2)]} section={section} />)
+    const { unmount } = render(
+      <RoomSelector included={[]} rooms={[room(1, 2)]} section={section} />,
+    )
     expect(screen.getAllByRole('tab')).toHaveLength(1)
     unmount()
     render(
@@ -93,7 +103,9 @@ describe('RoomSelector', () => {
     fireEvent.click(screen.getByRole('button', { name: 'A family or group' }))
     expect(screen.getAllByText('A good fit')).toHaveLength(1)
     expect(screen.getAllByText('Not the best fit')).toHaveLength(2)
-    expect(screen.getAllByRole('tab').every((tab) => !(tab as HTMLButtonElement).disabled)).toBe(true)
+    expect(screen.getAllByRole('tab').every((tab) => !(tab as HTMLButtonElement).disabled)).toBe(
+      true,
+    )
     expect(screen.getAllByRole('tab')[1]!.getAttribute('aria-selected')).toBe('true')
     fireEvent.click(screen.getByRole('button', { name: 'On business' }))
     expect(screen.getByRole('status').textContent).toContain('No room is a special fit')
@@ -102,11 +114,7 @@ describe('RoomSelector', () => {
 
   it('has roving tabindex, arrows with wrap, Home and End, and one shared panel', () => {
     render(
-      <RoomSelector
-        included={[]}
-        rooms={[room(1, 2), room(2, 2), room(3, 2)]}
-        section={section}
-      />,
+      <RoomSelector included={[]} rooms={[room(1, 2), room(2, 2), room(3, 2)]} section={section} />,
     )
     const tabs = screen.getAllByRole('tab')
     expect(tabs.map((t) => t.getAttribute('tabindex'))).toEqual(['0', '-1', '-1'])
@@ -131,7 +139,9 @@ describe('Distances', () => {
     [...document.querySelectorAll('.drow .tr i')].map((el) => (el as HTMLElement).style.width)
 
   it('shows every row at first, equal km give equal bars, the longest is 100%', () => {
-    render(<Distances heading="" intro="" note="" rows={rows([10, 20], [10, 40], [20, 62])} source="" />)
+    render(
+      <Distances heading="" intro="" note="" rows={rows([10, 20], [10, 40], [20, 62])} source="" />,
+    )
     expect(screen.getByRole('status').textContent).toBe('Showing 3 of 3 places')
     const reducedOrGrown = widths()
     // Until the list is on screen the bars may still be 0; compare once they have a width.
@@ -162,7 +172,12 @@ describe('Distances', () => {
 
 describe('Reviews', () => {
   const items = (n: number) =>
-    Array.from({ length: n }, (_, i) => ({ id: i + 1, quote: `Quote ${i + 1}`, name: `Guest ${i + 1}`, meta: '' }))
+    Array.from({ length: n }, (_, i) => ({
+      id: i + 1,
+      quote: `Quote ${i + 1}`,
+      name: `Guest ${i + 1}`,
+      meta: '',
+    }))
   const data = (n: number) => ({ section, items: items(n), image: null })
 
   it('renders nothing for none, no controls for one, controls for many', () => {
@@ -174,7 +189,9 @@ describe('Reviews', () => {
     expect(screen.queryByRole('button', { name: /automatic reviews/ })).toBeNull()
     cleanup()
     render(<Reviews data={data(4)} />)
-    expect(within(screen.getByRole('group', { name: 'Choose a review' })).getAllByRole('button')).toHaveLength(4)
+    expect(
+      within(screen.getByRole('group', { name: 'Choose a review' })).getAllByRole('button'),
+    ).toHaveLength(4)
     expect(screen.getByRole('button', { name: 'Review by Guest 2' })).toBeTruthy()
   })
 
@@ -188,7 +205,9 @@ describe('Reviews', () => {
     })
     expect(screen.getByText('Quote 2')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Pause automatic reviews' }))
-    expect(screen.getByRole('button', { name: 'Play automatic reviews' }).getAttribute('aria-pressed')).toBe('true')
+    expect(
+      screen.getByRole('button', { name: 'Play automatic reviews' }).getAttribute('aria-pressed'),
+    ).toBe('true')
     act(() => {
       vi.advanceTimersByTime(30000)
     })
@@ -221,7 +240,11 @@ describe('Biosecurity', () => {
     expect(document.querySelector('.zout .k')?.textContent).toBe('Layer 3 of 4 · Zone 3')
     expect(screen.getByRole('heading', { name: 'Heading 3' })).toBeTruthy()
     expect(document.querySelectorAll('.zout li')).toHaveLength(2)
-    expect(screen.getAllByRole('button', { name: 'Layer 3 of 4: Zone 3' }).every((b) => b.getAttribute('aria-pressed') === 'true')).toBe(true)
+    expect(
+      screen
+        .getAllByRole('button', { name: 'Layer 3 of 4: Zone 3' })
+        .every((b) => b.getAttribute('aria-pressed') === 'true'),
+    ).toBe(true)
   })
 
   it('copes with 1 zone and with none', () => {
@@ -257,7 +280,9 @@ describe('EnquiryForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send enquiry' }))
     const checkIn = screen.getByLabelText('Check-in')
     expect(checkIn.getAttribute('aria-invalid')).toBe('true')
-    expect(document.getElementById(checkIn.getAttribute('aria-describedby')!)?.textContent).toMatch(/check-in date/)
+    expect(document.getElementById(checkIn.getAttribute('aria-describedby')!)?.textContent).toMatch(
+      /check-in date/,
+    )
     expect(document.activeElement).toBe(checkIn)
     expect(screen.getByText('Enter your name (at least 2 letters).')).toBeTruthy()
     expect(screen.getByText('Enter a valid email address.')).toBeTruthy()
@@ -296,7 +321,9 @@ describe('EnquiryForm', () => {
     })
     const alert = await screen.findByText('Online enquiries are not open yet')
     expect(alert).toBeTruthy()
-    expect(screen.getByRole('link', { name: /0315 2006466/ }).getAttribute('href')).toBe('tel:+923152006466')
+    expect(screen.getByRole('link', { name: /0315 2006466/ }).getAttribute('href')).toBe(
+      'tel:+923152006466',
+    )
     expect(document.body.textContent).not.toMatch(/thank you|has been sent|received your/i)
   })
 })
@@ -315,7 +342,11 @@ describe('no fixed room, photo or distance counts in the code', () => {
         .split('\n')
         .forEach((line, i) => {
           if (/^\s*(\/\/|\*|\/\*)/.test(line)) return
-          if (/(%|\/)\s*[458]\b(?!\.)|length\s*[=<>]+\s*[458]\b|slice\(0,\s*[458]\)|Array\(\s*[458]\s*\)|\bof (4|5|8)\b/.test(line))
+          if (
+            /(%|\/)\s*[458]\b(?!\.)|length\s*[=<>]+\s*[458]\b|slice\(0,\s*[458]\)|Array\(\s*[458]\s*\)|\bof (4|5|8)\b/.test(
+              line,
+            )
+          )
             offenders.push(`${file}:${i + 1}: ${line.trim()}`)
         })
     }

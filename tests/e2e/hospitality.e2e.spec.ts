@@ -44,15 +44,17 @@ test.describe('Hospitality: no errors, no overflow', () => {
 
   test('the hero image is the only one loaded eagerly above its section', async ({ page }) => {
     await open(page)
-    const eager = await page.evaluate(() =>
-      [...document.images].filter((i) => i.loading === 'eager' && i.src).length,
+    const eager = await page.evaluate(
+      () => [...document.images].filter((i) => i.loading === 'eager' && i.src).length,
     )
     expect(eager).toBeLessThanOrEqual(2) // the hero and, at most, the logo mark
   })
 })
 
 test.describe('Find your stay', () => {
-  test('traveller chips mark rooms, keep them selectable and move the selection', async ({ page }) => {
+  test('traveller chips mark rooms, keep them selectable and move the selection', async ({
+    page,
+  }) => {
     await open(page)
     const tabs = page.getByRole('tablist', { name: 'Room types' }).getByRole('tab')
     await expect(tabs).toHaveCount(5)
@@ -96,7 +98,10 @@ test.describe('Find your stay', () => {
     await page.keyboard.press('ArrowDown')
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
     await expect(tabs.nth(1)).toBeFocused()
-    await expect(panel).toHaveAttribute('aria-labelledby', (await tabs.nth(1).getAttribute('id')) ?? '')
+    await expect(panel).toHaveAttribute(
+      'aria-labelledby',
+      (await tabs.nth(1).getAttribute('id')) ?? '',
+    )
     await page.keyboard.press('End')
     await expect(tabs.nth(4)).toHaveAttribute('aria-selected', 'true')
     await page.keyboard.press('ArrowRight') // wraps
@@ -151,7 +156,9 @@ test.describe('Find your stay', () => {
     await expect(stage.locator('.count')).toHaveText('1 / 5')
   })
 
-  test('the lightbox traps focus, shows the caption, uses arrows and returns focus', async ({ page }) => {
+  test('the lightbox traps focus, shows the caption, uses arrows and returns focus', async ({
+    page,
+  }) => {
     await open(page)
     const zoom = page.getByRole('button', { name: 'View full size' })
     await zoom.focus()
@@ -166,7 +173,8 @@ test.describe('Find your stay', () => {
       await page.keyboard.press('Tab')
       // Focus stays in the dialog (or leaves the page for the browser's own controls), never on the page behind.
       const behind = await page.evaluate(
-        () => document.activeElement !== document.body && !document.activeElement?.closest('dialog'),
+        () =>
+          document.activeElement !== document.body && !document.activeElement?.closest('dialog'),
       )
       expect(behind).toBe(false)
     }
@@ -179,12 +187,15 @@ test.describe('Find your stay', () => {
 })
 
 test.describe('Experiences, Kalam and distances', () => {
-  test('experience tabs use arrow keys and the image grid fits 1, 3 and 6 photos', async ({ page }) => {
+  test('experience tabs use arrow keys and the image grid fits 1, 3 and 6 photos', async ({
+    page,
+  }) => {
     await open(page)
     const tabs = page.getByRole('tablist', { name: 'Experiences' }).getByRole('tab')
     await expect(tabs).toHaveCount(3)
     await tabs.first().focus()
-    const grid = (i: number) => page.locator('#experiences [role="tabpanel"]').nth(i).locator('.xpics figure')
+    const grid = (i: number) =>
+      page.locator('#experiences [role="tabpanel"]').nth(i).locator('.xpics figure')
     await expect(grid(0)).toHaveCount(1)
     await page.keyboard.press('ArrowRight')
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
@@ -192,7 +203,9 @@ test.describe('Experiences, Kalam and distances', () => {
     await page.keyboard.press('ArrowRight')
     await expect(grid(2)).toHaveCount(6)
     const overflow = await page.evaluate(() => {
-      const el = document.querySelector('#experiences [role="tabpanel"]:not([hidden]) .xpics') as HTMLElement
+      const el = document.querySelector(
+        '#experiences [role="tabpanel"]:not([hidden]) .xpics',
+      ) as HTMLElement
       return el.scrollWidth - el.clientWidth
     })
     expect(overflow).toBeLessThanOrEqual(0)
@@ -239,7 +252,9 @@ test.describe('Experiences, Kalam and distances', () => {
       els.map((row) => {
         const bar = row.querySelector('.tr i') as HTMLElement
         const track = row.querySelector('.tr') as HTMLElement
-        return Math.round((bar.getBoundingClientRect().width / track.getBoundingClientRect().width) * 100)
+        return Math.round(
+          (bar.getBoundingClientRect().width / track.getBoundingClientRect().width) * 100,
+        )
       }),
     )
     expect(widths.at(-1)).toBe(100) // Gabral Valley, 41 km, the longest
@@ -255,7 +270,9 @@ test.describe('Reviews', () => {
     expect(await page.content()).not.toContain('no recorded consent')
   })
 
-  test('four reviews: dots are labelled, the pause works and nothing is announced', async ({ page }) => {
+  test('four reviews: dots are labelled, the pause works and nothing is announced', async ({
+    page,
+  }) => {
     test.setTimeout(60_000)
     await open(page)
     const section = page.locator('#reviews')
@@ -270,7 +287,10 @@ test.describe('Reviews', () => {
     await expect(quote).not.toHaveText(first ?? '', { timeout: 12_000 })
     // Pause stops it for good.
     await section.getByRole('button', { name: 'Pause automatic reviews' }).click()
-    await expect(section.getByRole('button', { name: 'Play automatic reviews' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(section.getByRole('button', { name: 'Play automatic reviews' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
     const held = await quote.textContent()
     await page.waitForTimeout(9000)
     await expect(quote).toHaveText(held ?? '')
@@ -280,7 +300,9 @@ test.describe('Reviews', () => {
     await expect(quote).toContainText('Guest D')
   })
 
-  test('under reduced motion nothing advances and there is no pause button', async ({ browser }) => {
+  test('under reduced motion nothing advances and there is no pause button', async ({
+    browser,
+  }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' })
     const page = await context.newPage()
     await page.clock.install({ time: new Date('2026-12-15T12:00:00Z') })
@@ -313,8 +335,13 @@ test.describe('Packages and the enquiry form', () => {
     await form.getByRole('button', { name: 'Send enquiry' }).click()
     await expect(form.getByRole('alert').first()).toBeVisible()
     await expect(page.getByLabel('Check-in', { exact: true })).toBeFocused()
-    await expect(page.getByLabel('Check-in', { exact: true })).toHaveAttribute('aria-invalid', 'true')
-    const described = await page.getByLabel('Check-in', { exact: true }).getAttribute('aria-describedby')
+    await expect(page.getByLabel('Check-in', { exact: true })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
+    const described = await page
+      .getByLabel('Check-in', { exact: true })
+      .getAttribute('aria-describedby')
     await expect(page.locator(`[id="${described}"]`)).toContainText('Choose a check-in date')
     await expect(form.getByText('Enter your name')).toBeVisible()
     await expect(form.getByText('Enter a valid email')).toBeVisible()
@@ -357,8 +384,13 @@ test.describe('Packages and the enquiry form', () => {
     await open(page)
     await expect(page.locator('.vc[href^="tel:+"]')).toHaveCount(1)
     await expect(page.locator('.vc[href^="mailto:"]')).toHaveCount(1)
-    await expect(page.getByRole('link', { name: /See CEMS Energy/ })).toHaveAttribute('href', '/businesses/energy')
-    const others = await page.locator('#others a').evaluateAll((els) => els.map((e) => e.getAttribute('href')))
+    await expect(page.getByRole('link', { name: /See CEMS Energy/ })).toHaveAttribute(
+      'href',
+      '/businesses/energy',
+    )
+    const others = await page
+      .locator('#others a')
+      .evaluateAll((els) => els.map((e) => e.getAttribute('href')))
     expect(others.length).toBeGreaterThan(2)
     expect(others.every((h) => h?.startsWith('/businesses/'))).toBe(true)
   })
@@ -372,7 +404,9 @@ test.describe('Accessibility', () => {
       await page.goto(URL)
       const results = await new AxeBuilder({ page }).analyze()
       const bad = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))
-      expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+      expect(
+        bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+      ).toEqual([])
       await context.close()
     })
   }

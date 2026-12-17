@@ -24,8 +24,9 @@ export function PoultryHero({ data, crumbs }: { data: PoultryPageData; crumbs: C
             </div>
           </div>
           <h1>
-            {splitEmphasis([hero.titleLine1, hero.titleLine2].filter(Boolean).join(' ')).map((part, i) =>
-              part.em ? <em key={i}>{part.text}</em> : <span key={i}>{part.text}</span>,
+            {splitEmphasis([hero.titleLine1, hero.titleLine2].filter(Boolean).join(' ')).map(
+              (part, i) =>
+                part.em ? <em key={i}>{part.text}</em> : <span key={i}>{part.text}</span>,
             )}
           </h1>
           {hero.lead ? <p className="lead">{hero.lead}</p> : null}
@@ -43,8 +44,12 @@ export function PoultryHero({ data, crumbs }: { data: PoultryPageData; crumbs: C
         {a ? (
           <div className="hpics" data-n={hero.photos.length}>
             <Media className="hpics__a" media={a} priority sizes="(min-width: 900px) 30vw, 60vw" />
-            {b ? <Media className="hpics__b" media={b} sizes="(min-width: 900px) 25vw, 40vw" /> : null}
-            {c ? <Media className="hpics__c" media={c} sizes="(min-width: 900px) 25vw, 40vw" /> : null}
+            {b ? (
+              <Media className="hpics__b" media={b} sizes="(min-width: 900px) 25vw, 40vw" />
+            ) : null}
+            {c ? (
+              <Media className="hpics__c" media={c} sizes="(min-width: 900px) 25vw, 40vw" />
+            ) : null}
             {hero.caption ? (
               <div className="hcap">
                 <b>{hero.caption.title}</b>

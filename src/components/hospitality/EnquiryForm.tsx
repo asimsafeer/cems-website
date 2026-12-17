@@ -39,7 +39,15 @@ type Values = {
 }
 type Errors = Partial<Record<keyof Values, string>>
 
-const FIELD_ORDER: (keyof Values)[] = ['checkIn', 'checkOut', 'guests', 'name', 'email', 'phone', 'consent']
+const FIELD_ORDER: (keyof Values)[] = [
+  'checkIn',
+  'checkOut',
+  'guests',
+  'name',
+  'email',
+  'phone',
+  'consent',
+]
 
 function validate(values: Values, today: string): Errors {
   const errors: Errors = {}
@@ -47,7 +55,8 @@ function validate(values: Values, today: string): Errors {
   if (stay.checkIn) errors.checkIn = L.errors[stay.checkIn]
   if (stay.checkOut) errors.checkOut = L.errors[stay.checkOut]
   const guests = Number(values.guests)
-  if (!Number.isInteger(guests) || guests < MIN_GUESTS || guests > MAX_GUESTS) errors.guests = L.errors.guests
+  if (!Number.isInteger(guests) || guests < MIN_GUESTS || guests > MAX_GUESTS)
+    errors.guests = L.errors.guests
   const parsed = hotelEnquirySchema.safeParse({
     ...values,
     guests: Number.isFinite(guests) ? guests : 0,
@@ -120,7 +129,11 @@ export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
     }
     setSending(true)
     try {
-      const outcome = await submitHotelEnquiry({ ...values, guests: Number(values.guests), consent: true })
+      const outcome = await submitHotelEnquiry({
+        ...values,
+        guests: Number(values.guests),
+        consent: true,
+      })
       if (!outcome.ok) setResult(outcome)
     } catch {
       setResult({ ok: false, code: 'failed' })

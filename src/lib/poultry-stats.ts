@@ -32,7 +32,10 @@ export function farmTotals(farms: readonly FarmFigures[]): FarmTotals {
     birdsPerFlock: farms.reduce((sum, farm) => sum + num(farm.birdsPerFlock), 0),
     flocksPerYear: flocks.length > 0 && min === max ? min : null,
     flocksRange: { min, max },
-    birdsPerYear: farms.reduce((sum, farm) => sum + num(farm.birdsPerFlock) * num(farm.flocksPerYear), 0),
+    birdsPerYear: farms.reduce(
+      (sum, farm) => sum + num(farm.birdsPerFlock) * num(farm.flocksPerYear),
+      0,
+    ),
     solarKw: farms.reduce((sum, farm) => sum + num(farm.solarKw), 0),
   }
 }
@@ -49,9 +52,9 @@ export function sharePercent(part: number, total: number): number {
 
 /** Start years of the farms, oldest first, each year once. */
 export function startYears(farms: readonly Pick<FarmFigures, 'since'>[]): number[] {
-  return [...new Set(farms.map((farm) => farm.since).filter((y): y is number => typeof y === 'number'))].sort(
-    (a, b) => a - b,
-  )
+  return [
+    ...new Set(farms.map((farm) => farm.since).filter((y): y is number => typeof y === 'number')),
+  ].sort((a, b) => a - b)
 }
 
 /** One mark per flock in a year, never fewer than 0 or more than 12. */
@@ -61,7 +64,10 @@ export const cycleDashes = (flocksPerYear: number | null): number =>
 export type KwBar = { label: string; kw: number; percent: number; total: boolean }
 
 /** Solar bars: each farm over the total (a farm with no solar is left out), plus the total bar. */
-export function kwBars(farms: readonly Pick<FarmFigures, 'name' | 'solarKw'>[], totalLabel: string): KwBar[] {
+export function kwBars(
+  farms: readonly Pick<FarmFigures, 'name' | 'solarKw'>[],
+  totalLabel: string,
+): KwBar[] {
   const withSolar = farms.filter((farm) => num(farm.solarKw) > 0)
   const total = withSolar.reduce((sum, farm) => sum + num(farm.solarKw), 0)
   if (total === 0) return []
@@ -117,6 +123,7 @@ export function poultryTokens(
     flocksWord,
     FlocksWord: upperFirst(flocksWord),
     kw: grouped(Math.round(t.solarKw * 10) / 10),
-    farmList: names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? ''),
+    farmList:
+      names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? ''),
   }
 }

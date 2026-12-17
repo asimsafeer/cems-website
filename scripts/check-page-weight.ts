@@ -11,11 +11,19 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:3000'
 const LIMITS: Record<string, number> = { '/businesses/hospitality': 3 * 1024 * 1024 }
 const ROUTES = ['/businesses/hospitality', '/businesses/poultry']
 // "Regular 4G": 9 Mbit/s down, 170 ms round trip (Lighthouse mobile uses a slower profile).
-const FOUR_G = { offline: false, latency: 170, downloadThroughput: (9 * 1024 * 1024) / 8, uploadThroughput: (9 * 1024 * 1024) / 8 }
+const FOUR_G = {
+  offline: false,
+  latency: 170,
+  downloadThroughput: (9 * 1024 * 1024) / 8,
+  uploadThroughput: (9 * 1024 * 1024) / 8,
+}
 
 async function measure(route: string, width: number) {
   const browser = await chromium.launch()
-  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 })
+  const context = await browser.newContext({
+    viewport: { width, height: 900 },
+    deviceScaleFactor: 1,
+  })
   const page = await context.newPage()
   const cdp = await context.newCDPSession(page)
   await cdp.send('Network.enable')
@@ -58,7 +66,9 @@ for (const route of ROUTES) {
     const eager = images.filter((i) => i.loading !== 'lazy' && i.loaded)
     const oversize = images.filter((i) => i.loaded && i.shown > 0 && i.natural > i.shown * 2.05)
     const mb = (bytes / 1024 / 1024).toFixed(2)
-    console.log(`${route} @${width}px: ${mb} MB transferred in ${elapsed} ms, ${images.length} images in the DOM, ${eager.length} eager`)
+    console.log(
+      `${route} @${width}px: ${mb} MB transferred in ${elapsed} ms, ${images.length} images in the DOM, ${eager.length} eager`,
+    )
     const limit = LIMITS[route]
     if (limit && bytes > limit) {
       console.error(`  FAIL: over the ${(limit / 1024 / 1024).toFixed(0)} MB budget`)
@@ -66,7 +76,9 @@ for (const route of ROUTES) {
     }
     // The hero photo (and a small logo mark) are the only images allowed to load eagerly.
     if (eager.length > 2) {
-      console.error(`  FAIL: ${eager.length} images load eagerly: ${eager.map((i) => i.src).join(', ')}`)
+      console.error(
+        `  FAIL: ${eager.length} images load eagerly: ${eager.map((i) => i.src).join(', ')}`,
+      )
       failed = true
     }
     for (const image of oversize) {

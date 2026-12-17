@@ -28,7 +28,12 @@ export const HOTEL_LABELS = {
   experiences: 'Experiences',
   kalamPlaces: 'Places near the hotel',
   driveTime: 'Drive time',
-  timeChips: { any: 'Show all', 30: 'Under 30 min', 60: 'Under 1 hour', 90: 'Under 1.5 hours' } as Record<string, string>,
+  timeChips: {
+    any: 'Show all',
+    30: 'Under 30 min',
+    60: 'Under 1 hour',
+    90: 'Under 1.5 hours',
+  } as Record<string, string>,
   showingPlaces: 'Showing {shown} of {total} places',
   noPlaces: 'No place is that close. Choose a longer time.',
   showAll: 'Show all places',
@@ -80,4 +85,6 @@ export const HOTEL_LABELS = {
 } as const
 
 export const fill = (template: string, values: Record<string, string | number>): string =>
-  template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match))
+  template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  )

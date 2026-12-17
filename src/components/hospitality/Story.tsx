@@ -31,9 +31,7 @@ export function Story({ data }: { data: NonNullable<HotelPageData['story']> }) {
                 <Media
                   media={image}
                   sizes={
-                    i === 0
-                      ? '(min-width: 900px) 26vw, 56vw'
-                      : '(min-width: 900px) 17vw, 34vw'
+                    i === 0 ? '(min-width: 900px) 26vw, 56vw' : '(min-width: 900px) 17vw, 34vw'
                   }
                 />
               </figure>
