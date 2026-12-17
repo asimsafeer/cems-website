@@ -22,6 +22,11 @@ export const sectionCopy = (name: string, label: string): GroupField => ({
     ruleText({ name: 'eyebrow', label: 'Small heading above (eyebrow)' }),
     ruleText({ name: 'heading', label: 'Heading' }),
     ruleTextarea({ name: 'lead', label: 'Intro paragraph' }),
+    ruleText({
+      name: 'navLabel',
+      label: 'Link text in the "On this page" row',
+      admin: { description: 'Short. Leave empty to use the small heading above.' },
+    }),
   ],
 })
 

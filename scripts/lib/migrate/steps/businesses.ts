@@ -20,7 +20,9 @@ import {
   fixOmLead,
   galleryPoints,
   ganttRows,
+  mapHeadingTokens,
   mediaTotals,
+  pillLabels,
 } from '../phase5'
 import { button, heading, section, titleLines } from './pages'
 import { projectKey } from './content'
@@ -206,7 +208,11 @@ export async function importBusinesses(m: Migration): Promise<void> {
     const data: Record<string, unknown> = { ...basics, hero }
 
     if (D) {
-      const sec = (id: string) => heading(page, id)
+      const pills = pillLabels(
+        copy()[page]?.selectors.subnavLabels as string[] | undefined,
+        copy()[page]?.selectors.subnavTargets as string[] | undefined,
+      )
+      const sec = (id: string) => ({ ...heading(page, id), navLabel: pills[id] })
       const mediaSection = kind === 'energy' ? 'own' : 'gallery'
 
       // Journey milestones first, so the business can point at them.
@@ -297,6 +303,9 @@ export async function importBusinesses(m: Migration): Promise<void> {
       )
 
       const flagship = section(page, 'flagship')
+      data.viewAllLabel = flagship.links
+        .find((link) => /view all/i.test(link.text))
+        ?.text.replace(/\s*(→|&rarr;)\s*$/, '')
       data.flag = {
         eyebrow: undefined,
         title: flagship.subheadings[0],
@@ -421,7 +430,10 @@ export async function importBusinesses(m: Migration): Promise<void> {
         approach: sec('approach'),
         flagship: sec('flagship'),
         media: sec(mediaSection),
-        map: sec('where'),
+        map: (() => {
+          const where = sec('where')
+          return { ...where, heading: mapHeadingTokens(kind, where.heading) }
+        })(),
         journey: sec('journey'),
         impact: sec('impact'),
         team: sec('team'),

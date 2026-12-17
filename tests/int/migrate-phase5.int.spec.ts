@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- tests assert on values they just built */
 import { describe, expect, it } from 'vitest'
 
 import { raw } from '../../scripts/lib/migrate/data'
@@ -7,6 +8,7 @@ import {
   fixOmLead,
   galleryPoints,
   ganttRows,
+  mapHeadingTokens,
   mediaTotals,
 } from '../../scripts/lib/migrate/phase5'
 
@@ -68,7 +70,8 @@ describe('totals under the photos', () => {
 describe('O&M Gantt and gallery lists', () => {
   it('keeps the bar text, summary and each point as its own row', () => {
     const rows = ganttRows(
-      raw('om', 'D').flag.rows,
+      raw<{ flag: { rows: [string, number, number, string, string, string[]][] } }>('om', 'D').flag
+        .rows,
       (decimal: number) => `${Math.floor(decimal)}-01-01T00:00:00.000Z`,
     )
     expect(rows).toHaveLength(3)
@@ -81,5 +84,17 @@ describe('O&M Gantt and gallery lists', () => {
   it('gallery points', () => {
     expect(galleryPoints(['a', 'b'])).toEqual([{ text: 'a' }, { text: 'b' }])
     expect(galleryPoints(undefined)).toEqual([])
+  })
+})
+
+describe('map heading counts become tokens', () => {
+  it('Energy and MEP', () => {
+    expect(mapHeadingTokens('energy', 'Energy work in 28 districts')).toBe(
+      'Energy work in {districts} districts',
+    )
+    expect(mapHeadingTokens('mep', 'MEP work in 17 districts and two countries abroad')).toBe(
+      'MEP work in {districts} districts and {abroad} countries abroad',
+    )
+    expect(mapHeadingTokens('om', 'Along the whole BRT route')).toBe('Along the whole BRT route')
   })
 })

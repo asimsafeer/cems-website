@@ -7,6 +7,12 @@ export type MediaView = {
   height: number
   alt: string
   decorative: boolean
+  /** Focal point in percent (0 to 100), for cropping with object-position. */
+  focal?: { x: number; y: number }
+  /** Credit line shown on the site, if the editor wrote one. */
+  credit?: string
+  /** Rights status from the Media record. */
+  rights?: string
 }
 
 export type LinkView = { label: string; href: string }
@@ -25,15 +31,30 @@ export function populated<T extends object>(value: unknown): T | null {
 
 export function mediaView(value: unknown): MediaView | null {
   if (!isObject(value)) return null
-  const { url, width, height, alt, decorative } = value as {
+  const { url, width, height, alt, decorative, focalX, focalY, credit, rights } = value as {
     url?: Maybe<string>
     width?: Maybe<number>
     height?: Maybe<number>
     alt?: Maybe<string>
     decorative?: Maybe<boolean>
+    focalX?: Maybe<number>
+    focalY?: Maybe<number>
+    credit?: Maybe<string>
+    rights?: Maybe<string>
   }
   if (!url || !width || !height) return null
-  return { url, width, height, alt: alt ?? '', decorative: Boolean(decorative) }
+  return {
+    url,
+    width,
+    height,
+    alt: alt ?? '',
+    decorative: Boolean(decorative),
+    ...(typeof focalX === 'number' && typeof focalY === 'number'
+      ? { focal: { x: focalX, y: focalY } }
+      : {}),
+    ...(credit ? { credit } : {}),
+    ...(rights ? { rights } : {}),
+  }
 }
 
 export function linkView(

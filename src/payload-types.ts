@@ -940,56 +940,100 @@ export interface Business {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     services?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     approach?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     flagship?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     media?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     map?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     journey?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     impact?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     team?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     others?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
     story?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
+      /**
+       * Short. Leave empty to use the small heading above.
+       */
+      navLabel?: string | null;
     };
   };
   cta?: {
@@ -3792,6 +3836,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         services?:
           | T
@@ -3799,6 +3844,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         approach?:
           | T
@@ -3806,6 +3852,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         flagship?:
           | T
@@ -3813,6 +3860,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         media?:
           | T
@@ -3820,6 +3868,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         map?:
           | T
@@ -3827,6 +3876,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         journey?:
           | T
@@ -3834,6 +3884,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         impact?:
           | T
@@ -3841,6 +3892,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         team?:
           | T
@@ -3848,6 +3900,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         others?:
           | T
@@ -3855,6 +3908,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
         story?:
           | T
@@ -3862,6 +3916,7 @@ export interface BusinessesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               lead?: T;
+              navLabel?: T;
             };
       };
   cta?:

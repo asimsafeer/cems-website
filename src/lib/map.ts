@@ -19,11 +19,23 @@ export type MapDistrict = {
   d: string
 }
 
+/** One piece of work done at a place: its type (a filter key) and what was done. */
+export type MapItem = { type: string; text: string }
+
 export type MapLocation = {
   id: string
   name: string
   /** Filter groups this location belongs to (province keys, or work types on a business page). */
   groups: string[]
+  /** Further filter keys by facet id (a business map filters by work type and by province). */
+  tags?: Record<string, string[]>
+  /** Province key, shown as a chip on business maps. */
+  province?: string
+  /** True for work outside Pakistan: listed beside the map, never drawn on it. */
+  abroad?: boolean
+  country?: string
+  /** Work done here, grouped by type (business maps). */
+  items?: MapItem[]
   /** Short readable place such as the province name. */
   place?: string
   /** Codes of the districts that are highlighted for this location, in order. */
@@ -31,7 +43,38 @@ export type MapLocation = {
   highlights: string[]
 }
 
-export type MapGroup = { key: string; label: string; summary?: string }
+export type MapGroup = { key: string; label: string; summary?: string; colour?: string }
+
+/** A row of filter chips. About has one (provinces); a business map has two (work type, province). */
+export type MapFacet = { id: string; label: string; allLabel?: string; options: MapGroup[] }
+
+/** Which of a location's keys belong to a facet. The About map's single `groups` list is facet "group". */
+export const tagsFor = (location: MapLocation, facetId: string): string[] =>
+  facetId === 'group' ? location.groups : (location.tags?.[facetId] ?? [])
+
+/** A selection: facet id to chosen key. A facet without a key (or null) does not filter. */
+export type MapSelection = Record<string, string | null>
+
+/** True when the location passes every chosen chip. */
+export const matchesSelection = (location: MapLocation, selection: MapSelection): boolean =>
+  Object.entries(selection).every(
+    ([facetId, key]) =>
+      key === null || key === undefined || tagsFor(location, facetId).includes(key),
+  )
+
+/** Chip counts for one facet, counted among the places that pass the other facets' chips. */
+export function facetCounts(
+  locations: readonly MapLocation[],
+  facet: MapFacet,
+  selection: MapSelection,
+): MapGroupWithCount[] {
+  const others: MapSelection = { ...selection, [facet.id]: null }
+  const pool = locations.filter((location) => matchesSelection(location, others))
+  return facet.options.map((option) => ({
+    ...option,
+    count: pool.filter((location) => tagsFor(location, facet.id).includes(option.key)).length,
+  }))
+}
 
 export type MapGroupWithCount = MapGroup & { count: number }
 

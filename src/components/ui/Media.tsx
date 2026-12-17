@@ -5,6 +5,8 @@ type MediaRecord = {
   width?: number | null
   height?: number | null
   alt?: string | null
+  /** Focal point in percent. The crop keeps it in view (object-position). */
+  focal?: { x: number; y: number }
 }
 
 type Props = {
@@ -48,6 +50,7 @@ export function Media({
       priority={priority}
       sizes={sizes}
       src={media.url}
+      style={media.focal ? { objectPosition: `${media.focal.x}% ${media.focal.y}%` } : undefined}
       width={media.width}
     />
   )

@@ -25,13 +25,19 @@ export type CopySelector = {
 /** Every page: the page heading with its line break, so the CMS can hold two lines. */
 const everyPage: CopySelector[] = [{ key: 'h1Html', selector: 'h1', read: 'html' }]
 
+/** The pill row under the header of a business page: link text and the section each pill goes to. */
+const businessPills: CopySelector[] = [
+  { key: 'subnavLabels', selector: '#subnav a', all: true },
+  { key: 'subnavTargets', selector: '#subnav a', read: 'href', all: true },
+]
+
 export const COPY_SELECTORS: Record<string, CopySelector[]> = {
   'index.html': [...everyPage],
   'about.html': [...everyPage],
   'team.html': [...everyPage],
-  'energy.html': [...everyPage],
-  'mep.html': [...everyPage],
-  'om.html': [...everyPage],
+  'energy.html': [...everyPage, ...businessPills],
+  'mep.html': [...everyPage, ...businessPills],
+  'om.html': [...everyPage, ...businessPills],
   'hospitality.html': [
     ...everyPage,
     { key: 'heroImages', selector: 'header#top img', read: 'attr:src', all: true },

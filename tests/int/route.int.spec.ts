@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- tests assert on values they just built */
 import { describe, expect, it } from 'vitest'
 
 import { routeLayout, stepStation, visualIndex } from '@/lib/route'

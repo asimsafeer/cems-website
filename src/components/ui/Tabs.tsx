@@ -2,7 +2,9 @@
 
 import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react'
 
-export type TabItem = { id: string; label: string; content: ReactNode }
+import { nextTabIndex } from '@/lib/rovingTabs'
+
+export type TabItem = { id: string; label: ReactNode; content: ReactNode }
 
 type Props = {
   tabs: TabItem[]
@@ -11,7 +13,11 @@ type Props = {
   /** automatic: arrows select as they move. manual: arrows move focus, Enter/Space select. */
   activation?: 'automatic' | 'manual'
   defaultId?: string
+  /** Controlled mode: the selected tab is owned by the parent (the orbit and the map links drive it). */
+  value?: string
+  onValueChange?: (id: string) => void
   emptyMessage?: string
+  className?: string
 }
 
 /** WAI-ARIA tabs: roving tabindex, arrows, Home and End. */
@@ -21,21 +27,27 @@ export function Tabs({
   orientation = 'horizontal',
   activation = 'automatic',
   defaultId,
+  value,
+  onValueChange,
   emptyMessage = 'Nothing to show yet.',
+  className,
 }: Props) {
   const base = useId()
-  const [selected, setSelected] = useState(defaultId ?? tabs[0]?.id)
+  const [internal, setInternal] = useState(defaultId ?? tabs[0]?.id)
+  const selected = value ?? internal
+  const setSelected = (id: string) => {
+    setInternal(id)
+    onValueChange?.(id)
+  }
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   const first = tabs[0]
   if (!first) return <p className="empty">{emptyMessage}</p>
 
   const activeId = tabs.some((tab) => tab.id === selected) ? selected : first.id
-  const next = orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight'
-  const prev = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft'
 
   const move = (index: number) => {
-    const target = tabs[(index + tabs.length) % tabs.length]
+    const target = tabs[index]
     if (!target) return
     refs.current[target.id]?.focus()
     if (activation === 'automatic') setSelected(target.id)
@@ -44,17 +56,14 @@ export function Tabs({
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const index = tabs.findIndex((tab) => refs.current[tab.id] === document.activeElement)
     if (index === -1) return
-    const handled = [next, prev, 'Home', 'End']
-    if (!handled.includes(event.key)) return
+    const target = nextTabIndex(index, tabs.length, event.key, orientation)
+    if (target === null) return
     event.preventDefault()
-    if (event.key === next) move(index + 1)
-    else if (event.key === prev) move(index - 1)
-    else if (event.key === 'Home') move(0)
-    else move(tabs.length - 1)
+    move(target)
   }
 
   return (
-    <div className="tabs" data-orientation={orientation}>
+    <div className={['tabs', className].filter(Boolean).join(' ')} data-orientation={orientation}>
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- the tabs inside are the focusable elements (roving tabindex) */}
       <div
         aria-label={label}

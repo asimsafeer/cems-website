@@ -83,7 +83,7 @@ export const ABOUT_TAGS = [
   'collection_media',
 ]
 
-const PROVINCE_LABELS: Record<string, string> = {
+export const PROVINCE_LABELS: Record<string, string> = {
   kp: 'Khyber Pakhtunkhwa',
   pj: 'Punjab',
   bl: 'Balochistan',
@@ -91,6 +91,30 @@ const PROVINCE_LABELS: Record<string, string> = {
   ajk: 'Azad Jammu and Kashmir',
   gb: 'Gilgit-Baltistan',
   ict: 'Islamabad Capital Territory',
+}
+
+type DistrictDoc = {
+  code: string
+  name: string
+  province: string
+  centroidX: number
+  centroidY: number
+  path: string
+}
+
+/** Outlines for the map. A district with no outline fails here (build time), never in the browser. */
+export function mapDistricts(docs: readonly DistrictDoc[]): MapDistrict[] {
+  return docs.map((d) => {
+    if (!d.path.trim()) throw new Error(`District "${d.code}" has no outline.`)
+    return {
+      id: d.code,
+      name: d.name,
+      province: d.province,
+      cx: d.centroidX,
+      cy: d.centroidY,
+      d: d.path,
+    }
+  })
 }
 
 /**
@@ -118,17 +142,7 @@ export function buildMapData(args: {
   }[]
   provinceSummaries: { province: string; summary: string }[]
 }): MapData {
-  const districts: MapDistrict[] = args.districts.map((d) => {
-    if (!d.path.trim()) throw new Error(`District "${d.code}" has no outline.`)
-    return {
-      id: d.code,
-      name: d.name,
-      province: d.province,
-      cx: d.centroidX,
-      cy: d.centroidY,
-      d: d.path,
-    }
-  })
+  const districts = mapDistricts(args.districts)
   const known = new Set(districts.map((d) => d.id))
   const idByRecord = new Map(args.districts.map((d) => [d.id, d.code]))
 

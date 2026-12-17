@@ -1175,7 +1175,31 @@
       }
     ],
     "selectors": {
-      "h1Html": "Clean, reliable power <span>for the places that matter.</span>"
+      "h1Html": "Clean, reliable power <span>for the places that matter.</span>",
+      "subnavLabels": [
+        "Overview",
+        "Services",
+        "How we work",
+        "Flagship projects",
+        "Our own solar",
+        "Where we work",
+        "Journey",
+        "Impact",
+        "Team",
+        "Solar estimator"
+      ],
+      "subnavTargets": [
+        "#overview",
+        "#services",
+        "#approach",
+        "#flagship",
+        "#own",
+        "#where",
+        "#journey",
+        "#impact",
+        "#team",
+        "#estimate"
+      ]
     },
     "script": [
       {
@@ -1528,7 +1552,29 @@
       }
     ],
     "selectors": {
-      "h1Html": "Air, water, power and safety <span>for every building.</span>"
+      "h1Html": "Air, water, power and safety <span>for every building.</span>",
+      "subnavLabels": [
+        "Overview",
+        "Services",
+        "How we work",
+        "Flagship projects",
+        "Project gallery",
+        "Where we work",
+        "Journey",
+        "Impact",
+        "Team"
+      ],
+      "subnavTargets": [
+        "#overview",
+        "#services",
+        "#approach",
+        "#flagship",
+        "#gallery",
+        "#where",
+        "#journey",
+        "#impact",
+        "#team"
+      ]
     },
     "script": [
       {
@@ -1909,7 +1955,31 @@
       }
     ],
     "selectors": {
-      "h1Html": "Keeping Peshawar’s BRT running, <span>every hour of every day.</span>"
+      "h1Html": "Keeping Peshawar’s BRT running, <span>every hour of every day.</span>",
+      "subnavLabels": [
+        "Our BRT story",
+        "Our journey",
+        "Overview",
+        "Services",
+        "How we work",
+        "Flagship project",
+        "What we look after",
+        "BRT route",
+        "Impact",
+        "Team"
+      ],
+      "subnavTargets": [
+        "#story",
+        "#journey",
+        "#overview",
+        "#services",
+        "#approach",
+        "#flagship",
+        "#gallery",
+        "#where",
+        "#impact",
+        "#team"
+      ]
     },
     "script": [
       {

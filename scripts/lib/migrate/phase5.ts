@@ -97,3 +97,31 @@ export const galleryPoints = (list: string[] | undefined) => (list ?? []).map((t
 
 /** The O&M story switch gets its own heading group; the prototype's section id is `story`. */
 export const OM_STORY_SECTION = 'story'
+
+/**
+ * The map heading counts districts ("Energy work in 28 districts"). The count must follow the data,
+ * so the typed number becomes a token the page fills in: {districts}, {abroad} (as a word: "two").
+ */
+export function mapHeadingTokens(kind: Kind, heading: string | undefined): string | undefined {
+  if (!heading) return heading
+  if (kind === 'energy') return heading.replace(/\b28\b/, '{districts}')
+  if (kind === 'mep')
+    return heading.replace(/\b17\b/, '{districts}').replace(/\btwo\b/i, '{abroad}')
+  return heading
+}
+
+/**
+ * The pill row's link text for each section, read from the prototype (`subnavLabels` and
+ * `subnavTargets` in copy.json). Keyed by the prototype's section id.
+ */
+export function pillLabels(
+  labels: readonly string[] | undefined,
+  targets: readonly string[] | undefined,
+): Record<string, string> {
+  const out: Record<string, string> = {}
+  ;(targets ?? []).forEach((target, index) => {
+    const label = labels?.[index]
+    if (label) out[target.replace(/^#/, '')] = label
+  })
+  return out
+}
