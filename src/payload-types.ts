@@ -302,9 +302,13 @@ export interface Business {
     figs?:
       | {
           /**
+           * Takes the number from Settings, Figures. Leave empty to type it.
+           */
+          stat?: string | null;
+          /**
            * Digits only, for example 5.2 or 345,000.
            */
-          value: string;
+          value?: string | null;
           /**
            * For example M+, MW, % or t CO2.
            */
@@ -312,7 +316,7 @@ export interface Business {
           /**
            * For example "of solar for health and education".
            */
-          label: string;
+          label?: string | null;
           id?: string | null;
         }[]
       | null;
@@ -470,9 +474,13 @@ export interface Business {
     nums?:
       | {
           /**
+           * Takes the number from Settings, Figures. Leave empty to type it.
+           */
+          stat?: string | null;
+          /**
            * Digits only, for example 5.2 or 345,000.
            */
-          value: string;
+          value?: string | null;
           /**
            * For example M+, MW, % or t CO2.
            */
@@ -480,7 +488,7 @@ export interface Business {
           /**
            * For example "of solar for health and education".
            */
-          label: string;
+          label?: string | null;
           id?: string | null;
         }[]
       | null;
@@ -581,6 +589,43 @@ export interface Business {
         sector?: string | null;
         scope?: string | null;
         description?: string | null;
+        /**
+         * Shown as a list under the description.
+         */
+        points?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The short row of figures under the photos. A figure can be typed, taken from Settings, Figures, or worked out from the sites (total kW, number of sites) so it never goes out of date.
+   */
+  mediaTotals?:
+    | {
+        /**
+         * The two computed choices apply to Energy, which lists its own sites.
+         */
+        source: 'typed' | 'sumKw' | 'siteCount';
+        /**
+         * Takes the number from Settings, Figures. Leave empty to type it.
+         */
+        stat?: string | null;
+        /**
+         * Digits only, for example 5.2 or 345,000.
+         */
+        value?: string | null;
+        /**
+         * For example M+, MW, % or t CO2.
+         */
+        suffix?: string | null;
+        /**
+         * For example "of solar for health and education".
+         */
+        label?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -619,6 +664,16 @@ export interface Business {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Districts, provinces and places abroad are counted for you. Add anything else worth a figure, for example "49 refugee villages".
+     */
+    extraStats?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
     outsideLabel?: string | null;
   };
   /**
@@ -628,9 +683,13 @@ export interface Business {
   impact?:
     | {
         /**
+         * Takes the number from Settings, Figures. Leave empty to type it.
+         */
+        stat?: string | null;
+        /**
          * Digits only, for example 5.2 or 345,000.
          */
-        value: string;
+        value?: string | null;
         /**
          * For example M+, MW, % or t CO2.
          */
@@ -638,7 +697,7 @@ export interface Business {
         /**
          * For example "of solar for health and education".
          */
-        label: string;
+        label?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -709,7 +768,17 @@ export interface Business {
     gantt?:
       | {
           label: string;
+          /**
+           * Short, for example "Renewed to 2031". Hidden on small screens.
+           */
+          barText?: string | null;
           scope?: string | null;
+          points?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
           start: string;
           end: string;
           id?: string | null;
@@ -913,6 +982,11 @@ export interface Business {
       lead?: string | null;
     };
     others?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    story?: {
       eyebrow?: string | null;
       heading?: string | null;
       lead?: string | null;
@@ -3338,6 +3412,7 @@ export interface BusinessesSelect<T extends boolean = true> {
         figs?:
           | T
           | {
+              stat?: T;
               value?: T;
               suffix?: T;
               label?: T;
@@ -3428,6 +3503,7 @@ export interface BusinessesSelect<T extends boolean = true> {
         nums?:
           | T
           | {
+              stat?: T;
               value?: T;
               suffix?: T;
               label?: T;
@@ -3497,6 +3573,22 @@ export interface BusinessesSelect<T extends boolean = true> {
         sector?: T;
         scope?: T;
         description?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  mediaTotals?:
+    | T
+    | {
+        source?: T;
+        stat?: T;
+        value?: T;
+        suffix?: T;
+        label?: T;
         id?: T;
       };
   map?:
@@ -3524,12 +3616,20 @@ export interface BusinessesSelect<T extends boolean = true> {
                   };
               id?: T;
             };
+        extraStats?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
         outsideLabel?: T;
       };
   journey?: T;
   impact?:
     | T
     | {
+        stat?: T;
         value?: T;
         suffix?: T;
         label?: T;
@@ -3583,7 +3683,14 @@ export interface BusinessesSelect<T extends boolean = true> {
           | T
           | {
               label?: T;
+              barText?: T;
               scope?: T;
+              points?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
               start?: T;
               end?: T;
               id?: T;
@@ -3743,6 +3850,13 @@ export interface BusinessesSelect<T extends boolean = true> {
               lead?: T;
             };
         others?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        story?:
           | T
           | {
               eyebrow?: T;
