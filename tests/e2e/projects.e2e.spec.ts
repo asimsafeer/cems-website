@@ -248,6 +248,7 @@ test.describe('Documents', () => {
     await open(page)
     const links = await page.locator('#documents .doc__project').allTextContents()
     await page.getByRole('button', { name: /^With a work order/ }).click()
+    await expect(results(page)).toHaveCount(new Set(links).size)
     const titles = await results(page).allTextContents()
     expect([...titles].sort()).toEqual([...new Set(links)].sort())
   })
