@@ -22,6 +22,7 @@
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "check:content": "tsx scripts/check-content.ts",
+    "check:projects": "tsx scripts/check-projects.ts",
     "check:env": "tsx scripts/check-env-example.ts",
     "ci": "payload migrate && pnpm build",
     "check:tokens": "tsx scripts/check-tokens.ts",

@@ -20,6 +20,7 @@ const MAX_LABEL_WORDS = 3
 
 const BANNED: { rule: string; pattern: RegExp }[] = [
   { rule: 'placeholder-link', pattern: /href=(?:"#"|'#'|\{['"]#['"]\})/ },
+  { rule: 'placeholder-link', pattern: /href=(?:"#(?:top|footer)"|'#(?:top|footer)')/ },
   { rule: 'leftover', pattern: /\b(?:TODO|FIXME|XXX)\b/ },
   { rule: 'coming-soon', pattern: /coming soon/i },
   { rule: 'lorem', pattern: /lorem ipsum/i },
