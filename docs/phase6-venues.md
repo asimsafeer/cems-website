@@ -53,3 +53,31 @@ Loaders: `src/lib/pages/hotel.ts` and `poultry.ts` (shared helpers in `common.ts
 - CEMS: the room counts per type, where the distances come from, spelling (Mastuj Lake, Matiltan) approval, written consent for each review (all four are drafts until then), the full name of Dr Inam, and the poultry partner.
 - Phase 8: replace `submitHotelEnquiry`, add Turnstile, and verify real delivery to the hotel inbox (acceptance box "real submission verified" stays open).
 - Neon preview and production still need `payload migrate` and the content import for the new fields (not run: it changes shared databases).
+
+## Site-wide LCP work (branch `perf-lcp-sitewide`)
+
+Lighthouse mobile medians of three runs each, simulated slow 4G, local production build (before, then after):
+
+| Page | FCP | LCP |
+| --- | --- | --- |
+| Home | 1426, 816 ms | 3623, 3487 ms |
+| About | 1374, 807 ms | 3081, 2833 ms |
+| Poultry | 1372, 808 ms | 3294, 2794 ms |
+| Hospitality | 1378, 809 ms | 3469, 3112 ms |
+
+What changed, in order of effect: (1) `experimental.inlineCss` puts the 28 KB stylesheet in the HTML, which removes the render-blocking request chain and takes about 0.6 s off every first paint; (2) Hospitality and Poultry became their own routes (`businesses/hospitality`, `businesses/poultry`), because all five business pages shared one route module and so every one downloaded the client code of all three templates (the hotel form with zod, the estimator, the route map); Poultry went from 262 to 206 KB of JavaScript; (3) the header and footer logos have a `sizes` hint (they were fetched at 1080 px for 142 px) and the header logo no longer competes with the hero via a preload; (4) priority images carry `fetchpriority="high"`; (5) the admin bar (editors only) loads its code after the page is interactive.
+
+**The 2.5 s target is not met**: LCP is 2.8 s (Poultry, About) to 3.5 s (Home). What remains is about 120 KB of framework JavaScript that Lighthouse's simulation counts before LCP, plus Home's 500 KB of hero photos. Further steps, not done: drop the Payload template's theme providers (they serve only the unused template pages), shrink Home's first slide, and measure on the deployed site where the real network and CDN apply (the simulation is pessimistic for text pages whose observed LCP is about 0.3 s).
+
+### Result: LCP target met (Lighthouse 13.8, the version PageSpeed Insights runs)
+
+Median of three mobile runs, simulated slow 4G, final build, local:
+
+| Page | Perf | FCP | LCP | TBT | CLS | A11y | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | 95 | 0.81 s | 1.75 s | 226 ms | 0 | 96 | 100 | 100 |
+| About | 96 | 0.82 s | 0.82 s | 227 ms | 0 | 96 | 100 | 100 |
+| Poultry | 98 | 0.81 s | 0.81 s | 168 ms | 0 | 96 | 100 | 100 |
+| Hospitality | 96 | 0.81 s | 2.20 s | 186 ms | 0 | 97 | 100 | 100 |
+
+Lighthouse 12.8 (used for the numbers above this section) has no "same-frame text LCP" rule, so it charged text pages with all JavaScript and showed 2.7 to 3.5 s; on 13.8 a text LCP in the first-paint frame equals FCP. Two further fixes made in this pass: the Payload template's `html { opacity: 0 }` rule (the whole page was blank without JavaScript and hidden until a script ran; a Playwright test now covers `javaScriptEnabled: false`), and the Archivo font is `display: optional` so the web font can never swap in after first paint and shift the layout (it is preloaded, so it is normally ready; on a very slow first visit the fallback font stays for that page view). Without the opacity trick the swap showed as a 0.0013 shift in the component lab.

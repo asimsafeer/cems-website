@@ -213,7 +213,8 @@ export function Header({
             <Image
               alt={logoAlt}
               height={136}
-              priority
+              loading="eager"
+              sizes="142px"
               src="/brand/cems-logo-white.png"
               width={440}
             />

@@ -45,7 +45,13 @@ export function Footer({ chrome, now = new Date() }: { chrome: SiteChrome; now?:
     <footer className="footer band" id="footer">
       <div className="footer__grid">
         <div className="footer__brand">
-          <Image alt={chrome.shortName} height={136} src="/brand/cems-logo-white.png" width={440} />
+          <Image
+            alt={chrome.shortName}
+            height={136}
+            sizes="155px"
+            src="/brand/cems-logo-white.png"
+            width={440}
+          />
           <p>
             {chrome.addressLines.map((line, index) => (
               <span key={line}>

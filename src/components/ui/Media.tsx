@@ -46,6 +46,7 @@ export function Media({
     <Image
       alt={text}
       className={['media', className].filter(Boolean).join(' ')}
+      fetchPriority={priority ? 'high' : undefined}
       height={media.height}
       priority={priority}
       sizes={sizes}
