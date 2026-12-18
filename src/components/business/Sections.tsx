@@ -7,7 +7,8 @@ import { Gear } from '@/components/ui/Gear'
 import { Media } from '@/components/ui/Media'
 import { Band } from '@/components/ui/primitives'
 import { Reveal } from '@/components/ui/Reveal'
-import type { BusinessPageData, PersonView } from '@/lib/pages/business'
+import type { BusinessPageData, OtherBusiness, PersonView } from '@/lib/pages/business'
+import type { SectionView } from '@/lib/pages/shared'
 
 import { Head } from './Head'
 
@@ -94,7 +95,10 @@ export function Team({ data }: { data: BusinessPageData }) {
 
 /** The other businesses, from the businesses list. The text is the menu subtitle, which is neutral. */
 export function Others({ data }: { data: BusinessPageData }) {
-  const { section, items } = data.others
+  return <OthersBand items={data.others.items} section={data.others.section} />
+}
+
+export function OthersBand({ section, items }: { section: SectionView; items: OtherBusiness[] }) {
   if (items.length === 0) return null
   return (
     <Band aria-labelledby="others-h" id="others" tone="dark">

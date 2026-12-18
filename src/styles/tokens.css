@@ -71,6 +71,26 @@
   --orange-halo: rgb(234 118 34 / 16%);
   --lightbox-scrim: rgb(15 15 15 / 94%);
 
+  /* Hospitality and Poultry pages */
+  --hotel-overlay: linear-gradient(
+    90deg,
+    rgb(12 12 12 / 0%) 25%,
+    rgb(12 12 12 / 55%) 48%,
+    rgb(12 12 12 / 92%) 64%
+  );
+  --hotel-overlay-narrow: linear-gradient(90deg, rgb(12 12 12 / 20%), rgb(12 12 12 / 88%) 55%);
+  --caption-chip: rgb(20 20 20 / 78%);
+  --forest: #0f1a14;
+  --forest-line: #24382b;
+  --forest-track: #22372a;
+  --forest-edge: #4e6656;
+  --forest-text: #dfe7e2;
+  --forest-mute: #b9c7be;
+  --forest-bar: #5b6f62;
+  --eyebrow-on-forest: #9fd1a9;
+  --chick: #f2c94c;
+  --zone-active: light-dark(rgb(234 118 34 / 7%), rgb(234 118 34 / 14%));
+
   /* Header and overlays */
   --nav-bg: rgb(30 30 30 / 97%);
   --scrim: rgb(0 0 0 / 72%);

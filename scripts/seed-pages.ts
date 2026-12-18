@@ -21,6 +21,7 @@ import { join } from 'node:path'
 import config from '@payload-config'
 import { assertSafeToSeed } from '../src/lib/seedGuard'
 import { seedBusinessPages } from './lib/seedBusinesses'
+import { seedVenuePages } from './lib/seedVenues'
 
 assertSafeToSeed({
   NODE_ENV: process.env.NODE_ENV,
@@ -486,6 +487,9 @@ async function main() {
 
   // The Energy, MEP and O&M pages (Phase 5).
   await seedBusinessPages(payload, { m, biz, goals, districts, upsert, ctx })
+
+  // The Hospitality and Poultry pages (Phase 6).
+  await seedVenuePages(payload, { m, biz, upsert, ctx })
 
   // Rows from an earlier version of this script that used another filename.
   const db = (payload.db as unknown as { drizzle: Execute }).drizzle

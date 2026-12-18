@@ -23,6 +23,8 @@ type Props = {
   /** Called with the new index when the visitor moves to another image. */
   onIndexChange?: (index: number) => void
   title?: string
+  /** Show "n of N" under the caption. Turn off when the caption already says it. */
+  showCounter?: boolean
 }
 
 /**
@@ -35,6 +37,7 @@ export function Lightbox({
   onClose,
   onIndexChange,
   title = 'Image viewer',
+  showCounter = true,
 }: Props) {
   const [index, setIndex] = useState(openIndex ?? 0)
   const [lastOpen, setLastOpen] = useState(openIndex)
@@ -97,9 +100,11 @@ export function Lightbox({
             {item.caption ? (
               <figcaption className="lightbox__caption">{item.caption}</figcaption>
             ) : null}
-            <p aria-live="polite" className="lightbox__caption">
-              {count > 1 ? `${current + 1} of ${count}` : null}
-            </p>
+            {showCounter ? (
+              <p aria-live="polite" className="lightbox__caption">
+                {count > 1 ? `${current + 1} of ${count}` : null}
+              </p>
+            ) : null}
           </figure>
           <button
             aria-label="Next image"

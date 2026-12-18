@@ -484,13 +484,32 @@ export async function importBusinesses(m: Migration): Promise<void> {
           { p: section('hospitality', 'power').lead ?? '' },
           { ul: sel.solarBullets as string[] },
         ]),
+        distanceHeading: 'How far from Florid?',
         distanceNote: section('hospitality', 'kalam').paragraphs[1],
         visitIntro: section('hospitality', 'visit').lead,
         mapsUrl: sel.mapsUrl,
         address: sel.address,
         included: section('hospitality', 'stay').listItems.map((text) => ({ text })),
       }
-      data.sections = pageSections('hospitality')
+      data.sections = pageSections('hospitality', {
+        mediaFor: (file) => mediaId(m, file),
+        images: {
+          story: [
+            ['hosp/florid-grounds.jpg'],
+            ['hosp/florid-reception.jpg'],
+            ['hosp/dining-breakfast-view.jpg'],
+          ],
+          different: [['hosp/florid-day.jpg', 'The main building, huts and lawns of Florid Hotel']],
+          power: [['hosp/florid-solar.jpg', 'The solar canopy at Florid Hotel']],
+          reviews: [['hosp/garden-bonfire.jpg']],
+          team: [['hosp/florid-team.jpg', 'Team Florid']],
+        },
+        // The room and hut totals are added up from the rooms, so the text carries tokens.
+        swaps: [
+          ['24 rooms', '{rooms} rooms'],
+          ['9 private huts', '{huts} private huts'],
+        ],
+      })
       const hamza = m.id('people', 'Hamza Khan')
       data.head = hamza
       data.team = [hamza]
@@ -503,13 +522,38 @@ export async function importBusinesses(m: Migration): Promise<void> {
       const sel = copy().poultry?.selectors as Record<string, string[]>
       data.hero = {
         ...hero,
+        // `*...*` marks the words shown in italics.
+        titleLine2: '*controlled, biosecure* sheds.',
+        // The shed count is added up from the farms.
+        lead: (hero.lead ?? '').replace(
+          'five climate-controlled sheds',
+          '{shedsWord} climate-controlled sheds',
+        ),
         photos: sel.heroImages?.map((s) => ({ photo: mediaId(m, s.replace(/^assets\//, '')) })),
       }
+      if (!String((data.hero as { lead: string }).lead).includes('{shedsWord}'))
+        throw new Error('poultry hero lead no longer says "five climate-controlled sheds"')
       data.farm = {
         pillars: sel.pillars?.map((row) => {
           const [, title = '', text = ''] = row.split(' | ')
-          return { title, text }
+          return { title, text: text.replace('169 kW', '{kw} kW') }
         }),
+        betweenEyebrow: 'Between every flock',
+        betweenHeading: 'A clean start for every new flock',
+        heroCaptionTitle: '{ShedsWord} controlled sheds',
+        heroCaptionText: '{farmList}, Peshawar',
+        stripLabels: {
+          sheds: 'controlled sheds',
+          farms: 'farms near Peshawar',
+          birdsPerFlock: 'birds in each flock',
+          flocksPerYear: 'flocks a year',
+          birdsPerYear: 'birds a year at full capacity',
+          solar: 'of solar power',
+        },
+        timelineToday: '{ShedsWord} solar-powered sheds, with room for {birdsYear} birds a year.',
+        cycleNote: '{FlocksWord} cycles a year in every shed, about two months each.',
+        solarTotalNote: 'Across {shedsWord} sheds',
+        teamNoteRole: 'Farm and animal health teams',
         betweenFlocks: sel.betweenFlocks?.map((row) => {
           const [title = '', text = ''] = row.split(' | ')
           return { text: `${title.replace(/^\d+\.\s*/, '')}: ${text}` }
@@ -517,7 +561,21 @@ export async function importBusinesses(m: Migration): Promise<void> {
         solarText: lexicalFromBlocks([{ p: section('poultry', 'solar').lead ?? '' }]),
         teamNote: 'About 30 people',
       }
-      data.sections = pageSections('poultry')
+      data.sections = pageSections('poultry', {
+        mediaFor: (file) => mediaId(m, file),
+        images: {
+          biosecurity: [['shed-team.jpg']],
+          solar: [['naguman-sheds.jpg']],
+        },
+        // Totals are added up from the farms, so the wording carries tokens.
+        swaps: [
+          ['Two farms, five sheds', '{FarmsWord} farms, {shedsWord} sheds'],
+          ['128,000 birds', '{birds} birds'],
+          ['runs six flocks', 'runs {flocksWord} flocks'],
+        ],
+        // The three pillars are stored on the business; the prototype repeats them as paragraphs.
+        keepParagraphs: { approach: 2 },
+      })
       const inam = m.id('people', 'Dr Inam')
       data.head = inam
       data.team = [inam]
@@ -566,16 +624,49 @@ export async function importBusinesses(m: Migration): Promise<void> {
 }
 
 /** Every section of a Hospitality or Poultry page, keyed by its id, so none of its text is left behind. */
-export function pageSections(page: string) {
-  return (copy()[page]?.sections ?? [])
+export function pageSections(
+  page: string,
+  options: {
+    images?: Record<string, [file: string, caption?: string][]>
+    mediaFor?: (file: string) => number | string
+    /** Exact text swaps (numbers become tokens). Each must match, so a changed prototype fails loudly. */
+    swaps?: [from: string, to: string][]
+    /** Paragraphs to drop per section (the prototype repeats some text elsewhere). */
+    keepParagraphs?: Record<string, number>
+  } = {},
+) {
+  const swapAll = (text: string | undefined): string | undefined => {
+    let out = text
+    for (const [from, to] of options.swaps ?? [])
+      if (out?.includes(from)) out = out.replace(from, to)
+    return out
+  }
+  const result = (copy()[page]?.sections ?? [])
     .filter((s) => s.id !== 'top' && s.id !== 'footer' && !/in-numbers$/.test(s.id))
     .map((s) => ({
       key: s.id,
       eyebrow: s.eyebrow,
-      heading: s.heading,
-      lead: s.lead,
-      paragraphs: s.paragraphs.map((text) => ({ text })),
+      heading: swapAll(s.heading),
+      lead: swapAll(s.lead),
+      paragraphs: s.paragraphs
+        .slice(0, options.keepParagraphs?.[s.id] ?? s.paragraphs.length)
+        .map((text) => ({ text })),
+      ...(options.images?.[s.id] && options.mediaFor
+        ? {
+            images: options.images[s.id]?.map(([file, caption]) => ({
+              image: options.mediaFor?.(file),
+              ...(caption ? { caption } : {}),
+            })),
+          }
+        : {}),
     }))
+  for (const [from] of options.swaps ?? []) {
+    const used = (copy()[page]?.sections ?? []).some(
+      (s) => s.heading?.includes(from) || s.lead?.includes(from),
+    )
+    if (!used) throw new Error(`${page}: text "${from}" is no longer in the prototype copy`)
+  }
+  return result
 }
 
 function omExtras(D: Record<string, any>) {
