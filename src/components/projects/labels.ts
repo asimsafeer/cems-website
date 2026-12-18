@@ -51,6 +51,10 @@ export const PROJECT_LABELS = {
   challenge: 'Challenge',
 } as const
 
+/** "3 projects belong to two businesses": why the counts beside the businesses add up to more than the total. */
+export const sharedNote = (count: number): string =>
+  `${count} ${count === 1 ? 'project belongs' : 'projects belong'} to more than one business and ${count === 1 ? 'is' : 'are'} counted under each.`
+
 export const SORT_LABELS: Record<SortKey, string> = {
   featured: 'Featured',
   newest: 'Newest first',

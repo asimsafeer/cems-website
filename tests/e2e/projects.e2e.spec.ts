@@ -455,7 +455,7 @@ test.describe('Speed', () => {
     await page.getByRole('button', { name: 'List' }).click()
     await page.getByRole('searchbox', { name: 'Search projects' }).fill('project')
     await page.waitForTimeout(600)
-    await page.getByRole('button', { name: 'Clear all filters' }).click()
+    await page.getByRole('button', { name: 'Clear all filters' }).first().click()
     await page.waitForTimeout(400)
     const { cls, long } = await page.evaluate(() => {
       const w = window as unknown as { __cls: number; __long: number[] }

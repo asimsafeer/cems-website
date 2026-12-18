@@ -5,6 +5,8 @@ import { Media } from '@/components/ui/Media'
 import { Breadcrumb, Button, type Crumb, Eyebrow } from '@/components/ui/primitives'
 import type { ProjectsPageData } from '@/lib/pages/projects'
 
+import { sharedNote } from './labels'
+
 /** Dark top band: heading, intro, two buttons, figures from the CMS, and the portfolio panel. */
 export function ProjectsHero({ data, crumbs }: { data: ProjectsPageData; crumbs: Crumb[] }) {
   const { hero, portfolio } = data
@@ -71,6 +73,9 @@ export function ProjectsHero({ data, crumbs }: { data: ProjectsPageData; crumbs:
                 </li>
               ))}
             </ul>
+            {portfolio.shared > 0 ? (
+              <p className="proj-panel__note">{sharedNote(portfolio.shared)}</p>
+            ) : null}
             {portfolio.note ? <p className="proj-panel__note">{portfolio.note}</p> : null}
           </div>
         ) : null}
