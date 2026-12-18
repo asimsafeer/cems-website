@@ -13,8 +13,6 @@ import { Overview } from '@/components/business/Overview'
 import { Road } from '@/components/business/Road'
 import { RouteMap } from '@/components/business/RouteMap'
 import { Impact, Journey, Others, Team } from '@/components/business/Sections'
-import { HotelPage } from '@/components/hospitality/HotelPage'
-import { PoultryPage } from '@/components/poultry/PoultryPage'
 import { Services } from '@/components/business/Services'
 import { Stepper } from '@/components/business/Stepper'
 import { Story } from '@/components/business/Story'
@@ -24,18 +22,14 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { CtaBand } from '@/components/ui/primitives'
 import { SubNav } from '@/components/ui/SubNav'
 import { BUSINESS_PAGE_KINDS, getBusinessPage } from '@/lib/pages/business'
-import { getHotelPage } from '@/lib/pages/hotel'
-import { getPoultryPage } from '@/lib/pages/poultry'
 import { pageMetadata } from '@/lib/pages/metadata'
 import { getSiteChrome } from '@/lib/site'
 
-// Three businesses share one template; Hospitality and Poultry have their own. Any other address is a 404.
+// Hospitality and Poultry have their own pages (Phase 6). Any other address is a 404.
 export const dynamicParams = false
 
-const VENUES = ['hospitality', 'poultry'] as const
-
 export function generateStaticParams() {
-  return [...BUSINESS_PAGE_KINDS, ...VENUES].map((slug) => ({ slug }))
+  return BUSINESS_PAGE_KINDS.map((slug) => ({ slug }))
 }
 
 type Props = { params: Promise<{ slug: string }> }
@@ -43,20 +37,6 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const { isEnabled } = await draftMode()
-  if (slug === 'hospitality' || slug === 'poultry') {
-    const [venue, venueChrome] = await Promise.all([
-      slug === 'hospitality' ? getHotelPage(isEnabled) : getPoultryPage(isEnabled),
-      getSiteChrome(),
-    ])
-    if (!venue) return {}
-    return pageMetadata({
-      seo: venue.seo,
-      siteName: venueChrome.companyName,
-      fallbackTitle: venue.name,
-      fallbackDescription: venue.hero.lead,
-      path: `/businesses/${slug}`,
-    })
-  }
   const [data, chrome] = await Promise.all([getBusinessPage(slug, isEnabled), getSiteChrome()])
   if (!data) return {}
   return pageMetadata({
@@ -71,30 +51,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BusinessPage({ params }: Props) {
   const { slug } = await params
   const { isEnabled } = await draftMode()
-
-  if (slug === 'hospitality' || slug === 'poultry') {
-    const [venue, venueChrome] = await Promise.all([
-      slug === 'hospitality' ? getHotelPage(isEnabled) : getPoultryPage(isEnabled),
-      getSiteChrome(),
-    ])
-    if (!venue) notFound()
-    const crumbs = [
-      { label: venueChrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' },
-      { label: venueChrome.nav.businessesLabel },
-      { label: venue.name },
-    ]
-    return (
-      <>
-        {isEnabled ? <LivePreviewListener /> : null}
-        {venue.slug === 'hospitality' ? (
-          <HotelPage crumbs={crumbs} data={venue} />
-        ) : (
-          <PoultryPage crumbs={crumbs} data={venue} />
-        )}
-      </>
-    )
-  }
-
   const [data, chrome] = await Promise.all([getBusinessPage(slug, isEnabled), getSiteChrome()])
   if (!data) notFound()
 

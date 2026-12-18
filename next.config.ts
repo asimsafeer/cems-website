@@ -55,6 +55,11 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  experimental: {
+    // The site's stylesheet is about 28 KB. Inlining it in the HTML removes the render-blocking
+    // request chain (HTML, then CSS, then first paint) that held back every page's first paint.
+    inlineCss: true,
+  },
   redirects,
   turbopack: {
     root: path.resolve(dirname),

@@ -1,7 +1,7 @@
 import { draftMode } from 'next/headers'
 import React from 'react'
 
-import { AdminBar } from '@/components/AdminBar'
+import { LazyAdminBar } from '@/components/AdminBar/Lazy'
 import { SiteShell } from '@/components/shell/SiteShell'
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -9,7 +9,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <SiteShell>
-      <AdminBar adminBarProps={{ preview: isEnabled }} />
+      <LazyAdminBar adminBarProps={{ preview: isEnabled }} />
       {children}
     </SiteShell>
   )
