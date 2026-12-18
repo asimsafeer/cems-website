@@ -10,6 +10,7 @@ import {
   hasActiveFilters,
   sortProjects,
   visibleSlice,
+  relatedProjects,
   yearText,
 } from '@/lib/project-filters'
 
@@ -185,5 +186,28 @@ describe('small helpers', () => {
     expect(yearText({ year: 2022, yearLabel: '2022 to 2023' })).toBe('2022 to 2023')
     expect(yearText({ year: 2022, yearLabel: '' })).toBe('2022')
     expect(yearText({ year: null, yearLabel: '' })).toBe('')
+  })
+})
+
+describe('relatedProjects', () => {
+  it('same sector only, never the project itself, flagship first, at most 4', () => {
+    const many = [
+      project(1, { title: 'A', sector: 'healthcare', year: 2020 }),
+      project(2, { title: 'B', sector: 'healthcare', year: 2024 }),
+      project(3, { title: 'C', sector: 'healthcare', flagship: true, year: 2010 }),
+      project(4, { title: 'D', sector: 'healthcare' }),
+      project(5, { title: 'E', sector: 'healthcare', year: 2022 }),
+      project(6, { title: 'F', sector: 'healthcare', year: 2021 }),
+      project(7, { title: 'G', sector: 'commercial' }),
+    ]
+    const related = relatedProjects(many, many[0] as ProjectListItem)
+    expect(related.map((p) => p.id)).toEqual([3, 2, 5, 6])
+    expect(related.some((p) => p.id === 1)).toBe(false)
+  })
+  it('is empty without a sector or with no other project', () => {
+    expect(relatedProjects(items, { id: 99, sector: '' })).toEqual([])
+    expect(
+      relatedProjects([project(1, { title: 'Only', sector: 'x' })], { id: 1, sector: 'x' }),
+    ).toEqual([])
   })
 })

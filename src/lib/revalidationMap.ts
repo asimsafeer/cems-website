@@ -34,6 +34,9 @@ const HOME: PathRef = { path: '/' }
 /** Every business page (the dynamic route), for content shown on more than one of them. */
 const ALL_BUSINESS_PAGES: PathRef = { path: '/businesses/[slug]', type: 'page' }
 const EVERYTHING: PathRef = { path: '/', type: 'layout' }
+/** Every project and case-study page: each shows lists of the others (other projects in the sector, previous and next story). */
+const ALL_PROJECT_PAGES: PathRef = { path: '/projects/[slug]', type: 'page' }
+const ALL_CASE_PAGES: PathRef = { path: '/case-studies/[slug]', type: 'page' }
 
 const slugOf = (doc: Doc): string | null => {
   const value = doc?.slug
@@ -101,6 +104,8 @@ export const COLLECTION_RULES: Record<string, Rule> = {
         paths: [
           { path: '/projects' },
           ...slugPaths('/projects', doc, previous),
+          ALL_PROJECT_PAGES, // "Other projects in this sector" lists
+          ALL_CASE_PAGES, // a story links to its related project
           ...(featured ? [HOME] : []),
           ...businessPaths(
             unique([...idsOf(doc?.businesses), ...idsOf(previous?.businesses)]),
@@ -112,8 +117,21 @@ export const COLLECTION_RULES: Record<string, Rule> = {
     },
   },
   'case-studies': {
-    plan: ({ doc, previous }) => ({
-      paths: [{ path: '/projects' }, ...slugPaths('/case-studies', doc, previous)],
+    dependencies: (doc, previous) => ({
+      businessIds: [],
+      projectIds: unique([...idsOf(doc?.relatedProject), ...idsOf(previous?.relatedProject)]),
+    }),
+    plan: ({ doc, previous, lookups }) => ({
+      paths: [
+        { path: '/projects' },
+        ...slugPaths('/case-studies', doc, previous),
+        ALL_CASE_PAGES, // previous and next story
+        ALL_PROJECT_PAGES, // a project links to its story
+        ...unique([...idsOf(doc?.relatedProject), ...idsOf(previous?.relatedProject)])
+          .map((id) => lookups.projectSlugs[String(id)])
+          .filter((slug): slug is string => Boolean(slug))
+          .map((slug) => ({ path: `/projects/${slug}` })),
+      ],
       tags: [...docTags('case-studies', doc, previous), 'sitemap'],
     }),
   },

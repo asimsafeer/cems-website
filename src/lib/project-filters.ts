@@ -178,3 +178,19 @@ export function hasActiveFilters(
 export function yearText(item: Pick<ProjectListItem, 'year' | 'yearLabel'>): string {
   return item.yearLabel || (item.year === null ? '' : String(item.year))
 }
+
+/**
+ * Up to `limit` other projects from the same sector: flagships first, then newest. Never the project
+ * itself. A project with no sector has none (a mixed bag would not be "related").
+ */
+export function relatedProjects(
+  items: readonly ProjectListItem[],
+  current: Pick<ProjectListItem, 'id' | 'sector'>,
+  limit = 4,
+): ProjectListItem[] {
+  if (!current.sector) return []
+  return sortProjects(
+    items.filter((item) => item.id !== current.id && item.sector === current.sector),
+    'featured',
+  ).slice(0, limit)
+}

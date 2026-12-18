@@ -175,6 +175,35 @@ describe('what each change reaches', () => {
     )
   })
 
+  it('a case study also refreshes its neighbours and the project it is about', () => {
+    const doc = { slug: 'b', relatedProject: 7 }
+    expect(dependenciesFor(col('case-studies'), doc, { slug: 'b' }).projectIds).toEqual([7])
+    const plan = planRevalidation(
+      col('case-studies'),
+      doc,
+      { slug: 'b' },
+      {
+        businessSlugs: {},
+        projectSlugs: { '7': 'solar-for-hmc' },
+      },
+    )
+    expect(paths(plan)).toEqual(
+      expect.arrayContaining([
+        '/case-studies/[slug]',
+        '/projects/[slug]',
+        '/projects/solar-for-hmc',
+      ]),
+    )
+    expect(plan.tags).toContain('sitemap')
+  })
+
+  it('a project change refreshes every project and case page (related lists)', () => {
+    const plan = planRevalidation(col('projects'), { slug: 'p' }, { slug: 'p' }, lookups)
+    expect(paths(plan)).toEqual(
+      expect.arrayContaining(['/projects/[slug]', '/case-studies/[slug]']),
+    )
+  })
+
   it('hotel and poultry content reaches only its own page', () => {
     for (const slug of [
       'rooms',

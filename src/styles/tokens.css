@@ -53,6 +53,7 @@
   --tile-line: var(--grey-150);
   --tile-ink: var(--grey-850);
   --on-dark-line: rgb(255 255 255 / 18%);
+  --on-dark-hover: rgb(255 255 255 / 8%);
   --on-dark-panel: rgb(20 20 20 / 72%);
   --on-dark-panel-line: rgb(255 255 255 / 14%);
   --hero-overlay:
@@ -90,6 +91,13 @@
   --eyebrow-on-forest: #9fd1a9;
   --chick: #f2c94c;
   --zone-active: light-dark(rgb(234 118 34 / 7%), rgb(234 118 34 / 14%));
+
+  /* One colour per business, for the project chart and tags */
+  --biz-energy: #d99a00;
+  --biz-mep: #2f80c1;
+  --biz-om: #3f9a5a;
+  --biz-hospitality: #b5446e;
+  --biz-poultry: #8a6a3b;
 
   /* Header and overlays */
   --nav-bg: rgb(30 30 30 / 97%);
