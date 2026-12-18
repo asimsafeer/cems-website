@@ -60,3 +60,19 @@ export const FEATURED_PROJECTS = [
   'King Khalid International Airport pumping stations',
   'Matiltan Hydropower Plant',
 ] as const
+
+/**
+ * Case studies whose "See all projects" link covers more than the story's own business (the hotel
+ * and farms story lists Hospitality and Poultry), and whose picture is a grid of tiles instead of a photo
+ * (the UNHCR story: 16 health facilities and 76 schools, 92 in all). Keyed by the tab label.
+ */
+export const CASE_FILTERS: Record<string, string[]> = {
+  'Our hotel and farms': ['hospitality', 'poultry'],
+}
+
+export const CASE_TILES: Record<string, { label: string; count: number; tone: string }[]> = {
+  'UNHCR solarisation': [
+    { label: 'Health', count: 16, tone: 'primary' },
+    { label: 'Education', count: 76, tone: 'dark' },
+  ],
+}

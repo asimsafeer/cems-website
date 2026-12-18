@@ -445,18 +445,57 @@ export const ProjectsPage = pageGlobal({
       maxRows: 4,
       fields: [statRef('figure', 'Figure')],
     },
+    {
+      name: 'portfolio',
+      type: 'group',
+      label: 'Portfolio panel (next to the heading)',
+      fields: [
+        { name: 'eyebrow', type: 'text', label: 'Small heading above (eyebrow)' },
+        {
+          name: 'totalLabel',
+          type: 'text',
+          label: 'Caption under the total',
+          admin: {
+            description:
+              'The total itself is counted from the projects. You may write {total} to place it inside a sentence.',
+          },
+        },
+        {
+          name: 'note',
+          type: 'textarea',
+          label: 'Note under the business buttons',
+          admin: { description: 'Do not write numbers that change with the projects.' },
+        },
+      ],
+    },
     section('clients', 'Clients'),
     section('caseStudies', 'Case studies'),
     section('explorer', 'Explorer'),
-    section('documents', 'Work orders and certificates'),
-    section('growth', 'Growth'),
+    section('documents', 'Work orders and certificates', [
+      {
+        name: 'browseLabel',
+        type: 'text',
+        label: 'Button text that jumps here',
+        admin: { description: 'Shown in the closing band only while a document is published.' },
+      },
+    ]),
+    section('growth', 'Growth', [
+      {
+        name: 'regionsHeading',
+        type: 'text',
+        label: 'Heading above the region bars',
+      },
+    ]),
     {
       name: 'growthCaveat',
       type: 'textarea',
       label: 'Note under the growth chart',
-      admin: { description: 'For example that only some projects have a year.' },
+      admin: {
+        description:
+          'You may write {missing} and {total}: they are counted from the projects. Leave empty to show no note.',
+      },
     },
-    section('recognition', 'Recognition'),
+    section('recognition', 'Recognition', [button('button', 'Button')]),
     ctaBand(),
   ],
 })
