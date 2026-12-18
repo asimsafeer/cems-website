@@ -14,7 +14,10 @@ import './globals.css'
 
 // Brand typeface, self-hosted by next/font at build time (no request to Google at runtime).
 const archivo = Archivo({
-  display: 'swap',
+  // 'optional': the font is preloaded, so it is normally ready for the first paint; if it is not
+  // (a very slow first visit) the fallback stays for that page view instead of swapping later and
+  // shifting the layout.
+  display: 'optional',
   subsets: ['latin'],
   variable: '--font-archivo',
   weight: ['400', '600', '700', '800'],
