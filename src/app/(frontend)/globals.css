@@ -8,6 +8,9 @@
 @import '../../styles/layout.css';
 @import '../../styles/shell.css';
 @import '../../styles/ui.css';
+@import '../../styles/home.css';
+@import '../../styles/about.css';
+@import '../../styles/map.css';
 
 @custom-variant dark (&:is([data-theme='dark'] *));
 @custom-variant sm (@media (width >= theme(--breakpoint-sm)));

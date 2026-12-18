@@ -37,7 +37,6 @@ export const envSchema = z.object({
   NEXT_PUBLIC_SERVER_URL: url('NEXT_PUBLIC_SERVER_URL').refine((v) => !v.endsWith('/'), {
     message: 'NEXT_PUBLIC_SERVER_URL must not end with a slash',
   }),
-  ENABLE_HELLO_PAGE: z.enum(['true', 'false']).optional(),
   ENABLE_COMPONENT_LAB: z.enum(['1', '0']).optional(),
   ALLOW_FIRST_USER: z.enum(['true', 'false', '']).optional(),
 

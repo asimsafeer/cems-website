@@ -44,6 +44,33 @@
   --mask-on: #000; /* opaque stop for CSS masks; only the alpha channel matters */
   --map-highlight: var(--orange-soft);
 
+  /* Page surfaces (Home and About) */
+  --orange-tint: #fff3e9;
+  --land-dim: light-dark(#f3f3f3, #202020);
+  --map-hit: light-dark(var(--orange-soft), #8f5426);
+  --pin: light-dark(var(--charcoal), var(--white));
+  --tile: var(--white); /* logo and certificate tiles stay white: the artwork is made for white */
+  --tile-line: var(--grey-150);
+  --tile-ink: var(--grey-850);
+  --on-dark-line: rgb(255 255 255 / 18%);
+  --on-dark-panel: rgb(20 20 20 / 72%);
+  --on-dark-panel-line: rgb(255 255 255 / 14%);
+  --hero-overlay:
+    linear-gradient(
+      90deg,
+      rgb(20 20 20 / 92%) 0%,
+      rgb(20 20 20 / 72%) 45%,
+      rgb(20 20 20 / 25%) 100%
+    ),
+    linear-gradient(0deg, rgb(20 20 20 / 70%) 0%, transparent 40%);
+  --hero-overlay-narrow: linear-gradient(0deg, rgb(20 20 20 / 92%), rgb(20 20 20 / 70%));
+  --band-overlay: linear-gradient(90deg, rgb(20 20 20 / 85%), rgb(20 20 20 / 55%));
+  --venture-overlay: linear-gradient(0deg, rgb(15 15 15 / 90%), rgb(15 15 15 / 15%) 65%);
+  --stat-card: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  --land-outline: light-dark(#bdbdbd, #4a4a4a);
+  --orange-halo: rgb(234 118 34 / 16%);
+  --lightbox-scrim: rgb(15 15 15 / 94%);
+
   /* Header and overlays */
   --nav-bg: rgb(30 30 30 / 97%);
   --scrim: rgb(0 0 0 / 72%);

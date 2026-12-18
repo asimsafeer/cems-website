@@ -181,6 +181,13 @@ export const Projects = withCollectionHooks<CollectionConfig>({
           'Only for projects ticked "Featured on Home". The wording of the card on the Home page: a short label, a headline, one paragraph and up to two small facts. Leave empty to use the project title and scope.',
       },
       fields: [
+        {
+          name: 'order',
+          type: 'number',
+          label: 'Position on Home',
+          defaultValue: 100,
+          admin: { description: 'Lower numbers come first among the featured projects.' },
+        },
         ruleText({ name: 'kicker', label: 'Label above the headline' }, energy),
         ruleText({ name: 'title', label: 'Headline' }, energy),
         ruleTextarea({ name: 'text', label: 'Paragraph' }, energy),

@@ -226,13 +226,36 @@ body:has(dialog[open]) {
 .marquee__row {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    var(--mask-on) 8%,
-    var(--mask-on) 92%,
-    transparent
-  );
+}
+
+/* Edge fades are plain gradients in the surface colour (a CSS mask on moving content is costly to paint). */
+.marquee__row::before,
+.marquee__row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 80px;
+  pointer-events: none;
+}
+
+.marquee__row::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--marquee-fade), transparent);
+}
+
+.marquee__row::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--marquee-fade), transparent);
+}
+
+.band--grey .marquee {
+  --marquee-fade: var(--panel);
+}
+
+.band--dark .marquee {
+  --marquee-fade: var(--charcoal);
 }
 
 .marquee__lane {
@@ -254,25 +277,73 @@ body:has(dialog[open]) {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 48px;
-  padding-right: 48px;
+  gap: 16px;
+  padding-right: 16px;
 }
 
+/* A filler copy repeats the row so a short row is still wider than the screen. */
+.marquee__fill {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Logo and name tiles stay white in dark mode too: the logo artwork is made for white. */
 .marquee__item {
   display: grid;
-  height: 56px;
+  flex: none;
+  width: 200px;
+  height: 104px;
+  padding: 18px 22px;
+  border: 1px solid var(--tile-line);
+  border-radius: var(--r-sm);
+  background: var(--tile);
+  color: var(--tile-ink);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
   place-items: center;
-  color: var(--mute);
-  font-size: 18px;
-  font-weight: 700;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
+.marquee__item[data-wide='true'] {
+  width: 270px;
 }
 
 .marquee__item img {
   width: auto;
-  height: 100%;
-  max-width: 180px;
+  max-width: 100%;
+  height: auto;
+  max-height: 64px;
   object-fit: contain;
+}
+
+@media (width <= 560px) {
+  .marquee__item {
+    width: 150px;
+    height: 84px;
+    padding: 14px;
+  }
+
+  .marquee__item[data-wide='true'] {
+    width: 200px;
+  }
+
+  .marquee__item img {
+    max-height: 50px;
+  }
+}
+
+.marquee-static {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .marquee__controls {
@@ -291,8 +362,9 @@ body:has(dialog[open]) {
     display: none;
   }
 
-  .marquee__row {
-    mask-image: none;
+  .marquee__row::before,
+  .marquee__row::after {
+    display: none;
   }
 
   .marquee__lane {
@@ -307,6 +379,7 @@ body:has(dialog[open]) {
   }
 
   .marquee__set[aria-hidden='true'],
+  .marquee__fill,
   .marquee__controls {
     display: none;
   }
@@ -483,4 +556,12 @@ body:has(dialog[open]) {
   padding-left: 18px;
   border-left: 3px solid var(--orange);
   color: var(--mute);
+}
+
+/* A dark surface inside the component lab, for components designed for the dark band. */
+.lab__dark {
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--charcoal);
+  color: var(--white);
 }

@@ -205,7 +205,8 @@ a.card:hover {
 }
 
 .fig__suffix {
-  color: var(--orange);
+  /* On a light page the brand orange is below 4.5:1, so use the text orange (AA). */
+  color: var(--orange-text);
   font-style: normal;
 }
 
@@ -213,6 +214,17 @@ a.card:hover {
   color: var(--mute);
   font-size: var(--small);
   line-height: 1.35;
+}
+
+.band--dark .fig__suffix,
+.band--orange .fig__suffix,
+.spot .fig__suffix,
+.hero .fig__suffix {
+  color: var(--orange);
+}
+
+.band--orange .fig__suffix {
+  color: var(--charcoal);
 }
 
 .band--dark .fig__label {

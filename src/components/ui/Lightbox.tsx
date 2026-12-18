@@ -10,6 +10,8 @@ export type LightboxItem = {
   width: number
   height: number
   alt: string
+  /** Shown as the dialog heading for this image. Falls back to the lightbox `title`. */
+  title?: string
   caption?: string
 }
 
@@ -18,10 +20,22 @@ type Props = {
   /** Index to show, or null when closed. */
   openIndex: number | null
   onClose: () => void
+  /** Called with the new index when the visitor moves to another image. */
+  onIndexChange?: (index: number) => void
   title?: string
 }
 
-export function Lightbox({ items, openIndex, onClose, title = 'Image viewer' }: Props) {
+/**
+ * Image viewer on the native dialog. It walks `items` only, so passing a filtered list keeps
+ * the arrows inside that list; the parent can map `onIndexChange` back to its own record.
+ */
+export function Lightbox({
+  items,
+  openIndex,
+  onClose,
+  onIndexChange,
+  title = 'Image viewer',
+}: Props) {
   const [index, setIndex] = useState(openIndex ?? 0)
   const [lastOpen, setLastOpen] = useState(openIndex)
   if (openIndex !== lastOpen) {
@@ -30,9 +44,16 @@ export function Lightbox({ items, openIndex, onClose, title = 'Image viewer' }: 
   }
 
   const count = items.length
+  // The list can shrink while open (a filter changed behind it): stay on a real image.
+  const current = Math.min(index, Math.max(count - 1, 0))
   const go = useCallback(
-    (delta: number) => setIndex((i) => Math.min(Math.max(i + delta, 0), count - 1)),
-    [count],
+    (delta: number) => {
+      const next = Math.min(Math.max(current + delta, 0), count - 1)
+      if (next === current) return
+      setIndex(next)
+      onIndexChange?.(next)
+    },
+    [count, current, onIndexChange],
   )
 
   useEffect(() => {
@@ -45,16 +66,21 @@ export function Lightbox({ items, openIndex, onClose, title = 'Image viewer' }: 
     return () => document.removeEventListener('keydown', onKey)
   }, [openIndex, go])
 
-  const item = items[index]
+  const item = items[current]
 
   return (
-    <Dialog className="lightbox" open={openIndex !== null} title={title} onClose={onClose}>
+    <Dialog
+      className="lightbox"
+      open={openIndex !== null}
+      title={item?.title ?? title}
+      onClose={onClose}
+    >
       {item ? (
         <div className="lightbox__stage">
           <button
             aria-label="Previous image"
             className="icon-btn"
-            disabled={index === 0}
+            disabled={current === 0}
             type="button"
             onClick={() => go(-1)}
           >
@@ -72,13 +98,13 @@ export function Lightbox({ items, openIndex, onClose, title = 'Image viewer' }: 
               <figcaption className="lightbox__caption">{item.caption}</figcaption>
             ) : null}
             <p aria-live="polite" className="lightbox__caption">
-              {count > 1 ? `${index + 1} of ${count}` : null}
+              {count > 1 ? `${current + 1} of ${count}` : null}
             </p>
           </figure>
           <button
             aria-label="Next image"
             className="icon-btn"
-            disabled={index >= count - 1}
+            disabled={current >= count - 1}
             type="button"
             onClick={() => go(1)}
           >

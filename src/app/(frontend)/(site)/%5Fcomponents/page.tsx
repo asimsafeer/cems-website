@@ -5,10 +5,12 @@ import { notFound } from 'next/navigation'
 import { Accordion } from '@/components/ui/Accordion'
 import { BarChart } from '@/components/ui/BarChart'
 import { Carousel } from '@/components/ui/Carousel'
+import { DistrictMap } from '@/components/map/DistrictMap'
 import { Counter } from '@/components/ui/Counter'
 import { Gear } from '@/components/ui/Gear'
 import { Marquee } from '@/components/ui/Marquee'
 import { Media } from '@/components/ui/Media'
+import { Orbit } from '@/components/ui/Orbit'
 import { Reveal } from '@/components/ui/Reveal'
 import { RichText } from '@/components/ui/RichText'
 import { SubNav } from '@/components/ui/SubNav'
@@ -37,6 +39,8 @@ export const metadata: Metadata = {
 const long = (text: string, times: number) => Array.from({ length: times }, () => text).join(' ')
 const LOREM_FREE_SAMPLE =
   'Operation and maintenance of critical infrastructure across Khyber Pakhtunkhwa.'
+
+const labLogo = { url: '/brand/cems-gear.png', width: 237, height: 240 }
 
 const logos = [
   { src: '/brand/cems-energy.png', width: 305, height: 320, alt: 'CEMS Energy logo' },
@@ -267,6 +271,113 @@ export default function ComponentLab() {
           </div>
           <div data-testid="marquee-many">
             <Marquee items={marqueeItems} label="Our business areas" />
+          </div>
+        </section>
+
+        <section id="marquee-sizes" aria-labelledby="h-marquee-sizes">
+          <h2 id="h-marquee-sizes">Marquee: few and many clients</h2>
+          <div data-testid="marquee-five">
+            <Marquee items={marqueeItems.slice(0, 5)} label="Five clients" />
+          </div>
+          <div data-testid="marquee-forty">
+            <Marquee
+              items={Array.from({ length: 40 }, (_, i) => ({
+                id: `c${i}`,
+                label: `Client ${i + 1} ${i % 7 === 0 ? long('with a long name', 3) : ''}`.trim(),
+                wide: i % 5 === 0,
+              }))}
+              label="Forty clients"
+            />
+          </div>
+        </section>
+
+        <section id="orbit" aria-labelledby="h-orbit" className="lab__dark">
+          <h2 id="h-orbit">Orbit (on a dark band, as on About)</h2>
+          <div data-testid="orbit-many">
+            <Orbit
+              hub={<span>Hub</span>}
+              items={['Energy', 'MEP', 'O&M', 'Hospitality', 'Poultry'].map((label) => ({
+                id: label,
+                label: `CEMS ${label} with a long name ${long('and more', 2)}`,
+                href: '#orbit',
+                node: <Media decorative media={labLogo} sizes="60px" />,
+              }))}
+              label="Lab orbit"
+            />
+          </div>
+          <div data-testid="orbit-one">
+            <Orbit
+              hub={<span>Hub</span>}
+              items={[
+                {
+                  id: 'one',
+                  label: 'Only one',
+                  href: '#orbit',
+                  node: <Media decorative media={labLogo} sizes="60px" />,
+                },
+              ]}
+              label="Lab orbit with one planet"
+            />
+          </div>
+        </section>
+
+        <section id="map" aria-labelledby="h-map">
+          <h2 id="h-map">District map</h2>
+          <div data-testid="map-many">
+            <DistrictMap
+              districts={[
+                ['north', 'kp', 900, 400],
+                ['west', 'bl', 600, 700],
+                ['west-two', 'bl', 680, 640],
+                ['south', 'sd', 800, 1200],
+              ].map(([id, province, x, y]) => ({
+                id: String(id),
+                name: String(id),
+                province: String(province),
+                cx: Number(x) + 30,
+                cy: Number(y) + 30,
+                d: `m ${x},${y} 60,0 0,60 -60,0 z`,
+              }))}
+              groups={[
+                { key: 'kp', label: 'Khyber Pakhtunkhwa', summary: 'A summary.' },
+                { key: 'bl', label: 'Balochistan' },
+                { key: 'sd', label: 'Sindh' },
+              ]}
+              label="Lab map"
+              locations={[
+                {
+                  id: '1',
+                  name: 'North place',
+                  groups: ['kp'],
+                  districtIds: ['north'],
+                  highlights: ['One highlight'],
+                },
+                {
+                  id: '2',
+                  name: 'West place',
+                  groups: ['bl'],
+                  districtIds: ['west'],
+                  highlights: [],
+                },
+                {
+                  id: '3',
+                  name: 'West two',
+                  groups: ['bl'],
+                  districtIds: ['west-two'],
+                  highlights: [],
+                },
+                {
+                  id: '4',
+                  name: `South ${long('place with a very long name', 2)}`,
+                  groups: ['sd'],
+                  districtIds: ['south'],
+                  highlights: [],
+                },
+              ]}
+            />
+          </div>
+          <div data-testid="map-empty">
+            <DistrictMap districts={[]} groups={[]} label="Empty map" locations={[]} />
           </div>
         </section>
 

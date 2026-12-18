@@ -1,6 +1,50 @@
 /**
- * Content gate (README §3.5 and §3.7). Stub in Phase 0: nothing to check yet.
- * Later phases add: placeholder/lorem/TODO grep, dead-link crawl, content-rule checks.
+ * Content gate (README section 3.5 and 3.7), static part: no placeholder links, TODO/FIXME, "coming
+ * soon", lorem ipsum, hard-coded sentences or content-rule breaches in the public page code.
+ * The dead-link crawl runs against the built site in Playwright (tests/e2e/links.e2e.spec.ts),
+ * which skips the pages later phases build (tests/helpers/problems.ts UNBUILT_ROUTES).
+ *   pnpm check:content
  */
-console.log('check:content: nothing to check yet (Phase 0 stub)')
-process.exit(0)
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { type Finding, scanSource } from './lib/contentScan'
+
+const root = process.cwd()
+
+/** Page files and the components that render CMS content. */
+const SCOPES = [
+  'src/app/(frontend)/(site)/page.tsx',
+  'src/app/(frontend)/(site)/about',
+  'src/components/home',
+  'src/components/about',
+  'src/components/map',
+  'src/components/ui/Orbit.tsx',
+  'src/lib/pages',
+]
+
+function walk(path: string, out: string[] = []): string[] {
+  const full = join(root, path)
+  if (statSync(full).isDirectory()) {
+    for (const name of readdirSync(full)) walk(join(path, name), out)
+  } else if (/\.tsx?$/.test(path)) {
+    out.push(path)
+  }
+  return out
+}
+
+const findings: Finding[] = []
+for (const scope of SCOPES) {
+  for (const file of walk(scope)) {
+    findings.push(...scanSource(file, readFileSync(join(root, file), 'utf8')))
+  }
+}
+
+if (findings.length) {
+  console.error('check:content found problems:')
+  for (const f of findings) console.error(`  ${f.file}:${f.line}  [${f.rule}]  ${f.text}`)
+  process.exit(1)
+}
+console.log(
+  `check:content OK: ${SCOPES.length} scopes scanned, no placeholder, leftover or hard-coded copy.`,
+)

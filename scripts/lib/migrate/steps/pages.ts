@@ -130,10 +130,17 @@ export async function importHome(m: Migration): Promise<void> {
   const spotlightKeys = ['brt-journeys', 'brt-commuters', 'brt-staff']
   const slides = raw<[string, string, string][]>('index', 'SLIDES')
 
+  const lines = titleLines(String(copy().index?.selectors.h1Html ?? top.heading ?? ''))
+  const ventures = section('index', 'ventures')
+  const ventureKinds: Kind[] = ['hospitality', 'poultry']
+  if (ventures.paragraphs.length !== ventureKinds.length)
+    throw new Error('home: expected two venture paragraphs')
+
   await m.upsertGlobal('home', {
     hero: {
       eyebrow: top.eyebrow,
-      title: top.heading,
+      title: lines.titleLine1,
+      titleAccent: lines.titleLine2,
       lead: top.lead,
       primaryButton: button(
         top.buttons[0]?.text,
@@ -155,10 +162,20 @@ export async function importHome(m: Migration): Promise<void> {
     })),
     businesses: heading('index', 'businesses'),
     figures: statKeys.map((key, i) => statRow(key, numbers.figures[i]?.label)),
+    // The prototype has no visible heading here, only the section's accessible name.
+    numbersHeading: { heading: 'CEMS in numbers' },
     who: { eyebrow: about.eyebrow, heading: about.heading, lead: about.paragraphs[0] },
     whoImage: mediaId(m, 'brt-dewatering.jpg'),
     whoLink: { label: 'Read our story →', href: '/about' },
-    projects: heading('index', 'projects'),
+    projects: {
+      ...heading('index', 'projects'),
+      button: button(
+        section('index', 'projects').buttons[0]?.text,
+        section('index', 'projects').buttons[0]?.href,
+        m,
+        'home.projects.button',
+      ),
+    },
     spotlight: {
       eyebrow: brt.eyebrow,
       heading: brt.heading,
@@ -167,7 +184,14 @@ export async function importHome(m: Migration): Promise<void> {
       figures: spotlightKeys.map((key, i) => statRow(key, brt.figures[i]?.label)),
       button: button(brt.buttons[0]?.text, brt.buttons[0]?.href, m, 'home.spotlight.button'),
     },
-    ventures: heading('index', 'ventures'),
+    ventures: {
+      ...heading('index', 'ventures'),
+      items: ventureKinds.map((kind, i) => ({
+        business: m.id('businesses', kind),
+        title: ventures.subheadings[i],
+        text: ventures.paragraphs[i],
+      })),
+    },
     recognition: heading('index', 'recognition'),
     clients: heading('index', 'clients'),
     sdgs: heading('index', 'sdgs'),
@@ -236,22 +260,46 @@ export async function importAbout(m: Migration): Promise<void> {
     'poultry-sheds',
   ]
   const mission = (copy().about?.script.find((s) => s.id === 'mission')?.items ?? []) as string[]
+  const aboutLines = titleLines(String(copy().about?.selectors.h1Html ?? top.heading ?? ''))
+  const [intro, ...rest] = story.paragraphs
+  const visionText = story.paragraphs.find((p) => p.startsWith('To lead Pakistan'))
+  const missionIntro = story.paragraphs.find((p) => p.startsWith('We aim for excellence'))
+  const storyParagraphs = rest.filter((p) => p !== visionText && p !== missionIntro)
 
   await m.upsertGlobal('about', {
-    hero: { title: top.heading, lead: top.lead },
+    hero: {
+      title: aboutLines.titleLine1,
+      titleAccent: aboutLines.titleLine2,
+      lead: top.lead,
+    },
     figures: ['brt-journeys', 'solar-mw', 'outreach-areas', 'headcount'].map((key) => statRow(key)),
     who: {
       eyebrow: story.eyebrow,
       heading: story.heading,
-      vision: story.paragraphs.find((p) => p.startsWith('To lead Pakistan')),
+      intro,
+      paragraphs: storyParagraphs.map((text) => ({ text })),
+      visionHeading: story.subheadings[0],
+      vision: visionText,
       missionHeading: story.subheadings[1],
+      missionIntro,
       mission: mission.map((text) => ({ text })),
     },
     valuesSection: heading('about', 'values'),
     values: rows,
     businesses: heading('about', 'businesses'),
     journey: heading('about', 'journey'),
-    outreach: heading('about', 'outreach'),
+    outreach: (() => {
+      const h = heading('about', 'outreach')
+      const lead = h.lead?.replace(/\b25 areas\b/, '{areas} areas')
+      if (lead !== h.lead)
+        m.changes.push({
+          path: 'global/about.outreach.lead',
+          rule: 'computed-figure',
+          before: '25 areas',
+          after: '{areas} areas (counted from Locations)',
+        })
+      return { ...h, lead }
+    })(),
     provinces: Object.entries(prov).map(([province, [, , summary]]) => ({ province, summary })),
     impactSection: heading('about', 'impact'),
     impact: impact.map(([, label, business], i) => ({

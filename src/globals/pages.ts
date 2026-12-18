@@ -39,7 +39,7 @@ const button = (name: string, label: string): GroupField => ({
   ],
 })
 
-const section = (name: string, label: string): GroupField => ({
+const section = (name: string, label: string, extra: Field[] = []): GroupField => ({
   name,
   type: 'group',
   label,
@@ -47,6 +47,7 @@ const section = (name: string, label: string): GroupField => ({
     { name: 'eyebrow', type: 'text', label: 'Small heading above (eyebrow)' },
     { name: 'heading', type: 'text', label: 'Heading' },
     { name: 'lead', type: 'textarea', label: 'Intro paragraph' },
+    ...extra,
   ],
 })
 
@@ -57,6 +58,15 @@ const hero = (extra: Field[] = []): GroupField => ({
   fields: [
     { name: 'eyebrow', type: 'text', label: 'Small heading above (eyebrow)' },
     { name: 'title', type: 'text', required: true, label: 'Heading' },
+    {
+      name: 'titleAccent',
+      type: 'text',
+      label: 'Heading: highlighted ending',
+      admin: {
+        description:
+          'Optional. Shown in orange straight after the heading, for example "keep it running."',
+      },
+    },
     { name: 'lead', type: 'textarea', label: 'Intro paragraph' },
     button('primaryButton', 'First button'),
     button('secondaryButton', 'Second button'),
@@ -161,7 +171,7 @@ export const Home = pageGlobal({
     section('who', 'Who we are'),
     mediaField({ name: 'whoImage', label: 'Who we are: image' }),
     button('whoLink', 'Who we are: link'),
-    section('projects', 'Selected projects'),
+    section('projects', 'Selected projects', [button('button', 'Link to all projects')]),
     {
       name: 'spotlight',
       type: 'group',
@@ -181,7 +191,34 @@ export const Home = pageGlobal({
         button('button', 'Link'),
       ],
     },
-    section('ventures', 'Businesses we own and run'),
+    section('ventures', 'Businesses we own and run', [
+      {
+        name: 'items',
+        type: 'array',
+        label: 'The businesses we own and run',
+        maxRows: 4,
+        admin: {
+          description:
+            'One card each. The picture, logo and link come from the business itself; the words below are the card text.',
+        },
+        fields: [
+          {
+            name: 'business',
+            type: 'relationship',
+            relationTo: 'businesses',
+            required: true,
+            label: 'Business',
+          },
+          {
+            name: 'title',
+            type: 'text',
+            label: 'Card heading',
+            admin: { description: 'Optional. Leave empty to use the business name.' },
+          },
+          { name: 'text', type: 'textarea', required: true, label: 'Card text' },
+        ],
+      },
+    ]),
     section('recognition', 'Recognition'),
     section('clients', 'Clients'),
     section('sdgs', 'Sustainable Development Goals'),
@@ -210,8 +247,17 @@ export const About = pageGlobal({
       fields: [
         { name: 'eyebrow', type: 'text', label: 'Small heading above' },
         { name: 'heading', type: 'text', label: 'Heading' },
+        { name: 'intro', type: 'textarea', label: 'Opening line' },
+        {
+          name: 'paragraphs',
+          type: 'array',
+          label: 'Story paragraphs',
+          fields: [{ name: 'text', type: 'textarea', required: true, label: 'Paragraph' }],
+        },
+        { name: 'visionHeading', type: 'text', label: 'Vision heading' },
         { name: 'vision', type: 'textarea', label: 'Vision' },
         { name: 'missionHeading', type: 'text', label: 'Mission heading' },
+        { name: 'missionIntro', type: 'text', label: 'Mission introduction' },
         {
           name: 'mission',
           type: 'array',
@@ -236,7 +282,13 @@ export const About = pageGlobal({
     },
     section('businesses', 'Our businesses'),
     section('journey', 'Our journey'),
-    section('outreach', 'Our outreach'),
+    {
+      ...section('outreach', 'Our outreach'),
+      admin: {
+        description:
+          'Write {areas} where the number of outreach areas should appear (for example "in {areas} areas"). It is counted from Locations, so it is never out of date.',
+      },
+    },
     {
       name: 'provinces',
       type: 'array',

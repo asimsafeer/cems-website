@@ -44,13 +44,13 @@ jobs:
       CRON_SECRET: ci-only-cron-secret
       PREVIEW_SECRET: ci-only-preview-secret
       NEXT_PUBLIC_SERVER_URL: http://localhost:3000
-      ENABLE_HELLO_PAGE: 'true'
       ENABLE_COMPONENT_LAB: '1'
       R2_BUCKET: ci-unconfigured
       R2_ENDPOINT: https://ci-unconfigured.r2.cloudflarestorage.com
       R2_ACCESS_KEY_ID: ci-unconfigured
       R2_SECRET_ACCESS_KEY: ci-unconfigured
-      R2_PUBLIC_URL: https://media.ci-unconfigured.invalid
+      # The seeded Home and About content uses images shipped in /public/brand, which resolve under the site's own origin.
+      R2_PUBLIC_URL: http://localhost:3000
       RESEND_API_KEY: re_ci_unconfigured
       EMAIL_FROM: no-reply@ci-unconfigured.invalid
       EMAIL_FROM_NAME: CEMS
@@ -101,6 +101,10 @@ jobs:
           fi
 
       - run: pnpm test:int
+
+      # The Home and About pages are built from the database, so give them content before the build.
+      - name: Seed Home and About content for the browser tests
+        run: pnpm seed:pages
       - run: pnpm build
 
       - name: No secrets in the client bundle

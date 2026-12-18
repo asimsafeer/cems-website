@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) + Payload CMS 3.96 in one app. Postgres on Neon, media on Cloudflare R2, email through Resend, spam protection with Cloudflare Turnstile, hosting on Vercel. The approved static prototype and the implementation plan are kept out of this repository (a local, git-ignored `reference/` folder is excluded from lint, typecheck and build).
 
-Status: **Phase 2 in progress** (CMS data model; PRs 1 to 5 of 5: roles and access, integrity rules, all collections and globals, preview and revalidation, verification) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). There are no content pages yet; `/` is still the temporary hello page behind a flag, replaced in Phase 4.
+Status: **Phase 2 in progress** (CMS data model; PRs 1 to 5 of 5: roles and access, integrity rules, all collections and globals, preview and revalidation, verification) on top of Phase 1 (design system and site shell) and Phase 0 (repo, infrastructure, CI). Phase 4 added the Home and About pages.
 
 ## Prerequisites
 
@@ -38,7 +38,6 @@ All variables are validated by [`src/env.ts`](src/env.ts) (zod). `pnpm build` an
 | `CRON_SECRET`                                                          | Bearer secret Vercel Cron sends to `/api/payload-jobs/run` (16+ chars)                                                     |
 | `PREVIEW_SECRET`                                                       | Authorises draft preview requests (16+ chars)                                                                              |
 | `NEXT_PUBLIC_SERVER_URL`                                               | Public origin, no trailing slash. On Vercel previews the per-deployment `VERCEL_URL` is used instead                       |
-| `ENABLE_HELLO_PAGE`                                                    | `true` serves the temporary hello page at `/`; anything else gives 404. Set on Preview only. Removed in Phase 4            |
 | `R2_BUCKET`, `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | R2 bucket and S3 API credentials                                                                                           |
 | `R2_PUBLIC_URL`                                                        | Public custom domain of the bucket (e.g. `https://media.<domain>`), no trailing slash                                      |
 | `R2_PREFIX`                                                            | Optional key prefix to separate environments sharing a bucket                                                              |
@@ -131,10 +130,9 @@ The schema is only changed through migrations in [`migrations/`](migrations) (co
 ## Deploying (Vercel)
 
 - Vercel project `cems-site` (Hobby while building; the live company site needs Pro) is linked to the GitHub repo; build command is `pnpm run ci` (set in `vercel.json`); framework Next.js. Neon runs in AWS us-east-1, which matches Vercel's default function region `iad1`.
-- `NEXT_PUBLIC_SERVER_URL` must be added as type **Config**: Vercel refuses `NEXT_PUBLIC_` variables as Secret. Everything else can be Secret. Add `ENABLE_HELLO_PAGE` for Preview only.
+- `NEXT_PUBLIC_SERVER_URL` must be added as type **Config**: Vercel refuses `NEXT_PUBLIC_` variables as Secret. Everything else can be Secret.
 - The first `main` deploy runs `payload migrate` against the Production database, so Production variables must exist before the first deploy. A build without them fails fast with the readable `EnvError` list.
 - Set variables **separately** for Preview and Production. Preview uses its own Neon branch/database and its own R2 prefix or bucket; Production variables must never be scoped to Preview.
-- Preview: `ENABLE_HELLO_PAGE=true`. Production: unset.
 - Cron: `vercel.json` calls `/api/payload-jobs/run` daily; Vercel sends `Authorization: Bearer $CRON_SECRET`, checked in `payload.config.ts`.
 - R2 bucket CORS must allow `PUT` from the site origins with the `If-None-Match` header and `Content-Type`, because uploads go straight from the browser (`clientUploads`).
 - Turnstile widget hostnames: the preview and production hostnames.
