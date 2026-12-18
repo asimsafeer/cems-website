@@ -13,6 +13,17 @@ import { BUSINESS_KINDS, copy, districts as districtList, kindOf, raw, type Kind
 import { splitFigure } from '../figures'
 import { lexicalFromBlocks } from '../richtext'
 import { parseJourneyItem, parseMilestone, sortYearOf } from '../tuples'
+import {
+  OM_STORY_SECTION,
+  bindBrtStat,
+  extraMapStats,
+  fixOmLead,
+  galleryPoints,
+  ganttRows,
+  mapHeadingTokens,
+  mediaTotals,
+  pillLabels,
+} from '../phase5'
 import { button, heading, section, titleLines } from './pages'
 import { projectKey } from './content'
 import { mediaId, slugOf } from './reference'
@@ -27,23 +38,24 @@ const PAGE_OF: Record<Kind, string> = {
 }
 
 /** `[value, suffix, label]` rows (hero and flagship numbers) as CMS figures. */
-function figures(rows: FigRow[], where: string) {
+function figures(rows: FigRow[], where: string, kind?: Kind) {
   return rows.map(([rawValue, suffix, label]) => {
     // "10,000+" and "45+" keep the digits as the value and move the "+" in front of the unit.
     const split = splitFigure(rawValue, label)
     if (!split || !NUMERIC_PATTERN.test(split.value))
       throw new Error(`${where}: "${rawValue}" is not a plain number`)
     const unit = `${split.suffix ?? ''}${suffix}`
-    return { value: split.value, ...(unit ? { suffix: unit } : {}), label }
+    const row = { value: split.value, ...(unit ? { suffix: unit } : {}), label }
+    return kind ? bindBrtStat(kind, row) : row
   })
 }
 
 /** `["5.2 MW", "of solar"]` rows (impact and case numbers) as CMS figures. */
-function figuresFromText(rows: [string, string][], where: string) {
+function figuresFromText(rows: [string, string][], where: string, kind?: Kind) {
   return rows.map(([text, label]) => {
     const figure = splitFigure(text, label)
     if (!figure) throw new Error(`${where}: "${text}" has no leading number`)
-    return figure
+    return kind ? bindBrtStat(kind, figure) : figure
   })
 }
 
@@ -177,7 +189,7 @@ export async function importBusinesses(m: Migration): Promise<void> {
     const lines = titleLines(h1)
     const hero = {
       ...lines,
-      lead: top.lead,
+      lead: fixOmLead(kind, top.lead),
       primaryButton: button(
         top.buttons[0]?.text,
         top.buttons[0]?.href,
@@ -190,13 +202,17 @@ export async function importBusinesses(m: Migration): Promise<void> {
         m,
         `businesses/${kind}.hero.secondaryButton`,
       ),
-      ...(D ? { figs: figures(D.heroFigs, `${kind} hero figure`) } : {}),
+      ...(D ? { figs: figures(D.heroFigs, `${kind} hero figure`, kind) } : {}),
     }
 
     const data: Record<string, unknown> = { ...basics, hero }
 
     if (D) {
-      const sec = (id: string) => heading(page, id)
+      const pills = pillLabels(
+        copy()[page]?.selectors.subnavLabels as string[] | undefined,
+        copy()[page]?.selectors.subnavTargets as string[] | undefined,
+      )
+      const sec = (id: string) => ({ ...heading(page, id), navLabel: pills[id] })
       const mediaSection = kind === 'energy' ? 'own' : 'gallery'
 
       // Journey milestones first, so the business can point at them.
@@ -287,11 +303,14 @@ export async function importBusinesses(m: Migration): Promise<void> {
       )
 
       const flagship = section(page, 'flagship')
+      data.viewAllLabel = flagship.links
+        .find((link) => /view all/i.test(link.text))
+        ?.text.replace(/\s*(→|&rarr;)\s*$/, '')
       data.flag = {
         eyebrow: undefined,
         title: flagship.subheadings[0],
         lead: flagship.paragraphs[0],
-        nums: figures(D.flag.nums, `${kind} flagship number`),
+        nums: figures(D.flag.nums, `${kind} flagship number`, kind),
         decimals: kind === 'energy' ? 1 : 0,
         ...(D.flag.prov
           ? {
@@ -358,11 +377,13 @@ export async function importBusinesses(m: Migration): Promise<void> {
                 where: g.since,
                 image: mediaId(m, g.img.replace(/^assets\//, '')),
                 sector: g.c,
-                scope: (g.w as string[]).join('; '),
                 description: g.d,
+                points: galleryPoints(g.w),
               },
         )
       }
+
+      data.mediaTotals = mediaTotals(kind, D)
 
       if (kind === 'energy' || kind === 'mep') {
         const types = D.types as Record<string, [string, string]>
@@ -387,12 +408,13 @@ export async function importBusinesses(m: Migration): Promise<void> {
         data.map = {
           types: Object.entries(types).map(([key, [label, colour]]) => ({ key, label, colour })),
           sites,
+          extraStats: extraMapStats(kind),
           ...(kind === 'mep' ? { outsideLabel: 'Outside Pakistan' } : {}),
         }
       }
 
       data.journey = ids
-      data.impact = figuresFromText(D.impact as [string, string][], `${kind} impact`)
+      data.impact = figuresFromText(D.impact as [string, string][], `${kind} impact`, kind)
       data.sdgs = (D.sdg as [number, string, string, string][]).map(([n, , , text]) => ({
         sdg: m.id('sdgs', String(n)),
         text,
@@ -408,10 +430,14 @@ export async function importBusinesses(m: Migration): Promise<void> {
         approach: sec('approach'),
         flagship: sec('flagship'),
         media: sec(mediaSection),
-        map: sec('where'),
+        map: (() => {
+          const where = sec('where')
+          return { ...where, heading: mapHeadingTokens(kind, where.heading) }
+        })(),
         journey: sec('journey'),
         impact: sec('impact'),
         team: sec('team'),
+        ...(kind === 'om' ? { story: sec(OM_STORY_SECTION) } : {}),
         others: {
           eyebrow: undefined,
           heading: section(page, 'others').heading,
@@ -590,14 +616,7 @@ function omExtras(D: Record<string, any>) {
         text: s.p.join('\n\n'),
       }),
     ),
-    gantt: (D.flag.rows as [string, number, number, string, string, string[]][]).map(
-      ([label, start, end, , , scope]) => ({
-        label,
-        scope: scope.join('; '),
-        start: toDate(start),
-        end: toDate(end),
-      }),
-    ),
+    gantt: ganttRows(D.flag.rows as [string, number, number, string, string, string[]][], toDate),
     stations: where.stations.map((name, i) => ({
       name,
       endStation: name in where.depots || i === 0 || i === where.stations.length - 1,

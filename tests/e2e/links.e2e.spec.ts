@@ -11,7 +11,7 @@ const isPending = (path: string) =>
   path.startsWith('/projects/') ||
   path.startsWith('/case-studies/')
 
-for (const start of ['/', '/about']) {
+for (const start of ['/', '/about', '/businesses/energy', '/businesses/mep', '/businesses/om']) {
   test(`every link on ${start} resolves`, async ({ page, request }) => {
     await page.goto(start)
     const hrefs = [

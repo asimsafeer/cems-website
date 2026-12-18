@@ -1,6 +1,6 @@
 import type { CollapsibleField, Field, Tab, Where } from 'payload'
 
-import { figureFields } from '@/fields/figure'
+import { businessFigureFields, figureFields } from '@/fields/figure'
 import { mediaField } from '@/fields/mediaField'
 import { ruleRichText, ruleText, ruleTextarea } from '@/fields/ruleText'
 import { seoGroup } from '@/fields/seo'
@@ -21,6 +21,12 @@ const bullets = (name: string, label: string, description?: string): Field => ({
   label,
   admin: description ? { description } : undefined,
   fields: [ruleText({ name: 'text', required: true, label: 'Text' })],
+})
+
+/** Section copy that only the O&M page uses. */
+const omCopy = (name: string, label: string) => ({
+  ...sectionCopy(name, label),
+  admin: { condition: when(kindIs('om')) },
 })
 
 const when =
@@ -167,7 +173,7 @@ export const heroTab: Tab = {
           label: 'Four hero figures',
           maxRows: 4,
           admin: { description: 'Big numbers under the heading. Up to four.' },
-          fields: figureFields(),
+          fields: businessFigureFields(),
         },
         {
           name: 'photos',
@@ -291,7 +297,13 @@ export const flagshipSection: CollapsibleField = section('Flagship projects', is
       ruleText({ name: 'eyebrow', label: 'Small heading above' }),
       ruleText({ name: 'title', label: 'Heading' }),
       ruleTextarea({ name: 'lead', label: 'Intro paragraph' }),
-      { name: 'nums', type: 'array', label: 'Four numbers', maxRows: 4, fields: figureFields() },
+      {
+        name: 'nums',
+        type: 'array',
+        label: 'Four numbers',
+        maxRows: 4,
+        fields: businessFigureFields(),
+      },
       ruleText({ name: 'barsHeading', label: 'Bar chart heading' }),
       ruleText({
         name: 'barsHint',
@@ -448,6 +460,35 @@ export const mediaSection: CollapsibleField = section('Photos', isStandard, [
       ruleText({ name: 'sector', label: 'Sector or contract' }),
       ruleTextarea({ name: 'scope', label: 'Scope' }),
       ruleTextarea({ name: 'description', label: 'Description' }),
+      bullets('points', 'What we do (short points)', 'Shown as a list under the description.'),
+    ],
+  },
+  {
+    name: 'mediaTotals',
+    type: 'array',
+    label: 'Totals under the photos',
+    maxRows: 4,
+    admin: {
+      description:
+        'The short row of figures under the photos. A figure can be typed, taken from Settings, Figures, or worked out from the sites (total kW, number of sites) so it never goes out of date.',
+    },
+    fields: [
+      {
+        name: 'source',
+        type: 'select',
+        required: true,
+        defaultValue: 'typed',
+        label: 'Where the number comes from',
+        options: [
+          { label: 'Typed or from a figure key', value: 'typed' },
+          { label: 'Total size of our own sites (kW)', value: 'sumKw' },
+          { label: 'Number of our own sites', value: 'siteCount' },
+        ],
+        admin: {
+          description: 'The two computed choices apply to Energy, which lists its own sites.',
+        },
+      },
+      ...businessFigureFields(),
     ],
   },
 ])
@@ -537,6 +578,20 @@ export const mapSection: CollapsibleField = section('Where we work', kindIs('ene
           },
         ],
       },
+      {
+        name: 'extraStats',
+        type: 'array',
+        label: 'Extra figures beside the map',
+        maxRows: 3,
+        admin: {
+          description:
+            'Districts, provinces and places abroad are counted for you. Add anything else worth a figure, for example "49 refugee villages".',
+        },
+        fields: [
+          ruleText({ name: 'value', required: true, label: 'Number', admin: { width: '30%' } }),
+          ruleText({ name: 'label', required: true, label: 'Caption', admin: { width: '70%' } }),
+        ],
+      },
       ruleText({ name: 'outsideLabel', label: 'Heading for places outside Pakistan' }),
     ],
   },
@@ -560,7 +615,7 @@ export const journeySection: CollapsibleField = section('Journey, impact and tea
     type: 'array',
     label: 'Impact figures (four)',
     maxRows: 4,
-    fields: figureFields(),
+    fields: businessFigureFields(),
   },
   {
     name: 'sdgs',
@@ -604,6 +659,7 @@ export const copyTab: Tab = {
         sectionCopy('impact', 'Impact'),
         sectionCopy('team', 'Team'),
         sectionCopy('others', 'Other businesses'),
+        omCopy('story', 'O&M: the story in 2020 and 2026'),
       ],
     },
     {
@@ -773,7 +829,15 @@ export const omSection: CollapsibleField = section('O&M story and route', kindIs
         },
         fields: [
           ruleText({ name: 'label', required: true, label: 'Label' }),
+          ruleText({
+            name: 'barText',
+            label: 'Text inside the bar',
+            admin: {
+              description: 'Short, for example "Renewed to 2031". Hidden on small screens.',
+            },
+          }),
           ruleTextarea({ name: 'scope', label: 'Scope shown when selected' }),
+          bullets('points', 'Points shown when selected'),
           {
             type: 'row',
             fields: [

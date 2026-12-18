@@ -58,6 +58,12 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | `sdg[4-5]` | Business | `c:businesses/sdgs` | |
 | `team[3-4]` | Business | `c:businesses/head`; `c:businesses/team`; `c:people/bio` | The one-line description of each person is `people.bio`. |
 | `others` | Business | dropped | Computed from the other businesses, never typed. |
+| Own-sites and gallery totals row (`.ototal`, written in the page script; O&M `total`) | Business | `c:businesses/mediaTotals` | Phase 5. Energy's 193 kW and 3 sites are computed from `ownSites`; BRT figures point at `stats` by key. |
+| BRT figures typed on the page (hero, flagship numbers, impact) | O&M | `c:businesses/hero.figs`; `c:businesses/flag.nums`; `c:businesses/impact` | Phase 5: each row may carry a `stat` key; the number then comes from `g:stats/items` and only the caption is kept. |
+| Energy map extra figure ("49 refugee villages", typed in the page script) | Energy | `c:businesses/map.extraStats` | Districts, provinces and places abroad are counted, not stored. |
+| Gantt bar text and per-row points | O&M | `c:businesses/om.gantt` | Phase 5: `barText` and `points` (the old import joined the points into `scope`). |
+| O&M gallery "what we do" list | O&M | `c:businesses/gallery` | Phase 5: `points`. |
+| O&M story section heading | O&M | `c:businesses/copy.story` | The journey road uses `copy.journey`, the Gantt uses `copy.flagship`, the route map uses `copy.map`. |
 | Section eyebrows, headings, leads | Business | `c:businesses/copy.overview`; `c:businesses/copy.services`; `c:businesses/copy.approach`; `c:businesses/copy.flagship`; `c:businesses/copy.media`; `c:businesses/copy.map`; `c:businesses/copy.journey`; `c:businesses/copy.impact`; `c:businesses/copy.team`; `c:businesses/copy.others` | |
 | CTA band | Business | `c:businesses/cta` | |
 | Estimator copy | Energy | `c:businesses/estimator` | |

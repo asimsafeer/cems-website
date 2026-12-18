@@ -11,6 +11,7 @@
 @import '../../styles/home.css';
 @import '../../styles/about.css';
 @import '../../styles/map.css';
+@import '../../styles/business.css';
 
 @custom-variant dark (&:is([data-theme='dark'] *));
 @custom-variant sm (@media (width >= theme(--breakpoint-sm)));

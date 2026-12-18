@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process'
+
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
@@ -24,6 +26,15 @@ export async function createUser(
   assertThrowawayDatabase()
   const payload = await getPayload({ config })
   await payload.create({ collection: 'users', data: { ...data, roles } })
+}
+
+/**
+ * The walkthrough replaces the seeded Energy business with its own. Seeding again puts the seeded
+ * pages back, so the specs that run after it (the link crawl) still find the business pages.
+ */
+export function restoreSeededPages(): void {
+  assertThrowawayDatabase()
+  execFileSync('pnpm', ['seed:pages'], { stdio: 'ignore', env: process.env })
 }
 
 /** Throwaway business and image rows for the editor walkthrough, created without going through R2. */

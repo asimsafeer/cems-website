@@ -6,15 +6,17 @@ import {
   MAP_VIEWBOX,
   MAP_VIEWBOX_ATTR,
   type MapDistrict,
+  type MapFacet,
   type MapGroup,
   type MapLocation,
+  type MapSelection,
   chooseLabels,
   clampTooltip,
-  groupCounts,
+  facetCounts,
   hitDistricts,
   labelWidth,
   locationForDistrict,
-  locationsIn,
+  matchesSelection,
   pinPositions,
   stepIndex,
 } from '@/lib/map'
@@ -23,7 +25,19 @@ type Props = {
   districts: MapDistrict[]
   locations: MapLocation[]
   /** The filter chips (province, or work type on a business page). "All" is added in front. */
-  groups: MapGroup[]
+  groups?: MapGroup[]
+  /** Several rows of chips (a business map: type of work and province). Wins over `groups`. */
+  facets?: MapFacet[]
+  /** Controlled filter state. Without it the map keeps its own. */
+  selection?: MapSelection
+  onSelectionChange?: (selection: MapSelection) => void
+  /** What the info panel shows for a selected place. Default: its highlights. */
+  renderInfo?: (location: MapLocation, facets: MapFacet[]) => React.ReactNode
+  /** Heading for the places that cannot be drawn (work abroad). */
+  outsideLabel?: string
+  /** Counts shown above the chips. */
+  stats?: { value: string; label: string }[]
+  legend?: { hit: string; note?: string }
   /** Accessible name of the map. */
   label: string
   /** Noun for the places, singular and plural ("area", "areas"). */
@@ -42,7 +56,14 @@ type Tip = { name: string; x: number; y: number }
 export function DistrictMap({
   districts,
   locations,
-  groups,
+  groups = [],
+  facets: facetsProp,
+  selection: controlled,
+  onSelectionChange,
+  renderInfo,
+  outsideLabel,
+  stats,
+  legend,
   label,
   unit = ['area', 'areas'],
   allLabel = 'All',
@@ -53,7 +74,16 @@ export function DistrictMap({
   const tipRef = useRef<HTMLDivElement>(null)
   const pinRefs = useRef(new Map<string, SVGGElement>())
 
-  const [group, setGroup] = useState<string | null>(null)
+  const facets = useMemo<MapFacet[]>(
+    () => facetsProp ?? [{ id: 'group', label: 'Filter the map', allLabel, options: groups }],
+    [facetsProp, groups, allLabel],
+  )
+  const [own, setOwn] = useState<MapSelection>({})
+  const selection = controlled ?? own
+  const setSelection = (next: MapSelection) => {
+    setOwn(next)
+    onSelectionChange?.(next)
+  }
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [tip, setTip] = useState<Tip | null>(null)
   const [k, setK] = useState(2.5)
@@ -61,8 +91,11 @@ export function DistrictMap({
 
   const byId = useMemo(() => new Map(districts.map((d) => [d.id, d])), [districts])
   const pins = useMemo(() => pinPositions(locations, byId), [locations, byId])
-  const counts = useMemo(() => groupCounts(locations, groups), [locations, groups])
-  const visible = useMemo(() => locationsIn(locations, group), [locations, group])
+  const chosen = Object.values(selection).some((key) => key !== null && key !== undefined)
+  const visible = useMemo(
+    () => locations.filter((l) => matchesSelection(l, selection)),
+    [locations, selection],
+  )
   const visibleIds = useMemo(() => new Set(visible.map((l) => l.id)), [visible])
   const hits = useMemo(() => hitDistricts(locations), [locations])
   const visiblePins = useMemo(
@@ -79,12 +112,14 @@ export function DistrictMap({
     [districts],
   )
 
-  const selected = locations.find((l) => l.id === selectedId) ?? null
-  const activeGroup = groups.find((g) => g.key === group) ?? null
+  // A place chosen before a chip changed drops out of the selection if the chip hides it.
+  const selected = visible.find((l) => l.id === selectedId) ?? null
+  const activeFacet = facets.find((f) => selection[f.id]) ?? null
+  const activeGroup = activeFacet?.options.find((o) => o.key === selection[activeFacet.id]) ?? null
   const lit = useMemo(
     () =>
-      selected ? new Set(selected.districtIds) : group ? hitDistricts(visible) : new Set<string>(),
-    [selected, group, visible],
+      selected ? new Set(selected.districtIds) : chosen ? hitDistricts(visible) : new Set<string>(),
+    [selected, chosen, visible],
   )
 
   // Keep pin and label sizes constant on screen while the drawing scales.
@@ -103,11 +138,11 @@ export function DistrictMap({
       chooseLabels(visiblePins, k, {
         selectedId,
         force:
-          group && visiblePins.length <= 4
+          chosen && visiblePins.length <= 4
             ? new Set(visiblePins.map((p) => p.location.id))
             : undefined,
       }),
-    [visiblePins, k, selectedId, group],
+    [visiblePins, k, selectedId, chosen],
   )
 
   // Place the tooltip inside the map box whatever its size.
@@ -135,19 +170,25 @@ export function DistrictMap({
     if (autoHide) tipTimer.current = window.setTimeout(() => setTip(null), 2500)
   }
 
-  const chooseGroup = (key: string | null) => {
-    setGroup(key)
+  const chooseGroup = (facetId: string, key: string | null) => {
+    setSelection({ ...selection, [facetId]: key })
     setSelectedId(null)
     setFocusIndex(0)
     setTip(null)
   }
 
   const select = (location: MapLocation) => {
-    if (group !== null && !location.groups.includes(group)) setGroup(null)
+    // Choosing a place the chips hide clears the chips, so it can be seen.
+    if (!matchesSelection(location, selection)) setSelection({})
     setSelectedId((current) => (current === location.id ? null : location.id))
   }
 
-  const reset = () => chooseGroup(null)
+  const reset = () => {
+    setSelection({})
+    setSelectedId(null)
+    setFocusIndex(0)
+    setTip(null)
+  }
 
   const onPinKey = (event: React.KeyboardEvent, index: number, location: MapLocation) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -175,6 +216,8 @@ export function DistrictMap({
     showTip(name, r.left + r.width / 2, r.top)
   }
 
+  const local = visible.filter((l) => !l.abroad)
+  const abroad = visible.filter((l) => l.abroad)
   const word = (n: number) => `${n} ${n === 1 ? unit[0] : unit[1]}`
   const safeIndex = Math.min(focusIndex, Math.max(visiblePins.length - 1, 0))
 
@@ -197,7 +240,7 @@ export function DistrictMap({
               const hit = hits.has(d.id)
               const state = lit.has(d.id)
                 ? 'on'
-                : group && hit && !activeGroupHas(visible, d.id)
+                : chosen && hit && !activeGroupHas(visible, d.id)
                   ? 'dim'
                   : hit
                     ? 'hit'
@@ -291,7 +334,8 @@ export function DistrictMap({
         ) : null}
         <ul aria-label="Map key" className="map__legend">
           <li>
-            <span className="map__swatch" data-state="hit" /> Where we have worked
+            <span className="map__swatch" data-state="hit" />{' '}
+            {legend?.hit ?? 'Where we have worked'}
           </li>
           <li>
             <span className="map__swatch" data-state="on" /> Selected
@@ -299,45 +343,72 @@ export function DistrictMap({
           <li>
             <span className="map__swatch map__swatch--pin" /> Place
           </li>
+          {legend?.note ? <li>{legend.note}</li> : null}
         </ul>
       </div>
 
       <div className="mapside">
-        <div aria-label="Filter the map" className="chips" role="group">
-          <button
-            aria-pressed={group === null}
-            className="chip"
-            type="button"
-            onClick={() => chooseGroup(null)}
-          >
-            {allLabel} <b>{locations.length}</b>
-          </button>
-          {counts.map((g) => (
-            <button
-              key={g.key}
-              aria-pressed={group === g.key}
-              className="chip"
-              type="button"
-              onClick={() => chooseGroup(g.key)}
-            >
-              {g.label} <b>{g.count}</b>
-            </button>
-          ))}
-        </div>
+        {stats && stats.length > 0 ? (
+          <dl className="mstats">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dd>{stat.value}</dd>
+                <dt>{stat.label}</dt>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {facets.map((facet) => {
+          const counts = facetCounts(locations, facet, selection)
+          const pool = locations.filter((l) =>
+            matchesSelection(l, { ...selection, [facet.id]: null }),
+          )
+          return (
+            <div key={facet.id} aria-label={facet.label} className="chips" role="group">
+              <button
+                aria-pressed={!selection[facet.id]}
+                className="chip"
+                type="button"
+                onClick={() => chooseGroup(facet.id, null)}
+              >
+                {facet.allLabel ?? allLabel} <b>{pool.length}</b>
+              </button>
+              {counts.map((g) => (
+                <button
+                  key={g.key}
+                  aria-pressed={selection[facet.id] === g.key}
+                  className="chip"
+                  type="button"
+                  onClick={() => chooseGroup(facet.id, g.key)}
+                >
+                  {g.colour ? (
+                    <span aria-hidden="true" className="dt" style={{ background: g.colour }} />
+                  ) : null}
+                  {g.label} <b>{g.count}</b>
+                </button>
+              ))}
+            </div>
+          )
+        })}
 
         <div aria-live="polite" className="info" id={`${uid}-info`}>
           {selected ? (
-            <>
-              <h3>{selected.name}</h3>
-              {selected.place ? <p className="info__place">{selected.place}</p> : null}
-              {selected.highlights.length > 0 ? (
-                <ul className="info__list">
-                  {selected.highlights.map((text) => (
-                    <li key={text}>{text}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </>
+            renderInfo ? (
+              renderInfo(selected, facets)
+            ) : (
+              <>
+                <h3>{selected.name}</h3>
+                {selected.place ? <p className="info__place">{selected.place}</p> : null}
+                {selected.highlights.length > 0 ? (
+                  <ul className="info__list">
+                    {selected.highlights.map((text) => (
+                      <li key={text}>{text}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )
           ) : (
             <>
               <h3>{activeGroup ? activeGroup.label : `All ${unit[1]}`}</h3>
@@ -350,23 +421,44 @@ export function DistrictMap({
         {visible.length === 0 ? (
           <p className="empty">No {unit[1]} to show.</p>
         ) : (
-          <ul aria-label={`List of ${unit[1]}`} className="locs">
-            {visible.map((location) => (
-              <li key={location.id}>
-                <button
-                  aria-pressed={location.id === selectedId}
-                  className="loc"
-                  type="button"
-                  onClick={() => select(location)}
-                >
-                  {location.name}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul aria-label={`List of ${unit[1]}`} className="locs">
+              {local.map((location) => (
+                <li key={location.id}>
+                  <button
+                    aria-pressed={location.id === selectedId}
+                    className="loc"
+                    type="button"
+                    onClick={() => select(location)}
+                  >
+                    {location.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {abroad.length > 0 ? (
+              <>
+                <h4 className="locs__outside">{outsideLabel}</h4>
+                <ul aria-label={outsideLabel} className="locs">
+                  {abroad.map((location) => (
+                    <li key={location.id}>
+                      <button
+                        aria-pressed={location.id === selectedId}
+                        className="loc"
+                        type="button"
+                        onClick={() => select(location)}
+                      >
+                        {location.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </>
         )}
 
-        {group !== null || selectedId !== null ? (
+        {chosen || selectedId !== null ? (
           <button className="btn btn--ghost map__reset" type="button" onClick={reset}>
             Show all {unit[1]}
           </button>
