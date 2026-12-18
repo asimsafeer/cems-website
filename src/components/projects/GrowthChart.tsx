@@ -63,13 +63,13 @@ export function GrowthChartView({
           return (
             <button
               key={row.year}
-              aria-label={description}
               aria-pressed={selected}
               className="yr"
               disabled={row.total === 0}
               type="button"
               onClick={onSelect ? () => onSelect(selected ? null : row.year) : undefined}
             >
+              <span className="sr-only">{description}</span>
               <span className="yr__count" aria-hidden="true">
                 {row.total > 0 ? row.total : ''}
               </span>

@@ -178,6 +178,7 @@
 }
 
 .case__visual {
+  color: var(--ink);
   overflow: hidden;
   border-radius: var(--r-lg);
   background: var(--land);
@@ -918,6 +919,10 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 32px 56px;
   align-items: start;
+}
+
+.pd__grid--solo {
+  grid-template-columns: minmax(0, 560px);
 }
 
 .pd__scope {

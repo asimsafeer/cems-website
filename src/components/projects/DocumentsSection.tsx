@@ -21,13 +21,9 @@ function DocumentRow({ doc }: { doc: DocumentView }) {
           </Link>
         ) : null}
       </div>
-      <a
-        aria-label={`${PROJECT_LABELS.download} ${doc.title} (${file})`}
-        className="btn btn--ghost doc__get"
-        download
-        href={doc.href}
-      >
-        {PROJECT_LABELS.download} <small>{[doc.size, doc.pages].filter(Boolean).join(' · ')}</small>
+      <a className="btn btn--ghost doc__get" download href={doc.href}>
+        {PROJECT_LABELS.download}
+        <span className="sr-only"> {doc.title}</span> <small>{file}</small>
       </a>
     </li>
   )

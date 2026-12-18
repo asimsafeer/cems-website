@@ -39,7 +39,6 @@ export function RegionBarsView({
         return (
           <li key={row.key}>
             <button
-              aria-label={`${row.label}: ${row.count} ${row.count === 1 ? 'project' : 'projects'}`}
               aria-pressed={selected}
               className="rg"
               type="button"
@@ -54,6 +53,7 @@ export function RegionBarsView({
                   : undefined
               }
             >
+              <span className="sr-only">{`${row.label}: ${row.count} ${row.count === 1 ? 'project' : 'projects'}`}</span>
               <span aria-hidden="true" className="rg__name">
                 {row.label}
               </span>

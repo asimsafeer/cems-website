@@ -38,7 +38,8 @@ export function useProjectState(valid: ValidLists) {
       }
       const query = serialiseProjectUrl(next)
       const url = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
-      window.history.replaceState(window.history.state, '', url)
+      // `null`, not the current state: Next.js only syncs `useSearchParams` for calls made without its own state object.
+      window.history.replaceState(null, '', url)
     },
     [lookup],
   )

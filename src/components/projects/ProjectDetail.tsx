@@ -21,6 +21,12 @@ export function ProjectDetail({ data, crumbs }: { data: ProjectDetailData; crumb
     { label: PROJECT_LABELS.facts.sector, value: data.sector?.label ?? '' },
   ].filter((fact) => fact.value)
 
+  const hasMain =
+    Boolean(data.scope) ||
+    data.sites.length > 0 ||
+    data.photos.length > 0 ||
+    data.documents.length > 0
+
   return (
     <>
       <header className="band band--dark pd-hero">
@@ -55,45 +61,47 @@ export function ProjectDetail({ data, crumbs }: { data: ProjectDetailData; crumb
       </header>
 
       <Band className="pd">
-        <div className="pd__grid">
-          <div className="pd__main">
-            {data.scope ? <RichText className="pd__scope" data={data.scope} /> : null}
+        <div className={hasMain ? 'pd__grid' : 'pd__grid pd__grid--solo'}>
+          {hasMain ? (
+            <div className="pd__main">
+              {data.scope ? <RichText className="pd__scope" data={data.scope} /> : null}
 
-            {data.sites.length > 0 ? (
-              <section aria-labelledby="pd-sites" className="pd__block">
-                <h2 id="pd-sites">{PROJECT_LABELS.sitesHeading}</h2>
-                <ul className="pd__sites">
-                  {data.sites.map((site) => (
-                    <li key={site}>{site}</li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
+              {data.sites.length > 0 ? (
+                <section aria-labelledby="pd-sites" className="pd__block">
+                  <h2 id="pd-sites">{PROJECT_LABELS.sitesHeading}</h2>
+                  <ul className="pd__sites">
+                    {data.sites.map((site) => (
+                      <li key={site}>{site}</li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
 
-            {data.photos.length > 0 ? (
-              <section aria-labelledby="pd-photos" className="pd__block">
-                <h2 id="pd-photos">{PROJECT_LABELS.photosHeading}</h2>
-                <ul className="pd__photos">
-                  {data.photos.map((photo, index) => (
-                    <li key={`${photo.media.url}-${index}`}>
-                      <figure>
-                        <Media media={photo.media} sizes="(width <= 900px) 100vw, 560px" />
-                        {photo.caption || photo.media.credit ? (
-                          <figcaption>
-                            {photo.caption}
-                            {photo.caption && photo.media.credit ? ' · ' : ''}
-                            {photo.media.credit}
-                          </figcaption>
-                        ) : null}
-                      </figure>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
+              {data.photos.length > 0 ? (
+                <section aria-labelledby="pd-photos" className="pd__block">
+                  <h2 id="pd-photos">{PROJECT_LABELS.photosHeading}</h2>
+                  <ul className="pd__photos">
+                    {data.photos.map((photo, index) => (
+                      <li key={`${photo.media.url}-${index}`}>
+                        <figure>
+                          <Media media={photo.media} sizes="(width <= 900px) 100vw, 560px" />
+                          {photo.caption || photo.media.credit ? (
+                            <figcaption>
+                              {photo.caption}
+                              {photo.caption && photo.media.credit ? ' · ' : ''}
+                              {photo.media.credit}
+                            </figcaption>
+                          ) : null}
+                        </figure>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
 
-            <ProjectDocuments docs={data.documents} />
-          </div>
+              <ProjectDocuments docs={data.documents} />
+            </div>
+          ) : null}
 
           <aside className="pd__aside">
             {facts.length > 0 ? (

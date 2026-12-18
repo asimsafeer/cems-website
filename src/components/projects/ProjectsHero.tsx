@@ -59,14 +59,14 @@ export function ProjectsHero({ data, crumbs }: { data: ProjectsPageData; crumbs:
             <ul className="proj-panel__key">
               {portfolio.segments.map((segment) => (
                 <li key={segment.business.key}>
-                  <Link
-                    aria-label={`${segment.business.name}: ${segment.tagged} ${segment.tagged === 1 ? 'project' : 'projects'}`}
-                    data-biz={segment.business.key}
-                    href={segment.href}
-                  >
+                  <Link data-biz={segment.business.key} href={segment.href}>
                     <Media decorative media={segment.business.logoOnDark} sizes="30px" />
-                    <span aria-hidden="true">{segment.business.name}</span>
-                    <b aria-hidden="true">{segment.tagged}</b>
+                    <span>{segment.business.name}</span>
+                    <b>{segment.tagged}</b>
+                    <span className="sr-only">
+                      {' '}
+                      {segment.tagged === 1 ? 'project' : 'projects'}
+                    </span>
                   </Link>
                 </li>
               ))}

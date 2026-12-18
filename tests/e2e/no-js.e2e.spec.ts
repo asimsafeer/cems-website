@@ -11,6 +11,9 @@ test.describe('Pages are visible without JavaScript', () => {
     '/businesses/energy',
     '/businesses/hospitality',
     '/businesses/poultry',
+    '/projects',
+    '/projects/gabral-kalam-hydropower-plant',
+    '/case-studies/solar-power-for-92-schools-and-health-centres',
   ]) {
     test(path, async ({ page }) => {
       await page.goto(path)
