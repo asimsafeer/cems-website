@@ -5,7 +5,9 @@
  *   pnpm migrate:content --draft            import everything as drafts (nothing is published)
  *   pnpm migrate:content                    import, then publish what the rights gate allows
  *   pnpm migrate:content --only people      run one step (and the steps before it, which change nothing once imported)
- *   pnpm migrate:content --target preview   run against the Neon preview database (never production)
+ *   pnpm migrate:content --target preview   run against the Neon preview database
+ *   pnpm migrate:content --target production --confirm-production
+ *                                           run against production (needs the production env files loaded; see the guard)
  *
  * Idempotent: records are found by a stable key and rewritten only when they differ, so a second run
  * changes nothing. Relationships resolve through keys, never by title.
@@ -34,6 +36,7 @@ const { values } = parseArgs({
     draft: { type: 'boolean', default: false },
     only: { type: 'string' },
     target: { type: 'string', default: 'local' },
+    'confirm-production': { type: 'boolean', default: false },
     help: { type: 'boolean', default: false },
   },
 })
@@ -44,7 +47,8 @@ if (values.help) {
 }
 
 const target = values.target as Target
-if (target !== 'local' && target !== 'preview') throw new Error('--target must be local or preview')
+if (target !== 'local' && target !== 'preview' && target !== 'production')
+  throw new Error('--target must be local, preview or production')
 
 /** Hosts and buckets of production, read from the git-ignored env files. Never printed. */
 function productionFacts() {
@@ -61,7 +65,14 @@ function productionFacts() {
   return { productionHosts: hosts, productionBuckets: [r2.R2_BUCKET].filter(Boolean) as string[] }
 }
 
-assertMayMigrate({ ...process.env, ...productionFacts() }, target)
+assertMayMigrate(
+  {
+    ...process.env,
+    ...productionFacts(),
+    confirmProduction: Boolean(values['confirm-production']),
+  },
+  target,
+)
 
 const only = values.only ? values.only.split(',').map((s) => s.trim()) : null
 if (only) {

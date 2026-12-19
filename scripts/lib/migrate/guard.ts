@@ -4,9 +4,11 @@
  *
  * `local`   : a database on this machine or the CI service container.
  * `preview` : a Neon database that is not production. Needs an explicit `--target preview`.
- * Production is never allowed in phase 3: the plan imports drafts to local and preview only.
+ * `production`: the production Neon database AND the production bucket, both named in the git-ignored
+ * production env files, and only with `--confirm-production`. Anything else about production is refused:
+ * a run that points at production by accident (the wrong env file, a stray DATABASE_URI) must fail.
  */
-export type Target = 'local' | 'preview'
+export type Target = 'local' | 'preview' | 'production'
 
 export type GuardEnv = {
   NODE_ENV?: string
@@ -16,6 +18,8 @@ export type GuardEnv = {
   R2_BUCKET?: string
   R2_PREFIX?: string
   CI?: string
+  /** Set by the `--confirm-production` flag. */
+  confirmProduction?: boolean
   /** Database hosts known to be production (read from the git-ignored production env file). */
   productionHosts?: string[]
   /** R2 buckets known to be production. */
@@ -24,6 +28,8 @@ export type GuardEnv = {
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]', 'postgres'])
 const isNeon = (host: string) => /neon\.tech$|neon\.build$/i.test(host)
+/** The pooled and direct host names of one Neon endpoint differ only by "-pooler". */
+const direct = (host: string) => host.replace('-pooler', '')
 
 /** Empty list means the run is allowed. */
 export function migrationBlockers(env: GuardEnv, target: Target): string[] {
@@ -41,12 +47,27 @@ export function migrationBlockers(env: GuardEnv, target: Target): string[] {
     return blockers
   }
   const host = new URL(uri).hostname
-  if ((env.productionHosts ?? []).some((h) => h && h === host)) {
-    blockers.push(`database host "${host}" is the production database`)
+  const hostIsProduction = (env.productionHosts ?? []).some((h) => h && direct(h) === direct(host))
+  const bucketIsProduction = (env.productionBuckets ?? []).some((b) => b && b === env.R2_BUCKET)
+
+  if (target === 'production') {
+    if (!env.confirmProduction)
+      blockers.push('importing into production needs --confirm-production')
+    if (!isNeon(host))
+      blockers.push(`--target production needs a Neon database, but the host is "${host}"`)
+    else if (!hostIsProduction)
+      blockers.push(
+        `database host "${host}" is not the production database named in .env.neon-production`,
+      )
+    if (!bucketIsProduction)
+      blockers.push(
+        `R2 bucket "${env.R2_BUCKET ?? ''}" is not the production bucket named in .env.r2-production`,
+      )
+    return blockers
   }
-  if ((env.productionBuckets ?? []).some((b) => b && b === env.R2_BUCKET)) {
-    blockers.push(`R2 bucket "${env.R2_BUCKET}" is the production bucket`)
-  }
+
+  if (hostIsProduction) blockers.push(`database host "${host}" is the production database`)
+  if (bucketIsProduction) blockers.push(`R2 bucket "${env.R2_BUCKET}" is the production bucket`)
   if (/prod/i.test(env.R2_BUCKET ?? '') && !(env.productionBuckets ?? []).length) {
     blockers.push(`R2 bucket "${env.R2_BUCKET}" looks like production`)
   }
