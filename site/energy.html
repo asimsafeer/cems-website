@@ -1,0 +1,3408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CEMS Energy | Solar, energy efficiency and hydropower</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE corporate website, same family as About Us and Our Team: calm, confident, one idea per section
+   IDEA a business page is a wheel: the business logo at the hub, its services as the spokes, proof around the rim
+   PICTURE hero: Energy logo hub with five service marks in orbit and a needle; later a district map lit by type of work
+   COLOUR charcoal #1E1E1E fields, white ground, CEMS orange #EA7622; Energy accent #F2B705 (from the Energy logo) for small marks only
+   TYPE Archivo, one scale: 58 / 42 / 20 / 17 / 14 px, figures 40 px
+   LAYOUT laptop: alternating white, grey and charcoal bands; phone: one column
+   TEMPLATE every section is drawn from the DATA block in the script; another business swaps that block */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#5a5a5a, #b0b0b0);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --acc: #f2b705;
+        --land: light-dark(#e9e9e9, #2a2a2a);
+        --landb: light-dark(#ffffff, #131313);
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(30px, 3vw, 40px);
+        --body: 17px;
+        --small: 14px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .grey {
+        background: var(--panel);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #c9c9c9;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .eyebrow {
+        display: block;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 10px;
+      }
+      .dark .eyebrow {
+        color: var(--or);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid currentColor;
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #bdbdbd;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover,
+      .sub a.on {
+        background: #2e2e2e;
+        color: #fff;
+      }
+      /* hero */
+      .hgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin-bottom: 18px;
+      }
+      .bizmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        font-weight: 700;
+        color: #e6e6e6;
+      }
+      .bizmark img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      .hero h1 span {
+        color: var(--or);
+        display: block;
+      }
+      .hero .lead {
+        margin: 22px 0 28px;
+      }
+      .hbtns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+      .kfig {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0 20px;
+        border-top: 1px solid #3a3a3a;
+      }
+      .kfig > div {
+        padding-top: 18px;
+      }
+      .kfig .fig {
+        font-size: clamp(26px, 2.4vw, 34px);
+      }
+      .kfig > div > span {
+        display: block;
+        font-size: var(--small);
+        color: #bdbdbd;
+        margin-top: 8px;
+        line-height: 1.35;
+      }
+      .orbitbox {
+        justify-self: center;
+        width: 100%;
+        max-width: 480px;
+      }
+      .orbit {
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+      }
+      .orbit svg.ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 34%;
+        translate: -50% -50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #262626;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 0 10px rgba(234, 118, 34, 0.16);
+      }
+      .hub img {
+        width: 72%;
+        height: auto;
+      }
+      .planet {
+        position: absolute;
+        width: 19%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: #2a2a2a;
+        border: 1px solid #3e3e3e;
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.25s,
+          transform 0.25s,
+          border-color 0.25s;
+        padding: 0;
+      }
+      .planet svg {
+        width: 52%;
+        height: 52%;
+        color: #fff;
+      }
+      .planet:hover,
+      .planet:focus-visible,
+      .planet.on {
+        background: #353535;
+        border-color: var(--or);
+        transform: scale(1.08);
+      }
+      #needle {
+        transform-origin: 50% 50%;
+        transition: transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+      }
+      .ocap {
+        margin-top: 18px;
+        text-align: center;
+        min-height: 76px;
+      }
+      .ocap b {
+        display: block;
+        font-size: var(--t3);
+      }
+      .ocap span {
+        display: block;
+        color: #bdbdbd;
+        font-size: var(--small);
+        margin: 4px 0 8px;
+      }
+      .ocap a {
+        color: var(--or);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      /* overview */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: start;
+      }
+      .intro {
+        font-size: var(--t3);
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .serve {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .sv {
+        border-radius: 16px;
+        background: var(--panel);
+        padding: 20px;
+      }
+      .sv h3 {
+        font-size: var(--body);
+        margin-bottom: 6px;
+      }
+      .sv p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .sv svg {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 10px;
+        color: var(--ink);
+      }
+      .partners {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .partners span {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: var(--small);
+        font-weight: 600;
+      }
+      /* services */
+      .svcgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(20px, 3vw, 40px);
+        align-items: start;
+      }
+      .svclist {
+        display: grid;
+        gap: 8px;
+      }
+      .svclist button {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 12px 16px;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .svclist button svg {
+        width: 36px;
+        height: 36px;
+        color: var(--ink);
+      }
+      .svclist button b {
+        display: block;
+        font-size: var(--body);
+        line-height: 1.3;
+      }
+      .svclist button small {
+        display: block;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.35;
+      }
+      .svclist button .ar {
+        color: var(--mute);
+        font-size: 20px;
+        transition: transform 0.2s;
+      }
+      .svclist button[aria-selected="true"] {
+        border-color: var(--char);
+        background: var(--char);
+        color: #fff;
+      }
+      .svclist button[aria-selected="true"] svg {
+        color: #fff;
+      }
+      .svclist button[aria-selected="true"] small {
+        color: #c9c9c9;
+      }
+      .svclist button[aria-selected="true"] .ar {
+        color: var(--or);
+        transform: translateX(4px);
+      }
+      .svcpanel {
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        padding: clamp(24px, 3vw, 36px);
+        background: var(--bg);
+      }
+      .svcpanel h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 12px;
+      }
+      .svcpanel .proof {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+        margin: 20px 0;
+      }
+      .svcpanel .proof .fig {
+        color: var(--ink);
+      }
+      .svcpanel .proof span {
+        color: var(--mute);
+        font-size: var(--small);
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .cols h4 {
+        margin: 0 0 8px;
+        font-size: var(--small);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ort);
+      }
+      .tick {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        font-size: var(--small);
+      }
+      .tick li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 6px;
+        line-height: 1.45;
+      }
+      .tick li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 3px solid var(--or);
+        margin-top: 4px;
+      }
+      .linkrow {
+        margin-top: 20px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .linkrow button,
+      .linkrow a {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      .linkrow button:hover,
+      .linkrow a:hover {
+        text-decoration: underline;
+      }
+      /* approach */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        position: relative;
+        margin-bottom: 28px;
+      }
+      .steps::before {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 27px;
+        height: 2px;
+        background: #3a3a3a;
+      }
+      .steps .bar {
+        position: absolute;
+        left: 10%;
+        top: 27px;
+        height: 2px;
+        background: var(--or);
+        transition: width 0.5s ease;
+      }
+      .step {
+        background: none;
+        border: 0;
+        padding: 0 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        position: relative;
+        color: #bdbdbd;
+      }
+      .step .n {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--char);
+        border: 2px solid #4a4a4a;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 20px;
+        color: #fff;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+      }
+      .step b {
+        font-size: var(--body);
+        color: #fff;
+      }
+      .step.done .n {
+        border-color: var(--or);
+      }
+      .step[aria-selected="true"] .n {
+        background: var(--or);
+        border-color: var(--or);
+      }
+      .stepout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(20px, 3vw, 48px);
+        background: #262626;
+        border: 1px solid #333;
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 36px);
+      }
+      .stepout h3 {
+        margin-bottom: 10px;
+      }
+      .stepout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .stepout .tick {
+        color: #e6e6e6;
+      }
+      .stepout .eg {
+        margin-top: 16px;
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      .stepout .eg b {
+        color: var(--or);
+      }
+      /* flagship projects */
+      .flag {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: start;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(22px, 3.5vw, 44px);
+        background: var(--bg);
+      }
+      .flag h3.big {
+        font-size: clamp(22px, 2.4vw, 30px);
+        margin: 6px 0 12px;
+      }
+      .fnums {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 24px;
+      }
+      .fnums > div {
+        background: var(--bg);
+        padding: 18px 20px;
+      }
+      .fnums > div > span {
+        display: block;
+        margin-top: 8px;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.4;
+      }
+      .provbars {
+        display: grid;
+        gap: 10px;
+        margin: 8px 0 20px;
+      }
+      .pbar {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr) 72px;
+        gap: 12px;
+        align-items: center;
+        background: none;
+        border: 0;
+        padding: 6px 0;
+        text-align: left;
+      }
+      .pbar .tr {
+        display: block;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--land);
+        overflow: hidden;
+      }
+      .pbar .fl {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #f6b888;
+        border-radius: 8px;
+        transition:
+          width 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.2s;
+      }
+      .pbar[aria-pressed="true"] .fl {
+        background: var(--or);
+      }
+      .pbar b {
+        font-weight: 700;
+        font-size: var(--small);
+      }
+      .pbar .v {
+        font-weight: 800;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .pout {
+        border-top: 3px solid var(--or);
+        padding-top: 16px;
+      }
+      .pout h3 {
+        margin-bottom: 8px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .fc {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--bg);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .fc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .fc .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .fc .meta b {
+        color: var(--ort);
+      }
+      .fc .tg {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--mute);
+      }
+      .fc .tg i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .fc h3 {
+        font-size: var(--body);
+        line-height: 1.35;
+      }
+      .fc .fig {
+        font-size: 30px;
+        margin-top: 4px;
+      }
+      .fc .fig + span {
+        font-size: var(--small);
+        color: var(--mute);
+        margin-top: -4px;
+      }
+      .fc p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .fc details {
+        font-size: var(--small);
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .fc summary {
+        cursor: pointer;
+        color: var(--ort);
+        font-weight: 700;
+        min-height: 28px;
+      }
+      .fc details ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        color: var(--mute);
+        line-height: 1.5;
+      }
+      .allp {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+      .allp a {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        min-height: 46px;
+        padding: 0 22px;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .allp a:hover {
+        border-color: var(--or);
+      }
+      /* own sites */
+      .own {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .otabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .otabs button {
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #444;
+        background: transparent;
+        font-weight: 600;
+        font-size: var(--small);
+        color: #e6e6e6;
+      }
+      .otabs button[aria-selected="true"] {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+      }
+      .photo {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #2a2a2a;
+        aspect-ratio: 16/9;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+        transition: opacity 0.35s;
+      }
+      .photo .ph {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #a9a9a9;
+        font-size: var(--small);
+        padding: 24px;
+      }
+      .photo .ph svg {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 10px;
+        color: #777;
+      }
+      .onav {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(30, 30, 30, 0.82);
+        border-radius: 999px;
+        padding: 4px;
+        color: #fff;
+        font-size: var(--small);
+        font-weight: 700;
+      }
+      .onav button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--or);
+        color: #fff;
+        font-size: 17px;
+      }
+      .ocard h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 6px;
+      }
+      .ocard .where {
+        color: #bdbdbd;
+        font-size: var(--small);
+        margin-bottom: 18px;
+      }
+      .ospec {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .ospec > div {
+        background: #262626;
+        padding: 14px 16px;
+      }
+      .ospec b {
+        display: block;
+        font-size: 22px;
+        white-space: nowrap;
+      }
+      .ospec span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      .ocard p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .ototal {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid #3a3a3a;
+      }
+      .ototal b {
+        display: block;
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+      }
+      .ototal b i {
+        font-style: normal;
+        color: var(--or);
+      }
+      .ototal span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      /* map */
+      .mapgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .mapbox {
+        position: relative;
+        background: var(--panel);
+        border-radius: 20px;
+        padding: clamp(10px, 2vw, 24px);
+      }
+      .mapbox svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .border path {
+        fill: none;
+        stroke: light-dark(#6f6f6f, #8a8a8a);
+        stroke-width: 5;
+        stroke-linejoin: round;
+      }
+      .dist {
+        fill: light-dark(#ffffff, #262626);
+        stroke: light-dark(#b9b9b9, #4a4a4a);
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+        transition: fill 0.25s;
+      }
+      .dist.hit {
+        fill: #f6b888;
+        cursor: pointer;
+      }
+      .dist.hit.on {
+        fill: var(--or);
+      }
+      .dist.dim {
+        fill: light-dark(#f7f7f7, #1f1f1f);
+      }
+      .dist:hover {
+        stroke: var(--ink);
+        stroke-width: 2.4;
+      }
+      .tip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--char);
+        color: #fff;
+        font-size: var(--small);
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+        translate: -50% -130%;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips button {
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 600;
+        font-size: var(--small);
+      }
+      .chips button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .chips button .dt {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 7px;
+        vertical-align: 1px;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: var(--small);
+        color: var(--mute);
+        margin-top: 14px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        vertical-align: -2px;
+        margin-right: 6px;
+        border: 1px solid light-dark(#b9b9b9, #4a4a4a);
+      }
+      .info {
+        border-top: 3px solid var(--or);
+        padding-top: 18px;
+      }
+      .info .prov {
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        margin: 4px 0 12px;
+      }
+      .info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px;
+        display: grid;
+        gap: 8px;
+        max-height: 240px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      .info li {
+        display: grid;
+        grid-template-columns: 12px minmax(0, 1fr);
+        gap: 10px;
+        font-size: var(--small);
+        line-height: 1.45;
+      }
+      .info li i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-top: 5px;
+      }
+      .locs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        max-height: 176px;
+        overflow-y: auto;
+        padding: 2px 4px 2px 2px;
+        scrollbar-width: thin;
+      }
+      .lochead {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--mute);
+        margin-top: 16px;
+      }
+      .locs button {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 0 12px;
+        font-size: var(--small);
+        min-height: 36px;
+      }
+      .locs button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .mstats {
+        display: flex;
+        gap: 28px;
+        margin: 0 0 20px;
+      }
+      .mstats b {
+        display: block;
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+      }
+      .mstats span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      /* journey */
+      .track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+      }
+      .ms {
+        flex: 0 0 clamp(250px, 26vw, 300px);
+        scroll-snap-align: start;
+        padding-right: 28px;
+      }
+      .ms .yr {
+        font-size: var(--fig);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .ms .dot {
+        position: relative;
+        height: 24px;
+        margin: 16px 0 18px;
+      }
+      .ms .dot::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: -28px;
+        top: 11px;
+        height: 2px;
+        background: var(--line);
+      }
+      .ms .dot::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 4px solid var(--or);
+        box-sizing: border-box;
+      }
+      .ms.big .dot::after {
+        background: var(--or);
+      }
+      .ms .tag {
+        display: block;
+        min-height: 1.6em;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 6px;
+      }
+      .ms h3 {
+        margin-bottom: 8px;
+      }
+      .ms p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.55;
+      }
+      .tnav {
+        display: flex;
+        gap: 8px;
+        justify-self: end;
+      }
+      .tnav button {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 18px;
+      }
+      /* impact */
+      .imp {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .imp > div {
+        background: var(--char);
+        padding: clamp(20px, 2.4vw, 28px);
+      }
+      .imp span {
+        display: block;
+        margin-top: 10px;
+        color: #c9c9c9;
+        font-size: var(--small);
+        line-height: 1.45;
+      }
+      .sdgwrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 48px);
+        margin-top: clamp(40px, 5vw, 64px);
+        align-items: center;
+      }
+      .sdgs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .sdg {
+        border: 0;
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 1;
+        background: none;
+        transition:
+          transform 0.2s,
+          opacity 0.2s;
+        opacity: 0.55;
+      }
+      .sdg img {
+        width: 100%;
+        height: 100%;
+      }
+      .sdg:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+      }
+      .sdg[aria-pressed="true"] {
+        opacity: 1;
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .sdgout h3 {
+        margin: 10px 0;
+      }
+      .sdgout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .sdgout .num {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--or);
+      }
+      /* team */
+      .ga {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ga .teeth {
+        transform-origin: 50px 50px;
+        transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .spin:hover .ga .teeth,
+      .spin:focus-within .ga .teeth {
+        transform: rotate(60deg);
+      }
+      .tgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .tc {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        background: var(--bg);
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .tc .av {
+        width: 88px;
+        flex: none;
+      }
+      .tc.head {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .tc.head .av {
+        width: 112px;
+      }
+      .tc .role {
+        font-size: var(--small);
+        color: var(--ort);
+        font-weight: 700;
+      }
+      .tc.head .role {
+        color: var(--or);
+      }
+      .tc h3 {
+        margin: 2px 0 6px;
+      }
+      .tc p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .tc.head p {
+        color: #c9c9c9;
+      }
+      .tlink {
+        margin-top: 16px;
+        font-size: var(--small);
+      }
+      .tlink a {
+        color: var(--ort);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      /* estimator */
+      .est {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .form {
+        display: grid;
+        gap: 22px;
+      }
+      .form label {
+        display: block;
+        font-weight: 700;
+        font-size: var(--small);
+        margin-bottom: 8px;
+      }
+      .seg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .seg button {
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 600;
+        font-size: var(--small);
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .rangerow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 132px;
+        gap: 14px;
+        align-items: center;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--or);
+        height: 28px;
+      }
+      .numin {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0 10px;
+        background: var(--bg);
+      }
+      .numin input {
+        width: 100%;
+        border: 0;
+        background: none;
+        padding: 10px 0;
+        font-weight: 700;
+        outline: none;
+      }
+      .numin span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .eout {
+        background: var(--char);
+        color: #fff;
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 32px);
+      }
+      .eout .big {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .eout .big .fig {
+        font-size: clamp(44px, 5vw, 64px);
+      }
+      .eout .big span {
+        color: #c9c9c9;
+      }
+      .panels {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 18px 0;
+        min-height: 28px;
+      }
+      .panels i {
+        width: 16px;
+        height: 24px;
+        border-radius: 2px;
+        background: linear-gradient(160deg, #3a4b66, #1f2a3d);
+        border: 1px solid #56688a;
+        animation: pop 0.3s ease both;
+      }
+      .panels em {
+        font-style: normal;
+        color: #c9c9c9;
+        font-size: var(--small);
+        align-self: center;
+        margin-left: 6px;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.4);
+          opacity: 0;
+        }
+      }
+      .egrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .egrid > div {
+        background: #262626;
+        padding: 14px;
+      }
+      .egrid b {
+        display: block;
+        font-size: 22px;
+      }
+      .egrid span {
+        font-size: 12px;
+        color: #bdbdbd;
+        line-height: 1.3;
+        display: block;
+        margin-top: 4px;
+      }
+      .eout .note {
+        font-size: 12px;
+        color: #a9a9a9;
+        margin: 14px 0 0;
+      }
+      /* other businesses */
+      .ogrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .oc {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid #333;
+        background: #262626;
+        border-radius: 16px;
+        padding: 16px;
+        text-decoration: none;
+        color: #fff;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .oc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .oc img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+      .oc b {
+        display: block;
+      }
+      .oc span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      /* cta + footer */
+      .cta {
+        background: var(--or);
+        color: #fff;
+      }
+      .cta .wrap {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--char);
+      }
+      .cta .btn.ghost {
+        background: transparent;
+        color: #fff;
+      }
+      .cta p {
+        margin: 8px 0 0;
+        max-width: 52ch;
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 1000px) {
+        .fgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .imp {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sdgwrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .kfig {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .kfig > div:nth-child(n + 3) {
+          padding-top: 22px;
+        }
+        .tgrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .tc.head {
+          grid-column: 1/-1;
+        }
+        .ogrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 800px) {
+        :root {
+          --body: 16px;
+        }
+        .hgrid,
+        .two,
+        .mapgrid,
+        .shead,
+        .svcgrid,
+        .flag,
+        .est,
+        .stepout,
+        .own {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tnav {
+          justify-self: start;
+        }
+        .orbitbox {
+          max-width: 360px;
+        }
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+        }
+        .steps::before,
+        .steps .bar {
+          display: none;
+        }
+        .step {
+          flex-direction: row;
+          text-align: left;
+          gap: 14px;
+          padding: 0;
+        }
+        .step .n {
+          width: 44px;
+          height: 44px;
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 520px) {
+        .fgrid,
+        .tgrid,
+        .ogrid,
+        .serve,
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tc .av {
+          width: 72px;
+        }
+        .tc.head .av {
+          width: 88px;
+        }
+        .imp > div {
+          padding: 18px 16px;
+        }
+        .imp .fig {
+          font-size: 26px;
+        }
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        .pbar {
+          grid-template-columns: 92px minmax(0, 1fr) 64px;
+          gap: 10px;
+        }
+        .egrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .rangerow {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .svclist button {
+          grid-template-columns: 36px minmax(0, 1fr) auto;
+          padding: 10px 12px;
+        }
+        .svclist button svg {
+          width: 30px;
+          height: 30px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #needle,
+        .planet,
+        .sdg,
+        .fc,
+        .oc,
+        .ga .teeth,
+        .pbar .fl,
+        .steps .bar {
+          transition: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .panels i {
+          animation: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html">About us</a><a href="team.html">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb cur" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html" aria-current="page"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        </div>
+        <a class="btn" href="contact.html#enquiry">Start a project</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="sub" aria-label="On this page">
+        <div class="in" id="subnav">
+          <a href="#overview">Overview</a><a href="#services">Services</a><a href="#approach">How we work</a
+          ><a href="#flagship">Flagship projects</a><a href="#own">Our own solar</a
+          ><a href="#where">Where we work</a><a href="#journey">Journey</a><a href="#impact">Impact</a
+          ><a href="#team">Team</a><a href="#estimate">Solar estimator</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="band dark hero" id="top">
+      <div class="wrap hgrid">
+        <div>
+          <div class="crumb">Home / Businesses / CEMS Energy</div>
+          <div class="bizmark">
+            <img src="assets/cems-energy.png" alt="" width="160" height="160" />CEMS Energy
+          </div>
+          <h1>Clean, reliable power <span>for the places that matter.</span></h1>
+          <p class="lead">
+            We plan, design and install solar and energy systems for hospitals, schools, refugee villages,
+            industry and hydropower plants across Pakistan. UN agencies and government are among our
+            long-standing clients.
+          </p>
+          <div class="hbtns">
+            <a class="btn" href="#estimate">Size a solar system</a
+            ><a class="btn ghost" href="#flagship">See our projects</a>
+          </div>
+          <div class="kfig" id="kfig"></div>
+        </div>
+        <div class="orbitbox">
+          <div class="orbit" id="orbit">
+            <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+              <circle
+                cx="200"
+                cy="200"
+                r="150"
+                fill="none"
+                stroke="#3a3a3a"
+                stroke-width="2"
+                stroke-dasharray="3 7"
+              />
+              <circle cx="200" cy="200" r="188" fill="none" stroke="#2b2b2b" stroke-width="1" />
+              <g id="needle">
+                <path d="M200 200 L200 62" stroke="#EA7622" stroke-width="6" stroke-linecap="round" />
+              </g>
+            </svg>
+            <div class="hub">
+              <img src="assets/cems-energy.png" alt="CEMS Energy" width="160" height="160" />
+            </div>
+          </div>
+          <div class="ocap" id="ocap" aria-live="polite"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="overview">
+      <div class="wrap two">
+        <div class="reveal">
+          <span class="eyebrow">Overview</span>
+          <h2 style="margin-bottom: 24px">Energy is where CEMS began</h2>
+          <p class="intro" id="ovIntro"></p>
+          <div id="ovBody"></div>
+          <div class="partners" id="partners" aria-label="Clients"></div>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-bottom: 16px">Who we work for</h3>
+          <div class="serve" id="serve"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="services">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Services</span>
+            <h2>What we do</h2>
+          </div>
+          <p class="lead">
+            Five services that take a project from the first site visit to a working system. Choose one to see
+            what it includes and where we have delivered it.
+          </p>
+        </div>
+        <div class="svcgrid">
+          <div class="svclist" id="svclist" role="tablist" aria-label="Services"></div>
+          <div class="svcpanel" id="svcpanel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="approach">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">How we work</span>
+            <h2>From site survey to switch-on</h2>
+          </div>
+          <p class="lead">
+            One team stays with each project through all five stages, so nothing is lost between the people
+            who measure, design, build and maintain.
+          </p>
+        </div>
+        <div class="steps" id="steps" role="tablist" aria-label="Project stages">
+          <div class="bar" id="stepbar"></div>
+        </div>
+        <div class="stepout" id="stepout" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band grey" id="flagship">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Flagship projects</span>
+            <h2>Our flagship projects</h2>
+          </div>
+          <p class="lead">
+            A selection of our largest and most important energy work. The full list of CEMS projects is on
+            the Projects page.
+          </p>
+        </div>
+        <div class="flag">
+          <div class="reveal">
+            <span class="eyebrow">UNHCR · 2023 to 2025</span>
+            <h3 class="big">Solar power for 92 hospitals, universities and schools</h3>
+            <p class="lead">
+              Under a frame agreement with UNHCR, we assessed, designed and supervised solar systems for
+              public health and education facilities that serve refugee and host communities in three
+              provinces.
+            </p>
+            <div class="fnums" id="fnums"></div>
+          </div>
+          <div class="reveal">
+            <h3 style="margin-bottom: 6px">Solar installed by province</h3>
+            <p class="small" style="margin-bottom: 12px">Select a province to see some of the facilities.</p>
+            <div class="provbars" id="provbars" role="group" aria-label="Solar installed by province"></div>
+            <div class="pout" id="pout" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="fgrid" id="fgrid"></div>
+        <div class="allp"><a href="#top">View all CEMS projects &rarr;</a></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="own">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Our own solar</span>
+            <h2>Solar we built and run ourselves</h2>
+          </div>
+          <p class="lead">
+            Our own poultry farms and hotel run on solar systems we designed and installed. Each one shows
+            clients what our systems deliver day to day.
+          </p>
+        </div>
+        <div class="own">
+          <div>
+            <div class="otabs" id="otabs" role="tablist" aria-label="Our solar sites"></div>
+            <div class="photo" id="ophoto"></div>
+          </div>
+          <div class="ocard" id="ocard" role="tabpanel" aria-live="polite"></div>
+        </div>
+        <div class="ototal" id="ototal"></div>
+      </div>
+    </section>
+
+    <section class="band" id="where">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Where we work</span>
+            <h2>Energy work in <span id="dcount">28</span> districts</h2>
+          </div>
+          <p class="lead">
+            Orange districts have CEMS Energy sites. Filter by service, then select a district to see the
+            villages, facilities and plants there.
+          </p>
+        </div>
+        <div class="mapgrid">
+          <div class="mapbox">
+            <svg
+              id="map"
+              viewBox="27 28 1628 1544"
+              role="img"
+              aria-label="District map of Pakistan with CEMS Energy districts highlighted"
+            ></svg>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div>
+            <div class="mstats" id="mstats"></div>
+            <div
+              class="chips"
+              id="mType"
+              role="group"
+              aria-label="Filter the map by service"
+              style="margin-bottom: 22px"
+            ></div>
+            <div class="info" id="info" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i style="background: #f6b888"></i>District with CEMS Energy work</span
+          ><span><i style="background: var(--or)"></i>Selected</span
+          ><span>District boundaries are simplified.</span>
+        </div>
+      </div>
+    </section>
+    <section class="band grey" id="journey">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Journey</span>
+            <h2>Our energy journey</h2>
+          </div>
+          <div class="tnav">
+            <button type="button" id="tprev" aria-label="Earlier">&#8592;</button
+            ><button type="button" id="tnext" aria-label="Later">&#8594;</button>
+          </div>
+        </div>
+        <div class="track" id="track" tabindex="0" aria-label="CEMS Energy milestones"></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="impact">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Impact</span>
+            <h2>What the work adds up to</h2>
+          </div>
+          <p class="lead">
+            CEMS Energy contributes to five of the UN Sustainable Development Goals. Select a goal to see how.
+          </p>
+        </div>
+        <div class="imp" id="imp"></div>
+        <div class="sdgwrap">
+          <div class="sdgs" id="sdgs" role="group" aria-label="UN Sustainable Development Goals"></div>
+          <div class="sdgout" id="sdgout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="team">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Team</span>
+            <h2>The people behind CEMS Energy</h2>
+          </div>
+          <p class="lead">
+            A focused engineering team, backed by CEMS’s MEP, O&amp;M and systems specialists when a project
+            needs them.
+          </p>
+        </div>
+        <div class="tgrid" id="tgrid"></div>
+        <p class="tlink"><a href="#top">Meet everyone at CEMS &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="band grey" id="estimate">
+      <div class="wrap est">
+        <div>
+          <span class="eyebrow">Solar estimator</span>
+          <h2 style="margin-bottom: 16px">How much solar would your building need?</h2>
+          <p class="lead" style="margin-bottom: 28px">
+            Tell us roughly how much electricity you use. We will show an indicative system size, then our
+            engineers can confirm it with a site assessment.
+          </p>
+          <div class="form">
+            <div>
+              <label id="ftl">Type of building</label>
+              <div class="seg" id="ftype" role="group" aria-labelledby="ftl"></div>
+            </div>
+            <div>
+              <label for="units">Electricity used per month</label>
+              <div class="rangerow">
+                <input
+                  type="range"
+                  id="urange"
+                  min="200"
+                  max="60000"
+                  step="100"
+                  aria-label="Units per month"
+                />
+                <div class="numin">
+                  <input id="units" type="number" min="50" max="500000" inputmode="numeric" /><span>kWh</span>
+                </div>
+              </div>
+              <p class="small" style="margin: 8px 0 0">The “units” figure on your electricity bill.</p>
+            </div>
+            <div>
+              <label id="fcl">Share of use to cover with solar</label>
+              <div class="seg" id="fcover" role="group" aria-labelledby="fcl"></div>
+            </div>
+          </div>
+        </div>
+        <div class="eout" aria-live="polite">
+          <span class="eyebrow">Indicative system</span>
+          <div class="big">
+            <div class="fig" id="eKw">0</div>
+            <span>kW of solar</span>
+          </div>
+          <div class="panels" id="epanels" aria-hidden="true"></div>
+          <div class="egrid">
+            <div><b id="ePan">0</b><span>panels of about 585 W</span></div>
+            <div><b id="eArea">0</b><span>m² of roof or ground</span></div>
+            <div><b id="eGen">0</b><span>kWh made a year</span></div>
+            <div><b id="eCo2">0</b><span>t of CO₂ avoided a year</span></div>
+            <div><b id="eTree">0</b><span>trees’ worth of CO₂ a year</span></div>
+            <div><b id="eShare">0%</b><span>of your use covered</span></div>
+          </div>
+          <a class="btn" href="#contact" style="width: 100%">Request a site assessment</a>
+          <p class="note">
+            Indicative only. Based on about 1,450 kWh a year per kW installed in Khyber Pakhtunkhwa and the
+            CO₂ rate behind CEMS’s solar portfolio. Real designs depend on roof space, shading, load profile
+            and grid or battery needs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="others">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Other CEMS businesses</h2>
+          <p class="lead">Energy projects often draw on our other teams. Explore the rest of CEMS.</p>
+        </div>
+        <div class="ogrid" id="ogrid"></div>
+      </div>
+    </section>
+
+    <section class="band cta" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Planning an energy project?</h2>
+          <p>Talk to the CEMS Energy team about an assessment, a design or a frame agreement.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a class="btn" href="contact.html#enquiry">Contact CEMS Energy</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ================= DATA: swap this block for each business page ================= */
+        const ICON = {
+          solar:
+            '<rect x="6" y="20" width="36" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="3" transform="skewX(-12) translate(5 0)"/><path d="M14 30 H40 M22 20 L19 40 M31 20 L28 40" stroke="currentColor" stroke-width="2" transform="skewX(-12) translate(5 0)"/><circle cx="36" cy="10" r="5" fill="none" stroke="#EA7622" stroke-width="3"/>',
+          assess:
+            '<rect x="9" y="6" width="26" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 16 H29 M15 23 H25" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="33" r="7" fill="none" stroke="#EA7622" stroke-width="3"/><path d="M37 38 L42 43" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/>',
+          iso: '<path d="M24 6 A18 18 0 1 1 8 30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 24 L34 14" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.5" fill="#EA7622"/><path d="M6 22 L10 30 L16 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+          hydro:
+            '<path d="M24 5 C24 5 11 20 11 29 A13 13 0 0 0 37 29 C37 20 24 5 24 5 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 18 L19 30 H25 L22 40 L30 26 H24 Z" fill="#EA7622"/>',
+          build:
+            '<path d="M30 6 A9 9 0 0 0 21 18 L7 32 A4 4 0 0 0 13 38 L27 24 A9 9 0 0 0 39 15 L33 19 L28 17 L27 12 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="10.5" cy="35" r="2" fill="#EA7622"/>',
+          om: '<circle cx="24" cy="24" r="8" fill="none" stroke="#EA7622" stroke-width="3"/><path d="M24 5 V11 M24 37 V43 M5 24 H11 M37 24 H43 M10.5 10.5 L14.8 14.8 M33.2 33.2 L37.5 37.5 M10.5 37.5 L14.8 33.2 M33.2 14.8 L37.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+          un: '<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 24 H41 M24 7 C17 14 17 34 24 41 C31 34 31 14 24 7" fill="none" stroke="#EA7622" stroke-width="2.5"/>',
+          gov: '<path d="M6 18 L24 7 L42 18 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 22 V36 M19 22 V36 M29 22 V36 M37 22 V36" stroke="#EA7622" stroke-width="3"/><path d="M6 40 H42" stroke="currentColor" stroke-width="3"/>',
+          ind: '<path d="M6 40 V22 L16 28 V22 L26 28 V12 H34 V40 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M12 34 H18 M22 34 H28" stroke="#EA7622" stroke-width="3"/>',
+          com: '<path d="M8 40 V22 L18 14 L28 22 V40 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M28 40 V26 L36 20 L44 26 V40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="30" r="3.5" fill="#EA7622"/>',
+        };
+        const D = {
+          name: "CEMS Energy",
+          logo: "assets/cems-energy.png",
+          accent: "#F2B705",
+          heroFigs: [
+            ["5.2", " MW", "of solar for health and education"],
+            ["92", "", "hospitals, universities and schools on solar"],
+            ["599", " MW", "of hydropower capacity supported"],
+            ["9", "", "ISO 50001 energy management systems"],
+          ],
+          intro:
+            "CEMS started as an engineering consultancy focused on energy. Today CEMS Energy is the part of the group that makes power cleaner, cheaper and more reliable.",
+          body: [
+            "Since 2019 we have worked for UN agencies, provincial government and industry. We study how a site uses energy, then design and deliver the systems that improve it: solar for hospitals, universities and refugee villages, energy management systems for factories, and auxiliary systems for hydropower plants.",
+            "We also install solar for clients and run it on our own poultry farms and hotel. Our work reaches from Chitral to Chagai, often in places where the grid is weak and every unit of power counts.",
+          ],
+          partners: ["UNHCR", "UNIDO", "USAID", "PEDO"],
+          serve: [
+            [
+              "un",
+              "Humanitarian and development partners",
+              "UN agencies and donors that need reliable delivery in hard-to-reach districts.",
+            ],
+            [
+              "gov",
+              "Government and public services",
+              "Provincial energy bodies, public hospitals and universities.",
+            ],
+            [
+              "ind",
+              "Industry",
+              "Steel, food, pharmaceutical, chemical, textile and marble plants that want lower energy costs.",
+            ],
+            [
+              "com",
+              "Communities",
+              "Refugee villages and host communities that need light, safety and power.",
+            ],
+          ],
+          services: [
+            {
+              k: "solar",
+              n: "Solar design and consultancy",
+              s: "Designs, drawings, BOQs and supervision",
+              d: "We design grid-tied, off-grid and hybrid solar systems for hospitals, universities, schools, offices and refugee villages, including solar lamps and street lighting. Each design starts with a site assessment. We then prepare drawings, bills of quantities (BOQs) and tender documents, and supervise installation and commissioning.",
+              fig: ["5.2", " MW", "installed at 92 health and education facilities"],
+              del: [
+                "Site and load assessment",
+                "System design and single-line drawings",
+                "BOQs, cost estimates and tender documents",
+                "Installation supervision and commissioning",
+                "Solar lamps and solar street lighting",
+              ],
+              eg: [
+                "16 health and 76 education facilities for UNHCR",
+                "4,000 solar lamps designed for 27 refugee villages",
+                "Solar street lights assessed for 22 refugee villages",
+              ],
+            },
+            {
+              k: "build",
+              n: "Solar installation",
+              s: "Supply, installation and commissioning",
+              d: "We also build solar systems ourselves, from supply and installation to commissioning, monitoring and net metering. We have installed on-grid and hybrid systems from 6 kW to 150 kW for clients and for our own poultry farms and hotel.",
+              fig: ["343", " kW", "installed by our own team"],
+              del: [
+                "Load analysis and system sizing",
+                "Supply of panels, inverters and batteries",
+                "Installation and commissioning",
+                "Remote performance monitoring",
+                "Net metering applications",
+              ],
+              eg: [
+                "Naguman poultry sheds: 121 kW hybrid",
+                "Chamkani poultry shed: 42 kW on-grid and 6 kW hybrid",
+                "Florid Hotel Kalam: 24 kW hybrid",
+                "A crush plant for a client: 150 kW",
+              ],
+            },
+            {
+              k: "assess",
+              n: "Energy assessments and feasibility",
+              s: "Baselines, surveys and market studies",
+              d: "Before any equipment is bought, we find out how energy is used and what will work. We carry out energy baseline and needs assessments, feasibility surveys, facility energy audits and market surveys, and turn the results into clear recommendations and tender-ready documents.",
+              fig: ["49", "", "refugee villages assessed for solar lighting"],
+              del: [
+                "Energy baseline and needs assessments",
+                "Feasibility surveys for energy projects",
+                "Facility energy audits",
+                "Market surveys and supplier mapping",
+                "Tender documents for energy-efficient appliances",
+              ],
+              eg: [
+                "Energy baseline survey in refugee villages for UNHCR",
+                "Feasibility surveys in Khazana, Naguman and Saranan",
+                "Energy assessments at RHC Martung and SPMK Puran, Shangla",
+              ],
+            },
+            {
+              k: "iso",
+              n: "Energy management (ISO 50001)",
+              s: "Energy management systems and efficiency",
+              d: "We help factories and campuses set up an energy management system that keeps saving year after year. With UNIDO, we implemented ISO 50001 at nine industrial and university sites in Khyber Pakhtunkhwa and Balochistan, from the first energy review to staff training and certification support.",
+              fig: ["9", "", "ISO 50001 systems implemented with UNIDO"],
+              del: [
+                "Energy reviews, baselines and performance indicators",
+                "ISO 50001 policies, procedures and records",
+                "Staff training and awareness sessions",
+                "Certification readiness and internal audits",
+                "Efficiency measures and monitoring",
+              ],
+              eg: [
+                "FF Steel, Qarshi Industries and English Biscuit Manufacturers, KP",
+                "University of Engineering and Technology, Peshawar",
+                "Four industrial units in Balochistan",
+              ],
+            },
+            {
+              k: "hydro",
+              n: "Hydropower auxiliary systems",
+              s: "Design and consultancy for power plants",
+              d: "A hydropower plant relies on its auxiliary systems to start, run and stay safe. For the Pakhtunkhwa Energy Development Organization (PEDO) and its lead consultants, we designed auxiliary systems for four plants ranging from 11.8 MW to 440 MW.",
+              fig: ["599", " MW", "across four hydropower plants"],
+              del: [
+                "Auxiliary system design",
+                "Electrical and mechanical balance-of-plant consultancy",
+                "Design reviews and specifications",
+                "Support to the lead design consultant",
+              ],
+              eg: [
+                "Kari Mashkur, 440 MW, Chitral",
+                "Gabral Kalam, 110 MW, and Daral Khwar, 37 MW, Swat",
+                "Karora, 11.8 MW, Shangla",
+              ],
+            },
+          ],
+          steps: [
+            [
+              "Assess",
+              "We visit the site, measure the load and talk to the people who use the building.",
+              [
+                "Site surveys and load measurement",
+                "Energy baselines and needs assessments",
+                "Roof, shading, grid and security checks",
+              ],
+              "An energy baseline survey across refugee villages for UNHCR in 2020.",
+            ],
+            [
+              "Design",
+              "We turn the findings into a system that fits the site and the budget.",
+              ["System sizing and design", "Drawings and single-line diagrams", "BOQs and cost estimates"],
+              "Designs, drawings and BOQs for solar lamps in 27 refugee villages in 2025.",
+            ],
+            [
+              "Procure",
+              "We prepare the documents that buy the right equipment at the right price.",
+              ["Specifications and tender documents", "Market surveys", "Support with bid evaluation"],
+              "Market surveys and tender documents for energy-efficient appliances in 2021.",
+            ],
+            [
+              "Build and supervise",
+              "We install or supervise the installation, then test every system before handover.",
+              [
+                "Installation or installation supervision",
+                "Quality checks and testing",
+                "Commissioning and handover",
+              ],
+              "5.2 MW commissioned at 92 health and education facilities.",
+            ],
+            [
+              "Operate and improve",
+              "We monitor performance and help clients keep saving.",
+              ["Remote monitoring", "Maintenance and after-sales service", "Training and energy management"],
+              "Monitoring the solar systems on our own farms and at Florid Hotel Kalam.",
+            ],
+          ],
+          flag: {
+            nums: [
+              ["5.2", " MW", "of solar installed"],
+              ["16", "", "health facilities"],
+              ["76", "", "education facilities"],
+              ["263", " kW", "for facilities serving people with disabilities"],
+            ],
+            prov: [
+              [
+                "bl",
+                "Balochistan",
+                2.7,
+                "More than half of the total, including the University of Balochistan in Quetta and Pak-Afghan Dosti Hospital in Chaman.",
+              ],
+              [
+                "kp",
+                "Khyber Pakhtunkhwa",
+                1.5,
+                "Including Lady Reading Hospital, Hayatabad Medical Complex and UET Peshawar.",
+              ],
+              [
+                "sd",
+                "Sindh",
+                1.0,
+                "Including the National Institute of Cardiovascular Diseases (NICVD), Karachi.",
+              ],
+            ],
+          },
+          types: {
+            solar: ["Solar design", "#EA7622"],
+            build: ["Solar installation", "#C4392B"],
+            assess: ["Assessments", "#2F80C1"],
+            iso: ["ISO 50001", "#3F9A5A"],
+            hydro: ["Hydropower", "#7A5BC7"],
+          },
+          flagships: [
+            {
+              t: "assess",
+              y: "2025",
+              c: "UNHCR",
+              n: "Solar lighting for 49 refugee villages",
+              f: ["49", "", "villages in KP and Balochistan"],
+              d: "Site visits and designs to place 4,000 solar lamps in 27 villages, and assessments for solar street lights in 22 more.",
+              list: [
+                "Solar lamps: 27 villages in 14 districts",
+                "Street lights: 22 villages in 13 districts",
+                "Designs, drawings and BOQs for every site",
+              ],
+            },
+            {
+              t: "iso",
+              y: "2019",
+              c: "UNIDO",
+              n: "ISO 50001 for nine industrial and university sites",
+              f: ["9", "", "sites in KP and Balochistan"],
+              d: "Energy management systems that help plants and a university use less energy for the same output.",
+              list: [
+                "FF Steel, Peshawar",
+                "UET Peshawar",
+                "Qarshi Industries",
+                "English Biscuit Manufacturers",
+                "Imran Marble Industry",
+                "Gatron Industries",
+                "Siddiq Sons",
+                "Digital Dyeing",
+                "Shafi Gluco Chem",
+              ],
+            },
+            {
+              t: "hydro",
+              y: "2020 to 2021",
+              c: "PEDO",
+              n: "Auxiliary systems for four hydropower plants",
+              f: ["599", " MW", "of generating capacity"],
+              d: "Auxiliary system design and consultancy for plants in Swat, Chitral and Shangla, working with lead consultants AGES and GRC.",
+              list: [
+                "Kari Mashkur, 440 MW, Chitral",
+                "Gabral Kalam, 110 MW, Swat",
+                "Daral Khwar, 37 MW, Swat",
+                "Karora, 11.8 MW, Shangla",
+              ],
+            },
+            {
+              t: "assess",
+              y: "2020 to 2022",
+              c: "UNHCR",
+              n: "Energy surveys in refugee villages",
+              f: ["3", "", "feasibility studies, plus a national baseline"],
+              d: "Surveys of how refugee households and facilities use energy, followed by market surveys, tender documents and training.",
+              list: [
+                "Energy baseline and needs assessment, 2020",
+                "Market surveys and tender documents, 2021",
+                "Feasibility surveys in Khazana, Naguman and Saranan, 2021 to 2022",
+              ],
+            },
+          ],
+          own: [
+            {
+              n: "Naguman poultry sheds",
+              w: "Naguman, Peshawar · completed 2024",
+              ph: [
+                [
+                  "assets/naguman-sheds.jpg",
+                  "Solar panels on the roofs of the Naguman poultry sheds",
+                  "50% 30%",
+                ],
+                [
+                  "assets/naguman-shed-2.jpg",
+                  "Rows of solar panels on the roof of a second Naguman poultry shed",
+                  "50% 85%",
+                ],
+              ],
+              kw: "121 kW",
+              type: "Hybrid",
+              d: "Solar across four poultry sheds powers ventilation, lighting and temperature control, the loads that keep birds healthy, with battery backup for outages.",
+            },
+            {
+              n: "Chamkani poultry shed",
+              w: "Chamkani, Peshawar · completed 2024",
+              ph: [
+                [
+                  "assets/chamkani-shed.jpg",
+                  "Ground-mounted solar panels beside the Chamkani poultry shed",
+                  "50% 50%",
+                ],
+              ],
+              kw: "48 kW",
+              type: "42 kW on-grid + 6 kW hybrid",
+              d: "A 42 kW on-grid system covers the shed’s daily load, alongside a separate 6 kW hybrid system with battery backup.",
+            },
+            {
+              n: "Florid Hotel Kalam",
+              w: "Kalam, Swat · completed 2024",
+              ph: [
+                [
+                  "assets/florid-hotel-solar.jpg",
+                  "Solar panels over the courtyard of Florid Hotel Kalam, with mountains behind",
+                  "50% 50%",
+                ],
+                [
+                  "assets/florid-hotel-hybrid.jpg",
+                  "Inverters and battery bank of the hotel’s hybrid system",
+                  "50% 50%",
+                ],
+              ],
+              kw: "24 kW",
+              type: "Hybrid",
+              d: "A hybrid system with battery storage powers lighting, heating and guest services in a remote mountain valley, cutting the hotel’s use of diesel generators.",
+            },
+          ],
+          /* district id, label, province, [[type, site]] */
+          sites: [
+            [
+              "peshawar",
+              "Peshawar",
+              "kp",
+              [
+                ["solar", "Lady Reading Hospital, Hayatabad Medical Complex and UET Peshawar on solar"],
+                ["build", "Naguman poultry sheds, 121 kW hybrid"],
+                ["build", "Chamkani poultry shed, 42 kW on-grid and 6 kW hybrid"],
+                ["assess", "Feasibility surveys in Khazana and Naguman refugee villages"],
+                ["solar", "Solar lamps: Khurasan, Mera Kachori, Baghwanan"],
+                ["assess", "Street-light assessments: Badaber, Kababian, Shamshatoo"],
+                ["iso", "ISO 50001 at FF Steel and UET Peshawar"],
+              ],
+            ],
+            [
+              "swat",
+              "Swat",
+              "kp",
+              [
+                ["build", "Florid Hotel Kalam, 24 kW hybrid"],
+                ["hydro", "Gabral Kalam Hydro Power Plant, 110 MW"],
+                ["hydro", "Daral Khwar Hydro Power Plant, 37 MW"],
+              ],
+            ],
+            [
+              "chitral",
+              "Chitral",
+              "kp",
+              [
+                ["hydro", "Kari Mashkur Hydro Power Plant, 440 MW"],
+                ["assess", "Street-light assessment: Kalkatak"],
+              ],
+            ],
+            [
+              "shangla",
+              "Shangla",
+              "kp",
+              [
+                ["hydro", "Karora Hydro Power Plant, 11.8 MW"],
+                ["assess", "Energy assessments: RHC Martung, SPMK Puran"],
+              ],
+            ],
+            [
+              "nowshera",
+              "Nowshera",
+              "kp",
+              [
+                ["solar", "Solar lamps: Turkaman"],
+                ["assess", "Street-light assessments: Akora Khattak, Khairabad"],
+              ],
+            ],
+            [
+              "mardan",
+              "Mardan",
+              "kp",
+              [
+                ["solar", "Solar lamps: Baghicha"],
+                ["assess", "Street-light assessment: Jalala"],
+              ],
+            ],
+            ["haripur", "Haripur", "kp", [["solar", "Solar lamps: Basu Mera, Padana, Pania"]]],
+            ["kohat", "Kohat", "kp", [["solar", "Solar lamps: Gamkol, Oblan, Ghulam Banda, Chechana"]]],
+            [
+              "hangu",
+              "Hangu",
+              "kp",
+              [
+                ["solar", "Solar lamps: Kata Kanri, Lakhti Banda, Thall"],
+                ["assess", "Street-light assessments: Darsamand, Kahi"],
+              ],
+            ],
+            ["lakki-marwat", "Lakki Marwat", "kp", [["solar", "Solar lamps: Gandi Khankhel"]]],
+            ["bannu", "Bannu", "kp", [["solar", "Solar lamps: Bezan Khel"]]],
+            ["buner", "Buner", "kp", [["solar", "Solar lamps: Koga"]]],
+            [
+              "lower-dir",
+              "Lower Dir",
+              "kp",
+              [
+                ["solar", "Solar lamps: Chakdara, Timar"],
+                ["assess", "Street-light assessment: Toor"],
+              ],
+            ],
+            ["upper-dir", "Upper Dir", "kp", [["assess", "Street-light assessment: Barawal"]]],
+            [
+              "charsadda",
+              "Charsadda",
+              "kp",
+              [["assess", "Street-light assessments: Hajizai, Munda, Utmanzai"]],
+            ],
+            ["dera-ismail-khan", "D.I. Khan", "kp", [["assess", "Street-light assessment: Zafarabad"]]],
+            ["malakand", "Malakand", "kp", [["assess", "Street-light assessment: Zangal Patai"]]],
+            ["mansehra", "Mansehra", "kp", [["assess", "Street-light assessments: Bareri, Ichirian, Khaki"]]],
+            ["swabi", "Swabi", "kp", [["assess", "Street-light assessments: Barakai, Gandaf"]]],
+            ["tank", "Tank", "kp", [["assess", "Street-light assessment: Dabara"]]],
+            ["quetta", "Quetta", "bl", [["solar", "University of Balochistan on solar"]]],
+            ["killa-abdullah", "Chaman", "bl", [["solar", "Pak-Afghan Dosti Hospital on solar"]]],
+            [
+              "pishin",
+              "Pishin",
+              "bl",
+              [
+                ["assess", "Feasibility survey in Saranan refugee village"],
+                ["solar", "Solar lamps: Old Saranan, Surkhab"],
+              ],
+            ],
+            ["loralai", "Loralai", "bl", [["solar", "Solar lamps: Ghazgai Minara, Kotwai"]]],
+            ["chaghai", "Chagai", "bl", [["solar", "Solar lamps: Lejay Karez, Posti"]]],
+            ["killa-saifullah", "Qilla Saifullah", "bl", [["solar", "Solar lamps: Malgagai"]]],
+            [
+              "lasbela",
+              "Lasbela",
+              "bl",
+              [
+                [
+                  "iso",
+                  "ISO 50001 at four industrial units: Gatron Industries, Siddiq Sons, Digital Dyeing and Shafi Gluco Chem",
+                ],
+              ],
+            ],
+            ["karachi", "Karachi", "sd", [["solar", "NICVD Karachi on solar"]]],
+          ],
+          provs: { kp: "Khyber Pakhtunkhwa", bl: "Balochistan", sd: "Sindh" },
+          journey: [
+            [
+              "2019",
+              "Energy management for industry",
+              "ISO 50001 at nine factories and a university for UNIDO, in KP and Balochistan.",
+              "ISO 50001",
+              1,
+            ],
+            [
+              "2020",
+              "First UNHCR energy survey",
+              "An energy baseline and needs assessment across refugee villages.",
+              "Assessments",
+              0,
+            ],
+            [
+              "2020",
+              "Hydropower auxiliary systems",
+              "Design and consultancy for PEDO plants in Swat, Chitral and Shangla, up to 440 MW.",
+              "Hydropower",
+              0,
+            ],
+            [
+              "2021",
+              "From surveys to solutions",
+              "Market surveys, tender documents and feasibility studies in Khazana, Naguman and Saranan.",
+              "Assessments",
+              0,
+            ],
+            [
+              "2023",
+              "UNHCR frame agreement",
+              "Selected by UNHCR for solar design and consultancy across Pakistan.",
+              "Solar design",
+              1,
+            ],
+            [
+              "2024",
+              "5.2 MW of solar",
+              "16 health and 76 education facilities on solar across KP, Balochistan and Sindh.",
+              "Solar design",
+              1,
+            ],
+            [
+              "2024",
+              "Solar on our own sites",
+              "Our poultry sheds in Naguman and Chamkani and Florid Hotel Kalam switch to solar.",
+              "Solar installation",
+              0,
+            ],
+            [
+              "2025",
+              "Light for refugee villages",
+              "Designs for 4,000 solar lamps in 27 villages and street-light assessments in 22 more.",
+              "Solar design",
+              0,
+            ],
+          ],
+          impact: [
+            ["5.2 MW", "of solar for public health and education"],
+            ["5,800 t", "of CO₂ avoided a year"],
+            ["193 kW", "of solar on our own farms and hotel"],
+            ["49", "refugee villages planned for solar lighting"],
+          ],
+          sdg: [
+            [
+              7,
+              "Affordable and clean energy",
+              "#FCC30B",
+              "5.2 MW of solar at 16 health and 76 education facilities, and solar lighting planned for 49 refugee villages.",
+            ],
+            [
+              13,
+              "Climate action",
+              "#3F7E44",
+              "About 5,800 tonnes of CO₂ avoided each year by the solar systems we have delivered.",
+            ],
+            [
+              10,
+              "Reduced inequalities",
+              "#DD1367",
+              "263 kW of solar for facilities serving people with disabilities, and energy access for refugee and host communities.",
+            ],
+            [
+              9,
+              "Industry, innovation and infrastructure",
+              "#FD6925",
+              "Auxiliary systems for 599 MW of hydropower, and energy management for industry.",
+            ],
+            [
+              12,
+              "Responsible consumption and production",
+              "#BF8B2E",
+              "ISO 50001 at nine industrial and university sites, so they use less energy for the same output.",
+            ],
+          ],
+          team: [
+            [
+              "Engr Farhan Khattak",
+              "Head of CEMS Energy",
+              "Leads our solar design, energy audit and energy management projects for hospitals, schools and development partners.",
+              1,
+            ],
+            [
+              "Engr Safi Ullah",
+              "Energy Engineer",
+              "Carries out site assessments, system sizing, designs and BOQs.",
+            ],
+            [
+              "Abid",
+              "Energy Projects Coordinator",
+              "Coordinates field teams, clients and schedules across project sites.",
+            ],
+          ],
+          others: [
+            ["CEMS MEP", "assets/cems-mep.png", "Building services design and installation"],
+            ["CEMS O&M", "assets/cems-om.png", "Operation and maintenance of critical infrastructure"],
+            ["CEMS Hospitality", "assets/cems-hospitality.png", "Florid Hotel Kalam"],
+            ["CEMS Poultry", "assets/cems-poultry.png", "Broiler production and food security"],
+          ],
+        };
+        /* ================= end of DATA ================= */
+
+        /* ---------- gear avatar (shared with Our Team page) ---------- */
+        function gearPath(cx, cy, rO, rI, n) {
+          let d = "";
+          for (let k = 0; k < n; k++) {
+            const a = (k * 2 * Math.PI) / n,
+              w = Math.PI / n;
+            [
+              [rI, a - w * 0.55],
+              [rO, a - w * 0.35],
+              [rO, a + w * 0.35],
+              [rI, a + w * 0.55],
+            ].forEach((p, j) => {
+              d +=
+                (k === 0 && j === 0 ? "M" : "L") +
+                (cx + p[0] * Math.cos(p[1])).toFixed(2) +
+                " " +
+                (cy + p[0] * Math.sin(p[1])).toFixed(2);
+            });
+          }
+          return d + "Z";
+        }
+        let uid = 0;
+        function avatar(color, { dark = false, lead = false } = {}) {
+          const id = "c" + uid++;
+          const inner = dark ? "#2f2f2f" : "#f1f1f1",
+            sil = dark ? "#8d8d8d" : "#c9c9c9";
+          return `<svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${gearPath(50, 50, 49, lead ? 44.5 : 43, lead ? 16 : 12)}" fill="${color}"/><circle cx="50" cy="50" r="${lead ? 40 : 38}" fill="${inner}"/><clipPath id="${id}"><circle cx="50" cy="50" r="${lead ? 40 : 38}"/></clipPath><g clip-path="url(#${id})" fill="${sil}"><circle cx="50" cy="42" r="14"/><path d="M20 92 C20 66 80 66 80 92 Z"/></g>${lead ? `<circle cx="80" cy="80" r="15" fill="#fff" stroke="${color}" stroke-width="3"/><image href="${D.logo}" x="68" y="68" width="24" height="24"/>` : ""}</svg>`;
+        }
+        const ico = (k, cls = "") =>
+          `<svg viewBox="0 0 48 48" aria-hidden="true" class="${cls}">${ICON[k]}</svg>`;
+
+        /* ---------- hero ---------- */
+        $("kfig").innerHTML = D.heroFigs
+          .map(
+            (f) =>
+              `<div><div class="fig"><span class="cnt" data-to="${f[0]}">${f[0]}</span><i>${f[1]}</i></div><span>${esc(f[2])}</span></div>`,
+          )
+          .join("");
+        const orbit = $("orbit"),
+          N = D.services.length,
+          step = 360 / N;
+        D.services.forEach((s, i) => {
+          const a = ((i * step - 90) * Math.PI) / 180;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "planet";
+          b.style.left = 50 + 37.5 * Math.cos(a) + "%";
+          b.style.top = 50 + 37.5 * Math.sin(a) + "%";
+          b.dataset.i = i;
+          b.setAttribute("aria-label", s.n);
+          b.innerHTML = ico(s.k);
+          orbit.appendChild(b);
+        });
+        let spin = 0,
+          hi = 0;
+        function point(i) {
+          const d = (((i - hi) % N) + N) % N;
+          spin += d * step;
+          hi = i;
+          $("needle").style.transform = `rotate(${spin}deg)`;
+          document.querySelectorAll(".planet").forEach((p, k) => p.classList.toggle("on", k === i));
+          const s = D.services[i];
+          $("ocap").innerHTML =
+            `<b>${esc(s.n)}</b><span>${esc(s.s)}</span><a href="#services" data-go="${i}">Explore this service &rarr;</a>`;
+        }
+        point(0);
+        let oT = reduce ? null : setInterval(() => point((hi + 1) % N), 3200);
+        const stopO = () => {
+          clearInterval(oT);
+          oT = null;
+        };
+        orbit.addEventListener("pointerenter", stopO);
+        orbit.addEventListener("focusin", stopO);
+        orbit.addEventListener("click", (e) => {
+          const p = e.target.closest(".planet");
+          if (p) {
+            stopO();
+            point(+p.dataset.i);
+          }
+        });
+        document
+          .querySelectorAll(".planet")
+          .forEach((p) => p.addEventListener("pointerenter", () => point(+p.dataset.i)));
+        $("ocap").addEventListener("click", (e) => {
+          const a = e.target.closest("[data-go]");
+          if (a) setSvc(+a.dataset.go);
+        });
+
+        /* ---------- counters + reveal ---------- */
+        const cio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting || reduce) return;
+              cio.unobserve(e.target);
+              const el = e.target,
+                to = parseFloat(el.dataset.to),
+                dec = (el.dataset.to.split(".")[1] || "").length,
+                t0 = performance.now();
+              const st = (t) => {
+                const k = Math.min(1, (t - t0) / 1300);
+                el.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dec);
+                if (k < 1) requestAnimationFrame(st);
+              };
+              requestAnimationFrame(st);
+            }),
+          { threshold: 0.5 },
+        );
+        document.querySelectorAll(".cnt").forEach((c) => cio.observe(c));
+        const rio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                rio.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.15 },
+        );
+        document.querySelectorAll(".reveal").forEach((r) => rio.observe(r));
+
+        /* ---------- overview ---------- */
+        $("ovIntro").textContent = D.intro;
+        $("ovBody").innerHTML = D.body.map((p) => `<p>${esc(p)}</p>`).join("");
+        $("partners").innerHTML = D.partners.map((p) => `<span>${esc(p)}</span>`).join("");
+        $("serve").innerHTML = D.serve
+          .map((s) => `<div class="sv">${ico(s[0])}<h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`)
+          .join("");
+
+        /* ---------- services ---------- */
+        $("svclist").innerHTML = D.services
+          .map(
+            (s, i) =>
+              `<button type="button" role="tab" id="svt${i}" aria-controls="svcpanel" aria-selected="false" data-i="${i}">${ico(s.k)}<span><b>${esc(s.n)}</b><small>${esc(s.s)}</small></span><span class="ar" aria-hidden="true">&rarr;</span></button>`,
+          )
+          .join("");
+        function setSvc(i) {
+          const s = D.services[i];
+          document
+            .querySelectorAll("#svclist button")
+            .forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          $("svcpanel").setAttribute("aria-labelledby", "svt" + i);
+          $("svcpanel").innerHTML =
+            `<h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="proof"><div class="fig">${esc(s.fig[0])}<i>${esc(s.fig[1])}</i></div><span>${esc(s.fig[2])}</span></div><div class="cols"><div><h4>What we deliver</h4><ul class="tick">${s.del.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Where we have done it</h4><ul class="tick">${s.eg.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div><div class="linkrow"><button type="button" data-mtype="${s.k}">Show on the map &rarr;</button>${s.k === "build" ? '<a href="#own">See our own solar sites &rarr;</a>' : '<a href="#flagship">See flagship projects &rarr;</a>'}</div>`;
+        }
+        $("svclist").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setSvc(+b.dataset.i);
+        });
+        $("svclist").addEventListener("keydown", (e) => {
+          if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+          e.preventDefault();
+          const cur = [...document.querySelectorAll("#svclist button")].findIndex(
+            (b) => b.getAttribute("aria-selected") === "true",
+          );
+          const n = (cur + (e.key === "ArrowDown" ? 1 : -1) + N) % N;
+          setSvc(n);
+          $("svt" + n).focus();
+        });
+        $("svcpanel").addEventListener("click", (e) => {
+          const m = e.target.closest("[data-mtype]");
+          if (m) {
+            setMType(m.dataset.mtype);
+            $("where").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          }
+        });
+
+        /* ---------- approach ---------- */
+        $("steps").insertAdjacentHTML(
+          "beforeend",
+          D.steps
+            .map(
+              (s, i) =>
+                `<button type="button" class="step" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i + 1}</span><b>${esc(s[0])}</b></button>`,
+            )
+            .join(""),
+        );
+        function setStep(i) {
+          document.querySelectorAll(".step").forEach((b, k) => {
+            b.setAttribute("aria-selected", k === i);
+            b.classList.toggle("done", k < i);
+          });
+          $("stepbar").style.width = (80 * i) / (D.steps.length - 1) + "%";
+          const s = D.steps[i];
+          $("stepout").innerHTML =
+            `<div><span class="eyebrow">Stage ${i + 1} of ${D.steps.length}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><p class="eg"><b>Example:</b> ${esc(s[3])}</p></div><ul class="tick">${s[2].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+        }
+        $("steps").addEventListener("click", (e) => {
+          const b = e.target.closest(".step");
+          if (b) setStep(+b.dataset.i);
+        });
+        setStep(0);
+
+        /* ---------- flagship ---------- */
+        $("fnums").innerHTML = D.flag.nums
+          .map(
+            (f) =>
+              `<div><div class="fig"><span class="cnt" data-to="${f[0]}">${f[0]}</span><i>${f[1]}</i></div><span>${esc(f[2])}</span></div>`,
+          )
+          .join("");
+        document.querySelectorAll("#fnums .cnt").forEach((c) => cio.observe(c));
+        const pmax = Math.max(...D.flag.prov.map((p) => p[2]));
+        $("provbars").innerHTML = D.flag.prov
+          .map(
+            (p, i) =>
+              `<button type="button" class="pbar" data-i="${i}" aria-pressed="false"><b>${esc(p[1])}</b><span class="tr"><span class="fl" data-w="${((p[2] / pmax) * 100).toFixed(1)}"></span></span><span class="v">${p[2].toFixed(1)} MW</span></button>`,
+          )
+          .join("");
+        function setProv(i) {
+          document.querySelectorAll(".pbar").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+          const p = D.flag.prov[i];
+          $("pout").innerHTML =
+            `<h3>${esc(p[1])}: ${p[2].toFixed(1)} MW</h3><p class="small" style="margin:0">${esc(p[3])}</p>`;
+        }
+        $("provbars").addEventListener("click", (e) => {
+          const b = e.target.closest(".pbar");
+          if (b) setProv(+b.dataset.i);
+        });
+        const bio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                document.querySelectorAll(".pbar .fl").forEach((f) => (f.style.width = f.dataset.w + "%"));
+                bio.disconnect();
+              }
+            }),
+          { threshold: 0.3 },
+        );
+        bio.observe($("provbars"));
+        setProv(0);
+        $("fgrid").innerHTML = D.flagships
+          .map((f) => {
+            const t = D.types[f.t];
+            return `<article class="fc"><div class="meta"><span class="tg"><i style="background:${t[1]}"></i>${esc(f.c)}</span><b>${esc(f.y)}</b></div><h3>${esc(f.n)}</h3><div class="fig">${esc(f.f[0])}<i>${esc(f.f[1])}</i></div><span>${esc(f.f[2])}</span><p>${esc(f.d)}</p><details><summary>Sites and scope</summary><ul>${f.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details></article>`;
+          })
+          .join("");
+
+        /* ---------- own solar sites ---------- */
+        const PH = `<div class="ph"><div><svg viewBox="0 0 48 48" aria-hidden="true">${ICON.solar}</svg>Photo to come</div></div>`;
+        $("otabs").innerHTML = D.own
+          .map(
+            (o, i) =>
+              `<button type="button" role="tab" id="ot${i}" aria-controls="ocard" aria-selected="false" data-i="${i}">${esc(o.n)}</button>`,
+          )
+          .join("");
+        let oImg = 0;
+        function setOwn(i) {
+          const o = D.own[i];
+          document
+            .querySelectorAll("#otabs button")
+            .forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          $("ocard").setAttribute("aria-labelledby", "ot" + i);
+          const P = o.ph || [];
+          oImg = 0;
+          const show = () => {
+            const p = P[oImg];
+            const im = $("ophoto").querySelector("img");
+            im.src = p[0];
+            im.alt = p[1];
+            im.style.objectPosition = p[2];
+            if ($("ocount")) $("ocount").textContent = oImg + 1 + " / " + P.length;
+          };
+          $("ophoto").innerHTML = P.length ? `<img src="" alt="" width="1200" height="675">` : PH;
+          if (P.length > 1)
+            $("ophoto").insertAdjacentHTML(
+              "beforeend",
+              `<div class="onav"><button type="button" id="oprev" aria-label="Previous photo">&#8592;</button><span id="ocount"></span><button type="button" id="onext" aria-label="Next photo">&#8594;</button></div>`,
+            );
+          if (P.length) {
+            show();
+            if (P.length > 1) {
+              $("onext").onclick = () => {
+                oImg = (oImg + 1) % P.length;
+                show();
+              };
+              $("oprev").onclick = () => {
+                oImg = (oImg - 1 + P.length) % P.length;
+                show();
+              };
+            }
+          }
+          $("ocard").innerHTML =
+            `<h3>${esc(o.n)}</h3><div class="where">${esc(o.w)}</div><div class="ospec"><div><b>${esc(o.kw)}</b><span>system size</span></div><div><b style="font-size:18px;white-space:normal">${esc(o.type)}</b><span>system type</span></div></div><p>${esc(o.d)}</p>`;
+        }
+        $("otabs").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setOwn(+b.dataset.i);
+        });
+        setOwn(0);
+        $("ototal").innerHTML =
+          `<div><b>193<i> kW</i></b><span>installed at our own sites</span></div><div><b>${D.own.length}</b><span>sites: two poultry farms and a hotel</span></div><div><b>2024</b><span>first systems switched on</span></div>`;
+
+        /* ---------- map ---------- */
+        let DIST = [],
+          mType = "all",
+          selD = -1;
+        const siteBy = new Map(D.sites.map((s, i) => [s[0], i]));
+        $("dcount").textContent = D.sites.length;
+        $("mstats").innerHTML =
+          `<div><b>${D.sites.length}</b><span>districts</span></div><div><b>${Object.keys(D.provs).length}</b><span>provinces</span></div><div><b>49</b><span>refugee villages</span></div>`;
+        $("mType").innerHTML =
+          `<button type="button" data-v="all" aria-pressed="true">All work</button>` +
+          Object.entries(D.types)
+            .map(
+              ([k, v]) =>
+                `<button type="button" data-v="${k}" aria-pressed="false"><span class="dt" style="background:${v[1]}"></span>${esc(v[0])}</button>`,
+            )
+            .join("");
+        const has = (s, t) => t === "all" || s[3].some((x) => x[0] === t);
+        function paintMap() {
+          document.querySelectorAll(".dist").forEach((p) => {
+            const i = siteBy.get(p.dataset.id);
+            const s = i === undefined ? null : D.sites[i];
+            const ok = s && has(s, mType);
+            p.classList.toggle("hit", !!ok);
+            p.classList.toggle("on", !!ok && (i === selD || (selD < 0 && mType !== "all")));
+            p.classList.toggle("dim", mType !== "all" && !ok);
+          });
+        }
+        function renderInfo() {
+          const list = D.sites.map((s, i) => [s, i]).filter((x) => has(x[0], mType));
+          let head;
+          if (selD >= 0) {
+            const s = D.sites[selD];
+            const items = s[3].filter((x) => mType === "all" || x[0] === mType);
+            head = `<h3>${esc(s[1])}</h3><div class="prov">${esc(D.provs[s[2]])}</div><ul>${items.map((x) => `<li><i style="background:${D.types[x[0]][1]}"></i><span>${esc(x[1])}</span></li>`).join("")}</ul>`;
+          } else
+            head = `<h3>${mType === "all" ? "All energy work" : esc(D.types[mType][0])}</h3><div class="prov">${list.length} district${list.length === 1 ? "" : "s"}. Select one to see the work there.</div>`;
+          $("info").innerHTML =
+            head +
+            `<div class="lochead">${selD >= 0 ? "Other districts" : "Districts"}</div><div class="locs">${list.map((x) => `<button type="button" data-i="${x[1]}" aria-pressed="${x[1] === selD}">${esc(x[0][1])}</button>`).join("")}</div>`;
+          paintMap();
+        }
+        function setMType(t) {
+          mType = t;
+          if (selD >= 0 && !has(D.sites[selD], t)) selD = -1;
+          document
+            .querySelectorAll("#mType button")
+            .forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === t));
+          renderInfo();
+        }
+        function selDist(i) {
+          selD = i;
+          renderInfo();
+        }
+        $("mType").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setMType(b.dataset.v);
+        });
+        $("info").addEventListener("click", (e) => {
+          const b = e.target.closest(".locs button");
+          if (b) selDist(+b.dataset.i);
+        });
+        function buildMap() {
+          const paths = DIST.map((d) => `<path d="${esc(d.d)}"/>`).join("");
+          /* a thick stroke under the fills leaves only the national border visible */
+          $("map").innerHTML =
+            `<g class="border">${paths}</g>` +
+            DIST.map(
+              (d) => `<path class="dist" data-id="${esc(d.id)}" data-n="${esc(d.name)}" d="${esc(d.d)}"/>`,
+            ).join("");
+          const tip = $("tip"),
+            box = $("map").parentElement;
+          $("map").addEventListener("pointermove", (e) => {
+            const t = e.target.closest(".dist");
+            if (!t) {
+              tip.style.opacity = 0;
+              return;
+            }
+            const r = box.getBoundingClientRect();
+            const i = siteBy.get(t.dataset.id);
+            tip.textContent = i !== undefined ? D.sites[i][1] : t.dataset.n;
+            tip.style.left = e.clientX - r.left + "px";
+            tip.style.top = e.clientY - r.top + "px";
+            tip.style.opacity = 1;
+          });
+          $("map").addEventListener("pointerleave", () => {
+            tip.style.opacity = 0;
+          });
+          $("map").addEventListener("click", (e) => {
+            const d = e.target.closest(".dist.hit");
+            if (d) selDist(siteBy.get(d.dataset.id));
+          });
+          renderInfo();
+        }
+        renderInfo();
+        fetch("assets/pakistan-districts.json")
+          .then((r) => r.json())
+          .then((d) => {
+            DIST = d;
+            buildMap();
+          })
+          .catch(() => {
+            $("map").outerHTML = '<p class="small">The map could not load.</p>';
+          });
+        /* ---------- journey ---------- */
+        $("track").innerHTML = D.journey
+          .map(
+            (m) =>
+              `<article class="ms${m[4] ? " big" : ""}"><div class="yr">${esc(m[0])}</div><div class="dot"></div><span class="tag">${esc(m[3])}</span><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p></article>`,
+          )
+          .join("");
+        const tr = $("track");
+        const by = (d) =>
+          tr.scrollBy({
+            left: d * tr.querySelector(".ms").offsetWidth,
+            behavior: reduce ? "auto" : "smooth",
+          });
+        $("tprev").onclick = () => by(-1);
+        $("tnext").onclick = () => by(1);
+        tr.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            by(1);
+            e.preventDefault();
+          }
+          if (e.key === "ArrowLeft") {
+            by(-1);
+            e.preventDefault();
+          }
+        });
+
+        /* ---------- impact ---------- */
+        $("imp").innerHTML = D.impact
+          .map((m) => `<div><div class="fig">${esc(m[0])}</div><span>${esc(m[1])}</span></div>`)
+          .join("");
+        $("sdgs").innerHTML = D.sdg
+          .map(
+            (s, i) =>
+              `<button type="button" class="sdg" data-i="${i}" aria-pressed="false" style="background:${s[2]}"><img src="assets/sdg-${s[0]}.svg" alt="SDG ${s[0]}: ${esc(s[1])}" width="200" height="200"></button>`,
+          )
+          .join("");
+        function setSdg(i) {
+          document.querySelectorAll(".sdg").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+          const s = D.sdg[i];
+          $("sdgout").innerHTML =
+            `<div class="num">Goal ${s[0]}</div><h3>${esc(s[1])}</h3><p>${esc(s[3])}</p>`;
+        }
+        $("sdgs").addEventListener("click", (e) => {
+          const b = e.target.closest(".sdg");
+          if (b) setSdg(+b.dataset.i);
+        });
+        setSdg(0);
+
+        /* ---------- team ---------- */
+        $("tgrid").innerHTML = D.team
+          .map(
+            (t) =>
+              `<article class="tc spin${t[3] ? " head" : ""}" tabindex="0"><div class="av">${avatar(D.accent, { dark: !!t[3], lead: !!t[3] })}</div><div><div class="role">${esc(t[1])}</div><h3>${esc(t[0])}</h3><p>${esc(t[2])}</p></div></article>`,
+          )
+          .join("");
+
+        /* ---------- estimator ---------- */
+        const YIELD = 1450,
+          PANEL = 0.585,
+          AREA = 5.5,
+          CO2 = 1.115,
+          TREE = 0.022;
+        const FT = [
+          ["Home", 450],
+          ["School", 2500],
+          ["Office", 4000],
+          ["Clinic", 6000],
+          ["Hospital", 30000],
+          ["Factory", 50000],
+        ];
+        const COV = [
+          [0.5, "Half"],
+          [0.75, "Most"],
+          [1, "All"],
+        ];
+        let cov = 1;
+        $("ftype").innerHTML = FT.map(
+          (f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 3}">${f[0]}</button>`,
+        ).join("");
+        $("fcover").innerHTML = COV.map(
+          (c, i) =>
+            `<button type="button" data-i="${i}" aria-pressed="${i === 1}">${c[1]} (${c[0] * 100}%)</button>`,
+        ).join("");
+        cov = 0.75;
+        const fmt = (n) => Math.round(n).toLocaleString("en-US");
+        function calc(u) {
+          u = Math.max(50, Math.min(500000, +u || 0));
+          const kw = (u * 12 * cov) / YIELD;
+          const pan = Math.ceil(kw / PANEL);
+          $("eKw").textContent = kw < 10 ? kw.toFixed(1) : fmt(kw);
+          $("ePan").textContent = fmt(pan);
+          $("eArea").textContent = fmt(kw * AREA);
+          $("eGen").textContent = fmt(kw * YIELD);
+          $("eCo2").textContent = (kw * CO2).toFixed(kw * CO2 < 10 ? 1 : 0);
+          $("eTree").textContent = fmt((kw * CO2) / TREE);
+          $("eShare").textContent = Math.round(cov * 100) + "%";
+          const show = Math.min(pan, 60);
+          $("epanels").innerHTML =
+            "<i></i>".repeat(show) + (pan > 60 ? `<em>+ ${fmt(pan - 60)} more</em>` : "");
+        }
+        function setU(u, from) {
+          if (from !== "n") $("units").value = Math.round(u);
+          if (from !== "r") $("urange").value = Math.min(60000, u);
+          calc(u);
+        }
+        $("urange").addEventListener("input", (e) => setU(+e.target.value, "r"));
+        $("units").addEventListener("input", (e) => setU(+e.target.value, "n"));
+        $("ftype").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          document.querySelectorAll("#ftype button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          setU(FT[+b.dataset.i][1]);
+        });
+        $("fcover").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          document.querySelectorAll("#fcover button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          cov = COV[+b.dataset.i][0];
+          calc($("units").value);
+        });
+        setU(FT[3][1]);
+
+        /* ---------- other businesses ---------- */
+        $("ogrid").innerHTML = D.others
+          .map(
+            (o) =>
+              `<a class="oc" href="#top"><img src="${o[1]}" alt="" width="160" height="160"><div><b>${esc(o[0])}</b><span>${esc(o[2])}</span></div></a>`,
+          )
+          .join("");
+
+        /* ---------- sub-nav highlight ---------- */
+        const links = [...document.querySelectorAll("#subnav a")];
+        const sio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+              }
+            }),
+          { rootMargin: "-45% 0px -50% 0px" },
+        );
+        links.forEach((a) => {
+          const s = document.querySelector(a.getAttribute("href"));
+          if (s) sio.observe(s);
+        });
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

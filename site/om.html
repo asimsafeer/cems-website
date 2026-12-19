@@ -1,0 +1,3950 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CEMS O&amp;M | Peshawar BRT operation and maintenance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE corporate website, same family as About Us, Our Team, Energy and MEP: calm, confident, one idea per section
+   IDEA a business page is a wheel: the business logo at the hub, its services as the spokes, proof around the rim
+   STORY this page leads with the BRT: one contract in 2020, all three in 2026
+   COLOUR charcoal #1E1E1E fields, white ground, CEMS orange #EA7622; O&M accent #F78F13 (from the O&M logo) for small marks only
+   TYPE Archivo, one scale: 58 / 42 / 20 / 17 / 14 px, figures 40 px
+   TEMPLATE every section is drawn from the DATA block in the script */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#444444, #c8c8c8);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --acc: #f2b705;
+        --land: light-dark(#e9e9e9, #2a2a2a);
+        --landb: light-dark(#ffffff, #131313);
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(30px, 3vw, 40px);
+        --body: 17px;
+        --small: 15px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .grey {
+        background: var(--panel);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #dcdcdc;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .eyebrow {
+        display: block;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 10px;
+      }
+      .dark .eyebrow {
+        color: var(--or);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid currentColor;
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #d2d2d2;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover,
+      .sub a.on {
+        background: #2e2e2e;
+        color: #fff;
+      }
+      /* hero */
+      .hgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin-bottom: 18px;
+      }
+      .bizmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        font-weight: 700;
+        color: #e6e6e6;
+      }
+      .bizmark img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      .hero h1 span {
+        color: var(--or);
+        display: block;
+      }
+      .hero .lead {
+        margin: 22px 0 28px;
+      }
+      .hbtns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+      .kfig {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0 20px;
+        border-top: 1px solid #3a3a3a;
+      }
+      .kfig > div {
+        padding-top: 18px;
+      }
+      .kfig .fig {
+        font-size: clamp(26px, 2.4vw, 34px);
+      }
+      .kfig > div > span {
+        display: block;
+        font-size: var(--small);
+        color: #d2d2d2;
+        margin-top: 8px;
+        line-height: 1.35;
+      }
+      .orbitbox {
+        justify-self: center;
+        width: 100%;
+        max-width: 480px;
+      }
+      .orbit {
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+      }
+      .orbit svg.ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 34%;
+        translate: -50% -50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #262626;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 0 10px rgba(234, 118, 34, 0.16);
+      }
+      .hub img {
+        width: 72%;
+        height: auto;
+      }
+      .planet {
+        position: absolute;
+        width: 19%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: #2a2a2a;
+        border: 1px solid #3e3e3e;
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.25s,
+          transform 0.25s,
+          border-color 0.25s;
+        padding: 0;
+      }
+      .planet svg {
+        width: 52%;
+        height: 52%;
+        color: #fff;
+      }
+      .planet:hover,
+      .planet:focus-visible,
+      .planet.on {
+        background: #353535;
+        border-color: var(--or);
+        transform: scale(1.08);
+      }
+      #needle {
+        transform-origin: 50% 50%;
+        transition: transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+      }
+      .ocap {
+        margin-top: 18px;
+        text-align: center;
+        min-height: 76px;
+      }
+      .ocap b {
+        display: block;
+        font-size: var(--t3);
+      }
+      .ocap span {
+        display: block;
+        color: #d2d2d2;
+        font-size: var(--small);
+        margin: 4px 0 8px;
+      }
+      .ocap a {
+        color: var(--or);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      /* overview */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: start;
+      }
+      .intro {
+        font-size: var(--t3);
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .serve {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .sv {
+        border-radius: 16px;
+        background: var(--panel);
+        padding: 20px;
+      }
+      .sv h3 {
+        font-size: var(--body);
+        margin-bottom: 6px;
+      }
+      .sv p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .sv svg {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 10px;
+        color: var(--ink);
+      }
+      .partners {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .partners span {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: var(--small);
+        font-weight: 600;
+      }
+      /* services */
+      .svcgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(20px, 3vw, 40px);
+        align-items: start;
+      }
+      .svclist {
+        display: grid;
+        gap: 8px;
+      }
+      .svclist button {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 12px 16px;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .svclist button svg {
+        width: 36px;
+        height: 36px;
+        color: var(--ink);
+      }
+      .svclist button b {
+        display: block;
+        font-size: var(--body);
+        line-height: 1.3;
+      }
+      .svclist button small {
+        display: block;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.35;
+      }
+      .svclist button .ar {
+        color: var(--mute);
+        font-size: 20px;
+        transition: transform 0.2s;
+      }
+      .svclist button[aria-selected="true"] {
+        border-color: var(--char);
+        background: var(--char);
+        color: #fff;
+      }
+      .svclist button[aria-selected="true"] svg {
+        color: #fff;
+      }
+      .svclist button[aria-selected="true"] small {
+        color: #c9c9c9;
+      }
+      .svclist button[aria-selected="true"] .ar {
+        color: var(--or);
+        transform: translateX(4px);
+      }
+      .svcpanel {
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        padding: clamp(24px, 3vw, 36px);
+        background: var(--bg);
+      }
+      .svcpanel h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 12px;
+      }
+      .svcpanel .proof {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+        margin: 20px 0;
+      }
+      .svcpanel .proof .fig {
+        color: var(--ink);
+      }
+      .svcpanel .proof span {
+        color: var(--mute);
+        font-size: var(--small);
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .cols h4 {
+        margin: 0 0 8px;
+        font-size: var(--small);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ort);
+      }
+      .tick {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        font-size: var(--small);
+      }
+      .tick li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 6px;
+        line-height: 1.45;
+      }
+      .tick li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 3px solid var(--or);
+        margin-top: 4px;
+      }
+      .linkrow {
+        margin-top: 20px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .linkrow button,
+      .linkrow a {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      .linkrow button:hover,
+      .linkrow a:hover {
+        text-decoration: underline;
+      }
+      /* approach */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        position: relative;
+        margin-bottom: 28px;
+      }
+      .steps::before {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 27px;
+        height: 2px;
+        background: #3a3a3a;
+      }
+      .steps .bar {
+        position: absolute;
+        left: 10%;
+        top: 27px;
+        height: 2px;
+        background: var(--or);
+        transition: width 0.5s ease;
+      }
+      .step {
+        background: none;
+        border: 0;
+        padding: 0 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        position: relative;
+        color: #d2d2d2;
+      }
+      .step .n {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--char);
+        border: 2px solid #4a4a4a;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 20px;
+        color: #fff;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+      }
+      .step b {
+        font-size: var(--body);
+        color: #fff;
+      }
+      .step.done .n {
+        border-color: var(--or);
+      }
+      .step[aria-selected="true"] .n {
+        background: var(--or);
+        border-color: var(--or);
+      }
+      .stepout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(20px, 3vw, 48px);
+        background: #262626;
+        border: 1px solid #333;
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 36px);
+      }
+      .stepout h3 {
+        margin-bottom: 10px;
+      }
+      .stepout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .stepout .tick {
+        color: #e6e6e6;
+      }
+      .stepout .eg {
+        margin-top: 16px;
+        font-size: var(--small);
+        color: #d2d2d2;
+      }
+      .stepout .eg b {
+        color: var(--or);
+      }
+      /* flagship projects */
+      .flag {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: start;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(22px, 3.5vw, 44px);
+        background: var(--bg);
+      }
+      .flag h3.big {
+        font-size: clamp(22px, 2.4vw, 30px);
+        margin: 6px 0 12px;
+      }
+      .fnums {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 24px;
+      }
+      .fnums > div {
+        background: var(--bg);
+        padding: 18px 20px;
+      }
+      .fnums > div > span {
+        display: block;
+        margin-top: 8px;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.4;
+      }
+      .provbars {
+        display: grid;
+        gap: 10px;
+        margin: 8px 0 20px;
+      }
+      .pbar {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr) 72px;
+        gap: 12px;
+        align-items: center;
+        background: none;
+        border: 0;
+        padding: 6px 0;
+        text-align: left;
+      }
+      .pbar .tr {
+        display: block;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--land);
+        overflow: hidden;
+      }
+      .pbar .fl {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #f6b888;
+        border-radius: 8px;
+        transition:
+          width 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.2s;
+      }
+      .pbar[aria-pressed="true"] .fl {
+        background: var(--or);
+      }
+      .pbar b {
+        font-weight: 700;
+        font-size: var(--small);
+      }
+      .pbar .v {
+        font-weight: 800;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .pout {
+        border-top: 3px solid var(--or);
+        padding-top: 16px;
+      }
+      .pout h3 {
+        margin-bottom: 8px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .fc {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--bg);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .fc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .fc .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .fc .meta b {
+        color: var(--ort);
+      }
+      .fc .tg {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--mute);
+      }
+      .fc .tg i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .fc h3 {
+        font-size: var(--body);
+        line-height: 1.35;
+      }
+      .fc .fig {
+        font-size: 30px;
+        margin-top: 4px;
+      }
+      .fc .fig + span {
+        font-size: var(--small);
+        color: var(--mute);
+        margin-top: -4px;
+      }
+      .fc p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .fc details {
+        font-size: var(--small);
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .fc summary {
+        cursor: pointer;
+        color: var(--ort);
+        font-weight: 700;
+        min-height: 28px;
+      }
+      .fc details ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        color: var(--mute);
+        line-height: 1.5;
+      }
+      .allp {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+      .allp a {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        min-height: 46px;
+        padding: 0 22px;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .allp a:hover {
+        border-color: var(--or);
+      }
+      /* own sites */
+      .own {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .otabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .otabs button {
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #444;
+        background: transparent;
+        font-weight: 600;
+        font-size: var(--small);
+        color: #e6e6e6;
+      }
+      .otabs button[aria-selected="true"] {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+      }
+      .photo {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #2a2a2a;
+        aspect-ratio: 16/9;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+        transition: opacity 0.35s;
+      }
+      .photo .ph {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #a9a9a9;
+        font-size: var(--small);
+        padding: 24px;
+      }
+      .photo .ph svg {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 10px;
+        color: #777;
+      }
+      .ocard h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 6px;
+      }
+      .ocard .where {
+        color: #d2d2d2;
+        font-size: var(--small);
+        margin-bottom: 18px;
+      }
+      .ospec {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .ospec > div {
+        background: #262626;
+        padding: 14px 16px;
+      }
+      .ospec b {
+        display: block;
+        font-size: 22px;
+        white-space: nowrap;
+      }
+      .ospec span {
+        font-size: var(--small);
+        color: #d2d2d2;
+      }
+      .ocard p {
+        color: #e2e2e2;
+        margin: 0 0 18px;
+      }
+      .ototal {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid #3a3a3a;
+      }
+      .ototal b {
+        display: block;
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+      }
+      .ototal b i {
+        font-style: normal;
+        color: var(--or);
+      }
+      .ototal span {
+        font-size: var(--small);
+        color: #d2d2d2;
+      }
+      /* map */
+      .mapgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .mapbox {
+        position: relative;
+        background: var(--panel);
+        border-radius: 20px;
+        padding: clamp(10px, 2vw, 24px);
+      }
+      .mapbox svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .border path {
+        fill: none;
+        stroke: light-dark(#6f6f6f, #8a8a8a);
+        stroke-width: 5;
+        stroke-linejoin: round;
+      }
+      .dist {
+        fill: light-dark(#ffffff, #262626);
+        stroke: light-dark(#b9b9b9, #4a4a4a);
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+        transition: fill 0.25s;
+      }
+      .dist.hit {
+        fill: #f6b888;
+        cursor: pointer;
+      }
+      .dist.hit.on {
+        fill: var(--or);
+      }
+      .dist.dim {
+        fill: light-dark(#f7f7f7, #1f1f1f);
+      }
+      .dist:hover {
+        stroke: var(--ink);
+        stroke-width: 2.4;
+      }
+      .tip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--char);
+        color: #fff;
+        font-size: var(--small);
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+        translate: -50% -130%;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips button {
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 600;
+        font-size: var(--small);
+      }
+      .chips button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .chips button .dt {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 7px;
+        vertical-align: 1px;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: var(--small);
+        color: var(--mute);
+        margin-top: 14px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        vertical-align: -2px;
+        margin-right: 6px;
+        border: 1px solid light-dark(#b9b9b9, #4a4a4a);
+      }
+      .info {
+        border-top: 3px solid var(--or);
+        padding-top: 18px;
+      }
+      .info .prov {
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        margin: 4px 0 12px;
+      }
+      .info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px;
+        display: grid;
+        gap: 8px;
+        max-height: 240px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      .info li {
+        display: grid;
+        grid-template-columns: 12px minmax(0, 1fr);
+        gap: 10px;
+        font-size: var(--small);
+        line-height: 1.45;
+      }
+      .info li i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-top: 5px;
+      }
+      .locs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        max-height: 176px;
+        overflow-y: auto;
+        padding: 2px 4px 2px 2px;
+        scrollbar-width: thin;
+      }
+      .lochead {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--mute);
+        margin-top: 16px;
+      }
+      .locs button {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 0 12px;
+        font-size: var(--small);
+        min-height: 36px;
+      }
+      .locs button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .mstats {
+        display: flex;
+        gap: 28px;
+        margin: 0 0 20px;
+      }
+      .mstats b {
+        display: block;
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+      }
+      .mstats span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      /* journey */
+      .track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+      }
+      .ms {
+        flex: 0 0 clamp(250px, 26vw, 300px);
+        scroll-snap-align: start;
+        padding-right: 28px;
+      }
+      .ms .yr {
+        font-size: var(--fig);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .ms .dot {
+        position: relative;
+        height: 24px;
+        margin: 16px 0 18px;
+      }
+      .ms .dot::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: -28px;
+        top: 11px;
+        height: 2px;
+        background: var(--line);
+      }
+      .ms .dot::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 4px solid var(--or);
+        box-sizing: border-box;
+      }
+      .ms.big .dot::after {
+        background: var(--or);
+      }
+      .ms .tag {
+        display: block;
+        min-height: 1.6em;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 6px;
+      }
+      .ms h3 {
+        margin-bottom: 8px;
+      }
+      .ms p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.55;
+      }
+      .tnav {
+        display: flex;
+        gap: 8px;
+        justify-self: end;
+      }
+      .tnav button {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 18px;
+      }
+      /* impact */
+      .imp {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .imp > div {
+        background: var(--char);
+        padding: clamp(20px, 2.4vw, 28px);
+      }
+      .imp span {
+        display: block;
+        margin-top: 10px;
+        color: #c9c9c9;
+        font-size: var(--small);
+        line-height: 1.45;
+      }
+      .sdgwrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 48px);
+        margin-top: clamp(40px, 5vw, 64px);
+        align-items: center;
+      }
+      .sdgs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .sdg {
+        border: 0;
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 1;
+        background: none;
+        transition:
+          transform 0.2s,
+          opacity 0.2s;
+        opacity: 0.55;
+      }
+      .sdg img {
+        width: 100%;
+        height: 100%;
+      }
+      .sdg:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+      }
+      .sdg[aria-pressed="true"] {
+        opacity: 1;
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .sdgout h3 {
+        margin: 10px 0;
+      }
+      .sdgout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .sdgout .num {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--or);
+      }
+      /* team */
+      .ga {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ga .teeth {
+        transform-origin: 50px 50px;
+        transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .spin:hover .ga .teeth,
+      .spin:focus-within .ga .teeth {
+        transform: rotate(60deg);
+      }
+      .tgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .tc {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        background: var(--bg);
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .tc .av {
+        width: 88px;
+        flex: none;
+      }
+      .tc.head {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .tc.head .av {
+        width: 112px;
+      }
+      .tc .role {
+        font-size: var(--small);
+        color: var(--ort);
+        font-weight: 700;
+      }
+      .tc.head .role {
+        color: var(--or);
+      }
+      .tc h3 {
+        margin: 2px 0 6px;
+      }
+      .tc p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .tc.head p {
+        color: #c9c9c9;
+      }
+      .tlink {
+        margin-top: 16px;
+        font-size: var(--small);
+      }
+      .tlink a {
+        color: var(--ort);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      /* estimator */
+      .est {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .form {
+        display: grid;
+        gap: 22px;
+      }
+      .form label {
+        display: block;
+        font-weight: 700;
+        font-size: var(--small);
+        margin-bottom: 8px;
+      }
+      .seg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .seg button {
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 600;
+        font-size: var(--small);
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .rangerow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 132px;
+        gap: 14px;
+        align-items: center;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--or);
+        height: 28px;
+      }
+      .numin {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0 10px;
+        background: var(--bg);
+      }
+      .numin input {
+        width: 100%;
+        border: 0;
+        background: none;
+        padding: 10px 0;
+        font-weight: 700;
+        outline: none;
+      }
+      .numin span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .eout {
+        background: var(--char);
+        color: #fff;
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 32px);
+      }
+      .eout .big {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .eout .big .fig {
+        font-size: clamp(44px, 5vw, 64px);
+      }
+      .eout .big span {
+        color: #c9c9c9;
+      }
+      .panels {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 18px 0;
+        min-height: 28px;
+      }
+      .panels i {
+        width: 16px;
+        height: 24px;
+        border-radius: 2px;
+        background: linear-gradient(160deg, #3a4b66, #1f2a3d);
+        border: 1px solid #56688a;
+        animation: pop 0.3s ease both;
+      }
+      .panels em {
+        font-style: normal;
+        color: #c9c9c9;
+        font-size: var(--small);
+        align-self: center;
+        margin-left: 6px;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.4);
+          opacity: 0;
+        }
+      }
+      .egrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .egrid > div {
+        background: #262626;
+        padding: 14px;
+      }
+      .egrid b {
+        display: block;
+        font-size: 22px;
+      }
+      .egrid span {
+        font-size: 12px;
+        color: #d2d2d2;
+        line-height: 1.3;
+        display: block;
+        margin-top: 4px;
+      }
+      .eout .note {
+        font-size: 12px;
+        color: #a9a9a9;
+        margin: 14px 0 0;
+      }
+      /* other businesses */
+      .ogrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .oc {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid #333;
+        background: #262626;
+        border-radius: 16px;
+        padding: 16px;
+        text-decoration: none;
+        color: #fff;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .oc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .oc img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+      .oc b {
+        display: block;
+      }
+      .oc span {
+        font-size: var(--small);
+        color: #d2d2d2;
+      }
+      /* cta + footer */
+      .cta {
+        background: var(--or);
+        color: #fff;
+      }
+      .cta .wrap {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--char);
+      }
+      .cta .btn.ghost {
+        background: transparent;
+        color: #fff;
+      }
+      .cta p {
+        margin: 8px 0 0;
+        max-width: 52ch;
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .sdgs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .photo img {
+        object-position: 50% 50%;
+      }
+      .photo .credit {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: rgba(30, 30, 30, 0.8);
+        color: #eee;
+        font-size: 13px;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .mlbl {
+        font:
+          800 30px Archivo,
+          Arial,
+          sans-serif;
+        fill: var(--ink);
+        stroke: var(--panel);
+        stroke-width: 9px;
+        paint-order: stroke;
+        stroke-linejoin: round;
+        pointer-events: none;
+      }
+      .sysh {
+        margin: 4px 0 10px;
+        font-size: var(--small);
+        color: var(--or);
+        font-weight: 700;
+      }
+      .syslist {
+        color: #e6e6e6;
+        margin-bottom: 16px;
+      }
+      .simil {
+        font-size: var(--small);
+        color: #c9c9c9;
+        margin: 0 0 18px;
+      }
+      .simil b {
+        color: #fff;
+      }
+      .pbar .v {
+        text-align: right;
+      }
+      .fc .tg i {
+        flex: none;
+      }
+      .fc .meta b {
+        white-space: nowrap;
+      }
+      .mbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 40px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .mbar .mstats {
+        margin: 0;
+      }
+      .isel {
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+        padding-top: 16px;
+      }
+      @media (min-width: 801px) {
+        .mapgrid {
+          align-items: stretch;
+        }
+        .mside {
+          position: relative;
+        }
+        .mside .info {
+          position: absolute;
+          inset: 0;
+          overflow-y: auto;
+          scrollbar-width: thin;
+          padding-right: 6px;
+        }
+        .mside .info ul,
+        .mside .locs {
+          max-height: none;
+          overflow: visible;
+        }
+      }
+      @media (max-width: 1000px) {
+        .fgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .imp {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sdgwrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .kfig {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .kfig > div:nth-child(n + 3) {
+          padding-top: 22px;
+        }
+        .tgrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .tc.head {
+          grid-column: 1/-1;
+        }
+        .ogrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 800px) {
+        :root {
+          --body: 17px;
+        }
+        .hgrid,
+        .two,
+        .mapgrid,
+        .shead,
+        .svcgrid,
+        .flag,
+        .est,
+        .stepout,
+        .own {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tnav {
+          justify-self: start;
+        }
+        .orbitbox {
+          max-width: 360px;
+        }
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+        }
+        .steps::before,
+        .steps .bar {
+          display: none;
+        }
+        .step {
+          flex-direction: row;
+          text-align: left;
+          gap: 14px;
+          padding: 0;
+        }
+        .step .n {
+          width: 44px;
+          height: 44px;
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 520px) {
+        .fgrid,
+        .tgrid,
+        .ogrid,
+        .serve,
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tc .av {
+          width: 72px;
+        }
+        .tc.head .av {
+          width: 88px;
+        }
+        .imp > div {
+          padding: 18px 16px;
+        }
+        .imp .fig {
+          font-size: 26px;
+        }
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        .pbar {
+          grid-template-columns: 92px minmax(0, 1fr) 64px;
+          gap: 10px;
+        }
+        .egrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .rangerow {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .svclist button {
+          grid-template-columns: 36px minmax(0, 1fr) auto;
+          padding: 10px 12px;
+        }
+        .svclist button svg {
+          width: 30px;
+          height: 30px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #needle,
+        .planet,
+        .sdg,
+        .fc,
+        .oc,
+        .ga .teeth,
+        .pbar .fl,
+        .steps .bar {
+          transition: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .panels i {
+          animation: none;
+        }
+      }
+      /* ---- O&M additions ---- */
+      /* story: one contract to three */
+      .story {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .yrsw {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        margin-bottom: 24px;
+      }
+      .yrsw button {
+        min-height: 44px;
+        min-width: 96px;
+        padding: 0 20px;
+        border-radius: 999px;
+        border: 0;
+        background: none;
+        font-weight: 800;
+        font-size: var(--body);
+      }
+      .yrsw button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+      }
+      .snar h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 12px;
+      }
+      .snar p {
+        color: var(--mute);
+      }
+      .snar .when {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 6px;
+      }
+      .stackbox {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(20px, 3vw, 32px);
+        background: var(--bg);
+      }
+      .score {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 12px;
+        margin-bottom: 6px;
+      }
+      .score .fig {
+        font-size: clamp(48px, 5vw, 64px);
+      }
+      .score .fig i {
+        font-style: normal;
+        color: var(--mute);
+      }
+      .score span {
+        color: var(--mute);
+        font-size: var(--small);
+      }
+      .cogs {
+        display: flex;
+        gap: 8px;
+        margin: 4px 0 20px;
+      }
+      .cogs svg {
+        width: 30px;
+        height: 30px;
+        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .cogs .off path {
+        fill: var(--land);
+      }
+      .cogs .on {
+        transform: rotate(45deg);
+      }
+      .cts {
+        display: grid;
+        gap: 10px;
+      }
+      .ct {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 16px;
+        transition:
+          border-color 0.4s,
+          background 0.4s,
+          opacity 0.4s;
+        opacity: 0.55;
+      }
+      .ct svg {
+        width: 40px;
+        height: 40px;
+        color: var(--mute);
+        transition: color 0.4s;
+      }
+      .ct b {
+        display: block;
+        font-size: var(--body);
+        line-height: 1.3;
+      }
+      .ct small {
+        display: block;
+        font-size: var(--small);
+        color: var(--mute);
+        line-height: 1.4;
+        margin-top: 2px;
+      }
+      .ct .pill {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 2px 10px;
+        background: var(--panel);
+        color: var(--mute);
+      }
+      .ct.on {
+        opacity: 1;
+        border-color: var(--or);
+      }
+      .ct.on svg {
+        color: var(--ink);
+      }
+      .ct.on .pill {
+        background: var(--or);
+        color: #fff;
+      }
+      .jv {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 18px 0 0;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .tl {
+        list-style: none;
+        padding: 0;
+        margin: clamp(36px, 5vw, 56px) 0 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        position: relative;
+      }
+      .tl::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 9px;
+        height: 2px;
+        background: var(--line);
+      }
+      .tl li {
+        position: relative;
+        padding: 30px 16px 0 0;
+        font-size: var(--small);
+        color: var(--mute);
+        line-height: 1.45;
+      }
+      .tl li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 4px solid var(--or);
+        box-sizing: border-box;
+      }
+      .tl li.big::before {
+        background: var(--or);
+      }
+      .tl b {
+        display: block;
+        color: var(--ink);
+        font-size: var(--body);
+        margin-bottom: 4px;
+      }
+      /* flagship gantt */
+      .gantt {
+        display: grid;
+        gap: 10px;
+        margin: 8px 0 18px;
+      }
+      .grow {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+        background: none;
+        border: 0;
+        padding: 4px 0;
+        text-align: left;
+      }
+      .grow b {
+        font-size: var(--small);
+        line-height: 1.3;
+      }
+      .gtr {
+        position: relative;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--land);
+      }
+      .gfl {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-radius: 8px;
+        background: #d9844a;
+        width: 0;
+        transition:
+          width 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .grow[aria-pressed="true"] .gfl {
+        background: var(--or);
+      }
+      .gaxis {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 12px;
+        font-size: 13px;
+        color: var(--mute);
+      }
+      .gaxis div {
+        display: flex;
+        justify-content: space-between;
+      }
+      .gnow {
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        width: 2px;
+        background: var(--ink);
+      }
+      /* BRT route map (schematic) */
+      .routebox {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: clamp(12px, 2vw, 24px);
+      }
+      .routebox svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+      .rline {
+        stroke: var(--or);
+        stroke-width: 8;
+        stroke-linecap: round;
+        fill: none;
+      }
+      .stn {
+        cursor: pointer;
+        outline: none;
+      }
+      .stn circle {
+        fill: var(--bg);
+        stroke: var(--ink);
+        stroke-width: 3;
+      }
+      .stn.key circle {
+        fill: var(--ink);
+      }
+      .stn text {
+        font:
+          600 14px Archivo,
+          Arial,
+          sans-serif;
+        fill: var(--ink);
+      }
+      .stn.key text {
+        font-weight: 800;
+      }
+      .stn text.dep {
+        font-size: 13px;
+        font-weight: 700;
+        fill: var(--ort);
+      }
+      .stn rect {
+        fill: var(--ort);
+      }
+      .stn:hover circle,
+      .stn:focus-visible circle,
+      .stn.on circle {
+        fill: var(--or);
+        stroke: var(--or);
+      }
+      .stn:hover text,
+      .stn:focus-visible text,
+      .stn.on text {
+        fill: var(--ort);
+      }
+      .cmp {
+        font:
+          700 14px Archivo,
+          Arial,
+          sans-serif;
+        fill: var(--mute);
+      }
+      .legend .lk {
+        border-radius: 50%;
+        background: var(--bg);
+        border: 3px solid var(--ink);
+      }
+      .legend .lk.big {
+        background: var(--ink);
+      }
+      .legend .ld {
+        background: var(--ort);
+        border: 0;
+      }
+      .rinfo {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 12px 40px;
+        margin-top: 28px;
+        border-top: 3px solid var(--or);
+        padding-top: 20px;
+      }
+      .rinfo h3 {
+        grid-column: 1;
+      }
+      .rinfo .prov {
+        grid-column: 1;
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+      }
+      .rinfo .facts {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      @media (max-width: 800px) {
+        .rinfo,
+        .rinfo .facts {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .rinfo .facts {
+          grid-column: 1;
+          grid-row: auto;
+        }
+      }
+      /* gallery: services */
+      .otabs button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .otabs button svg {
+        width: 22px;
+        height: 22px;
+        color: currentColor;
+      }
+      .ocard .gtag {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .ocard .gtag span {
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 3px 12px;
+        background: #333;
+        color: #f0f0f0;
+      }
+      .ocard .gtag span:first-child {
+        background: var(--or);
+        color: #fff;
+      }
+      .ocard h4 {
+        font-size: var(--small);
+        color: #fff;
+        margin: 0 0 10px;
+        text-transform: none;
+      }
+      .ocard .tick {
+        color: #e6e6e6;
+        font-size: var(--body);
+      }
+      .facts {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .facts li {
+        display: grid;
+        grid-template-columns: 12px minmax(0, 1fr);
+        gap: 10px;
+        font-size: var(--body);
+        line-height: 1.5;
+      }
+      .facts li i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--or);
+        margin-top: 6px;
+      }
+      .ospec b {
+        font-size: 18px;
+        white-space: normal;
+      }
+      @media (max-width: 1000px) {
+        .tl {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 28px;
+        }
+        .tl::before {
+          display: none;
+        }
+      }
+      @media (max-width: 800px) {
+        .story {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .score span {
+        max-width: 22ch;
+      }
+      @media (max-width: 520px) {
+        .gfl {
+          font-size: 0;
+        }
+        .tl {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .grow,
+        .gaxis {
+          grid-template-columns: 104px minmax(0, 1fr);
+        }
+        .yrsw button {
+          min-width: 80px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ct,
+        .cogs svg,
+        .gfl {
+          transition: none;
+        }
+      }
+      /* journey road */
+      .roadwrap {
+        padding: 64px 0 84px;
+      }
+      .road {
+        position: relative;
+        height: 72px;
+        border-radius: 18px;
+        background: #2b2b2b;
+        box-shadow: inset 0 -6px 0 #222;
+      }
+      .road .lane {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 50%;
+        height: 4px;
+        margin-top: -2px;
+        background: repeating-linear-gradient(90deg, #f1f1f1 0 26px, transparent 26px 50px);
+        opacity: 0.75;
+      }
+      .road .done {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 6px;
+        border-radius: 0 0 0 18px;
+        background: var(--or);
+        transition: width 1s cubic-bezier(0.45, 0, 0.2, 1);
+      }
+      .bus {
+        position: absolute;
+        top: 50%;
+        width: 110px;
+        translate: -50% -62%;
+        transition: left 1s cubic-bezier(0.45, 0, 0.2, 1);
+        z-index: 2;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+      }
+      .bus svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .bus.back svg {
+        transform: scaleX(-1);
+      }
+      .bus .wh {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .bus.moving .wh {
+        animation: wspin 0.5s linear infinite;
+      }
+      @keyframes wspin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .bus.moving {
+        animation: bob 0.25s ease-in-out infinite alternate;
+      }
+      @keyframes bob {
+        to {
+          translate: -50% -66%;
+        }
+      }
+      .stop {
+        position: absolute;
+        translate: -50% 0;
+        background: none;
+        border: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 44px;
+        font-weight: 800;
+        font-size: 15px;
+        color: var(--mute);
+        white-space: nowrap;
+      }
+      .stop.up {
+        bottom: calc(100% + 8px);
+        flex-direction: column-reverse;
+      }
+      .stop.dn {
+        top: calc(100% + 8px);
+      }
+      .stop i {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 4px solid #9a9a9a;
+        box-sizing: border-box;
+      }
+      .stop.past i {
+        border-color: var(--or);
+      }
+      .stop.past {
+        color: var(--ink);
+      }
+      .stop[aria-pressed="true"] i {
+        background: var(--or);
+        border-color: var(--or);
+        transform: scale(1.3);
+      }
+      .stop[aria-pressed="true"] span {
+        color: var(--ort);
+      }
+      .jcard {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 20px 40px;
+        align-items: center;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--or);
+        border-radius: 20px;
+        padding: clamp(20px, 3vw, 32px);
+      }
+      .jcard .when {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 4px;
+      }
+      .jcard h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 8px;
+      }
+      .jcard p {
+        margin: 0;
+        font-size: var(--body);
+      }
+      .jc {
+        text-align: center;
+      }
+      .jc .cogs {
+        justify-content: center;
+        margin: 0 0 6px;
+      }
+      .jc b {
+        display: block;
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .jc span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .jnav {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .jnav button {
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 700;
+      }
+      .jnav button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      @media (max-width: 700px) {
+        .bus {
+          width: 64px;
+        }
+        .stop {
+          font-size: 13px;
+        }
+        .stop span {
+          max-width: 64px;
+          white-space: normal;
+          text-align: center;
+          line-height: 1.2;
+        }
+        .jcard {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .jc {
+          text-align: left;
+        }
+        .jc .cogs {
+          justify-content: flex-start;
+        }
+        .roadwrap {
+          padding: 70px 0 90px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bus,
+        .road .done {
+          transition: none;
+        }
+        .bus.moving,
+        .bus.moving .wh {
+          animation: none;
+        }
+      }
+      .tgrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .tc.head {
+        grid-column: 1/-1;
+      }
+      @media (max-width: 1000px) {
+        .tgrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 520px) {
+        .tgrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html">About us</a><a href="team.html">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb cur" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html" aria-current="page"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        </div>
+        <a class="btn" href="contact.html#enquiry">Start a project</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="sub" aria-label="On this page">
+        <div class="in" id="subnav">
+          <a href="#story">Our BRT story</a><a href="#journey">Our journey</a><a href="#overview">Overview</a
+          ><a href="#services">Services</a><a href="#approach">How we work</a
+          ><a href="#flagship">Flagship project</a><a href="#gallery">What we look after</a
+          ><a href="#where">BRT route</a><a href="#impact">Impact</a><a href="#team">Team</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="band dark hero" id="top">
+      <div class="wrap hgrid">
+        <div>
+          <div class="crumb">Home / Businesses / CEMS O&amp;M</div>
+          <div class="bizmark">
+            <img src="assets/cems-om.png" alt="" width="160" height="160" />CEMS O&amp;M
+          </div>
+          <h1>Keeping Peshawar’s BRT running, <span>every hour of every day.</span></h1>
+          <p class="lead">
+            We run and maintain the systems the Peshawar BRT depends on: back-up power, pumps, fuel, lifts,
+            escalators and platform screen doors. Since 2020, our work has helped the BRT carry more than 300
+            million journeys.
+          </p>
+          <div class="hbtns">
+            <a class="btn" href="#story">Read our BRT story</a
+            ><a class="btn ghost" href="#services">See our services</a>
+          </div>
+          <div class="kfig" id="kfig"></div>
+        </div>
+        <div class="orbitbox">
+          <div class="orbit" id="orbit">
+            <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+              <circle
+                cx="200"
+                cy="200"
+                r="150"
+                fill="none"
+                stroke="#3a3a3a"
+                stroke-width="2"
+                stroke-dasharray="3 7"
+              />
+              <circle cx="200" cy="200" r="188" fill="none" stroke="#2b2b2b" stroke-width="1" />
+              <g id="needle">
+                <path d="M200 200 L200 62" stroke="#EA7622" stroke-width="6" stroke-linecap="round" />
+              </g>
+            </svg>
+            <div class="hub">
+              <img src="assets/cems-om.png" alt="CEMS O&amp;M" width="160" height="160" />
+            </div>
+          </div>
+          <div class="ocap" id="ocap" aria-live="polite"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="story">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Our BRT story</span>
+            <h2>One contract in 2020. All three in 2026.</h2>
+          </div>
+          <p class="lead">Three contracts keep the BRT running. Switch the year to see how our share grew.</p>
+        </div>
+        <div class="story">
+          <div>
+            <div class="yrsw" role="group" aria-label="Choose a year">
+              <button type="button" data-y="2020" aria-pressed="true">2020</button
+              ><button type="button" data-y="2026" aria-pressed="false">2026</button>
+            </div>
+            <div class="snar" id="snar" aria-live="polite"></div>
+          </div>
+          <div class="stackbox">
+            <div class="score">
+              <div class="fig" id="sfig">1<i> of 3</i></div>
+              <span>BRT O&amp;M contracts held by CEMS</span>
+            </div>
+            <div class="cogs" id="cogs" aria-hidden="true"></div>
+            <div class="cts" id="cts"></div>
+            <p class="jv">All three contracts are awarded by TransPeshawar, the company that runs the BRT.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="journey">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Our journey</span>
+            <h2>From one contract to all three</h2>
+          </div>
+          <p class="lead">Ride along from 2020 to today. Pick any stop on the road.</p>
+        </div>
+        <div class="roadwrap">
+          <div class="road" id="road" role="group" aria-label="Journey milestones">
+            <div class="lane" aria-hidden="true"></div>
+            <div class="done" id="rdone" aria-hidden="true"></div>
+            <div class="bus" id="bus" aria-hidden="true">
+              <svg viewBox="0 0 120 52">
+                <rect x="4" y="6" width="108" height="34" rx="8" fill="#1f8a4c" />
+                <rect x="4" y="26" width="108" height="6" fill="#EA7622" />
+                <path d="M100 6 h4 a8 8 0 0 1 8 8 v12 h-12 z" fill="#cfeedd" />
+                <rect x="12" y="11" width="16" height="12" rx="2" fill="#cfeedd" />
+                <rect x="32" y="11" width="16" height="12" rx="2" fill="#cfeedd" />
+                <rect x="52" y="11" width="16" height="12" rx="2" fill="#cfeedd" />
+                <rect x="72" y="11" width="22" height="12" rx="2" fill="#cfeedd" />
+                <g class="wh">
+                  <circle cx="28" cy="42" r="8" fill="#1E1E1E" />
+                  <circle cx="28" cy="42" r="3" fill="#bbb" />
+                </g>
+                <g class="wh">
+                  <circle cx="90" cy="42" r="8" fill="#1E1E1E" />
+                  <circle cx="90" cy="42" r="3" fill="#bbb" />
+                </g>
+              </svg>
+            </div>
+            <div id="stops"></div>
+          </div>
+        </div>
+        <div class="jcard" id="jcard" aria-live="polite"></div>
+        <div class="jnav">
+          <button type="button" id="jprev" aria-label="Earlier stop">&#8592; Earlier</button
+          ><button type="button" id="jnext" aria-label="Later stop">Later &#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="overview">
+      <div class="wrap two">
+        <div class="reveal">
+          <span class="eyebrow">Overview</span>
+          <h2 style="margin-bottom: 24px">Infrastructure that works every day</h2>
+          <p class="intro" id="ovIntro"></p>
+          <div id="ovBody"></div>
+          <p class="small" style="margin: 20px 0 0">Client</p>
+          <div class="partners" id="partners" aria-label="Client" style="margin-top: 10px"></div>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-bottom: 16px">What we look after</h3>
+          <div class="serve" id="serve"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="services">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Services</span>
+            <h2>What we do</h2>
+          </div>
+          <p class="lead">
+            Six services keep a transit system safe, powered and moving. Pick one to see what it includes.
+          </p>
+        </div>
+        <div class="svcgrid">
+          <div class="svclist" id="svclist" role="tablist" aria-label="Services"></div>
+          <div class="svcpanel" id="svcpanel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="approach">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">How we work</span>
+            <h2>Watch, maintain, respond</h2>
+          </div>
+          <p class="lead">
+            Good maintenance is invisible. Passengers should only notice that everything works.
+          </p>
+        </div>
+        <div class="steps" id="steps" role="tablist" aria-label="How we work">
+          <div class="bar" id="stepbar"></div>
+        </div>
+        <div class="stepout" id="stepout" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band grey" id="flagship">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Flagship project</span>
+            <h2>Peshawar Bus Rapid Transit</h2>
+          </div>
+          <p class="lead">Our largest O&amp;M work. All CEMS projects are on the Projects page.</p>
+        </div>
+        <div class="flag">
+          <div class="reveal">
+            <span class="eyebrow">Mass transit · Peshawar, Khyber Pakhtunkhwa · since 2020</span>
+            <h3 class="big">The systems behind 300 million journeys</h3>
+            <p class="lead">
+              The BRT crosses Peshawar on its own lanes. Every station needs power, pumps, lifts, escalators
+              and screen doors. Our teams keep them all working.
+            </p>
+            <div class="fnums" id="fnums"></div>
+          </div>
+          <div class="reveal">
+            <h3 style="margin-bottom: 6px">Our three contracts</h3>
+            <p class="small" style="margin-bottom: 12px">
+              Each contract runs for five years. Pick one to see its scope.
+            </p>
+            <div class="gantt" id="gantt" role="group" aria-label="Contract periods"></div>
+            <div class="gaxis" aria-hidden="true">
+              <span></span>
+              <div><span>2020</span><span>2023</span><span>2026</span><span>2029</span><span>2031</span></div>
+            </div>
+            <div class="pout" id="pout" aria-live="polite" style="margin-top: 18px"></div>
+          </div>
+        </div>
+        <div class="allp"><a href="#top">View all CEMS projects &rarr;</a></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="gallery">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">What we look after</span>
+            <h2>The BRT we look after</h2>
+          </div>
+          <p class="lead">
+            Six services, one transit system. Pick a service to see what our teams do on the BRT.
+          </p>
+        </div>
+        <div class="own">
+          <div>
+            <div class="otabs" id="otabs" role="tablist" aria-label="Our services on the BRT"></div>
+            <div class="photo" id="ophoto"></div>
+          </div>
+          <div class="ocard" id="ocard" role="tabpanel" aria-live="polite"></div>
+        </div>
+        <div class="ototal" id="ototal"></div>
+      </div>
+    </section>
+
+    <section class="band grey" id="where">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Where we work</span>
+            <h2>Along the whole BRT route</h2>
+          </div>
+          <p class="lead">
+            Our teams work at every station and depot, from Karkhano in the west to Chamkani in the east.
+          </p>
+        </div>
+        <div class="mbar"><div class="mstats" id="mstats"></div></div>
+        <div class="routebox">
+          <svg
+            id="route"
+            role="img"
+            aria-label="Schematic map of the Peshawar BRT route, with its stations and three depots"
+          ></svg>
+        </div>
+        <div class="legend">
+          <span><i class="lk"></i>Station</span><span><i class="lk big"></i>End station or depot station</span
+          ><span><i class="ld"></i>Depot</span><span>Schematic, not to scale.</span>
+        </div>
+        <div class="rinfo" id="info"></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="impact">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Impact</span>
+            <h2>What the work makes possible</h2>
+          </div>
+          <p class="lead">Our work supports four UN Sustainable Development Goals. Pick one to see how.</p>
+        </div>
+        <div class="imp" id="imp"></div>
+        <div class="sdgwrap">
+          <div class="sdgs" id="sdgs" role="group" aria-label="UN Sustainable Development Goals"></div>
+          <div class="sdgout" id="sdgout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="team">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Team</span>
+            <h2>The people behind CEMS O&amp;M</h2>
+          </div>
+          <p class="lead">About 250 engineers and field staff keep the Peshawar BRT running.</p>
+        </div>
+        <div class="tgrid" id="tgrid"></div>
+        <p class="tlink"><a href="#top">Meet everyone at CEMS &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="band dark" id="others">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Other CEMS businesses</h2>
+          <p class="lead">Our O&amp;M teams work alongside the rest of CEMS. Explore our other businesses.</p>
+        </div>
+        <div class="ogrid" id="ogrid"></div>
+      </div>
+    </section>
+
+    <section class="band cta" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Need critical systems kept running?</h2>
+          <p>
+            Talk to CEMS O&amp;M about the operation and maintenance of power, pumps, lifts, escalators and
+            station systems.
+          </p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a class="btn" href="contact.html#enquiry">Contact CEMS O&amp;M</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ================= DATA: swap this block for each business page ================= */
+        const ICON = {
+          gen: '<rect x="5" y="14" width="38" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 14 V9 H21 V14 M11 38 V42 M37 38 V42" stroke="currentColor" stroke-width="3" fill="none"/><path d="M27 18 L19 27 H25 L22 35 L31 25 H25 Z" fill="#EA7622"/>',
+          pump: '<circle cx="20" cy="26" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 26 H43 M20 14 V6 H30" stroke="currentColor" stroke-width="3" fill="none"/><path d="M20 26 L14 20 M20 26 L27 22 M20 26 L19 34" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/><path d="M40 34 C40 34 36 39 36 41.5 A4 4 0 0 0 44 41.5 C44 39 40 34 40 34 Z" fill="#EA7622"/>',
+          fuel: '<rect x="8" y="8" width="20" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 14 H24 V22 H12 Z" fill="#EA7622"/><path d="M28 18 H33 A4 4 0 0 1 37 22 V34 A3 3 0 0 0 43 34 V16 L38 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M5 42 H31" stroke="currentColor" stroke-width="3"/>',
+          lift: '<path d="M4 40 H14 L32 12 H44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 40 L32 12" stroke="#EA7622" stroke-width="7" stroke-linecap="round" opacity=".9"/><circle cx="12" cy="20" r="4" fill="currentColor"/><path d="M12 26 V33" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+          door: '<rect x="5" y="7" width="38" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 7 V41" stroke="currentColor" stroke-width="2"/><path d="M11 13 H20 V35 H11 Z M28 13 H37 V35 H28 Z" fill="none" stroke="#EA7622" stroke-width="3"/><path d="M17 24 H13 M31 24 H35" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/>',
+          elec: '<path d="M24 4 L20 16 H28 L24 28" fill="none" stroke="#EA7622" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 44 L16 24 M38 44 L32 24 M13 34 H35 M8 24 H40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+          power:
+            '<circle cx="24" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 6 V22" stroke="#EA7622" stroke-width="4" stroke-linecap="round"/>',
+          water:
+            '<path d="M24 6 C24 6 12 21 12 29 A12 12 0 0 0 36 29 C36 21 24 6 24 6 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 30 A6 6 0 0 0 24 36" stroke="#EA7622" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+          station:
+            '<path d="M4 18 L24 8 L44 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="9" y="22" width="30" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 27 H34" stroke="#EA7622" stroke-width="3"/><circle cx="15" cy="42" r="2.5" fill="currentColor"/><circle cx="33" cy="42" r="2.5" fill="currentColor"/>',
+        };
+        const D = {
+          name: "CEMS O&M",
+          logo: "assets/cems-om.png",
+          accent: "#F78F13",
+          heroFigs: [
+            ["300", "M+", "BRT journeys by the end of 2024"],
+            ["345", "K+", "commuters a day"],
+            ["3", "/3", "BRT maintenance contracts held"],
+            ["250", "", "CEMS staff on the BRT"],
+          ],
+          /* our BRT story: one contract in 2020, all three in 2026 */
+          story: {
+            2020: {
+              when: "November 2020",
+              h: "We start with one contract",
+              p: [
+                "The Peshawar BRT opened in August 2020. Its operation and maintenance was split into three contracts.",
+                "We won one of them: generators, dewatering pumps and fuel supply. The award came on 27 November 2020, for five years.",
+                "The other two contracts, for lifts and escalators and for platform screen doors, were not ours.",
+              ],
+            },
+            2026: {
+              when: "May and June 2026",
+              h: "Today we hold all three",
+              p: [
+                "For five years, we kept the BRT’s back-up power, pumps and fuel running.",
+                "In December 2025, TransPeshawar tendered all three contracts again. We bid for every one.",
+                "In May 2026, we won the platform screen doors. In June, we won the lifts and escalators, and our generators contract was renewed. Each contract runs for five years.",
+              ],
+            },
+          },
+          contracts: [
+            {
+              k: "gen",
+              n: "Generators, pumps and fuel",
+              s: "Back-up power for the whole system",
+              y: 2020,
+              p: { 2020: "Won in November 2020", 2026: "Renewed in June 2026" },
+            },
+            {
+              k: "lift",
+              n: "Elevators and escalators",
+              s: "At BRT stations",
+              y: 2026,
+              p: { 2026: "Won in June 2026" },
+            },
+            {
+              k: "door",
+              n: "Platform screen doors",
+              s: "The glass doors on every platform",
+              y: 2026,
+              p: { 2026: "Won in May 2026" },
+            },
+          ],
+          journey: [
+            ["Aug 2020", "The BRT opens", "TransPeshawar starts services on the Peshawar BRT.", 0],
+            [
+              "Nov 2020",
+              "Our first contract",
+              "We win generators, dewatering pumps and fuel supply. That is one contract of three.",
+              1,
+            ],
+            [
+              "2020 to 2025",
+              "Five years of back-up power",
+              "We keep 45+ generators, 30+ UPS units and about 1.5 MW of back-up power running.",
+              1,
+            ],
+            [
+              "2024",
+              "300 million journeys",
+              "The BRT passes 300 million journeys. 86.5 million of them came in 2024.",
+              1,
+            ],
+            [
+              "May 2026",
+              "Platform screen doors",
+              "We win the platform screen doors contract, for five years.",
+              2,
+            ],
+            [
+              "Jun 2026",
+              "All three contracts",
+              "We win the lifts and escalators, and our generators contract is renewed.",
+              3,
+            ],
+          ],
+          intro: "CEMS O&M keeps critical infrastructure working after it is built.",
+          body: [
+            "Our biggest client is TransPeshawar, which runs the Peshawar BRT. About 250 CEMS staff work on the BRT.",
+            "We bring the same skills to any site that cannot stop: generators, UPS systems, pumps, lifts, escalators and electrical works.",
+          ],
+          partners: ["TransPeshawar"],
+          serve: [
+            ["power", "Power", "Generators, UPS systems and fuel."],
+            ["water", "Water", "Pumps that keep the system dry."],
+            ["lift", "Lifts and escalators", "How passengers reach the platforms."],
+            ["station", "Stations", "Screen doors and electrical works."],
+          ],
+          services: [
+            {
+              k: "gen",
+              n: "Generators and back-up power",
+              s: "Generators, UPS systems and tanks",
+              d: "When the grid fails, the BRT switches to back-up power. We run, service and repair the generators and UPS systems that provide it.",
+              fig: ["45+", "", "generators, plus 30+ UPS units"],
+              del: [
+                "Routine servicing",
+                "Repairs and spare parts",
+                "UPS and battery checks",
+                "Load tests and records",
+              ],
+              eg: ["Our contract since 2020", "Renewed in June 2026", "About 1.5 MW of back-up power"],
+            },
+            {
+              k: "pump",
+              n: "Dewatering pumps",
+              s: "Pumps that keep the system dry",
+              d: "Underpasses must stay dry, above all in heavy rain. We maintain the pumps that clear the water, and keep them ready to start.",
+              fig: ["2020", "", "on the BRT since"],
+              del: [
+                "Pump and motor servicing",
+                "Checks before the monsoon",
+                "Repairs and rewinding",
+                "Fault records",
+              ],
+              eg: ["Part of our first contract", "Pumps along the corridor"],
+            },
+            {
+              k: "fuel",
+              n: "Fuel supply",
+              s: "Fuel for every generator",
+              d: "A generator is only as good as its fuel. We supply and manage it. We also fitted flow meters on the tanks, so every litre is measured.",
+              fig: ["34", "", "flow meters fitted on tanks"],
+              del: ["Fuel supply and stock", "Meter readings", "Tank checks", "Fuel safety"],
+              eg: ["Part of our first contract", "Meters fitted in 2020"],
+            },
+            {
+              k: "lift",
+              n: "Elevators and escalators",
+              s: "Lifts and escalators at stations",
+              d: "Lifts and escalators take passengers from the street to the platform. For many, the lift is the only step-free way up. We keep them safe and running.",
+              fig: ["5", "years", "contract from June 2026"],
+              del: ["Planned maintenance", "Safety inspections", "Fast repairs", "Spare parts"],
+              eg: ["Stations along the corridor", "Our contract since 2026"],
+            },
+            {
+              k: "door",
+              n: "Platform screen doors",
+              s: "Glass doors on every platform",
+              d: "Screen doors keep passengers away from the busway. They open only when a bus is in. We maintain the doors, sensors and controls.",
+              fig: ["5", "years", "contract from May 2026"],
+              del: [
+                "Door and sensor servicing",
+                "Glass and frame repairs",
+                "Fault response",
+                "Allied station systems",
+              ],
+              eg: ["Stations along the corridor", "Our contract since 2026"],
+            },
+            {
+              k: "elec",
+              n: "Electrical works and upkeep",
+              s: "Electrical works and facility care",
+              d: "We also handle electrical repairs and upgrades, and the upkeep of the places we work. We work safely around passengers.",
+              fig: ["250", "", "CEMS staff on the BRT"],
+              del: ["Electrical repairs", "Equipment upgrades", "Facility upkeep", "Health and safety"],
+              eg: ["Stations and depots", "Available for other sites"],
+            },
+          ],
+          steps: [
+            [
+              "Watch",
+              "We watch every system, day and night.",
+              [
+                "A CEMS representative at the BRT Control Centre",
+                "Daily checks on power, pumps and fuel",
+                "Faults logged and shared",
+              ],
+              "Our representative at the Control Centre is the first link when a fault comes in.",
+            ],
+            [
+              "Maintain",
+              "Planned maintenance stops most faults early.",
+              ["Scheduled servicing", "Spare parts on hand", "Manufacturers’ standards"],
+              "More than 45 generators and 30 UPS units on a planned cycle.",
+            ],
+            [
+              "Respond",
+              "When something fails, we fix it fast.",
+              [
+                "Field teams along the corridor",
+                "Repairs and replacements",
+                "A cause recorded for every major fault",
+              ],
+              "About 250 people on the BRT.",
+            ],
+            [
+              "Comply",
+              "We follow environmental and safety rules.",
+              ["Air and noise checks at generators", "Safe work near passengers", "Regular reports"],
+              "Environmental checks are part of our service.",
+            ],
+            [
+              "Improve",
+              "We use our records to cut downtime.",
+              ["Performance tracking", "Upgrades that pay back", "Reviews with the client"],
+              "Better performance, year on year.",
+            ],
+          ],
+          flag: {
+            nums: [
+              ["300", "M+", "journeys by the end of 2024"],
+              ["86.5", "M", "journeys in 2024"],
+              ["345,000", "+", "commuters a day"],
+              ["250", "", "CEMS staff on the BRT"],
+            ],
+            axis: [2020, 2031.5],
+            now: 2026.95,
+            rows: [
+              [
+                "Generators and allied services",
+                2020.9,
+                2031.5,
+                "2020 to 2031",
+                "Won in November 2020. Renewed in June 2026 for five more years.",
+                ["Generators and UPS systems", "Dewatering pumps", "Fuel supply and flow meters"],
+              ],
+              [
+                "Elevators and escalators",
+                2026.5,
+                2031.5,
+                "2026 to 2031",
+                "Won in June 2026, for five years.",
+                ["Elevators", "Escalators", "Breakdown repairs"],
+              ],
+              [
+                "Platform screen doors",
+                2026.35,
+                2031.35,
+                "2026 to 2031",
+                "Won in May 2026, for five years.",
+                ["Platform screen doors", "Sensors and controls", "Allied station systems"],
+              ],
+            ],
+          },
+          /* the BRT we look after: one tab per service CEMS provides */
+          gallery: [
+            {
+              k: "gen",
+              n: "Generators and back-up power",
+              img: "assets/brt-generators.jpg",
+              alt: "CEMS engineers checking the control panel of a CAT generator at a Peshawar BRT station",
+              credit: "Photo: CEMS",
+              since: "Since 2020",
+              c: "Generators contract",
+              d: "If the grid fails, our generators and UPS systems keep stations lit and systems running.",
+              w: [
+                "45+ generators and 30+ UPS units",
+                "Servicing, repairs and load tests",
+                "About 1.5 MW of back-up power",
+              ],
+            },
+            {
+              k: "pump",
+              n: "Dewatering pumps",
+              img: "assets/brt-dewatering.jpg",
+              alt: "A CEMS team pumping water from a flooded section beside the BRT corridor",
+              credit: "Photo: CEMS",
+              since: "Since 2020",
+              c: "Generators contract",
+              d: "Our pumps keep underpasses and low sections clear of water, even in the heaviest rain.",
+              w: ["Pumps and motors serviced", "Ready before the monsoon", "Fast repairs when a pump fails"],
+            },
+            {
+              k: "fuel",
+              n: "Fuel supply",
+              img: "assets/brt-refuelling.jpg",
+              alt: "A CEMS engineer recording a fuel delivery from a tanker at a BRT station at night",
+              credit: "Photo: CEMS",
+              since: "Since 2020",
+              c: "Generators contract",
+              d: "We keep every generator fuelled, and we measure every litre.",
+              w: ["Fuel supplied and stocked", "34 flow meters on the tanks", "Tank and safety checks"],
+            },
+            {
+              k: "lift",
+              n: "Elevators and escalators",
+              img: "assets/brt-escalators.jpg",
+              alt: "An escalator and stairs at a Peshawar BRT station, under bilingual signs",
+              credit: "Photo via SkyscraperCity",
+              since: "Since 2026",
+              c: "Elevators and escalators contract",
+              d: "Our teams keep the lifts and escalators at BRT stations safe and moving.",
+              w: ["Planned maintenance", "Safety inspections", "Breakdown repairs"],
+            },
+            {
+              k: "door",
+              n: "Platform screen doors",
+              img: "assets/brt-platform-screen-doors.jpg",
+              alt: "CEMS technicians working on the controls of a platform screen door at a Peshawar BRT station",
+              credit: "Photo: CEMS",
+              since: "Since 2026",
+              c: "Platform screen doors contract",
+              d: "The glass doors on every BRT platform open only when a bus is in. We keep them working.",
+              w: ["Doors, sensors and controls", "Glass and frame repairs", "Allied station systems"],
+            },
+            {
+              k: "elec",
+              n: "Electrical works and upkeep",
+              img: "assets/brt-station-night.jpg",
+              alt: "A brightly lit Peshawar BRT station concourse in the evening",
+              credit: "Photo via Pinterest",
+              since: "Since 2020",
+              c: "All three contracts",
+              d: "Behind every bright, clean station is electrical work and daily upkeep.",
+              w: ["Electrical repairs and upgrades", "Facility upkeep", "Safe work near passengers"],
+            },
+          ],
+          total: [
+            ["300M+", "journeys by the end of 2024"],
+            ["3 of 3", "BRT maintenance contracts"],
+            ["250", "CEMS staff on the BRT"],
+          ],
+          /* BRT route, west to east. Names from public sources; schematic only */
+          where: {
+            stats: [
+              ["27", "km corridor"],
+              ["3", "depots"],
+              ["6", "services"],
+            ],
+            stations: [
+              "Karkhano",
+              "Industrial Estate",
+              "Cancer Hospital",
+              "PDA Hayatabad",
+              "Tatara Park",
+              "Hayatabad Model School",
+              "Board Bazar",
+              "Islamia College",
+              "Khyber Teaching Hospital",
+              "University Town",
+              "Abdara Road",
+              "Tambuwaan",
+              "Tehkal",
+              "Gora Qabristan",
+              "Khyber Road",
+              "Mall Road",
+              "Saddar Bazaar",
+              "State Bank",
+              "Railway Station",
+              "Dabgari Gardens",
+              "Soekarno Square",
+              "Khyber Bazaar",
+              "Hospital Road",
+              "Bala Hissar",
+              "Janazgah",
+              "Hashtnagri",
+              "Gulbahar",
+              "Sikandar Town",
+              "Bhatti Chowk",
+              "Sethi Town",
+              "Zareef Memorial",
+              "Chughal Pura",
+              "Chamkani",
+            ],
+            depots: {
+              Karkhano: "Hayatabad depot",
+              "Dabgari Gardens": "Dabgari depot",
+              Chamkani: "Chamkani depot",
+            },
+            h: "Peshawar BRT corridor",
+            sub: "Peshawar, Khyber Pakhtunkhwa",
+            facts: [
+              "About 27 km, from Karkhano to Chamkani",
+              "Street-level, elevated and underpass sections",
+              "Three depots: Hayatabad, Dabgari and Chamkani",
+              "All six of our services, at every station",
+            ],
+          },
+          impact: [
+            ["300M+", "journeys by the end of 2024"],
+            ["86.5M", "journeys in 2024"],
+            ["345,000+", "commuters a day"],
+            ["250", "CEMS jobs on the BRT"],
+          ],
+          sdg: [
+            [
+              11,
+              "Sustainable cities and communities",
+              "#FD9D24",
+              "Reliable public transport for up to 345,000 commuters a day.",
+            ],
+            [
+              9,
+              "Industry, innovation and infrastructure",
+              "#FD6925",
+              "Transit systems that keep working: power, pumps, lifts and doors.",
+            ],
+            [8, "Decent work and economic growth", "#A21942", "About 250 skilled jobs in Peshawar."],
+            [
+              13,
+              "Climate action",
+              "#3F7E44",
+              "The BRT avoids about 31,000 tonnes of CO₂ a year. Our work keeps it running.",
+            ],
+          ],
+          team: [
+            [
+              "Engr Tanzeel Khattak",
+              "Head of CEMS O&M",
+              "Leads our teams on the Peshawar BRT, across all three contracts.",
+              1,
+            ],
+            ["Engr Saad Ashad", "O&M Engineer", "Plans maintenance and supervises field teams."],
+            ["Engr Sohail Khan", "O&M Engineer", "Oversees servicing, repairs and fault response."],
+            [
+              "Asim Sohail",
+              "CEMS Representative, BRT Control Centre",
+              "Our link with TransPeshawar at the Control Centre.",
+            ],
+          ],
+          others: [
+            ["CEMS Energy", "assets/cems-energy.png", "Solar, energy efficiency and hydropower"],
+            ["CEMS MEP", "assets/cems-mep.png", "Building services design and supervision"],
+            ["CEMS Hospitality", "assets/cems-hospitality.png", "Florid Hotel Kalam"],
+            ["CEMS Poultry", "assets/cems-poultry.png", "Broiler production and food security"],
+          ],
+        };
+        /* ================= end of DATA ================= */
+
+        function gearPath(cx, cy, rO, rI, n) {
+          let d = "";
+          for (let k = 0; k < n; k++) {
+            const a = (k * 2 * Math.PI) / n,
+              w = Math.PI / n;
+            [
+              [rI, a - w * 0.55],
+              [rO, a - w * 0.35],
+              [rO, a + w * 0.35],
+              [rI, a + w * 0.55],
+            ].forEach((p, j) => {
+              d +=
+                (k === 0 && j === 0 ? "M" : "L") +
+                (cx + p[0] * Math.cos(p[1])).toFixed(2) +
+                " " +
+                (cy + p[0] * Math.sin(p[1])).toFixed(2);
+            });
+          }
+          return d + "Z";
+        }
+        let uid = 0;
+        function avatar(color, { dark = false, lead = false } = {}) {
+          const id = "c" + uid++;
+          const inner = dark ? "#2f2f2f" : "#f1f1f1",
+            sil = dark ? "#8d8d8d" : "#c9c9c9";
+          return `<svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${gearPath(50, 50, 49, lead ? 44.5 : 43, lead ? 16 : 12)}" fill="${color}"/><circle cx="50" cy="50" r="${lead ? 40 : 38}" fill="${inner}"/><clipPath id="${id}"><circle cx="50" cy="50" r="${lead ? 40 : 38}"/></clipPath><g clip-path="url(#${id})" fill="${sil}"><circle cx="50" cy="42" r="14"/><path d="M20 92 C20 66 80 66 80 92 Z"/></g>${lead ? `<circle cx="80" cy="80" r="15" fill="#fff" stroke="${color}" stroke-width="3"/><image href="${D.logo}" x="68" y="68" width="24" height="24"/>` : ""}</svg>`;
+        }
+        const ico = (k, cls = "") =>
+          `<svg viewBox="0 0 48 48" aria-hidden="true" class="${cls}">${ICON[k]}</svg>`;
+        const fmt = (n) => Math.round(n).toLocaleString("en-US");
+
+        /* ---------- hero ---------- */
+        $("kfig").innerHTML = D.heroFigs
+          .map(
+            (f) =>
+              `<div><div class="fig"><span class="cnt" data-to="${f[0].replace(/,/g, "")}">${f[0]}</span><i>${f[1]}</i></div><span>${esc(f[2])}</span></div>`,
+          )
+          .join("");
+        const orbit = $("orbit"),
+          N = D.services.length,
+          step = 360 / N;
+        D.services.forEach((s, i) => {
+          const a = ((i * step - 90) * Math.PI) / 180;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "planet";
+          b.style.left = 50 + 37.5 * Math.cos(a) + "%";
+          b.style.top = 50 + 37.5 * Math.sin(a) + "%";
+          b.dataset.i = i;
+          b.setAttribute("aria-label", s.n);
+          b.innerHTML = ico(s.k);
+          orbit.appendChild(b);
+        });
+        let spin = 0,
+          hi = 0;
+        function point(i) {
+          const d = (((i - hi) % N) + N) % N;
+          spin += d * step;
+          hi = i;
+          $("needle").style.transform = `rotate(${spin}deg)`;
+          document.querySelectorAll(".planet").forEach((p, k) => p.classList.toggle("on", k === i));
+          const s = D.services[i];
+          $("ocap").innerHTML =
+            `<b>${esc(s.n)}</b><span>${esc(s.s)}</span><a href="#services" data-go="${i}">Explore this service &rarr;</a>`;
+        }
+        point(0);
+        let oT = reduce ? null : setInterval(() => point((hi + 1) % N), 3200);
+        const stopO = () => {
+          clearInterval(oT);
+          oT = null;
+        };
+        orbit.addEventListener("pointerenter", stopO);
+        orbit.addEventListener("focusin", stopO);
+        orbit.addEventListener("click", (e) => {
+          const p = e.target.closest(".planet");
+          if (p) {
+            stopO();
+            point(+p.dataset.i);
+          }
+        });
+        document
+          .querySelectorAll(".planet")
+          .forEach((p) => p.addEventListener("pointerenter", () => point(+p.dataset.i)));
+        $("ocap").addEventListener("click", (e) => {
+          const a = e.target.closest("[data-go]");
+          if (a) setSvc(+a.dataset.go);
+        });
+
+        /* ---------- counters + reveal ---------- */
+        const cio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting || reduce) return;
+              cio.unobserve(e.target);
+              const el = e.target,
+                to = parseFloat(el.dataset.to),
+                dec = (el.dataset.to.split(".")[1] || "").length,
+                t0 = performance.now();
+              const st = (t) => {
+                const k = Math.min(1, (t - t0) / 1300);
+                const v = to * (1 - Math.pow(1 - k, 3));
+                el.textContent = dec ? v.toFixed(dec) : fmt(v);
+                if (k < 1) requestAnimationFrame(st);
+              };
+              requestAnimationFrame(st);
+            }),
+          { threshold: 0.5 },
+        );
+        document.querySelectorAll(".cnt").forEach((c) => cio.observe(c));
+        const rio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                rio.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.15 },
+        );
+        document.querySelectorAll(".reveal").forEach((r) => rio.observe(r));
+
+        /* ---------- our BRT story ---------- */
+        const cog = `<path d="${gearPath(15, 15, 14, 11.5, 10)}" fill="#EA7622"/><circle cx="15" cy="15" r="5" fill="var(--bg)"/>`;
+        $("cogs").innerHTML = D.contracts.map(() => `<svg viewBox="0 0 30 30">${cog}</svg>`).join("");
+        $("cts").innerHTML = D.contracts
+          .map(
+            (c) =>
+              `<div class="ct" data-y="${c.y}">${ico(c.k)}<div><b>${esc(c.n)}</b><small>${esc(c.s)}</small><span class="pill"></span></div></div>`,
+          )
+          .join("");
+        let userYear = false;
+        function setYear(y) {
+          const s = D.story[y];
+          document
+            .querySelectorAll(".yrsw button")
+            .forEach((b) => b.setAttribute("aria-pressed", b.dataset.y == y));
+          const held = D.contracts.filter((c) => c.y <= y).length;
+          $("sfig").innerHTML = `${held}<i> of 3</i>`;
+          document.querySelectorAll("#cogs svg").forEach((g, k) => {
+            g.classList.toggle("on", k < held);
+            g.classList.toggle("off", k >= held);
+          });
+          document.querySelectorAll(".ct").forEach((el, k) => {
+            const c = D.contracts[k],
+              on = c.y <= y;
+            el.classList.toggle("on", on);
+            el.querySelector(".pill").textContent = on ? c.p[y] : "Not with CEMS in 2020";
+          });
+          $("snar").innerHTML =
+            `<div class="when">${esc(s.when)}</div><h3>${esc(s.h)}</h3>${s.p.map((p) => `<p>${esc(p)}</p>`).join("")}`;
+        }
+        setYear(reduce ? 2026 : 2020);
+        document.querySelector(".yrsw").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) {
+            userYear = true;
+            setYear(+b.dataset.y);
+          }
+        });
+        const yio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                yio.disconnect();
+                if (!reduce)
+                  setTimeout(() => {
+                    if (!userYear) setYear(2026);
+                  }, 2600);
+              }
+            }),
+          { threshold: 0.45 },
+        );
+        yio.observe($("cts"));
+
+        /* ---------- journey: a road with the BRT bus ---------- */
+        const J = D.journey,
+          NJ = J.length,
+          jx = (k) => 6 + (k * 88) / (NJ - 1);
+        $("stops").innerHTML = J.map(
+          (m, k) =>
+            `<button type="button" class="stop ${k % 2 ? "dn" : "up"}" style="left:${jx(k)}%" data-k="${k}" aria-pressed="false"><i></i><span>${esc(m[0])}</span></button>`,
+        ).join("");
+        let jk = -1,
+          jT = null,
+          jUser = false;
+        function setJ(k) {
+          const prev = jk;
+          jk = k;
+          const m = J[k];
+          document.querySelectorAll(".stop").forEach((b, i) => {
+            b.setAttribute("aria-pressed", i === k);
+            b.classList.toggle("past", i <= k);
+          });
+          const bus = $("bus");
+          bus.classList.toggle("moving", prev >= 0 && prev !== k && !reduce);
+          bus.classList.toggle("back", k < prev);
+          bus.style.left = jx(k) + "%";
+          $("rdone").style.width = jx(k) + "%";
+          clearTimeout(bus._t);
+          bus._t = setTimeout(() => bus.classList.remove("moving"), 1100);
+          $("jcard").innerHTML =
+            `<div class="jl"><div class="when">${esc(m[0])}</div><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p></div><div class="jc"><div class="cogs">${[0, 1, 2].map((i) => `<svg viewBox="0 0 30 30" class="${i < m[3] ? "on" : "off"}">${cog}</svg>`).join("")}</div><b>${m[3]} of 3</b><span>BRT contracts held</span></div>`;
+          $("jprev").disabled = k === 0;
+          $("jnext").disabled = k === NJ - 1;
+        }
+        setJ(reduce ? NJ - 1 : 0);
+        const stopJ = () => {
+          jUser = true;
+          clearInterval(jT);
+        };
+        $("stops").addEventListener("click", (e) => {
+          const b = e.target.closest(".stop");
+          if (b) {
+            stopJ();
+            setJ(+b.dataset.k);
+          }
+        });
+        $("jprev").onclick = () => {
+          stopJ();
+          if (jk > 0) setJ(jk - 1);
+        };
+        $("jnext").onclick = () => {
+          stopJ();
+          if (jk < NJ - 1) setJ(jk + 1);
+        };
+        const jio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting && !reduce && !jUser) {
+                jio.disconnect();
+                jT = setInterval(() => {
+                  if (jk >= NJ - 1) {
+                    clearInterval(jT);
+                    return;
+                  }
+                  setJ(jk + 1);
+                }, 2400);
+              }
+            }),
+          { threshold: 0.5 },
+        );
+        jio.observe($("road"));
+
+        /* ---------- overview ---------- */
+        $("ovIntro").textContent = D.intro;
+        $("ovBody").innerHTML = D.body.map((p) => `<p>${esc(p)}</p>`).join("");
+        $("partners").innerHTML = D.partners.map((p) => `<span>${esc(p)}</span>`).join("");
+        $("serve").innerHTML = D.serve
+          .map((s) => `<div class="sv">${ico(s[0])}<h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`)
+          .join("");
+
+        /* ---------- services ---------- */
+        $("svclist").innerHTML = D.services
+          .map(
+            (s, i) =>
+              `<button type="button" role="tab" id="svt${i}" aria-controls="svcpanel" aria-selected="false" data-i="${i}">${ico(s.k)}<span><b>${esc(s.n)}</b><small>${esc(s.s)}</small></span><span class="ar" aria-hidden="true">&rarr;</span></button>`,
+          )
+          .join("");
+        function setSvc(i) {
+          const s = D.services[i];
+          document
+            .querySelectorAll("#svclist button")
+            .forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          $("svcpanel").setAttribute("aria-labelledby", "svt" + i);
+          $("svcpanel").innerHTML =
+            `<h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="proof"><div class="fig">${esc(s.fig[0])}<i>${s.fig[1] ? " " + esc(s.fig[1]) : ""}</i></div><span>${esc(s.fig[2])}</span></div><div class="cols"><div><h4>What we deliver</h4><ul class="tick">${s.del.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>On the Peshawar BRT</h4><ul class="tick">${s.eg.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div><div class="linkrow"><a href="#story">Read our BRT story &rarr;</a><a href="#flagship">See the flagship project &rarr;</a></div>`;
+        }
+        $("svclist").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setSvc(+b.dataset.i);
+        });
+        $("svclist").addEventListener("keydown", (e) => {
+          if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+          e.preventDefault();
+          const cur = [...document.querySelectorAll("#svclist button")].findIndex(
+            (b) => b.getAttribute("aria-selected") === "true",
+          );
+          const n = (cur + (e.key === "ArrowDown" ? 1 : -1) + N) % N;
+          setSvc(n);
+          $("svt" + n).focus();
+        });
+        setSvc(0);
+
+        /* ---------- approach ---------- */
+        $("steps").insertAdjacentHTML(
+          "beforeend",
+          D.steps
+            .map(
+              (s, i) =>
+                `<button type="button" class="step" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i + 1}</span><b>${esc(s[0])}</b></button>`,
+            )
+            .join(""),
+        );
+        function setStep(i) {
+          document.querySelectorAll(".step").forEach((b, k) => {
+            b.setAttribute("aria-selected", k === i);
+            b.classList.toggle("done", k < i);
+          });
+          $("stepbar").style.width = (80 * i) / (D.steps.length - 1) + "%";
+          const s = D.steps[i];
+          $("stepout").innerHTML =
+            `<div><span class="eyebrow">Step ${i + 1} of ${D.steps.length}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><p class="eg"><b>On the BRT:</b> ${esc(s[3])}</p></div><ul class="tick">${s[2].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+        }
+        $("steps").addEventListener("click", (e) => {
+          const b = e.target.closest(".step");
+          if (b) setStep(+b.dataset.i);
+        });
+        setStep(0);
+
+        /* ---------- flagship ---------- */
+        $("fnums").innerHTML = D.flag.nums
+          .map(
+            (f) =>
+              `<div><div class="fig"><span class="cnt" data-to="${f[0].replace(/,/g, "")}">${f[0]}</span><i>${f[1]}</i></div><span>${esc(f[2])}</span></div>`,
+          )
+          .join("");
+        document.querySelectorAll("#fnums .cnt").forEach((c) => cio.observe(c));
+        const [a0, a1] = D.flag.axis,
+          pc = (v) => (((v - a0) / (a1 - a0)) * 100).toFixed(2);
+        $("gantt").innerHTML = D.flag.rows
+          .map(
+            (r, i) =>
+              `<button type="button" class="grow" data-i="${i}" aria-pressed="false"><b>${esc(r[0])}</b><span class="gtr"><span class="gfl" style="left:${pc(r[1])}%" data-w="${(pc(r[2]) - pc(r[1])).toFixed(2)}">${esc(r[3])}</span><span class="gnow" style="left:${pc(D.flag.now)}%" title="Today"></span></span></button>`,
+          )
+          .join("");
+        function setRow(i) {
+          document.querySelectorAll(".grow").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+          const r = D.flag.rows[i];
+          $("pout").innerHTML =
+            `<h3>${esc(r[0])}</h3><p class="small" style="margin:0 0 10px">${esc(r[4])}</p><ul class="tick">${r[5].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+        }
+        $("gantt").addEventListener("click", (e) => {
+          const b = e.target.closest(".grow");
+          if (b) setRow(+b.dataset.i);
+        });
+        const gio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                document.querySelectorAll(".gfl").forEach((f) => (f.style.width = f.dataset.w + "%"));
+                gio.disconnect();
+              }
+            }),
+          { threshold: 0.3 },
+        );
+        gio.observe($("gantt"));
+        setRow(0);
+        if (reduce) document.querySelectorAll(".gfl").forEach((f) => (f.style.width = f.dataset.w + "%"));
+
+        /* ---------- gallery: the services we provide on the BRT ---------- */
+        $("otabs").innerHTML = D.gallery
+          .map(
+            (o, i) =>
+              `<button type="button" role="tab" id="ot${i}" aria-controls="ocard" aria-selected="false" data-i="${i}">${ico(o.k)}<span>${esc(o.n)}</span></button>`,
+          )
+          .join("");
+        function setGal(i) {
+          const o = D.gallery[i];
+          document
+            .querySelectorAll("#otabs button")
+            .forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          $("ocard").setAttribute("aria-labelledby", "ot" + i);
+          $("ophoto").innerHTML =
+            `<img src="${o.img}" alt="${esc(o.alt)}" width="1200" height="675"><span class="credit">${esc(o.credit)}</span>`;
+          $("ocard").innerHTML =
+            `<div class="gtag"><span>${esc(o.since)}</span><span>${esc(o.c)}</span></div><h3>${esc(o.n)}</h3><p>${esc(o.d)}</p><h4>What we do</h4><ul class="tick">${o.w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+        }
+        $("otabs").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setGal(+b.dataset.i);
+        });
+        setGal(0);
+        $("ototal").innerHTML = D.total
+          .map((t) => `<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`)
+          .join("");
+
+        /* ---------- BRT route map (schematic) ---------- */
+        const W = D.where;
+        $("mstats").innerHTML = W.stats
+          .map((s) => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`)
+          .join("");
+        $("info").innerHTML =
+          `<h3>${esc(W.h)}</h3><div class="prov">${esc(W.sub)}</div><ul class="facts">${W.facts.map((f) => `<li><i></i><span>${esc(f)}</span></li>`).join("")}</ul>`;
+        const ST = W.stations,
+          NS = ST.length,
+          isEnd = (k) => k === 0 || k === NS - 1;
+        function routeMap() {
+          const tall = matchMedia("(max-width:700px)").matches,
+            svg = $("route");
+          let h = "";
+          if (!tall) {
+            const x0 = 40,
+              x1 = 1160,
+              y = 250,
+              dx = (x1 - x0) / (NS - 1);
+            svg.setAttribute("viewBox", "0 70 1200 270");
+            h += `<path class="rline" d="M${x0} ${y} H${x1}"/>`;
+            ST.forEach((n, k) => {
+              const x = x0 + k * dx,
+                dep = W.depots[n],
+                big = dep || isEnd(k);
+              h += `<g class="stn${big ? " key" : ""}" tabindex="0" data-k="${k}"><circle cx="${x}" cy="${y}" r="${big ? 9 : 6}"/><text x="${x + 4}" y="${y - 18}" transform="rotate(-50 ${x + 4} ${y - 18})">${esc(n)}</text>${dep ? `<rect x="${x - 7}" y="${y + 18}" width="14" height="14" rx="2"/><text class="dep" x="${x}" y="${y + 52}" text-anchor="${k === 0 ? "start" : k === NS - 1 ? "end" : "middle"}">${esc(dep)}</text>` : ""}</g>`;
+            });
+            h += `<text class="cmp" x="${x0}" y="${y + 78}">&#8592; West (Hayatabad)</text><text class="cmp" x="${x1}" y="${y + 78}" text-anchor="end">East (Chamkani) &#8594;</text>`;
+          } else {
+            const y0 = 40,
+              dy = 30,
+              x = 34;
+            svg.setAttribute("viewBox", `0 0 340 ${y0 * 2 + dy * (NS - 1) + 20}`);
+            h += `<text class="cmp" x="${x - 14}" y="${y0 - 20}">East (Chamkani)</text><path class="rline" d="M${x} ${y0} V${y0 + dy * (NS - 1)}"/>`;
+            [...ST].reverse().forEach((n, j) => {
+              const k = NS - 1 - j,
+                yy = y0 + j * dy,
+                dep = W.depots[n],
+                big = dep || isEnd(k);
+              h += `<g class="stn${big ? " key" : ""}" tabindex="0" data-k="${k}"><circle cx="${x}" cy="${yy}" r="${big ? 9 : 6}"/><text x="${x + 22}" y="${yy + 5}">${esc(n)}</text>${dep ? `<text class="dep" x="326" y="${yy + 5}" text-anchor="end">${esc(dep)}</text>` : ""}</g>`;
+            });
+            h += `<text class="cmp" x="${x - 14}" y="${y0 + dy * (NS - 1) + 36}">West (Hayatabad)</text>`;
+          }
+          svg.innerHTML = h;
+        }
+        routeMap();
+        matchMedia("(max-width:700px)").addEventListener("change", routeMap);
+        $("route").addEventListener("click", (e) => {
+          const g = e.target.closest(".stn");
+          document.querySelectorAll(".stn.on").forEach((x) => x.classList.remove("on"));
+          if (g) g.classList.add("on");
+        });
+
+        /* ---------- impact ---------- */
+        $("imp").innerHTML = D.impact
+          .map((m) => `<div><div class="fig">${esc(m[0])}</div><span>${esc(m[1])}</span></div>`)
+          .join("");
+        $("sdgs").innerHTML = D.sdg
+          .map(
+            (s, i) =>
+              `<button type="button" class="sdg" data-i="${i}" aria-pressed="false" style="background:${s[2]}"><img src="assets/sdg-${s[0]}.svg" alt="SDG ${s[0]}: ${esc(s[1])}" width="200" height="200"></button>`,
+          )
+          .join("");
+        function setSdg(i) {
+          document.querySelectorAll(".sdg").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+          const s = D.sdg[i];
+          $("sdgout").innerHTML =
+            `<div class="num">Goal ${s[0]}</div><h3>${esc(s[1])}</h3><p>${esc(s[3])}</p>`;
+        }
+        $("sdgs").addEventListener("click", (e) => {
+          const b = e.target.closest(".sdg");
+          if (b) setSdg(+b.dataset.i);
+        });
+        setSdg(0);
+
+        /* ---------- team ---------- */
+        $("tgrid").innerHTML = D.team
+          .map(
+            (t) =>
+              `<article class="tc spin${t[3] ? " head" : ""}" tabindex="0"><div class="av">${avatar(D.accent, { dark: !!t[3], lead: !!t[3] })}</div><div><div class="role">${esc(t[1])}</div><h3>${esc(t[0])}</h3><p>${esc(t[2])}</p></div></article>`,
+          )
+          .join("");
+
+        /* ---------- other businesses ---------- */
+        $("ogrid").innerHTML = D.others
+          .map(
+            (o) =>
+              `<a class="oc" href="#top"><img src="${o[1]}" alt="" width="160" height="160"><div><b>${esc(o[0])}</b><span>${esc(o[2])}</span></div></a>`,
+          )
+          .join("");
+
+        /* ---------- sub-nav highlight ---------- */
+        const links = [...document.querySelectorAll("#subnav a")];
+        const sio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+              }
+            }),
+          { rootMargin: "-45% 0px -50% 0px" },
+        );
+        links.forEach((a) => {
+          const s = document.querySelector(a.getAttribute("href"));
+          if (s) sio.observe(s);
+        });
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

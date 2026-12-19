@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About us | CEMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE corporate website: calm, confident, easy on the eye; one idea per section
+   IDEA the CEMS gear: one hub with five businesses turning around it, a needle pointing at proof
+   PICTURE hero: the CEMS gear with the five business marks in orbit; later, a district map of Pakistan lit in orange
+   COLOUR charcoal #1E1E1E fields, white ground, CEMS orange #EA7622 accent; SDG icons bring their own colours
+   TYPE Archivo, one scale: 58 / 42 / 20 / 17 / 14 px, figures 40 px
+   LAYOUT laptop: hero text left, orbit right, then alternating white, grey and charcoal bands; phone: everything in one column */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#5a5a5a, #b0b0b0);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --land: light-dark(#e9e9e9, #2a2a2a);
+        --landb: light-dark(#ffffff, #131313);
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(30px, 3vw, 40px);
+        --body: 17px;
+        --small: 14px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #c9c9c9;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid currentColor;
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #bdbdbd;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover,
+      .sub a.on {
+        background: #2e2e2e;
+        color: #fff;
+      }
+      /* hero */
+      .hgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin-bottom: 16px;
+      }
+      .hero h1 span {
+        color: var(--or);
+        display: block;
+      }
+      .hero .lead {
+        margin: 22px 0 32px;
+      }
+      .kfig {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid #3a3a3a;
+      }
+      .kfig {
+        gap: 0 20px;
+      }
+      .kfig > div {
+        padding: 18px 0 0;
+      }
+      .kfig .fig {
+        font-size: clamp(26px, 2.4vw, 34px);
+      }
+      .kfig .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      .kfig > div > span {
+        display: block;
+        font-size: var(--small);
+        color: #bdbdbd;
+        margin-top: 8px;
+        line-height: 1.35;
+      }
+      .orbit {
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+        max-width: 480px;
+        justify-self: center;
+      }
+      .orbit svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 32%;
+        translate: -50% -50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 0 10px rgba(234, 118, 34, 0.16);
+      }
+      .hub img {
+        width: 60%;
+        height: auto;
+      }
+      .planet {
+        position: absolute;
+        width: 20%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: #2a2a2a;
+        border: 1px solid #3e3e3e;
+        text-decoration: none;
+        transition:
+          background 0.25s,
+          transform 0.25s;
+      }
+      .planet:hover,
+      .planet:focus-visible {
+        background: #353535;
+        transform: scale(1.07);
+      }
+      .planet img {
+        position: absolute;
+        left: 18%;
+        top: 18%;
+        width: 64%;
+        height: 64%;
+        object-fit: contain;
+      }
+      #needle {
+        transform-origin: 50% 50%;
+        transition: transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+      }
+      /* story */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: start;
+      }
+      .story h2 {
+        margin-bottom: 24px;
+      }
+      .story .intro {
+        font-size: var(--t3);
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .vm {
+        border-radius: 16px;
+        background: var(--panel);
+        padding: clamp(24px, 3vw, 32px);
+      }
+      .vm + .vm {
+        margin-top: 16px;
+      }
+      .vm h3 {
+        margin-bottom: 10px;
+      }
+      .vm p:last-child {
+        margin: 0;
+      }
+      .mlist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+      .mlist li {
+        display: grid;
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 8px;
+      }
+      .mlist li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 3px solid var(--or);
+        margin-top: 7px;
+      }
+      /* values */
+      .vgrid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .val {
+        border-radius: 16px;
+        background: var(--bg);
+        padding: 24px;
+        border: 1px solid var(--line);
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .val:hover {
+        border-color: var(--or);
+        transform: translateY(-3px);
+      }
+      .val svg {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 18px;
+        color: var(--ink);
+      }
+      .val h3 {
+        margin-bottom: 8px;
+      }
+      .val p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      /* businesses */
+      .bgrid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .bcard {
+        background: #262626;
+        border: 1px solid #333;
+        border-radius: 18px;
+        padding: 28px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        scroll-margin-top: 130px;
+      }
+      .bcard:hover,
+      .bcard:target {
+        border-color: var(--or);
+        transform: translateY(-3px);
+      }
+      .bcard img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+      }
+      .bcard p {
+        color: #cfcfcf;
+        font-size: var(--small);
+        line-height: 1.55;
+        margin: 0;
+        flex: 1;
+      }
+      .bcard a {
+        color: var(--or);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      .bcard a:hover {
+        text-decoration: underline;
+      }
+      /* journey */
+      .track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+      }
+      .ms {
+        flex: 0 0 clamp(250px, 26vw, 300px);
+        scroll-snap-align: start;
+        padding-right: 28px;
+      }
+      .ms .yr {
+        font-size: var(--fig);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .ms .dot {
+        position: relative;
+        height: 24px;
+        margin: 16px 0 18px;
+      }
+      .ms .dot::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: -28px;
+        top: 11px;
+        height: 2px;
+        background: var(--line);
+      }
+      .ms .dot::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 4px solid var(--or);
+        box-sizing: border-box;
+      }
+      .ms.big .dot::after {
+        background: var(--or);
+      }
+      .ms .tag {
+        display: block;
+        min-height: 1.6em;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 6px;
+      }
+      .ms h3 {
+        margin-bottom: 8px;
+      }
+      .ms p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.55;
+      }
+      .tnav {
+        display: flex;
+        gap: 8px;
+        justify-self: end;
+      }
+      .tnav button {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 18px;
+      }
+      /* map */
+      .mapgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .mapbox {
+        position: relative;
+        background: var(--bg);
+        border-radius: 20px;
+        padding: clamp(10px, 2vw, 24px);
+      }
+      .mapbox svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .dist {
+        fill: var(--land);
+        stroke: var(--landb);
+        stroke-width: 1.4;
+        transition: fill 0.2s;
+      }
+      .dist.hit {
+        fill: #f6b888;
+        cursor: pointer;
+      }
+      .dist.hit.on {
+        fill: var(--or);
+      }
+      .dist.dim {
+        fill: light-dark(#f3f3f3, #202020);
+      }
+      .dist:hover {
+        stroke: var(--ink);
+        stroke-width: 2.2;
+      }
+      .pin circle {
+        fill: var(--char);
+        stroke: #fff;
+      }
+      .pin.sel circle {
+        fill: var(--or);
+      }
+      .pin text {
+        font-family: Archivo, Arial, sans-serif;
+        font-weight: 700;
+        fill: var(--ink);
+        paint-order: stroke;
+        stroke: var(--bg);
+        pointer-events: none;
+      }
+      .pin.nolab text {
+        display: none;
+      }
+      .pin.sel text,
+      .pin.show text {
+        display: block;
+      }
+      .tip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--char);
+        color: #fff;
+        font-size: var(--small);
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+        translate: -50% -130%;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+      .chips button {
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 600;
+        font-size: var(--small);
+      }
+      .chips button b {
+        color: var(--ort);
+        margin-left: 6px;
+      }
+      .chips button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .chips button[aria-pressed="true"] b {
+        color: var(--or);
+      }
+      .info {
+        border-top: 3px solid var(--or);
+        padding-top: 18px;
+      }
+      .info .prov {
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        margin: 4px 0 12px;
+      }
+      .info ul {
+        padding-left: 18px;
+        margin: 0 0 12px;
+      }
+      .info li {
+        margin-bottom: 6px;
+      }
+      .locs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .locs button {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 0 12px;
+        font-size: var(--small);
+        min-height: 36px;
+      }
+      .locs button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      /* impact */
+      .imp {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .imp > div {
+        background: var(--char);
+        padding: clamp(20px, 2.4vw, 28px);
+      }
+      .imp span {
+        display: block;
+        margin-top: 10px;
+        color: #c9c9c9;
+        font-size: var(--small);
+        line-height: 1.45;
+      }
+      .sdgwrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: clamp(24px, 4vw, 48px);
+        margin-top: clamp(40px, 5vw, 64px);
+        align-items: center;
+      }
+      .sdgs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .sdg {
+        border: 0;
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 1;
+        background: none;
+        transition:
+          transform 0.2s,
+          opacity 0.2s;
+        opacity: 0.55;
+      }
+      .sdg img {
+        width: 100%;
+        height: 100%;
+      }
+      .sdg:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+      }
+      .sdg[aria-pressed="true"] {
+        opacity: 1;
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .sdgout h3 {
+        margin: 10px 0 10px;
+      }
+      .sdgout p {
+        color: #c9c9c9;
+        margin: 0 0 16px;
+      }
+      .sdgout .by {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      .sdgout .by img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+      }
+      .sdgout .num {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--or);
+      }
+      /* cta + footer */
+      .cta {
+        background: var(--or);
+        color: #fff;
+      }
+      .cta .wrap {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--char);
+      }
+      .cta .btn.ghost {
+        background: transparent;
+        color: #fff;
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      @media (max-width: 1000px) {
+        .vgrid,
+        .bgrid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .imp {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sdgwrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .kfig {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .kfig > div:nth-child(n + 3) {
+          padding-top: 22px;
+        }
+      }
+      @media (max-width: 800px) {
+        :root {
+          --body: 16px;
+        }
+        .hgrid,
+        .two,
+        .mapgrid,
+        .shead {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .bgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tnav {
+          justify-self: start;
+        }
+        .orbit {
+          max-width: 380px;
+        }
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+        .vgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 520px) {
+        .vgrid,
+        .bgrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .bcard {
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          padding: 20px;
+        }
+        .bcard img {
+          width: 56px;
+          height: 56px;
+        }
+        .bcard h3 {
+          flex: 1;
+        }
+        .bcard p {
+          flex-basis: 100%;
+        }
+        .imp > div {
+          padding: 18px 16px;
+        }
+        .imp .fig {
+          font-size: 26px;
+        }
+        .val {
+          padding: 20px;
+        }
+        .val svg {
+          width: 36px;
+          height: 36px;
+          margin-bottom: 12px;
+        }
+        .sdgs {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 6px;
+        }
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #needle,
+        .planet,
+        .sdg,
+        .val,
+        .bcard {
+          transition: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html" aria-current="page">About us</a
+          ><a href="team.html">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        </div>
+        <a class="btn" href="contact.html#enquiry">Contact us</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="sub" aria-label="On this page">
+        <div class="in">
+          <a href="#story">Who we are</a><a href="#values">Our values</a
+          ><a href="#businesses">Our businesses</a><a href="#journey">Our journey</a
+          ><a href="#outreach">Our outreach</a><a href="#impact">Our impact</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="band dark hero" id="top">
+      <div class="wrap hgrid">
+        <div>
+          <div class="crumb">Home / About us</div>
+          <h1>Five businesses. <span>One engineering mind.</span></h1>
+          <p class="lead">
+            Creative Engineering &amp; Management Services (CEMS) is a Peshawar-based group that designs,
+            builds, powers and runs the things communities depend on: hospitals, schools, transit, hotels and
+            food supply, across every province of Pakistan.
+          </p>
+          <div class="kfig">
+            <div>
+              <div class="fig"><span class="cnt" data-to="300">300</span><i>M+</i></div>
+              <span>passenger journeys on the Peshawar BRT</span>
+            </div>
+            <div>
+              <div class="fig">5.2<i> MW</i></div>
+              <span>of solar power installed</span>
+            </div>
+            <div>
+              <div class="fig"><span class="cnt" data-to="25">25</span></div>
+              <span>areas reached across Pakistan</span>
+            </div>
+            <div>
+              <div class="fig"><span class="cnt" data-to="300">300</span><i>+</i></div>
+              <span>people employed</span>
+            </div>
+          </div>
+        </div>
+        <div class="orbit" id="orbit">
+          <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+            <circle
+              cx="200"
+              cy="200"
+              r="150"
+              fill="none"
+              stroke="#3a3a3a"
+              stroke-width="2"
+              stroke-dasharray="3 7"
+            />
+            <circle cx="200" cy="200" r="188" fill="none" stroke="#2b2b2b" stroke-width="1" />
+            <g id="needle">
+              <path d="M200 200 L200 62" stroke="#EA7622" stroke-width="6" stroke-linecap="round" />
+            </g>
+          </svg>
+          <div class="hub"><img src="assets/cems-gear.png" alt="" width="240" height="240" /></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="story">
+      <div class="wrap two">
+        <div class="story">
+          <h2>Who we are</h2>
+          <p class="intro">
+            CEMS aims to lead innovation in Pakistan’s energy, engineering, enterprise and social development.
+          </p>
+          <p>
+            We are a multidisciplinary engineering and management company. Our teams cover MEP design and
+            implementation, operation and maintenance, renewable energy, environmental conservation, poultry,
+            agricultural development and social development, so one partner can take a project from survey to
+            daily operation.
+          </p>
+          <p>
+            We are guided by inclusivity, equality, integrity and social responsibility. We hire locally, work
+            in remote and culturally diverse districts, and judge ourselves by the communities we leave better
+            served.
+          </p>
+        </div>
+        <div>
+          <div class="vm">
+            <h3>Our vision</h3>
+            <p>
+              To lead Pakistan into an era of innovation in energy, engineering, entrepreneurship and
+              construction technology, through a culture of inclusion, equality and integrity that meets its
+              social responsibilities.
+            </p>
+          </div>
+          <div class="vm">
+            <h3>Our mission</h3>
+            <p>We aim for excellence in everything we do through:</p>
+            <ul class="mlist" id="mission"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="values" style="background: var(--panel)">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Our values</h2>
+          <p class="lead">Five principles shape how every CEMS business works.</p>
+        </div>
+        <div class="vgrid" id="vgrid"></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="businesses">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Our businesses</h2>
+          <p class="lead">
+            Five specialist companies, one set of engineers, standards and values. Each has its own page with
+            full details.
+          </p>
+        </div>
+        <div class="bgrid" id="bgrid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="journey">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Our journey</h2>
+          <div class="tnav">
+            <button type="button" id="tprev" aria-label="Earlier">&#8592;</button
+            ><button type="button" id="tnext" aria-label="Later">&#8594;</button>
+          </div>
+        </div>
+        <div class="track" id="track" tabindex="0" aria-label="CEMS milestones"></div>
+      </div>
+    </section>
+
+    <section class="band" id="outreach" style="background: var(--panel)">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Our outreach</h2>
+          <p class="lead">
+            CEMS has delivered projects in 25 areas across every province and region, from Gilgit and Chitral
+            in the north to Karachi and Lasbela in the south.
+          </p>
+        </div>
+        <div class="mapgrid">
+          <div class="mapbox" style="background: var(--bg)">
+            <svg
+              id="map"
+              viewBox="27 28 1628 1544"
+              role="img"
+              aria-label="District map of Pakistan with CEMS project areas highlighted"
+            ></svg>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div>
+            <div class="chips" role="group" aria-label="Filter by province" id="chips"></div>
+            <div class="info" id="info" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="small" style="margin: 16px 0 0">
+          District boundaries are simplified for display. Highlighted districts contain CEMS project sites
+          listed in the company profile.
+        </p>
+      </div>
+    </section>
+
+    <section class="band dark" id="impact">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Our impact</h2>
+          <p class="lead">
+            Measured in megawatts, journeys, people fed and tonnes of carbon avoided. Select a goal to see how
+            CEMS contributes.
+          </p>
+        </div>
+        <div class="imp" id="imp"></div>
+        <div class="sdgwrap">
+          <div class="sdgs" id="sdgs" role="group" aria-label="UN Sustainable Development Goals"></div>
+          <div class="sdgout" id="sdgout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band cta" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Want to know more about CEMS?</h2>
+          <p>Talk to our team about any of our five businesses, a project or a partnership.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a class="btn" href="contact.html#enquiry">Talk to our team</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- data ---------- */
+        const BIZ = [
+          {
+            id: "energy",
+            n: "CEMS Energy",
+            logo: "assets/cems-energy.png",
+            txt: "Solar power, energy audits and carbon management for hospitals, schools, development agencies and industry.",
+          },
+          {
+            id: "mep",
+            n: "CEMS MEP",
+            logo: "assets/cems-mep.png",
+            txt: "Design and installation of mechanical, electrical and plumbing systems for hospitals, airports and commercial buildings.",
+          },
+          {
+            id: "om",
+            n: "CEMS O&M",
+            logo: "assets/cems-om.png",
+            txt: "Round-the-clock operation and maintenance of critical infrastructure, including the Peshawar BRT.",
+          },
+          {
+            id: "hospitality",
+            n: "CEMS Hospitality",
+            logo: "assets/cems-hospitality.png",
+            txt: "Home of Florid Hotel Kalam, a fully solar-powered retreat in the Kalam valley.",
+          },
+          {
+            id: "poultry",
+            n: "CEMS Poultry",
+            logo: "assets/cems-poultry.png",
+            txt: "Modern broiler production that supports food security across Khyber Pakhtunkhwa.",
+          },
+        ];
+        const MS = [
+          [
+            "2017",
+            "CEMS is founded",
+            "Started in Peshawar as an engineering and management consultancy with a focus on energy.",
+            "",
+            1,
+          ],
+          [
+            "2020",
+            "First Peshawar BRT contract",
+            "CEMS secures its first operation and maintenance contract on the Trans Peshawar Bus Rapid Transit system.",
+            "O&M",
+            0,
+          ],
+          [
+            "2023",
+            "UNHCR frame agreement",
+            "Awarded the frame agreement for solar system design and consultancy for UNHCR in Pakistan.",
+            "Energy",
+            0,
+          ],
+          [
+            "2023–24",
+            "Recognised by TransPeshawar",
+            "Certificate of Appreciation for excellent service on the BRT system.",
+            "O&M",
+            0,
+          ],
+          [
+            "2024",
+            "5.2 MW of solar",
+            "16 health and 76 education facilities solarised across KP, Balochistan and Sindh.",
+            "Energy",
+            0,
+          ],
+          [
+            "2024",
+            "Florid Hotel Kalam opens",
+            "CEMS Hospitality launches a fully solar-powered hotel in the Kalam valley.",
+            "Hospitality",
+            1,
+          ],
+          [
+            "2026",
+            "All three BRT contracts",
+            "CEMS now holds all three operation and maintenance contracts on the Peshawar BRT.",
+            "O&M",
+            0,
+          ],
+        ];
+        const LOC = [
+          [
+            "Peshawar",
+            "kp",
+            ["peshawar"],
+            [
+              "CEMS head office",
+              "Trans Peshawar BRT operation and maintenance",
+              "Lady Reading Hospital, Hayatabad Medical Complex and UET Peshawar solarised",
+              "FC Hospital MEP and IKD Hayatabad HVAC design",
+            ],
+          ],
+          [
+            "Kalam",
+            "kp",
+            ["swat"],
+            ["Florid Hotel Kalam, fully solar powered", "Matiltan Hydro Power Plant MEP works"],
+          ],
+          ["Chitral", "kp", ["chitral"], []],
+          ["Dir", "kp", ["upper-dir", "lower-dir"], []],
+          ["Mardan", "kp", ["mardan"], []],
+          ["Charsadda", "kp", ["charsadda"], []],
+          ["Kohat", "kp", ["kohat"], []],
+          ["Miranshah", "kp", ["north-waziristan"], []],
+          ["Haripur", "kp", ["haripur"], []],
+          ["Abbottabad", "kp", ["abbottabad"], []],
+          ["Battagram", "kp", ["battagram"], []],
+          ["Shangla", "kp", ["shangla"], []],
+          ["Gilgit", "gb", ["gilgit"], []],
+          ["Islamabad", "ict", ["islamabad"], []],
+          ["Lahore", "pj", ["lahore"], []],
+          ["Karachi", "sd", ["karachi"], ["NICVD Karachi solarised"]],
+          ["Quetta", "bl", ["quetta"], ["University of Balochistan solarised"]],
+          ["Chaman", "bl", ["killa-abdullah"], ["Pak-Afghan Dosti Hospital solarised"]],
+          ["Pishin", "bl", ["pishin"], []],
+          ["Qilla Abdullah", "bl", ["killa-abdullah"], []],
+          ["Qilla Saifullah", "bl", ["killa-saifullah"], []],
+          ["Loralai", "bl", ["loralai"], []],
+          ["Chagai", "bl", ["chaghai"], []],
+          ["Jaffarabad", "bl", ["jafarabad"], []],
+          ["Lasbela", "bl", ["lasbela"], []],
+        ];
+        const PROV = {
+          kp: [
+            "Khyber Pakhtunkhwa",
+            "KP",
+            "1.5 MW of solar installed for health and education facilities, plus BRT operations in Peshawar and our hotel in Kalam.",
+          ],
+          bl: [
+            "Balochistan",
+            "Balochistan",
+            "2.7 MW of solar installed, more than half of CEMS’s national total.",
+          ],
+          sd: ["Sindh", "Sindh", "1.0 MW of solar installed, including NICVD Karachi."],
+          pj: ["Punjab", "Punjab", "Project delivery in Lahore."],
+          ict: ["Islamabad Capital Territory", "Islamabad", "Project delivery in the federal capital."],
+          gb: ["Gilgit-Baltistan", "Gilgit-Baltistan", "Project delivery in Gilgit."],
+        };
+        const IMP = [
+          ["5.2 MW", "solar power installed", "Energy"],
+          ["5,800 t", "CO₂ avoided a year by solar", "Energy"],
+          ["76", "education facilities solarised", "Energy"],
+          ["16", "health facilities solarised", "Energy"],
+          ["300M+", "journeys on Peshawar BRT through 2024", "O&M"],
+          ["31,000 t", "CO₂ avoided a year through BRT operations", "O&M"],
+          ["768,000", "birds a year: our sheds’ capacity", "Poultry"],
+          ["5", "controlled, biosecure broiler sheds", "Poultry"],
+        ];
+        const SDG = [
+          [
+            10,
+            "Reduced inequalities",
+            "#DD1367",
+            "263 kW of solar for facilities serving people with disabilities, and work in underserved districts.",
+            "energy",
+          ],
+          [
+            8,
+            "Decent work and economic growth",
+            "#A21942",
+            "More than 300 people hired across our businesses, 200+ on the Peshawar BRT alone.",
+            "om",
+          ],
+          [
+            13,
+            "Climate action",
+            "#3F7E44",
+            "About 5,800 t of CO₂ avoided a year by solar, and 31,000 t through BRT operations.",
+            "energy",
+          ],
+          [
+            7,
+            "Affordable and clean energy",
+            "#FCC30B",
+            "5.2 MW of solar across 16 health and 76 education facilities.",
+            "energy",
+          ],
+          [
+            12,
+            "Responsible consumption and production",
+            "#BF8B2E",
+            "Poultry operations designed to minimise waste; energy audits that cut consumption.",
+            "poultry",
+          ],
+          [
+            2,
+            "Zero hunger",
+            "#DDA63A",
+            "Capacity for 768,000 broilers a year, supporting food security in Khyber Pakhtunkhwa.",
+            "poultry",
+          ],
+          [
+            11,
+            "Sustainable cities and communities",
+            "#FD9D24",
+            "Our O&M teams keep Peshawar BRT running: 300 million+ journeys through 2024 and 300,000 to 345,000+ commuters a day.",
+            "om",
+          ],
+          [
+            9,
+            "Industry, innovation and infrastructure",
+            "#FD6925",
+            "100+ MEP projects and round-the-clock operation of critical infrastructure.",
+            "mep",
+          ],
+          [
+            15,
+            "Life on land",
+            "#56C02B",
+            "Sustainable agriculture and eco-tourism at the solar-powered Florid Hotel in Kalam.",
+            "hospitality",
+          ],
+          [
+            6,
+            "Clean water and sanitation",
+            "#26BDE2",
+            "Plumbing and public health engineering for hospitals and public buildings.",
+            "mep",
+          ],
+        ];
+        const VAL = [
+          [
+            "Integrity",
+            "Building trust through honesty, transparency and accountability.",
+            "Clear reporting to UN agencies and public clients on every site.",
+          ],
+          [
+            "Sustainability",
+            "Embedding eco-friendly practices for lasting environmental health.",
+            "5.2 MW of solar and a fully solar-powered hotel.",
+          ],
+          [
+            "Collaboration",
+            "Leveraging partnerships to tackle complex challenges.",
+            "Working with UNHCR, TransPeshawar and communities from survey to handover.",
+          ],
+          [
+            "Excellence",
+            "Upholding high standards to exceed client expectations.",
+            "Uninterrupted BRT operations for 300,000+ commuters a day.",
+          ],
+          [
+            "Social responsibility",
+            "Supporting community welfare, equality and progress.",
+            "300+ local hires and solar for facilities serving people with disabilities.",
+          ],
+        ];
+        const VICON = [
+          '<path d="M20 4 L34 10 V20 C34 28 28 34 20 37 C12 34 6 28 6 20 V10 Z" fill="none" stroke="#EA7622" stroke-width="3"/><path d="M13 20 L18 25 L27 15" fill="none" stroke="currentColor" stroke-width="3"/>',
+          '<path d="M8 32 C8 16 20 8 34 6 C33 22 24 32 8 32 Z" fill="none" stroke="#EA7622" stroke-width="3"/><path d="M8 32 L22 18" stroke="currentColor" stroke-width="3"/>',
+          '<circle cx="14" cy="20" r="9" fill="none" stroke="#EA7622" stroke-width="3"/><circle cx="26" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/>',
+          '<path d="M20 4 L24.5 14 L35 15 L27 22 L29.5 33 L20 27.5 L10.5 33 L13 22 L5 15 L15.5 14 Z" fill="none" stroke="#EA7622" stroke-width="3" stroke-linejoin="round"/>',
+          '<circle cx="20" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="9" cy="17" r="4" fill="none" stroke="#EA7622" stroke-width="3"/><circle cx="31" cy="17" r="4" fill="none" stroke="#EA7622" stroke-width="3"/><path d="M10 34 C10 24 30 24 30 34" fill="none" stroke="currentColor" stroke-width="3"/>',
+        ];
+
+        /* ---------- hero orbit ---------- */
+        const orbit = $("orbit");
+        BIZ.forEach((b, i) => {
+          const a = ((i * 72 - 90) * Math.PI) / 180;
+          const x = 50 + 37.5 * Math.cos(a),
+            y = 50 + 37.5 * Math.sin(a);
+          const el = document.createElement("a");
+          el.className = "planet";
+          el.href = "#biz-" + b.id;
+          el.style.left = x + "%";
+          el.style.top = y + "%";
+          el.dataset.i = i;
+          el.innerHTML = `<img src="${b.logo}" alt="">`;
+          el.setAttribute("aria-label", b.n);
+          orbit.appendChild(el);
+        });
+        let spin = 0,
+          hi = 0;
+        const point = (i) => {
+          const d = (((i - hi) % 5) + 5) % 5;
+          spin += d * 72;
+          hi = i;
+          $("needle").style.transform = `rotate(${spin}deg)`;
+        };
+        let orbitTimer = reduce ? null : setInterval(() => point((hi + 1) % 5), 3000);
+        orbit.addEventListener("pointerenter", () => {
+          clearInterval(orbitTimer);
+          orbitTimer = null;
+        });
+        document
+          .querySelectorAll(".planet")
+          .forEach((p) => p.addEventListener("pointerenter", () => point(+p.dataset.i)));
+
+        /* ---------- counters ---------- */
+        const cio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting || reduce) return;
+              cio.unobserve(e.target);
+              const el = e.target,
+                to = +el.dataset.to,
+                t0 = performance.now();
+              const step = (t) => {
+                const k = Math.min(1, (t - t0) / 1300);
+                el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+                if (k < 1) requestAnimationFrame(step);
+              };
+              requestAnimationFrame(step);
+            }),
+          { threshold: 0.5 },
+        );
+        document.querySelectorAll(".cnt").forEach((c) => cio.observe(c));
+
+        /* ---------- mission ---------- */
+        $("mission").innerHTML = [
+          "Partnership for progress",
+          "Innovation through an interdisciplinary approach",
+          'A "leave no one behind" philosophy',
+          "Precision in design and implementation",
+          "Entrepreneurial spirit and diversification of services",
+          "Continual improvement in quality, knowledge and service",
+        ]
+          .map((m) => `<li>${esc(m)}</li>`)
+          .join("");
+
+        /* ---------- businesses ---------- */
+        $("bgrid").innerHTML = BIZ.map(
+          (b) =>
+            `<article class="bcard" id="biz-${b.id}"><img src="${b.logo}" alt="" width="160" height="160"><h3>${esc(b.n)}</h3><p>${esc(b.txt)}</p><a href="${{ "CEMS Energy": "energy.html", "CEMS MEP": "mep.html", "CEMS O&M": "om.html", "CEMS Hospitality": "hospitality.html", "CEMS Poultry": "poultry.html" }[b.n] || "index.html"}" aria-label="Explore ${esc(b.n)}">Explore &rarr;</a></article>`,
+        ).join("");
+
+        /* ---------- journey ---------- */
+        $("track").innerHTML = MS.map(
+          (m) =>
+            `<article class="ms${m[4] ? " big" : ""}"><div class="yr">${esc(m[0])}</div><div class="dot"></div><span class="tag">${esc(m[3])}</span><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p></article>`,
+        ).join("");
+        const tr = $("track");
+        const by = (d) =>
+          tr.scrollBy({
+            left: d * tr.querySelector(".ms").offsetWidth,
+            behavior: reduce ? "auto" : "smooth",
+          });
+        $("tprev").onclick = () => by(-1);
+        $("tnext").onclick = () => by(1);
+        tr.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            by(1);
+            e.preventDefault();
+          }
+          if (e.key === "ArrowLeft") {
+            by(-1);
+            e.preventDefault();
+          }
+        });
+
+        /* ---------- map ---------- */
+        const hitIds = new Map();
+        LOC.forEach((l, i) =>
+          l[2].forEach((id) => {
+            if (!hitIds.has(id)) hitIds.set(id, []);
+            hitIds.get(id).push(i);
+          }),
+        );
+        let DIST = [],
+          selLoc = -1,
+          selProv = "all";
+        function buildMap() {
+          const byId = Object.fromEntries(DIST.map((d) => [d.id, d]));
+          const paths = DIST.map(
+            (d) =>
+              `<path class="dist ${d.p}${hitIds.has(d.id) ? " hit" : ""}" data-id="${esc(d.id)}" data-n="${esc(d.name)}" d="${esc(d.d)}"/>`,
+          ).join("");
+          const pins = LOC.map((l, i) => {
+            const d = byId[l[2][l[2].length - 1]];
+            if (!d) return "";
+            let x = d.cx,
+              y = d.cy;
+            if (l[0] === "Chaman") {
+              x -= 30;
+              y -= 10;
+            }
+            if (l[0] === "Qilla Abdullah") {
+              x += 12;
+              y += 14;
+            }
+            const major = l[3].length > 0;
+            const lab = ["Peshawar", "Kalam", "Quetta", "Karachi"].includes(l[0]);
+            const left = x > 1300 || l[0] === "Peshawar";
+            return `<g class="pin${major ? "" : " minor"}${lab ? "" : " nolab"}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(l[0])}"><circle cx="${x}" cy="${y}" r="${major ? 13 : 9}"/><text x="${left ? x - 20 : x + 20}" y="${y + 9}" text-anchor="${left ? "end" : "start"}">${esc(l[0])}</text></g>`;
+          }).join("");
+          $("map").innerHTML = paths + pins;
+          const tip = $("tip"),
+            box = $("map").parentElement;
+          $("map").addEventListener("pointermove", (e) => {
+            const t = e.target.closest(".dist");
+            if (!t) {
+              tip.style.opacity = 0;
+              return;
+            }
+            const r = box.getBoundingClientRect();
+            tip.textContent = t.dataset.n;
+            tip.style.left = e.clientX - r.left + "px";
+            tip.style.top = e.clientY - r.top + "px";
+            tip.style.opacity = 1;
+          });
+          $("map").addEventListener("pointerleave", () => {
+            tip.style.opacity = 0;
+          });
+          $("map").addEventListener("click", (e) => {
+            const p = e.target.closest(".pin");
+            if (p) {
+              showLoc(+p.dataset.i);
+              return;
+            }
+            const d = e.target.closest(".dist.hit");
+            if (d) showLoc(hitIds.get(d.dataset.id)[0]);
+          });
+          $("map").addEventListener("keydown", (e) => {
+            const p = e.target.closest(".pin");
+            if (p && (e.key === "Enter" || e.key === " ")) {
+              e.preventDefault();
+              showLoc(+p.dataset.i);
+            }
+          });
+          showProv("all");
+          const svg = $("map");
+          const fit = () => {
+            const w = svg.clientWidth || 800;
+            const k = 1628 / w;
+            svg.style.setProperty("--pk", k);
+            svg.querySelectorAll(".pin text").forEach((t) => {
+              t.setAttribute("font-size", (13 * k).toFixed(1));
+              t.setAttribute("stroke-width", (3 * k).toFixed(1));
+            });
+            svg.querySelectorAll(".pin circle").forEach((c) => {
+              const maj = !c.parentNode.classList.contains("minor");
+              c.setAttribute("r", ((maj ? 7 : 5) * k).toFixed(1));
+              c.setAttribute("stroke-width", (2 * k).toFixed(1));
+            });
+            svg.querySelectorAll(".pin").forEach((g) => {
+              const c = g.querySelector("circle"),
+                t = g.querySelector("text");
+              const cx = +c.getAttribute("cx"),
+                cy = +c.getAttribute("cy");
+              const left = t.getAttribute("text-anchor") === "end";
+              if (t.textContent === "Quetta") {
+                t.setAttribute("text-anchor", "middle");
+                t.setAttribute("x", cx);
+                t.setAttribute("y", cy + 22 * k);
+                return;
+              }
+              t.setAttribute("x", left ? cx - 12 * k : cx + 12 * k);
+              t.setAttribute("y", cy + 4.5 * k);
+            });
+          };
+          fit();
+          new ResizeObserver(fit).observe(svg);
+        }
+        function paint() {
+          document.querySelectorAll(".dist").forEach((p) => {
+            const inP = selProv === "all" || p.classList.contains(selProv);
+            const isSel = selLoc >= 0 && LOC[selLoc][2].includes(p.dataset.id);
+            p.classList.toggle("on", p.classList.contains("hit") && (isSel || (selProv !== "all" && inP)));
+            p.classList.toggle("dim", !inP);
+          });
+          document.querySelectorAll(".pin").forEach((g) => {
+            const i = +g.dataset.i;
+            g.classList.toggle("sel", i === selLoc);
+            g.style.opacity = selProv === "all" || LOC[i][1] === selProv ? 1 : 0.15;
+            g.classList.toggle(
+              "show",
+              selProv !== "all" && LOC[i][1] === selProv && LOC.filter((l) => l[1] === selProv).length < 4,
+            );
+          });
+        }
+        function render() {
+          const r = selProv;
+          const list = LOC.map((l, i) => [l, i]).filter((x) => r === "all" || x[0][1] === r);
+          const head =
+            selLoc >= 0
+              ? `<h3>${esc(LOC[selLoc][0])}</h3><div class="prov">${esc(PROV[LOC[selLoc][1]][0])}</div>`
+              : `<h3>${esc(r === "all" ? "All areas" : PROV[r][0])}</h3><div class="prov">${list.length} area${list.length > 1 ? "s" : ""}</div>`;
+          $("info").innerHTML =
+            head +
+            `<div class="locs">${list.map((x) => `<button type="button" data-i="${x[1]}" aria-pressed="${x[1] === selLoc}">${esc(x[0][0])}</button>`).join("")}</div>`;
+          paint();
+        }
+        function showLoc(i) {
+          selLoc = i;
+          if (selProv !== "all" && LOC[i][1] !== selProv) {
+            selProv = "all";
+            document
+              .querySelectorAll("#chips button")
+              .forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === "all"));
+          }
+          render();
+        }
+        function showProv(r) {
+          selProv = r;
+          selLoc = -1;
+          document
+            .querySelectorAll("#chips button")
+            .forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === r));
+          render();
+        }
+        $("chips").innerHTML =
+          `<button type="button" data-r="all" aria-pressed="true">All<b>25</b></button>` +
+          Object.entries(PROV)
+            .map(
+              ([k, v]) =>
+                `<button type="button" data-r="${k}" aria-pressed="false">${esc(v[1])}<b>${LOC.filter((l) => l[1] === k).length}</b></button>`,
+            )
+            .join("");
+        $("chips").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) showProv(b.dataset.r);
+        });
+        $("info").addEventListener("click", (e) => {
+          const b = e.target.closest(".locs button");
+          if (b) showLoc(+b.dataset.i);
+        });
+        fetch("assets/pakistan-districts.json")
+          .then((r) => r.json())
+          .then((d) => {
+            DIST = d;
+            buildMap();
+          })
+          .catch(() => {
+            $("info").textContent = "The map could not load.";
+          });
+
+        /* ---------- impact ---------- */
+        $("imp").innerHTML = IMP.map(
+          (m) => `<div><div class="fig">${esc(m[0])}</div><span>${esc(m[1])}</span></div>`,
+        ).join("");
+        $("sdgs").innerHTML = SDG.map(
+          (s, i) =>
+            `<button type="button" class="sdg" data-i="${i}" aria-pressed="false" style="background:${s[2]}"><img src="assets/sdg-${s[0]}.svg" alt="SDG ${s[0]}: ${esc(s[1])}" width="200" height="200"></button>`,
+        ).join("");
+        function setSdg(i) {
+          document.querySelectorAll(".sdg").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+          const s = SDG[i];
+          const b = BIZ.find((x) => x.id === s[4]);
+          $("sdgout").innerHTML =
+            `<div class="num">Goal ${s[0]}</div><h3>${esc(s[1])}</h3><p>${esc(s[3])}</p><div class="by"><img src="${b.logo}" alt="">Delivered through ${esc(b.n)}</div>`;
+        }
+        $("sdgs").addEventListener("click", (e) => {
+          const b = e.target.closest(".sdg");
+          if (b) setSdg(+b.dataset.i);
+        });
+        setSdg(3);
+
+        /* ---------- values ---------- */
+        $("vgrid").innerHTML = VAL.map(
+          (v, i) =>
+            `<article class="val"><svg viewBox="0 0 40 40" aria-hidden="true">${VICON[i]}</svg><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></article>`,
+        ).join("");
+
+        /* ---------- misc ---------- */
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

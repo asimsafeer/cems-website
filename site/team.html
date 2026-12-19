@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Our team | CEMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE corporate website: calm, confident, a little playful; one idea per section
+   IDEA everyone at CEMS is a gear in the same machine
+   PICTURE gear-shaped avatars; a gear train where the CEO hub drives eight unit gears; a dot for every person
+   COLOUR charcoal #1E1E1E fields, white ground, CEMS orange #EA7622; each unit has its own warm accent drawn from its logo
+   TYPE Archivo, one scale: 58 / 42 / 20 / 17 / 14 px, figures 40 px
+   LAYOUT laptop: hero with avatar crowd, leadership flip cards, gear organogram beside its panel, leaders and dot map; phone: one column */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#5a5a5a, #b0b0b0);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(30px, 3vw, 40px);
+        --body: 17px;
+        --small: 14px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #c9c9c9;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #bdbdbd;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover {
+        background: #2e2e2e;
+        color: #fff;
+      }
+      /* gear avatar */
+      .ga {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ga .teeth {
+        transform-origin: 50px 50px;
+        transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .spin:hover .ga .teeth,
+      .spin:focus-visible .ga .teeth,
+      .spin[aria-pressed="true"] .ga .teeth,
+      .spin.on .ga .teeth {
+        transform: rotate(60deg);
+      }
+      /* hero */
+      .hgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin-bottom: 16px;
+      }
+      .hero h1 span {
+        color: var(--or);
+        display: block;
+      }
+      .hero .lead {
+        margin: 22px 0 32px;
+      }
+      .kfig {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 20px;
+        border-top: 1px solid #3a3a3a;
+      }
+      .kfig > div {
+        padding-top: 18px;
+      }
+      .kfig .fig {
+        font-size: clamp(26px, 2.4vw, 34px);
+      }
+      .kfig .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      .kfig > div > span {
+        display: block;
+        font-size: var(--small);
+        color: #bdbdbd;
+        margin-top: 8px;
+        line-height: 1.35;
+      }
+      .crowd {
+        position: relative;
+        aspect-ratio: 1;
+        max-width: 460px;
+        width: 100%;
+        justify-self: center;
+      }
+      .crowd button {
+        position: absolute;
+        translate: -50% -50%;
+        border: 0;
+        background: none;
+        padding: 0;
+        transition: scale 0.25s;
+      }
+      .crowd button:hover,
+      .crowd button:focus-visible {
+        scale: 1.12;
+        z-index: 2;
+      }
+      .crowd .tag {
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        translate: -50% 6px;
+        white-space: nowrap;
+        background: #fff;
+        color: var(--char);
+        font-size: var(--small);
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .crowd button:hover .tag,
+      .crowd button:focus-visible .tag {
+        opacity: 1;
+      }
+      /* leadership flip cards */
+      .top2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .heads {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .flip {
+        perspective: 1000px;
+        border: 0;
+        background: none;
+        padding: 0;
+        text-align: inherit;
+        min-height: 250px;
+      }
+      .top2 .flip {
+        min-height: 220px;
+      }
+      .flip .in {
+        position: relative;
+        height: 100%;
+        min-height: inherit;
+        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transform-style: preserve-3d;
+      }
+      .flip[aria-pressed="true"] .in {
+        transform: rotateY(180deg);
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 18px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+      }
+      .front {
+        background: var(--panel);
+      }
+      .back {
+        background: var(--char);
+        color: #fff;
+        transform: rotateY(180deg);
+      }
+      .flip:hover .front {
+        box-shadow: inset 0 0 0 2px var(--or);
+      }
+      .face .av {
+        width: 110px;
+        margin-bottom: 8px;
+      }
+      .top2 .front {
+        flex-direction: row;
+        text-align: left;
+        gap: 24px;
+        padding: 28px;
+      }
+      .top2 .back {
+        padding: 28px 36px;
+        gap: 10px;
+      }
+      .back .stat {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .back .stat span {
+        font-size: var(--small);
+        color: #cfcfcf;
+      }
+      .top2 .front .av {
+        width: 140px;
+        margin: 0;
+        flex: none;
+      }
+      .role {
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+      }
+      .back .role {
+        color: var(--or);
+      }
+      .face h3 {
+        font-size: var(--t3);
+      }
+      .heads .face h3 {
+        font-size: var(--body);
+      }
+      .face p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.45;
+      }
+      .back p {
+        color: #d6d6d6;
+        font-size: var(--small);
+        line-height: 1.5;
+        max-width: 34ch;
+      }
+      .back .fig {
+        color: var(--or);
+        font-size: 34px;
+      }
+      .hint {
+        font-size: var(--small);
+        color: var(--mute);
+        margin-top: 4px;
+      }
+      .back .hint {
+        color: #a9a9a9;
+      }
+      .back .logo {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+      }
+      /* gear organogram */
+      .ograd {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+      }
+      .wheel {
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+        max-width: 580px;
+        justify-self: center;
+      }
+      .wheel svg.links2 {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .wheel .lk {
+        stroke: #4a4a4a;
+        stroke-width: 2;
+        fill: none;
+        vector-effect: non-scaling-stroke;
+        transition: stroke 0.3s;
+      }
+      .wheel .lk.on {
+        stroke: var(--or);
+        stroke-dasharray: 6 6;
+        animation: flow 1s linear infinite;
+      }
+      @keyframes flow {
+        to {
+          stroke-dashoffset: -12;
+        }
+      }
+      .hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 34%;
+        translate: -50% -50%;
+        text-align: center;
+      }
+      .hub .big {
+        animation: turn 40s linear infinite;
+      }
+      @keyframes turn {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .hub .who {
+        position: absolute;
+        inset: 18%;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        pointer-events: none;
+      }
+      .hub .who small {
+        font-size: 12px;
+        color: #bdbdbd;
+        display: block;
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+      .hub .who strong {
+        font-size: var(--small);
+        display: block;
+        line-height: 1.25;
+      }
+      .wcol {
+        display: grid;
+        justify-items: center;
+        width: 100%;
+      }
+      .dline {
+        width: 2px;
+        height: 24px;
+        background: #4a4a4a;
+        margin-bottom: -4%;
+      }
+      .dirnode {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #262626;
+        border: 1px solid #3a3a3a;
+        border-radius: 999px;
+        padding: 6px 16px 6px 6px;
+      }
+      .dirnode .av {
+        width: 44px;
+      }
+      .dirnode small {
+        display: block;
+        font-size: var(--small);
+        color: #bdbdbd;
+        line-height: 1.2;
+      }
+      .dirnode strong {
+        display: block;
+        font-size: var(--small);
+        line-height: 1.2;
+      }
+      .unit {
+        position: absolute;
+        width: 17%;
+        translate: -50% -50%;
+        border: 0;
+        background: none;
+        padding: 0;
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        color: #ddd;
+        text-align: center;
+      }
+      .unit .gw {
+        position: relative;
+        width: 100%;
+      }
+      .unit .gw img,
+      .unit .gw .ic {
+        position: absolute;
+        left: 24%;
+        top: 24%;
+        width: 52%;
+        height: 52%;
+        object-fit: contain;
+      }
+      .unit .lbl {
+        font-size: var(--small);
+        font-weight: 700;
+        line-height: 1.2;
+        max-width: 130px;
+      }
+      .unit[aria-pressed="true"] .lbl {
+        color: var(--or);
+      }
+      .unit.dim {
+        opacity: 0.3;
+      }
+      .opanel {
+        background: #262626;
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 32px);
+        display: grid;
+        gap: 18px;
+        align-content: start;
+        min-height: 420px;
+      }
+      .ohead {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .ohead .av {
+        width: 84px;
+        flex: none;
+      }
+      .ohead .role {
+        color: var(--or);
+      }
+      .ohead h3 {
+        color: #fff;
+      }
+      .oname {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      .olist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .olist li {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .olist .av {
+        width: 44px;
+        flex: none;
+      }
+      .olist b {
+        display: block;
+        font-size: var(--body);
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.3;
+      }
+      .olist span {
+        display: block;
+        font-size: var(--small);
+        color: #bdbdbd;
+        line-height: 1.3;
+      }
+      .staff {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: #1f1f1f;
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+      .staff .fig {
+        color: var(--or);
+      }
+      .staff span {
+        font-size: var(--small);
+        color: #cfcfcf;
+        line-height: 1.4;
+      }
+      .none {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin: 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+      .chips button {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #3a3a3a;
+        background: transparent;
+        color: #ddd;
+        font-size: var(--small);
+        font-weight: 600;
+      }
+      .chips button[aria-pressed="true"] {
+        background: #fff;
+        color: var(--char);
+        border-color: #fff;
+      }
+      /* dot map */
+      .dotgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .dots {
+        display: grid;
+        grid-template-columns: repeat(24, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .dots i {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      .dots.focus i {
+        opacity: 0.12;
+      }
+      .dots.focus i.hl {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+      .leaders {
+        display: grid;
+        gap: 8px;
+      }
+      .person {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 8px 14px 8px 8px;
+        text-align: left;
+        transition: border-color 0.2s;
+      }
+      .person:hover,
+      .person[aria-pressed="true"] {
+        border-color: var(--or);
+      }
+      .person[aria-pressed="true"] {
+        box-shadow: inset 3px 0 0 var(--or);
+      }
+      .person .av {
+        width: 44px;
+        flex: none;
+      }
+      .person b {
+        display: block;
+        font-size: var(--small);
+        line-height: 1.3;
+      }
+      .person span {
+        display: block;
+        font-size: var(--small);
+        color: var(--mute);
+        line-height: 1.3;
+      }
+      .person em {
+        margin-left: auto;
+        font-style: normal;
+        font-weight: 800;
+        font-size: var(--small);
+        color: var(--ort);
+      }
+      .dcap {
+        margin: 18px 0 0;
+        font-size: var(--body);
+        min-height: 1.6em;
+      }
+      .dcap b {
+        color: var(--ort);
+      }
+      /* cta + footer */
+      .cta {
+        background: var(--or);
+        color: #fff;
+      }
+      .cta .wrap {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--char);
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      @media (max-width: 1000px) {
+        .heads {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ograd,
+        .dotgrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .opanel {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 800px) {
+        :root {
+          --body: 16px;
+        }
+        .hgrid,
+        .shead,
+        .top2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .crowd {
+          max-width: 360px;
+        }
+      }
+      @media (max-width: 520px) {
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        .heads {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 10px;
+        }
+        .flip {
+          min-height: 230px;
+        }
+        .face {
+          padding: 16px 12px;
+        }
+        .face .av {
+          width: 84px;
+        }
+        .top2 .front {
+          flex-direction: column;
+          text-align: center;
+          gap: 10px;
+        }
+        .top2 .front .av {
+          width: 110px;
+        }
+        .top2 .back {
+          padding: 20px;
+        }
+        .top2 .flip {
+          min-height: 260px;
+        }
+        .unit {
+          width: 19%;
+        }
+        .unit .lbl {
+          font-size: 12px;
+          max-width: 80px;
+        }
+        .hub .who strong {
+          font-size: 12px;
+        }
+        .hub .who small {
+          display: none;
+        }
+        .dirnode {
+          padding: 4px 12px 4px 4px;
+        }
+        .dirnode .av {
+          width: 34px;
+        }
+        .dots {
+          grid-template-columns: repeat(18, minmax(0, 1fr));
+          gap: 4px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .ga .teeth,
+        .flip .in,
+        .dots i,
+        .crowd button {
+          transition: none;
+        }
+        .hub .big,
+        .wheel .lk.on {
+          animation: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html">About us</a
+          ><a href="team.html" aria-current="page">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        </div>
+        <a class="btn" href="contact.html#enquiry">Download profile</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="sub" aria-label="On this page">
+        <div class="in">
+          <a href="#leadership">Leadership</a><a href="#organogram">How we're organised</a
+          ><a href="#everyone">Everyone at CEMS</a><a href="#join">Work with us</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="band dark hero" id="top">
+      <div class="wrap hgrid">
+        <div>
+          <div class="crumb">Home / Our team</div>
+          <h1>Every gear <span>in the machine.</span></h1>
+          <p class="lead">
+            Engineers, managers and specialists across five businesses and three company-wide functions, led
+            from our head office in Peshawar.
+          </p>
+          <div class="kfig">
+            <div>
+              <div class="fig">10</div>
+              <span>leaders</span>
+            </div>
+            <div>
+              <div class="fig">8</div>
+              <span>businesses and functions</span>
+            </div>
+            <div>
+              <div class="fig">320<i>+</i></div>
+              <span>people across CEMS</span>
+            </div>
+          </div>
+        </div>
+        <div class="crowd" id="crowd" aria-label="CEMS leadership"></div>
+      </div>
+    </header>
+
+    <section class="band" id="leadership">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Leadership</h2>
+          <p class="lead">
+            The director, chief executive and the heads of our businesses and functions. Select a card to see
+            what each one leads.
+          </p>
+        </div>
+        <div class="top2" id="top2"></div>
+        <div class="heads" id="heads"></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="organogram">
+      <div class="wrap">
+        <div class="shead">
+          <h2>How we're organised</h2>
+          <p class="lead">
+            The chief executive oversees five businesses and three company-wide functions. Select a gear to
+            see who leads it and who works in it.
+          </p>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Show">
+          <button type="button" data-g="all" aria-pressed="true">All</button
+          ><button type="button" data-g="biz" aria-pressed="false">Businesses</button
+          ><button type="button" data-g="corp" aria-pressed="false">Company-wide functions</button>
+        </div>
+        <div class="ograd">
+          <div class="wcol">
+            <div class="dirnode" id="dirnode"></div>
+            <div class="dline"></div>
+            <div class="wheel" id="wheel"></div>
+          </div>
+          <div class="opanel" id="opanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="everyone" style="background: var(--panel)">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Everyone at CEMS</h2>
+          <p class="lead">
+            One dot for each of the 325 people in the company. Select a leader to light up the people they
+            lead.
+          </p>
+        </div>
+        <div class="dotgrid">
+          <div class="leaders" id="leaders" role="group" aria-label="Leaders"></div>
+          <div>
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <p class="dcap" id="dcap" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band cta" id="join">
+      <div class="wrap">
+        <h2>Want to be part of the machine?</h2>
+        <a class="btn" href="#footer">Get in touch</a>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- gear geometry ---------- */
+        function gearPath(cx, cy, rO, rI, n) {
+          let d = "";
+          for (let k = 0; k < n; k++) {
+            const a = (k * 2 * Math.PI) / n,
+              w = Math.PI / n;
+            const pts = [
+              [rI, a - w * 0.55],
+              [rO, a - w * 0.35],
+              [rO, a + w * 0.35],
+              [rI, a + w * 0.55],
+            ];
+            pts.forEach((p, j) => {
+              const x = cx + p[0] * Math.cos(p[1]),
+                y = cy + p[0] * Math.sin(p[1]);
+              d += (k === 0 && j === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
+            });
+          }
+          return d + "Z";
+        }
+        const G12 = gearPath(50, 50, 49, 43, 12),
+          G16 = gearPath(50, 50, 49, 44.5, 16);
+        let uid = 0;
+        /* gear avatar: unit-coloured gear, neutral silhouette, optional badge (logo or icon) */
+        function avatar(color, { badge = "", dark = false, lead = false } = {}) {
+          const id = "c" + uid++;
+          const inner = dark ? "#2f2f2f" : "#f1f1f1",
+            sil = dark ? "#8d8d8d" : "#c9c9c9";
+          return `<svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${lead ? G16 : G12}" fill="${color}"/><circle cx="50" cy="50" r="${lead ? 40 : 38}" fill="${inner}"/><clipPath id="${id}"><circle cx="50" cy="50" r="${lead ? 40 : 38}"/></clipPath><g clip-path="url(#${id})" fill="${sil}"><circle cx="50" cy="42" r="14"/><path d="M20 92 C20 66 80 66 80 92 Z"/></g>${badge ? `<circle cx="80" cy="80" r="15" fill="#fff" stroke="${color}" stroke-width="3"/>${badge}` : ""}</svg>`;
+        }
+        const imgBadge = (src) => `<image href="${src}" x="68" y="68" width="24" height="24"/>`;
+        const ICON = {
+          bd: '<path d="M14 30 L14 20 L28 13 L28 37 Z" stroke="#EA7622" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M28 18 C35 18 38 21 38 25 C38 29 35 32 28 32" stroke="currentColor" stroke-width="3" fill="none"/>',
+          sys: '<rect x="9" y="11" width="30" height="21" rx="3" stroke="currentColor" stroke-width="3" fill="none"/><path d="M18 39 H30 M24 32 V39" stroke="currentColor" stroke-width="3"/><path d="M15 26 L20 21 L25 25 L32 18" stroke="#EA7622" stroke-width="3" fill="none" stroke-linecap="round"/>',
+          fin: '<rect x="9" y="26" width="7" height="13" rx="1" stroke="currentColor" stroke-width="3" fill="none"/><rect x="20.5" y="18" width="7" height="21" rx="1" stroke="currentColor" stroke-width="3" fill="none"/><rect x="32" y="10" width="7" height="29" rx="1" stroke="#EA7622" stroke-width="3" fill="none"/>',
+        };
+        const iconBadge = (k) =>
+          `<svg x="69" y="69" width="22" height="22" viewBox="0 0 48 48" color="#1E1E1E">${ICON[k]}</svg>`;
+
+        /* ---------- data ---------- */
+        const DIR = { n: "Engr Ghulam Mustafa", r: "Director" };
+        const CEO = { n: "Engr Taimur Ahmad", r: "Chief Executive Officer" };
+        const UNITS = [
+          {
+            id: "energy",
+            d: "Leads solar design, energy audits and carbon management projects for hospitals, schools and development partners.",
+            g: "biz",
+            n: "CEMS Energy",
+            c: "#F2B705",
+            logo: "assets/cems-energy.png",
+            head: "Engr Farhan Khattak",
+            role: "Head of CEMS Energy",
+            team: [
+              ["Engr Safi Ullah", "Energy Engineer"],
+              ["Abid", "Energy Projects Coordinator"],
+            ],
+          },
+          {
+            id: "mep",
+            d: "Leads the design and installation of mechanical, electrical and plumbing systems for hospitals, airports and commercial buildings.",
+            g: "biz",
+            n: "CEMS MEP",
+            c: "#EA7622",
+            logo: "assets/cems-mep.png",
+            head: "Sohail",
+            role: "Head of CEMS MEP",
+            team: [],
+            staff: [10, "people across MEP projects"],
+          },
+          {
+            id: "om",
+            d: "Keeps the Peshawar BRT and other critical infrastructure running around the clock, with a 250-strong operations team.",
+            g: "biz",
+            n: "CEMS O&M",
+            c: "#C4561A",
+            logo: "assets/cems-om.png",
+            head: "Engr Tanzeel Khattak",
+            role: "Head of CEMS O&M",
+            team: [
+              ["Engr Saad Ashad", "O&M Engineer"],
+              ["Engr Sohail Khan", "O&M Engineer"],
+              ["Asim Sohail", "CEMS Representative, BRT Control Centre"],
+            ],
+            staff: [250, "people on the Peshawar BRT operations team"],
+          },
+          {
+            id: "hospitality",
+            d: "Runs Florid Hotel Kalam, the CEMS solar-powered retreat in the Kalam valley.",
+            g: "biz",
+            n: "CEMS Hospitality",
+            c: "#E0A100",
+            logo: "assets/cems-hospitality.png",
+            head: "Hamza Khan",
+            role: "Head of CEMS Hospitality",
+            team: [],
+            staff: [15, "people at Florid Hotel Kalam"],
+          },
+          {
+            id: "poultry",
+            d: "Oversees broiler production, animal health and quality across CEMS poultry operations.",
+            g: "biz",
+            n: "CEMS Poultry",
+            c: "#A8782A",
+            logo: "assets/cems-poultry.png",
+            head: "Dr Inam",
+            role: "Head of CEMS Poultry",
+            team: [],
+            staff: [30, "people across poultry operations"],
+          },
+          {
+            id: "bd",
+            d: "Leads new business, partnerships and the CEMS brand across all five businesses.",
+            g: "corp",
+            n: "Business Development & Marketing",
+            short: "BD & Marketing",
+            c: "#F08A4B",
+            icon: "bd",
+            head: "Muhammad Umer Khan",
+            role: "Head of Business Development & Marketing",
+            team: [
+              ["Umaima Iftikhar", "Systems & Marketing Associate"],
+              ["Fatima Mustafa", "Systems & Marketing Associate"],
+            ],
+          },
+          {
+            id: "sys",
+            d: "Builds the digital systems and automation that keep CEMS teams and sites connected.",
+            g: "corp",
+            n: "Systems & Automations",
+            short: "Systems",
+            c: "#7D8B99",
+            icon: "sys",
+            head: "Noor Ul Huda",
+            role: "Head of Systems & Automations",
+            team: [
+              ["Asim Safeer", "Systems & IT Officer"],
+              ["Umaima Iftikhar", "Systems & Marketing Associate"],
+              ["Fatima Mustafa", "Systems & Marketing Associate"],
+            ],
+          },
+          {
+            id: "fin",
+            d: "Manages the finances, accounts and reporting of the CEMS group.",
+            g: "corp",
+            n: "Finance & Accounts",
+            short: "Finance",
+            c: "#5E6B5A",
+            icon: "fin",
+            head: "Obaid",
+            role: "Head of Finance & Accounts",
+            team: [],
+            staff: [2, "team members in Finance & Accounts"],
+          },
+        ];
+        const badge = (u) => (u.logo ? imgBadge(u.logo) : iconBadge(u.icon));
+        const size = (u) => 1 + u.team.length + (u.staff ? u.staff[0] : 0);
+        const leadAv = (dark) =>
+          avatar("#EA7622", { dark, lead: true, badge: imgBadge("assets/cems-gear.png") });
+
+        /* ---------- hero crowd ---------- */
+        const crowd = [
+          [DIR, leadAv(true), 50, 27, 30, null],
+          [CEO, leadAv(true), 50, 63, 34, null],
+        ];
+        UNITS.forEach((u, i) => {
+          const a = ((-90 + 22.5 + i * 45) * Math.PI) / 180;
+          crowd.push([
+            { n: u.head, r: u.role },
+            avatar(u.c, { dark: true, badge: badge(u) }),
+            50 + 42 * Math.cos(a),
+            50 + 42 * Math.sin(a),
+            16,
+            i,
+          ]);
+        });
+        crowd[0][3] = 31;
+        crowd[0][4] = 22;
+        crowd[1][3] = 65;
+        crowd[1][4] = 28;
+        $("crowd").innerHTML = crowd
+          .map(
+            (c, k) =>
+              `<button type="button" class="spin" style="left:${c[2]}%;top:${c[3]}%;width:${c[4]}%" aria-label="${esc(c[0].n)}, ${esc(c[0].r)}" data-u="${c[5] ?? ""}">${c[1]}<span class="tag">${esc(c[0].n)}</span></button>`,
+          )
+          .join("");
+        $("crowd").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          if (b.dataset.u !== "") {
+            setUnit(+b.dataset.u);
+            $("organogram").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          } else $("leadership").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        });
+        /* gentle wave: one gear turns at a time */
+        if (!reduce) {
+          const bs = [...document.querySelectorAll("#crowd .spin")];
+          let k = 0;
+          setInterval(() => {
+            bs.forEach((b) => b.classList.remove("on"));
+            bs[k % bs.length].classList.add("on");
+            k++;
+          }, 1400);
+        }
+
+        /* ---------- leadership flip cards ---------- */
+        const flip = (p, av, back) =>
+          `<button type="button" class="flip spin" aria-pressed="false"><div class="in"><div class="face front"><div class="av">${av}</div><div><div class="role">${esc(p.r)}</div><h3>${esc(p.n)}</h3><div class="hint">Tap to flip</div></div></div><div class="face back">${back}</div></div></button>`;
+        $("top2").innerHTML =
+          flip(
+            DIR,
+            leadAv(false),
+            `<div class="role">Director</div><h3>${esc(DIR.n)}</h3><p>Sets the direction of the CEMS group and oversees all five businesses.</p>`,
+          ) +
+          flip(
+            CEO,
+            leadAv(false),
+            `<div class="role">Chief Executive Officer</div><h3>${esc(CEO.n)}</h3><p>Leads the day-to-day running of CEMS, with eight heads of business and function reporting directly.</p>`,
+          );
+        $("heads").innerHTML = UNITS.map((u) =>
+          flip(
+            { n: u.head, r: u.role },
+            avatar(u.c, { badge: badge(u) }),
+            `${u.logo ? `<img class="logo" src="${u.logo}" alt="">` : `<svg class="logo" viewBox="0 0 48 48" color="#fff" aria-hidden="true">${ICON[u.icon]}</svg>`}<div class="role">${esc(u.n)}</div><p>${esc(u.d)}</p>`,
+          ),
+        ).join("");
+        document
+          .querySelectorAll(".flip")
+          .forEach((b) =>
+            b.addEventListener("click", () =>
+              b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"),
+            ),
+          );
+
+        /* ---------- gear organogram ---------- */
+        const POS = UNITS.map((u, i) => {
+          const a = ((-90 + 22.5 + i * 45) * Math.PI) / 180;
+          return [50 + 38 * Math.cos(a), 52 + 38 * Math.sin(a)];
+        });
+        $("dirnode").innerHTML =
+          `<div class="av">${leadAv(true)}</div><div><small>Director</small><strong>${esc(DIR.n)}</strong></div>`;
+        $("wheel").innerHTML =
+          `<svg class="links2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="lk dir" d="M50 0 L50 35"/>${POS.map((p, i) => `<path class="lk" data-i="${i}" d="M50 52 L${p[0]} ${p[1]}"/>`).join("")}</svg>
+ <div class="hub" style="top:52%"><svg class="ga big" viewBox="0 0 100 100" aria-hidden="true"><path d="${G16}" fill="#EA7622"/><circle cx="50" cy="50" r="40" fill="#262626"/><circle cx="50" cy="50" r="40" fill="none" stroke="#3a3a3a"/></svg><div class="who"><small>Chief Executive Officer</small><strong>${esc(CEO.n)}</strong></div></div>
+ ${UNITS.map((u, i) => `<button type="button" class="unit spin" data-i="${i}" aria-pressed="false" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><div class="gw"><svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${G12}" fill="${u.c}"/><circle cx="50" cy="50" r="38" fill="#2a2a2a"/></svg>${u.logo ? `<img src="${u.logo}" alt="">` : `<svg class="ic" viewBox="0 0 48 48" color="#fff" aria-hidden="true">${ICON[u.icon]}</svg>`}</div><span class="lbl">${esc(u.short || u.n)}</span></button>`).join("")}`;
+        function setUnit(i) {
+          document
+            .querySelectorAll(".unit")
+            .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i));
+          document
+            .querySelectorAll(".lk[data-i]")
+            .forEach((l) => l.classList.toggle("on", +l.dataset.i === i));
+          const u = UNITS[i];
+          const team = u.team.length
+            ? `<ul class="olist">${u.team.map((t) => `<li><div class="av">${avatar(u.c, { dark: true })}</div><div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div></li>`).join("")}</ul>`
+            : "";
+          const staff = u.staff
+            ? `<div class="staff"><div class="fig">${u.staff[0]}</div><span>${esc(u.staff[1])}</span></div>`
+            : "";
+          $("opanel").innerHTML =
+            `<div class="ohead"><div class="av">${avatar(u.c, { dark: true, badge: badge(u) })}</div><div><div class="role">${esc(u.role)}</div><h3>${esc(u.head)}</h3><div class="oname">${size(u)} ${size(u) > 1 ? "people" : "person"} in ${esc(u.n)}</div></div></div>${team}${staff}`;
+          hl(i);
+        }
+        $("wheel").addEventListener("click", (e) => {
+          const b = e.target.closest(".unit");
+          if (b) setUnit(+b.dataset.i);
+        });
+        $("chips").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const g = b.dataset.g;
+          document.querySelectorAll("#chips button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          document
+            .querySelectorAll(".unit")
+            .forEach((u) => u.classList.toggle("dim", g !== "all" && UNITS[+u.dataset.i].g !== g));
+        });
+
+        /* ---------- everyone: leaders light up dots ---------- */
+        const GROUPS = [
+          { c: "#1E1E1E", k: 2, u: -1 },
+          ...UNITS.map((u, i) => ({ c: u.c, k: size(u) - (u.id === "bd" ? 2 : 0), u: i })),
+        ];
+        $("dots").innerHTML = GROUPS.map((g, gi) =>
+          `<i data-u="${g.u}" style="background:${g.c}"></i>`.repeat(g.k),
+        ).join("");
+        const LEADERS = [
+          { n: CEO.n, r: CEO.r, u: -3, k: 323 },
+          ...UNITS.map((u, i) => ({ n: u.head, r: u.role, u: i, k: size(u) })),
+        ];
+        $("leaders").innerHTML = LEADERS.map((p, li) => {
+          const u = UNITS[p.u];
+          return `<button type="button" class="person spin" data-l="${li}" aria-pressed="false"><div class="av">${p.u < 0 ? leadAv(false) : avatar(u.c, { badge: badge(u) })}</div><div><b>${esc(p.n)}</b><span>${esc(p.r)}</span></div></button>`;
+        }).join("");
+        let dotSel = -1;
+        function hl(i) {
+          dotSel = LEADERS.findIndex((p) => p.u === i);
+          paintDots();
+        }
+        function paintDots() {
+          const p = LEADERS[dotSel];
+          const d = $("dots");
+          d.classList.toggle("focus", !!p);
+          d.querySelectorAll("i").forEach((x, k) => {
+            const u = +x.dataset.u;
+            x.classList.toggle("hl", !!p && (p.u === -2 || (p.u === -3 && k > 1) || u === p.u));
+          });
+          document
+            .querySelectorAll("#leaders .person")
+            .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.l === dotSel));
+          $("dcap").innerHTML = !p
+            ? "Select a leader to see their team light up."
+            : p.u === -2
+              ? `<b>${esc(p.n)}</b> oversees all ${p.k} people at CEMS.`
+              : p.u === -3
+                ? `<b>${esc(p.n)}</b> leads everyone at CEMS.`
+                : `<b>${esc(p.n)}</b> leads ${p.k} ${p.k > 1 ? "people" : "person"} in ${esc(UNITS[p.u].n)}.`;
+        }
+        $("leaders").addEventListener("click", (e) => {
+          const b = e.target.closest(".person");
+          if (!b) return;
+          const li = +b.dataset.l;
+          dotSel = dotSel === li ? -1 : li;
+          paintDots();
+        });
+        setUnit(2);
+        dotSel = 0;
+        paintDots();
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

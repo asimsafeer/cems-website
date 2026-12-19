@@ -72,6 +72,8 @@ const eslintConfig = [
       '.next/',
       'node_modules/',
       'reference/',
+      'site/',
+      'plan/',
       'migrations/',
       'playwright-report/',
       'test-results/',
