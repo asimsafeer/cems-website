@@ -16,6 +16,7 @@ import * as migration_20261217_034752_phase5_business_template from './20261217_
 import * as migration_20261217_035900_phase5_section_nav_labels from './20261217_035900_phase5_section_nav_labels';
 import * as migration_20261217_095741_phase6_venues from './20261217_095741_phase6_venues';
 import * as migration_20261217_100341_phase6_hotel_distance_heading from './20261217_100341_phase6_hotel_distance_heading';
+import * as migration_20261218_091757_phase7_projects from './20261218_091757_phase7_projects';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261217_100341_phase6_hotel_distance_heading.up,
     down: migration_20261217_100341_phase6_hotel_distance_heading.down,
-    name: '20261217_100341_phase6_hotel_distance_heading'
+    name: '20261217_100341_phase6_hotel_distance_heading',
+  },
+  {
+    up: migration_20261218_091757_phase7_projects.up,
+    down: migration_20261218_091757_phase7_projects.down,
+    name: '20261218_091757_phase7_projects'
   },
 ];

@@ -1,0 +1,3306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CEMS MEP | Building services design and supervision</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE corporate website, same family as About Us, Our Team and Energy: calm, confident, one idea per section
+   IDEA a business page is a wheel: the business logo at the hub, its services as the spokes, proof around the rim
+   PICTURE hero: MEP logo hub with five service marks in orbit and a needle; later a district map lit by sector
+   COLOUR charcoal #1E1E1E fields, white ground, CEMS orange #EA7622; MEP accent #FCA03C (from the MEP logo) for small marks only
+   TYPE Archivo, one scale: 58 / 42 / 20 / 17 / 14 px, figures 40 px
+   LAYOUT laptop: alternating white, grey and charcoal bands; phone: one column
+   TEMPLATE every section is drawn from the DATA block in the script; another business swaps that block */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#5a5a5a, #b0b0b0);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --acc: #f2b705;
+        --land: light-dark(#e9e9e9, #2a2a2a);
+        --landb: light-dark(#ffffff, #131313);
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(30px, 3vw, 40px);
+        --body: 17px;
+        --small: 14px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .grey {
+        background: var(--panel);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #c9c9c9;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .eyebrow {
+        display: block;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 10px;
+      }
+      .dark .eyebrow {
+        color: var(--or);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid currentColor;
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #bdbdbd;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover,
+      .sub a.on {
+        background: #2e2e2e;
+        color: #fff;
+      }
+      /* hero */
+      .hgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin-bottom: 18px;
+      }
+      .bizmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        font-weight: 700;
+        color: #e6e6e6;
+      }
+      .bizmark img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      .hero h1 span {
+        color: var(--or);
+        display: block;
+      }
+      .hero .lead {
+        margin: 22px 0 28px;
+      }
+      .hbtns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+      .kfig {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0 20px;
+        border-top: 1px solid #3a3a3a;
+      }
+      .kfig > div {
+        padding-top: 18px;
+      }
+      .kfig .fig {
+        font-size: clamp(26px, 2.4vw, 34px);
+      }
+      .kfig > div > span {
+        display: block;
+        font-size: var(--small);
+        color: #bdbdbd;
+        margin-top: 8px;
+        line-height: 1.35;
+      }
+      .orbitbox {
+        justify-self: center;
+        width: 100%;
+        max-width: 480px;
+      }
+      .orbit {
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+      }
+      .orbit svg.ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 34%;
+        translate: -50% -50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #262626;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 0 10px rgba(234, 118, 34, 0.16);
+      }
+      .hub img {
+        width: 72%;
+        height: auto;
+      }
+      .planet {
+        position: absolute;
+        width: 19%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: #2a2a2a;
+        border: 1px solid #3e3e3e;
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.25s,
+          transform 0.25s,
+          border-color 0.25s;
+        padding: 0;
+      }
+      .planet svg {
+        width: 52%;
+        height: 52%;
+        color: #fff;
+      }
+      .planet:hover,
+      .planet:focus-visible,
+      .planet.on {
+        background: #353535;
+        border-color: var(--or);
+        transform: scale(1.08);
+      }
+      #needle {
+        transform-origin: 50% 50%;
+        transition: transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+      }
+      .ocap {
+        margin-top: 18px;
+        text-align: center;
+        min-height: 76px;
+      }
+      .ocap b {
+        display: block;
+        font-size: var(--t3);
+      }
+      .ocap span {
+        display: block;
+        color: #bdbdbd;
+        font-size: var(--small);
+        margin: 4px 0 8px;
+      }
+      .ocap a {
+        color: var(--or);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      /* overview */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: start;
+      }
+      .intro {
+        font-size: var(--t3);
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .serve {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .sv {
+        border-radius: 16px;
+        background: var(--panel);
+        padding: 20px;
+      }
+      .sv h3 {
+        font-size: var(--body);
+        margin-bottom: 6px;
+      }
+      .sv p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .sv svg {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 10px;
+        color: var(--ink);
+      }
+      .partners {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .partners span {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: var(--small);
+        font-weight: 600;
+      }
+      /* services */
+      .svcgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(20px, 3vw, 40px);
+        align-items: start;
+      }
+      .svclist {
+        display: grid;
+        gap: 8px;
+      }
+      .svclist button {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 12px 16px;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .svclist button svg {
+        width: 36px;
+        height: 36px;
+        color: var(--ink);
+      }
+      .svclist button b {
+        display: block;
+        font-size: var(--body);
+        line-height: 1.3;
+      }
+      .svclist button small {
+        display: block;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.35;
+      }
+      .svclist button .ar {
+        color: var(--mute);
+        font-size: 20px;
+        transition: transform 0.2s;
+      }
+      .svclist button[aria-selected="true"] {
+        border-color: var(--char);
+        background: var(--char);
+        color: #fff;
+      }
+      .svclist button[aria-selected="true"] svg {
+        color: #fff;
+      }
+      .svclist button[aria-selected="true"] small {
+        color: #c9c9c9;
+      }
+      .svclist button[aria-selected="true"] .ar {
+        color: var(--or);
+        transform: translateX(4px);
+      }
+      .svcpanel {
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        padding: clamp(24px, 3vw, 36px);
+        background: var(--bg);
+      }
+      .svcpanel h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 12px;
+      }
+      .svcpanel .proof {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+        margin: 20px 0;
+      }
+      .svcpanel .proof .fig {
+        color: var(--ink);
+      }
+      .svcpanel .proof span {
+        color: var(--mute);
+        font-size: var(--small);
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .cols h4 {
+        margin: 0 0 8px;
+        font-size: var(--small);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ort);
+      }
+      .tick {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        font-size: var(--small);
+      }
+      .tick li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 6px;
+        line-height: 1.45;
+      }
+      .tick li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 3px solid var(--or);
+        margin-top: 4px;
+      }
+      .linkrow {
+        margin-top: 20px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .linkrow button,
+      .linkrow a {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      .linkrow button:hover,
+      .linkrow a:hover {
+        text-decoration: underline;
+      }
+      /* approach */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        position: relative;
+        margin-bottom: 28px;
+      }
+      .steps::before {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 27px;
+        height: 2px;
+        background: #3a3a3a;
+      }
+      .steps .bar {
+        position: absolute;
+        left: 10%;
+        top: 27px;
+        height: 2px;
+        background: var(--or);
+        transition: width 0.5s ease;
+      }
+      .step {
+        background: none;
+        border: 0;
+        padding: 0 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        position: relative;
+        color: #bdbdbd;
+      }
+      .step .n {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--char);
+        border: 2px solid #4a4a4a;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 20px;
+        color: #fff;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+      }
+      .step b {
+        font-size: var(--body);
+        color: #fff;
+      }
+      .step.done .n {
+        border-color: var(--or);
+      }
+      .step[aria-selected="true"] .n {
+        background: var(--or);
+        border-color: var(--or);
+      }
+      .stepout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(20px, 3vw, 48px);
+        background: #262626;
+        border: 1px solid #333;
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 36px);
+      }
+      .stepout h3 {
+        margin-bottom: 10px;
+      }
+      .stepout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .stepout .tick {
+        color: #e6e6e6;
+      }
+      .stepout .eg {
+        margin-top: 16px;
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      .stepout .eg b {
+        color: var(--or);
+      }
+      /* flagship projects */
+      .flag {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: start;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(22px, 3.5vw, 44px);
+        background: var(--bg);
+      }
+      .flag h3.big {
+        font-size: clamp(22px, 2.4vw, 30px);
+        margin: 6px 0 12px;
+      }
+      .fnums {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 24px;
+      }
+      .fnums > div {
+        background: var(--bg);
+        padding: 18px 20px;
+      }
+      .fnums > div > span {
+        display: block;
+        margin-top: 8px;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.4;
+      }
+      .provbars {
+        display: grid;
+        gap: 10px;
+        margin: 8px 0 20px;
+      }
+      .pbar {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr) 72px;
+        gap: 12px;
+        align-items: center;
+        background: none;
+        border: 0;
+        padding: 6px 0;
+        text-align: left;
+      }
+      .pbar .tr {
+        display: block;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--land);
+        overflow: hidden;
+      }
+      .pbar .fl {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #f6b888;
+        border-radius: 8px;
+        transition:
+          width 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.2s;
+      }
+      .pbar[aria-pressed="true"] .fl {
+        background: var(--or);
+      }
+      .pbar b {
+        font-weight: 700;
+        font-size: var(--small);
+      }
+      .pbar .v {
+        font-weight: 800;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .pout {
+        border-top: 3px solid var(--or);
+        padding-top: 16px;
+      }
+      .pout h3 {
+        margin-bottom: 8px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .fc {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--bg);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .fc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .fc .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .fc .meta b {
+        color: var(--ort);
+      }
+      .fc .tg {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--mute);
+      }
+      .fc .tg i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .fc h3 {
+        font-size: var(--body);
+        line-height: 1.35;
+      }
+      .fc .fig {
+        font-size: 30px;
+        margin-top: 4px;
+      }
+      .fc .fig + span {
+        font-size: var(--small);
+        color: var(--mute);
+        margin-top: -4px;
+      }
+      .fc p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .fc details {
+        font-size: var(--small);
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .fc summary {
+        cursor: pointer;
+        color: var(--ort);
+        font-weight: 700;
+        min-height: 28px;
+      }
+      .fc details ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        color: var(--mute);
+        line-height: 1.5;
+      }
+      .allp {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+      .allp a {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        min-height: 46px;
+        padding: 0 22px;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .allp a:hover {
+        border-color: var(--or);
+      }
+      /* own sites */
+      .own {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .otabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .otabs button {
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #444;
+        background: transparent;
+        font-weight: 600;
+        font-size: var(--small);
+        color: #e6e6e6;
+      }
+      .otabs button[aria-selected="true"] {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+      }
+      .photo {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #2a2a2a;
+        aspect-ratio: 16/9;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+        transition: opacity 0.35s;
+      }
+      .photo .ph {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #a9a9a9;
+        font-size: var(--small);
+        padding: 24px;
+      }
+      .photo .ph svg {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 10px;
+        color: #777;
+      }
+      .ocard h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 6px;
+      }
+      .ocard .where {
+        color: #bdbdbd;
+        font-size: var(--small);
+        margin-bottom: 18px;
+      }
+      .ospec {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .ospec > div {
+        background: #262626;
+        padding: 14px 16px;
+      }
+      .ospec b {
+        display: block;
+        font-size: 22px;
+        white-space: nowrap;
+      }
+      .ospec span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      .ocard p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .ototal {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid #3a3a3a;
+      }
+      .ototal b {
+        display: block;
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+      }
+      .ototal b i {
+        font-style: normal;
+        color: var(--or);
+      }
+      .ototal span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      /* map */
+      .mapgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .mapbox {
+        position: relative;
+        background: var(--panel);
+        border-radius: 20px;
+        padding: clamp(10px, 2vw, 24px);
+      }
+      .mapbox svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .border path {
+        fill: none;
+        stroke: light-dark(#6f6f6f, #8a8a8a);
+        stroke-width: 5;
+        stroke-linejoin: round;
+      }
+      .dist {
+        fill: light-dark(#ffffff, #262626);
+        stroke: light-dark(#b9b9b9, #4a4a4a);
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+        transition: fill 0.25s;
+      }
+      .dist.hit {
+        fill: #f6b888;
+        cursor: pointer;
+      }
+      .dist.hit.on {
+        fill: var(--or);
+      }
+      .dist.dim {
+        fill: light-dark(#f7f7f7, #1f1f1f);
+      }
+      .dist:hover {
+        stroke: var(--ink);
+        stroke-width: 2.4;
+      }
+      .tip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--char);
+        color: #fff;
+        font-size: var(--small);
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+        translate: -50% -130%;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips button {
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 600;
+        font-size: var(--small);
+      }
+      .chips button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .chips button .dt {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 7px;
+        vertical-align: 1px;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: var(--small);
+        color: var(--mute);
+        margin-top: 14px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        vertical-align: -2px;
+        margin-right: 6px;
+        border: 1px solid light-dark(#b9b9b9, #4a4a4a);
+      }
+      .info {
+        border-top: 3px solid var(--or);
+        padding-top: 18px;
+      }
+      .info .prov {
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        margin: 4px 0 12px;
+      }
+      .info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px;
+        display: grid;
+        gap: 8px;
+        max-height: 240px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      .info li {
+        display: grid;
+        grid-template-columns: 12px minmax(0, 1fr);
+        gap: 10px;
+        font-size: var(--small);
+        line-height: 1.45;
+      }
+      .info li i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-top: 5px;
+      }
+      .locs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        max-height: 176px;
+        overflow-y: auto;
+        padding: 2px 4px 2px 2px;
+        scrollbar-width: thin;
+      }
+      .lochead {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--mute);
+        margin-top: 16px;
+      }
+      .locs button {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 0 12px;
+        font-size: var(--small);
+        min-height: 36px;
+      }
+      .locs button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .mstats {
+        display: flex;
+        gap: 28px;
+        margin: 0 0 20px;
+      }
+      .mstats b {
+        display: block;
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+      }
+      .mstats span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      /* journey */
+      .track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+      }
+      .ms {
+        flex: 0 0 clamp(250px, 26vw, 300px);
+        scroll-snap-align: start;
+        padding-right: 28px;
+      }
+      .ms .yr {
+        font-size: var(--fig);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .ms .dot {
+        position: relative;
+        height: 24px;
+        margin: 16px 0 18px;
+      }
+      .ms .dot::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: -28px;
+        top: 11px;
+        height: 2px;
+        background: var(--line);
+      }
+      .ms .dot::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 4px solid var(--or);
+        box-sizing: border-box;
+      }
+      .ms.big .dot::after {
+        background: var(--or);
+      }
+      .ms .tag {
+        display: block;
+        min-height: 1.6em;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 6px;
+      }
+      .ms h3 {
+        margin-bottom: 8px;
+      }
+      .ms p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.55;
+      }
+      .tnav {
+        display: flex;
+        gap: 8px;
+        justify-self: end;
+      }
+      .tnav button {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 18px;
+      }
+      /* impact */
+      .imp {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .imp > div {
+        background: var(--char);
+        padding: clamp(20px, 2.4vw, 28px);
+      }
+      .imp span {
+        display: block;
+        margin-top: 10px;
+        color: #c9c9c9;
+        font-size: var(--small);
+        line-height: 1.45;
+      }
+      .sdgwrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 48px);
+        margin-top: clamp(40px, 5vw, 64px);
+        align-items: center;
+      }
+      .sdgs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .sdg {
+        border: 0;
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 1;
+        background: none;
+        transition:
+          transform 0.2s,
+          opacity 0.2s;
+        opacity: 0.55;
+      }
+      .sdg img {
+        width: 100%;
+        height: 100%;
+      }
+      .sdg:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+      }
+      .sdg[aria-pressed="true"] {
+        opacity: 1;
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .sdgout h3 {
+        margin: 10px 0;
+      }
+      .sdgout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .sdgout .num {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--or);
+      }
+      /* team */
+      .ga {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ga .teeth {
+        transform-origin: 50px 50px;
+        transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .spin:hover .ga .teeth,
+      .spin:focus-within .ga .teeth {
+        transform: rotate(60deg);
+      }
+      .tgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .tc {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        background: var(--bg);
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .tc .av {
+        width: 88px;
+        flex: none;
+      }
+      .tc.head {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .tc.head .av {
+        width: 112px;
+      }
+      .tc .role {
+        font-size: var(--small);
+        color: var(--ort);
+        font-weight: 700;
+      }
+      .tc.head .role {
+        color: var(--or);
+      }
+      .tc h3 {
+        margin: 2px 0 6px;
+      }
+      .tc p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .tc.head p {
+        color: #c9c9c9;
+      }
+      .tlink {
+        margin-top: 16px;
+        font-size: var(--small);
+      }
+      .tlink a {
+        color: var(--ort);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      /* estimator */
+      .est {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .form {
+        display: grid;
+        gap: 22px;
+      }
+      .form label {
+        display: block;
+        font-weight: 700;
+        font-size: var(--small);
+        margin-bottom: 8px;
+      }
+      .seg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .seg button {
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-weight: 600;
+        font-size: var(--small);
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .rangerow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 132px;
+        gap: 14px;
+        align-items: center;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--or);
+        height: 28px;
+      }
+      .numin {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0 10px;
+        background: var(--bg);
+      }
+      .numin input {
+        width: 100%;
+        border: 0;
+        background: none;
+        padding: 10px 0;
+        font-weight: 700;
+        outline: none;
+      }
+      .numin span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .eout {
+        background: var(--char);
+        color: #fff;
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 32px);
+      }
+      .eout .big {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .eout .big .fig {
+        font-size: clamp(44px, 5vw, 64px);
+      }
+      .eout .big span {
+        color: #c9c9c9;
+      }
+      .panels {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 18px 0;
+        min-height: 28px;
+      }
+      .panels i {
+        width: 16px;
+        height: 24px;
+        border-radius: 2px;
+        background: linear-gradient(160deg, #3a4b66, #1f2a3d);
+        border: 1px solid #56688a;
+        animation: pop 0.3s ease both;
+      }
+      .panels em {
+        font-style: normal;
+        color: #c9c9c9;
+        font-size: var(--small);
+        align-self: center;
+        margin-left: 6px;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.4);
+          opacity: 0;
+        }
+      }
+      .egrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .egrid > div {
+        background: #262626;
+        padding: 14px;
+      }
+      .egrid b {
+        display: block;
+        font-size: 22px;
+      }
+      .egrid span {
+        font-size: 12px;
+        color: #bdbdbd;
+        line-height: 1.3;
+        display: block;
+        margin-top: 4px;
+      }
+      .eout .note {
+        font-size: 12px;
+        color: #a9a9a9;
+        margin: 14px 0 0;
+      }
+      /* other businesses */
+      .ogrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .oc {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid #333;
+        background: #262626;
+        border-radius: 16px;
+        padding: 16px;
+        text-decoration: none;
+        color: #fff;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .oc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .oc img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+      .oc b {
+        display: block;
+      }
+      .oc span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      /* cta + footer */
+      .cta {
+        background: var(--or);
+        color: #fff;
+      }
+      .cta .wrap {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--char);
+      }
+      .cta .btn.ghost {
+        background: transparent;
+        color: #fff;
+      }
+      .cta p {
+        margin: 8px 0 0;
+        max-width: 52ch;
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .sdgs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .photo img {
+        object-position: 50% 50%;
+      }
+      .photo .credit {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: rgba(30, 30, 30, 0.8);
+        color: #ddd;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .mlbl {
+        font:
+          800 30px Archivo,
+          Arial,
+          sans-serif;
+        fill: var(--ink);
+        stroke: var(--panel);
+        stroke-width: 9px;
+        paint-order: stroke;
+        stroke-linejoin: round;
+        pointer-events: none;
+      }
+      .sysh {
+        margin: 4px 0 10px;
+        font-size: var(--small);
+        color: var(--or);
+        font-weight: 700;
+      }
+      .syslist {
+        color: #e6e6e6;
+        margin-bottom: 16px;
+      }
+      .simil {
+        font-size: var(--small);
+        color: #c9c9c9;
+        margin: 0 0 18px;
+      }
+      .simil b {
+        color: #fff;
+      }
+      .pbar .v {
+        text-align: right;
+      }
+      .fc .tg i {
+        flex: none;
+      }
+      .fc .meta b {
+        white-space: nowrap;
+      }
+      .mbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 40px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .mbar .mstats {
+        margin: 0;
+      }
+      .isel {
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+        padding-top: 16px;
+      }
+      @media (min-width: 801px) {
+        .mapgrid {
+          align-items: stretch;
+        }
+        .mside {
+          position: relative;
+        }
+        .mside .info {
+          position: absolute;
+          inset: 0;
+          overflow-y: auto;
+          scrollbar-width: thin;
+          padding-right: 6px;
+        }
+        .mside .info ul,
+        .mside .locs {
+          max-height: none;
+          overflow: visible;
+        }
+      }
+      @media (max-width: 1000px) {
+        .fgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .imp {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sdgwrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .kfig {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .kfig > div:nth-child(n + 3) {
+          padding-top: 22px;
+        }
+        .tgrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .tc.head {
+          grid-column: 1/-1;
+        }
+        .ogrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 800px) {
+        :root {
+          --body: 16px;
+        }
+        .hgrid,
+        .two,
+        .mapgrid,
+        .shead,
+        .svcgrid,
+        .flag,
+        .est,
+        .stepout,
+        .own {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tnav {
+          justify-self: start;
+        }
+        .orbitbox {
+          max-width: 360px;
+        }
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+        }
+        .steps::before,
+        .steps .bar {
+          display: none;
+        }
+        .step {
+          flex-direction: row;
+          text-align: left;
+          gap: 14px;
+          padding: 0;
+        }
+        .step .n {
+          width: 44px;
+          height: 44px;
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 520px) {
+        .fgrid,
+        .tgrid,
+        .ogrid,
+        .serve,
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tc .av {
+          width: 72px;
+        }
+        .tc.head .av {
+          width: 88px;
+        }
+        .imp > div {
+          padding: 18px 16px;
+        }
+        .imp .fig {
+          font-size: 26px;
+        }
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        .pbar {
+          grid-template-columns: 92px minmax(0, 1fr) 64px;
+          gap: 10px;
+        }
+        .egrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .rangerow {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .svclist button {
+          grid-template-columns: 36px minmax(0, 1fr) auto;
+          padding: 10px 12px;
+        }
+        .svclist button svg {
+          width: 30px;
+          height: 30px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #needle,
+        .planet,
+        .sdg,
+        .fc,
+        .oc,
+        .ga .teeth,
+        .pbar .fl,
+        .steps .bar {
+          transition: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .panels i {
+          animation: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html">About us</a><a href="team.html">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb cur" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html" aria-current="page"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        </div>
+        <a class="btn" href="contact.html#enquiry">Start a project</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="sub" aria-label="On this page">
+        <div class="in" id="subnav">
+          <a href="#overview">Overview</a><a href="#services">Services</a><a href="#approach">How we work</a
+          ><a href="#flagship">Flagship projects</a><a href="#gallery">Project gallery</a
+          ><a href="#where">Where we work</a><a href="#journey">Journey</a><a href="#impact">Impact</a
+          ><a href="#team">Team</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="band dark hero" id="top">
+      <div class="wrap hgrid">
+        <div>
+          <div class="crumb">Home / Businesses / CEMS MEP</div>
+          <div class="bizmark"><img src="assets/cems-mep.png" alt="" width="160" height="160" />CEMS MEP</div>
+          <h1>Air, water, power and safety <span>for every building.</span></h1>
+          <p class="lead">
+            We design and supervise mechanical, electrical and plumbing (MEP) systems for hospitals,
+            hydropower plants, shopping malls, towers and townships, in Pakistan, Saudi Arabia and Oman.
+          </p>
+          <div class="hbtns">
+            <a class="btn" href="#contact">Talk to our engineers</a
+            ><a class="btn ghost" href="#flagship">See our projects</a>
+          </div>
+          <div class="kfig" id="kfig"></div>
+        </div>
+        <div class="orbitbox">
+          <div class="orbit" id="orbit">
+            <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+              <circle
+                cx="200"
+                cy="200"
+                r="150"
+                fill="none"
+                stroke="#3a3a3a"
+                stroke-width="2"
+                stroke-dasharray="3 7"
+              />
+              <circle cx="200" cy="200" r="188" fill="none" stroke="#2b2b2b" stroke-width="1" />
+              <g id="needle">
+                <path d="M200 200 L200 62" stroke="#EA7622" stroke-width="6" stroke-linecap="round" />
+              </g>
+            </svg>
+            <div class="hub"><img src="assets/cems-mep.png" alt="CEMS MEP" width="160" height="160" /></div>
+          </div>
+          <div class="ocap" id="ocap" aria-live="polite"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="overview">
+      <div class="wrap two">
+        <div class="reveal">
+          <span class="eyebrow">Overview</span>
+          <h2 style="margin-bottom: 24px">Building services, from first drawing to handover</h2>
+          <p class="intro" id="ovIntro"></p>
+          <div id="ovBody"></div>
+          <p class="small" style="margin: 20px 0 0">Lead consultants and clients we have worked with</p>
+          <div
+            class="partners"
+            id="partners"
+            aria-label="Lead consultants and clients"
+            style="margin-top: 10px"
+          ></div>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-bottom: 16px">Who we work for</h3>
+          <div class="serve" id="serve"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="services">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Services</span>
+            <h2>What we do</h2>
+          </div>
+          <p class="lead">
+            Five engineering services that cover everything a building needs to run safely. Choose one to see
+            what it includes and where we have delivered it.
+          </p>
+        </div>
+        <div class="svcgrid">
+          <div class="svclist" id="svclist" role="tablist" aria-label="Services"></div>
+          <div class="svcpanel" id="svcpanel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="approach">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">How we work</span>
+            <h2>From site visit to handover</h2>
+          </div>
+          <p class="lead">
+            The engineers who design a system also supervise it on site, so the building gets what was drawn.
+          </p>
+        </div>
+        <div class="steps" id="steps" role="tablist" aria-label="Project stages">
+          <div class="bar" id="stepbar"></div>
+        </div>
+        <div class="stepout" id="stepout" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band grey" id="flagship">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Flagship projects</span>
+            <h2>Our flagship projects</h2>
+          </div>
+          <p class="lead">
+            A selection of our largest and most important MEP work. The full list of CEMS projects is on the
+            Projects page.
+          </p>
+        </div>
+        <div class="flag">
+          <div class="reveal">
+            <span class="eyebrow">Healthcare · Pakistan, Saudi Arabia and Oman</span>
+            <h3 class="big">MEP design for 17 hospitals in three countries</h3>
+            <p class="lead">
+              Hospitals ask more of their building services than any other building: clean air, controlled
+              pressure, medical gases at every bed and fire safety that cannot fail. We have designed these
+              systems for hospitals from Peshawar to Tabuk in Saudi Arabia and for a cancer care centre in
+              Oman.
+            </p>
+            <div class="fnums" id="fnums"></div>
+          </div>
+          <div class="reveal">
+            <h3 style="margin-bottom: 6px">Hospitals by country</h3>
+            <p class="small" style="margin-bottom: 12px">Select a country to see the hospitals.</p>
+            <div class="provbars" id="provbars" role="group" aria-label="Hospitals by country"></div>
+            <div class="pout" id="pout" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="fgrid" id="fgrid"></div>
+        <div class="allp"><a href="#top">View all CEMS projects &rarr;</a></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="gallery">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Project gallery</span>
+            <h2>Projects we have contributed to</h2>
+          </div>
+          <p class="lead">
+            Six projects where CEMS delivered MEP services, from an international airport to a car showroom in
+            Peshawar.
+          </p>
+        </div>
+        <div class="own">
+          <div>
+            <div class="otabs" id="otabs" role="tablist" aria-label="Project photos"></div>
+            <div class="photo" id="ophoto"></div>
+          </div>
+          <div class="ocard" id="ocard" role="tabpanel" aria-live="polite"></div>
+        </div>
+        <div class="ototal" id="ototal"></div>
+      </div>
+    </section>
+
+    <section class="band" id="where">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Where we work</span>
+            <h2>MEP work in <span id="dcount">17</span> districts and two countries abroad</h2>
+          </div>
+          <p class="lead">
+            Orange districts have CEMS MEP projects. Filter by sector, then select a district or country to
+            see the projects there.
+          </p>
+        </div>
+        <div class="mbar">
+          <div class="mstats" id="mstats"></div>
+          <div class="chips" id="mType" role="group" aria-label="Filter the map by sector"></div>
+        </div>
+        <div class="mapgrid">
+          <div class="mapbox">
+            <svg
+              id="map"
+              viewBox="27 28 1628 1544"
+              role="img"
+              aria-label="District map of Pakistan with CEMS MEP districts highlighted"
+            ></svg>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div class="mside"><div class="info" id="info" aria-live="polite"></div></div>
+        </div>
+        <div class="legend">
+          <span><i style="background: #f6b888"></i>District with CEMS MEP work</span
+          ><span><i style="background: var(--or)"></i>Selected</span
+          ><span>District boundaries are simplified.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="journey">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Journey</span>
+            <h2>Our MEP journey</h2>
+          </div>
+          <div class="tnav">
+            <button type="button" id="tprev" aria-label="Earlier">&#8592;</button
+            ><button type="button" id="tnext" aria-label="Later">&#8594;</button>
+          </div>
+        </div>
+        <div class="track" id="track" tabindex="0" aria-label="CEMS MEP milestones"></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="impact">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Impact</span>
+            <h2>What the work adds up to</h2>
+          </div>
+          <p class="lead">
+            CEMS MEP contributes to four of the UN Sustainable Development Goals. Select a goal to see how.
+          </p>
+        </div>
+        <div class="imp" id="imp"></div>
+        <div class="sdgwrap">
+          <div class="sdgs" id="sdgs" role="group" aria-label="UN Sustainable Development Goals"></div>
+          <div class="sdgout" id="sdgout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="team">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Team</span>
+            <h2>The people behind CEMS MEP</h2>
+          </div>
+          <p class="lead">
+            A team of mechanical, electrical and plumbing engineers, backed by CEMS’s Energy and O&amp;M
+            specialists when a project needs them.
+          </p>
+        </div>
+        <div class="tgrid" id="tgrid"></div>
+        <p class="tlink"><a href="#top">Meet everyone at CEMS &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="band dark" id="others">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Other CEMS businesses</h2>
+          <p class="lead">MEP projects often draw on our other teams. Explore the rest of CEMS.</p>
+        </div>
+        <div class="ogrid" id="ogrid"></div>
+      </div>
+    </section>
+
+    <section class="band cta" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Planning a building?</h2>
+          <p>
+            Talk to the CEMS MEP team about a new design, a review of existing systems or site supervision.
+          </p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a class="btn" href="contact.html#enquiry">Contact CEMS MEP</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ================= DATA: swap this block for each business page ================= */
+        const ICON = {
+          hvac: '<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 24 C20 17 21 10 27 9 C30 14 28 20 24 24 Z M24 24 C31 22 37 25 36 31 C30 33 26 29 24 24 Z M24 24 C22 31 16 35 11 31 C12 25 18 23 24 24 Z" fill="#EA7622"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/>',
+          plumb:
+            '<path d="M6 14 H22 V24 H34 A4 4 0 0 1 38 28 V31" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M6 10 V18 M14 10 V18" stroke="currentColor" stroke-width="3"/><path d="M38 34 C38 34 33 40 33 43 A5 5 0 0 0 43 43 C43 40 38 34 38 34 Z" fill="#EA7622"/>',
+          fire: '<path d="M24 5 C26 14 36 18 36 30 A12 12 0 0 1 12 30 C12 23 16 19 18 15 C19 20 21 22 23 22 C21 15 22 9 24 5 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 26 C26 30 30 31 30 35 A6 6 0 0 1 18 35 C18 31 22 30 24 26 Z" fill="#EA7622"/>',
+          elec: '<rect x="9" y="6" width="30" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 11 L17 26 H24 L21 37 L31 21 H24 Z" fill="#EA7622"/>',
+          gas: '<rect x="15" y="12" width="18" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 12 V7 H28 V12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 20 V32 M18 26 H30" stroke="#EA7622" stroke-width="3.5" stroke-linecap="round"/>',
+          health:
+            '<rect x="7" y="7" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 15 V33 M15 24 H33" stroke="#EA7622" stroke-width="5" stroke-linecap="round"/>',
+          power:
+            '<path d="M5 14 H43 L37 40 H11 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 22 V32 M24 22 V32 M33 22 V32" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/>',
+          com: '<path d="M8 40 V12 H26 V40 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M26 40 V22 H40 V40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M13 18 H21 M13 25 H21 M13 32 H21" stroke="#EA7622" stroke-width="3"/><path d="M5 40 H43" stroke="currentColor" stroke-width="3"/>',
+          gov: '<path d="M6 18 L24 7 L42 18 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 22 V36 M19 22 V36 M29 22 V36 M37 22 V36" stroke="#EA7622" stroke-width="3"/><path d="M6 40 H42" stroke="currentColor" stroke-width="3"/>',
+        };
+        const D = {
+          name: "CEMS MEP",
+          logo: "assets/cems-mep.png",
+          accent: "#FCA03C",
+          heroFigs: [
+            ["100", "+", "MEP projects delivered"],
+            ["10,000", "+", "TR of HVAC designed"],
+            ["17", "", "hospitals and medical complexes"],
+            ["3", "", "countries: Pakistan, Saudi Arabia and Oman"],
+          ],
+          intro:
+            "CEMS MEP designs the systems that make a building safe and comfortable to use: air conditioning and ventilation, water and drainage, fire protection, power and lighting, and medical gases.",
+          body: [
+            "Since 2017 we have worked with architects, lead design consultants, developers and public bodies. Our engineers carry out the calculations, prepare the drawings, bills of quantities (BOQs), specifications and tender documents, and supervise the work on site until every system is tested and handed over.",
+            "Most of our projects are in Khyber Pakhtunkhwa, especially Peshawar. We have also designed hospital and airport systems in Saudi Arabia and Oman, and building services for hydropower plants in Swat, Mansehra, Chitral and Gilgit-Baltistan.",
+          ],
+          partners: [
+            "AFKAR Associates",
+            "Lalazar Consultants",
+            "Mimar Consultants",
+            "Mascot Consultants",
+            "TYPSA",
+            "Directorate of Sports, KP",
+            "WSSP",
+          ],
+          serve: [
+            [
+              "health",
+              "Healthcare",
+              "Public and private hospitals, medical complexes and cancer care centres.",
+            ],
+            [
+              "power",
+              "Power and infrastructure",
+              "Hydropower plants, an international airport and a water utility.",
+            ],
+            ["com", "Developers", "Shopping malls, towers, showrooms, apartments and townships."],
+            [
+              "gov",
+              "Government and public buildings",
+              "A stadium, universities, a judicial complex and a district jail.",
+            ],
+          ],
+          services: [
+            {
+              k: "hvac",
+              n: "HVAC and ducting",
+              s: "Heating, cooling and ventilation",
+              d: "We design heating, ventilation and air conditioning for buildings of every size, from a car showroom to a 300-bed hospital. Each design starts with load calculations and then covers the plant, air handling units, ducting, chilled-water piping and pressure control. Where it pays back, we add energy-saving features such as variable-speed drives and earth tube heat exchangers.",
+              fig: ["10,000+", " TR", "of HVAC capacity designed"],
+              del: [
+                "Cooling and heating load calculations",
+                "Chilled-water and direct-expansion system design",
+                "Ducting, air distribution and pressure control",
+                "Hospital ventilation for clean and isolation areas",
+                "Earth tube heat exchangers",
+              ],
+              eg: [
+                "Three Ministry of Health hospitals in Saudi Arabia, 800 beds in total",
+                "Institute of Kidney Diseases, Peshawar",
+                "Haval and MG Motors showrooms, Peshawar",
+              ],
+            },
+            {
+              k: "plumb",
+              n: "Plumbing and public health",
+              s: "Water supply, drainage and treatment",
+              d: "We design the water that comes into a building and the waste that leaves it: hot and cold water supply, pumping, drainage, sewage treatment and rainwater harvesting. For townships and campuses we plan the whole network, including stormwater drainage and irrigation for parks and green areas.",
+              fig: ["49", "", "projects with plumbing and public health design"],
+              del: [
+                "Hot and cold water supply and pumping",
+                "Drainage, sewerage and stormwater systems",
+                "Sewage treatment plants",
+                "Rainwater harvesting",
+                "Automatic irrigation systems",
+              ],
+              eg: [
+                "AH City, Dera Ismail Khan: a 400-kanal township",
+                "Batkhela University, Malakand",
+                "Pumping stations at King Khalid International Airport, Riyadh",
+              ],
+            },
+            {
+              k: "fire",
+              n: "Fire protection",
+              s: "Fire fighting and fire alarm systems",
+              d: "We design systems that detect a fire early and help put it out: fire alarms and detection, sprinklers, standpipes, hydrants, fire pumps and firewater storage. For townships we also plan hydrants along roads and in public spaces.",
+              fig: ["48", "", "projects with fire protection design"],
+              del: [
+                "Fire detection and alarm systems",
+                "Sprinklers and standpipes",
+                "Main, jockey and diesel fire pumps",
+                "Fire hydrants and firewater tanks",
+                "Fire safety across townships and public spaces",
+              ],
+              eg: [
+                "Florenza, Al-Hayat, Qatar and Emirates malls, Peshawar",
+                "Hydropower plants in Swat, Mansehra and Chitral",
+                "Khyber Teaching Hospital, Peshawar",
+              ],
+            },
+            {
+              k: "elec",
+              n: "Electrical and low-current systems",
+              s: "Power, lighting and building systems",
+              d: "We plan how power reaches every room and what happens when the grid fails: power distribution, transformers, generators and UPS, and normal and emergency lighting. We also design the low-current systems a modern building relies on, such as CCTV, public address, nurse call, access control and building management systems (BMS).",
+              fig: ["40", "", "projects with electrical design"],
+              del: [
+                "Power distribution and transformers",
+                "Generator and UPS backup",
+                "Interior, exterior and emergency lighting",
+                "CCTV, public address, nurse call and access control",
+                "Building management systems",
+                "Space and wiring for solar power",
+              ],
+              eg: [
+                "Military Hospital, Tabuk, Saudi Arabia",
+                "MRC Tower and AFI 1 Tower, Peshawar",
+                "Malakand University",
+              ],
+            },
+            {
+              k: "gas",
+              n: "Medical gases",
+              s: "Gas systems for hospitals",
+              d: "We design the medical gas systems that hospitals depend on every minute: oxygen, medical air, vacuum, nitrous oxide and waste anaesthetic gas disposal (WAGD), from the central plant room to the outlet at each bed.",
+              fig: ["8", "", "hospitals with medical gas design"],
+              del: [
+                "Oxygen and medical air",
+                "Medical vacuum",
+                "Nitrous oxide",
+                "Waste anaesthetic gas disposal (WAGD)",
+                "Plant rooms, pipe networks and bedside outlets",
+              ],
+              eg: [
+                "New Sultan Qaboos Comprehensive Cancer Care Center, Oman",
+                "Khyber Institute of Child Health, Peshawar",
+                "THQ Hospital, Nowshera",
+              ],
+            },
+          ],
+          steps: [
+            [
+              "Brief and survey",
+              "We meet the owner and architect, study the drawings and visit the site.",
+              [
+                "Client brief and site visit",
+                "Review of architectural drawings",
+                "Design criteria agreed with the client",
+              ],
+              "Surveys of two pumping stations at King Khalid International Airport, Riyadh, before their rehabilitation.",
+            ],
+            [
+              "Design",
+              "We size every system and turn the calculations into clear drawings.",
+              [
+                "Load and hydraulic calculations",
+                "System design for each service",
+                "Coordinated MEP drawings",
+              ],
+              "HVAC and medical gas design for 800 beds across three hospitals in Saudi Arabia.",
+            ],
+            [
+              "Documents",
+              "We prepare everything a contractor needs to price and build the work.",
+              [
+                "Bills of quantities (BOQs)",
+                "Technical specifications",
+                "Tender documents and design reports",
+              ],
+              "Detailed drawings, BOQs, specifications and design reports for the WSSP vehicle workshop, Peshawar, in 2017.",
+            ],
+            [
+              "Supervise",
+              "We stay on site to check that the work matches the design.",
+              ["Material and shop-drawing approvals", "Site supervision", "Testing and commissioning"],
+              "Design and supervision of HVAC, fire fighting, water supply and drainage at Dir Shopping Mall in 2018.",
+            ],
+            [
+              "Hand over",
+              "We hand over systems that the owner can run and maintain.",
+              ["As-built drawings", "Operation and maintenance manuals", "Support from CEMS O&M if needed"],
+              "AFKAR Associates certified our HVAC work at three projects, including Hayatabad Medical Complex.",
+            ],
+          ],
+          flag: {
+            nums: [
+              ["17", "", "hospitals and medical complexes"],
+              ["800", "", "beds in three Saudi Ministry of Health hospitals"],
+              ["3", "", "countries"],
+              ["5", "", "medical gases designed: oxygen, medical air, vacuum, nitrous oxide and WAGD"],
+            ],
+            unit: ["hospital", "hospitals"],
+            prov: [
+              [
+                "pk",
+                "Pakistan",
+                12,
+                "Including Hayatabad Medical Complex, Khyber Teaching Hospital, Khyber Institute of Child Health, the Institute of Kidney Diseases and FC Hospital in Peshawar, Gajju Khan Medical Complex in Swabi, and a hospital in Turbat, Balochistan.",
+              ],
+              [
+                "sa",
+                "Saudi Arabia",
+                4,
+                "Ministry of Health hospitals at Al Kharj (300 beds), Southwest Hail (300 beds) and Al Sulayyil (200 beds), and the Ministry of Defense Military Hospital in Tabuk.",
+              ],
+              ["om", "Oman", 1, "The New Sultan Qaboos Comprehensive Cancer Care Center."],
+            ],
+          },
+          types: {
+            health: ["Healthcare", "#C4392B"],
+            hydro: ["Hydropower", "#2F80C1"],
+            com: ["Commercial", "#EA7622"],
+            res: ["Residential", "#3F9A5A"],
+            pub: ["Public buildings", "#7A5BC7"],
+          },
+          flagships: [
+            {
+              t: "pub",
+              y: "Riyadh",
+              c: "Infrastructure",
+              n: "Pumping stations at King Khalid International Airport, with TYPSA",
+              f: ["2", "", "pumping stations rehabilitated"],
+              d: "Rehabilitation design for the UU7 and UUN pumping stations, covering five systems that keep the airport running.",
+              list: [
+                "Water supply pumps, valves and monitoring",
+                "Fire pumps, sprinklers and firewater tanks",
+                "HVAC upgrades with variable-speed drives",
+                "Compressed air system",
+                "Water softening system",
+              ],
+            },
+            {
+              t: "hydro",
+              y: "KP and GB",
+              c: "Hydropower",
+              n: "Building services for eight hydropower plants",
+              f: ["8", "", "plants in KP and Gilgit-Baltistan"],
+              d: "HVAC, electrical, plumbing and fire protection for powerhouses and plant buildings.",
+              list: [
+                "Mataltan, 84 MW, Swat",
+                "Daral Khwar, 37 MW, Swat",
+                "Gabral Kalam, Swat",
+                "Balakot, Mansehra",
+                "Jabori, 11.2 MW, Mansehra",
+                "Karora, Shangla",
+                "Lavi, Chitral",
+                "Hazal, Gilgit",
+              ],
+            },
+            {
+              t: "pub",
+              y: "2018 to 2020",
+              c: "Sports",
+              n: "Arbab Niaz Stadium, Peshawar",
+              f: ["4", "", "building services designed"],
+              d: "Water supply, drainage, HVAC and electrical services for Peshawar’s main cricket stadium, for the Directorate of Sports, Khyber Pakhtunkhwa.",
+              list: ["Water supply", "Sewerage and drainage", "HVAC", "Electrical"],
+            },
+            {
+              t: "res",
+              y: "KP and ICT",
+              c: "Townships",
+              n: "Water and drainage for whole townships",
+              f: ["400", "kanals", "at AH City, Dera Ismail Khan"],
+              d: "Township-wide water supply, sewerage, stormwater drainage, rainwater harvesting, irrigation and fire hydrants.",
+              list: [
+                "AH City, Dera Ismail Khan",
+                "AH Residencia, Islamabad",
+                "AH Tower, Islamabad",
+                "Batkhela University, Malakand",
+              ],
+            },
+          ],
+          gallery: [
+            {
+              n: "King Khalid International Airport",
+              w: "Riyadh, Saudi Arabia · with TYPSA",
+              img: "assets/kkia-riyadh-aerial.jpg",
+              alt: "Aerial view of the terminals and aprons at King Khalid International Airport, Riyadh",
+              credit: "Photo: U.S. Air Force, public domain, via Wikimedia Commons",
+              a: "Infrastructure",
+              b: "Pumping stations",
+              d: "Rehabilitation design for the UU7 and UUN pumping stations: water supply and fire pumps, HVAC, compressed air and water softening.",
+            },
+            {
+              n: "Mataltan Hydropower Plant",
+              w: "Kalam, Swat · 84 MW",
+              img: "assets/mataltan-hydro.jpg",
+              alt: "Concrete works at the Gorkin-Matiltan hydropower site in the Kalam valley",
+              credit: "Photo: Gorkin-Matiltan Hydropower Project, via Facebook",
+              a: "Hydropower",
+              b: "Full MEP",
+              d: "HVAC, electrical, plumbing and fire protection design for the plant’s buildings.",
+            },
+            {
+              n: "Institute of Kidney Diseases",
+              w: "Hayatabad Medical Complex, Peshawar",
+              img: "assets/ikd-peshawar.jpg",
+              alt: "Front of the Institute of Kidney Diseases at Hayatabad Medical Complex, Peshawar",
+              credit: "Photo: Institute of Kidney Diseases, Peshawar",
+              a: "Healthcare",
+              b: "HVAC led, full MEP",
+              d: "HVAC design for the hospital, together with its electrical, plumbing and fire protection systems.",
+            },
+            {
+              n: "FC Hospital",
+              w: "Peshawar",
+              img: "assets/fc-hospital.jpg",
+              alt: "Aerial view of the Frontier Corps Teaching Hospital campus in Peshawar",
+              credit: "Photo: Radio Pakistan",
+              a: "Healthcare",
+              b: "Full MEP",
+              d: "HVAC, electrical, plumbing and fire protection design for the hospital.",
+            },
+            {
+              n: "Saif Star Tower",
+              w: "Bahria Town",
+              img: "assets/saif-star-tower.jpg",
+              alt: "Rendering of the Saif Star Tower high-rise with palm trees in front",
+              credit: "Image: Saif Group / H-MAK",
+              a: "Residential and commercial",
+              b: "MEP design",
+              d: "MEP design for a high-rise tower.",
+            },
+            {
+              n: "Haval Motors showroom",
+              w: "Peshawar",
+              img: "assets/haval-showroom.jpg",
+              alt: "Front of the Haval showroom in Peshawar with new cars outside",
+              credit: "Photo: Business Recorder",
+              a: "Commercial",
+              b: "Full MEP",
+              d: "HVAC, electrical, plumbing and fire protection for a modern car showroom.",
+            },
+          ],
+          /* district id, label, province, [[type, project]] ; ids not on the map are countries abroad */
+          sites: [
+            [
+              "peshawar",
+              "Peshawar",
+              "kp",
+              [
+                ["health", "Hayatabad Medical Complex"],
+                ["health", "Khyber Teaching Hospital"],
+                ["health", "Khyber Institute of Child Health"],
+                ["health", "Institute of Kidney Diseases"],
+                ["health", "FC Hospital"],
+                ["health", "Shaukat Khanum Memorial Cancer Hospital"],
+                ["health", "Jinnah Medical Hospital"],
+                ["health", "Cantonment Board General Hospital"],
+                ["pub", "Arbab Niaz Stadium"],
+                ["pub", "WSSP vehicle workshop"],
+                ["com", "Florenza Mall, Al-Hayat Mall, Qatar Mall and Emirates Commercial Mall"],
+                ["com", "Jantry Mall and Glamor Mall"],
+                ["com", "APWA Tower, MRC Tower and AFI 1 Tower"],
+                ["com", "Haval Motors and MG Motors showrooms"],
+                ["res", "Peshawar Green City"],
+                ["res", "Rehman Baba High Rise Apartments, Warsak Road"],
+                ["res", "Deans Residential Apartments"],
+              ],
+            ],
+            ["nowshera", "Nowshera", "kp", [["health", "THQ Hospital Nowshera"]]],
+            ["mardan", "Mardan", "kp", [["health", "Pirzada Hospital"]]],
+            ["swabi", "Swabi", "kp", [["health", "Gajju Khan Medical Complex"]]],
+            [
+              "swat",
+              "Swat",
+              "kp",
+              [
+                ["hydro", "Mataltan Hydropower Plant, 84 MW"],
+                ["hydro", "Gabral Kalam Hydropower Plant"],
+                ["hydro", "Daral Khwar Hydropower Plant, 37 MW, Bahrain"],
+              ],
+            ],
+            [
+              "mansehra",
+              "Mansehra",
+              "kp",
+              [
+                ["hydro", "Balakot Hydropower Plant"],
+                ["hydro", "Jabori Hydropower Plant, 11.2 MW"],
+              ],
+            ],
+            ["shangla", "Shangla", "kp", [["hydro", "Karora Hydropower Plant"]]],
+            ["chitral", "Chitral", "kp", [["hydro", "Lavi Hydropower Plant"]]],
+            ["upper-dir", "Upper Dir", "kp", [["com", "Dir Shopping Mall"]]],
+            ["lower-dir", "Lower Dir", "kp", [["pub", "Malakand University"]]],
+            ["malakand", "Malakand", "kp", [["pub", "Batkhela University"]]],
+            ["hangu", "Hangu", "kp", [["com", "Hangu Commercial Mall"]]],
+            ["karak", "Karak", "kp", [["pub", "Karak Judicial Complex"]]],
+            ["dera-ismail-khan", "D.I. Khan", "kp", [["res", "AH City, a 400-kanal township"]]],
+            [
+              "islamabad",
+              "Islamabad",
+              "ict",
+              [
+                ["res", "AH Residencia"],
+                ["res", "AH Tower"],
+                ["res", "Regency Heights"],
+              ],
+            ],
+            [
+              "gilgit",
+              "Gilgit",
+              "gb",
+              [
+                ["hydro", "Hazal Hydropower Plant"],
+                ["com", "Gilgit Resort"],
+              ],
+            ],
+            ["kech", "Turbat", "bl", [["health", "Turbat hospital"]]],
+            [
+              "abroad-sa",
+              "Saudi Arabia",
+              "sa",
+              [
+                ["health", "Ministry of Health Hospital, Al Kharj, 300 beds"],
+                ["health", "Ministry of Health Hospital, Southwest Hail, 300 beds"],
+                ["health", "Ministry of Health Hospital, Al Sulayyil, 200 beds"],
+                ["health", "Ministry of Defense Military Hospital, Tabuk"],
+                ["pub", "King Khalid International Airport pumping stations, Riyadh"],
+              ],
+            ],
+            ["abroad-om", "Oman", "om", [["health", "New Sultan Qaboos Comprehensive Cancer Care Center"]]],
+          ],
+          provs: {
+            kp: "Khyber Pakhtunkhwa",
+            ict: "Islamabad Capital Territory",
+            gb: "Gilgit-Baltistan",
+            bl: "Balochistan",
+            sa: "Outside Pakistan",
+            om: "Outside Pakistan",
+          },
+          journey: [
+            [
+              "2017",
+              "First MEP commissions",
+              "MEP design and supervision for the WSSP vehicle workshop in Peshawar, and HVAC work at Hayatabad Medical Complex.",
+              "Public and healthcare",
+              1,
+            ],
+            [
+              "2018",
+              "Hospitals across the Peshawar valley",
+              "Designs for Jinnah Medical Hospital, THQ Hospital Nowshera and Cantonment Board General Hospital.",
+              "Healthcare",
+              0,
+            ],
+            [
+              "2018",
+              "Dir Shopping Mall",
+              "HVAC, fire fighting, water supply and drainage, designed and supervised by our team.",
+              "Commercial",
+              0,
+            ],
+            [
+              "2018",
+              "Arbab Niaz Stadium",
+              "Water supply, drainage, HVAC and electrical services for Peshawar’s stadium, continuing to 2020.",
+              "Public buildings",
+              1,
+            ],
+            [
+              "2019",
+              "Pirzada Hospital, Mardan",
+              "HVAC design and supervision, completed in April 2019.",
+              "Healthcare",
+              0,
+            ],
+            [
+              "2024",
+              "More than 100 projects",
+              "Over 100 MEP projects and more than 10,000 TR of HVAC designed in Pakistan, Saudi Arabia and Oman.",
+              "Milestone",
+              1,
+            ],
+          ],
+          impact: [
+            ["100+", "MEP projects delivered"],
+            ["10,000+ TR", "of HVAC designed"],
+            ["17", "hospitals and medical complexes"],
+            ["8", "hydropower plants"],
+          ],
+          sdg: [
+            [
+              6,
+              "Clean water and sanitation",
+              "#26BDE2",
+              "Water supply, sewerage, sewage treatment and rainwater harvesting in 49 projects, including the network for a 400-kanal township.",
+            ],
+            [
+              11,
+              "Sustainable cities and communities",
+              "#FD9D24",
+              "Fire protection in 48 projects, and safer, more comfortable malls, towers, homes and public buildings.",
+            ],
+            [
+              9,
+              "Industry, innovation and infrastructure",
+              "#FD6925",
+              "Building services for eight hydropower plants and for pumping stations at King Khalid International Airport.",
+            ],
+            [
+              7,
+              "Affordable and clean energy",
+              "#FCC30B",
+              "Efficient HVAC with variable-speed drives and earth tube heat exchangers, and electrical designs with room for solar power.",
+            ],
+          ],
+          team: [
+            [
+              "Engr M Sohail",
+              "Head of CEMS MEP",
+              "Leads our design and supervision work for hospitals, hydropower plants, commercial buildings and townships.",
+              1,
+            ],
+            [
+              "Engr Illyas",
+              "Lead MEP Engineer",
+              "Leads system design, calculations and drawing coordination across services.",
+            ],
+            [
+              "Ms Mansia Khan",
+              "Senior MEP Engineer",
+              "Prepares designs, BOQs and specifications, and reviews contractor submissions.",
+            ],
+          ],
+          others: [
+            ["CEMS Energy", "assets/cems-energy.png", "Solar, energy efficiency and hydropower"],
+            ["CEMS O&M", "assets/cems-om.png", "Operation and maintenance of critical infrastructure"],
+            ["CEMS Hospitality", "assets/cems-hospitality.png", "Florid Hotel Kalam"],
+            ["CEMS Poultry", "assets/cems-poultry.png", "Broiler production and food security"],
+          ],
+        };
+        /* ================= end of DATA ================= */
+
+        /* ---------- gear avatar (shared with Our Team page) ---------- */
+        function gearPath(cx, cy, rO, rI, n) {
+          let d = "";
+          for (let k = 0; k < n; k++) {
+            const a = (k * 2 * Math.PI) / n,
+              w = Math.PI / n;
+            [
+              [rI, a - w * 0.55],
+              [rO, a - w * 0.35],
+              [rO, a + w * 0.35],
+              [rI, a + w * 0.55],
+            ].forEach((p, j) => {
+              d +=
+                (k === 0 && j === 0 ? "M" : "L") +
+                (cx + p[0] * Math.cos(p[1])).toFixed(2) +
+                " " +
+                (cy + p[0] * Math.sin(p[1])).toFixed(2);
+            });
+          }
+          return d + "Z";
+        }
+        let uid = 0;
+        function avatar(color, { dark = false, lead = false } = {}) {
+          const id = "c" + uid++;
+          const inner = dark ? "#2f2f2f" : "#f1f1f1",
+            sil = dark ? "#8d8d8d" : "#c9c9c9";
+          return `<svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${gearPath(50, 50, 49, lead ? 44.5 : 43, lead ? 16 : 12)}" fill="${color}"/><circle cx="50" cy="50" r="${lead ? 40 : 38}" fill="${inner}"/><clipPath id="${id}"><circle cx="50" cy="50" r="${lead ? 40 : 38}"/></clipPath><g clip-path="url(#${id})" fill="${sil}"><circle cx="50" cy="42" r="14"/><path d="M20 92 C20 66 80 66 80 92 Z"/></g>${lead ? `<circle cx="80" cy="80" r="15" fill="#fff" stroke="${color}" stroke-width="3"/><image href="${D.logo}" x="68" y="68" width="24" height="24"/>` : ""}</svg>`;
+        }
+        const ico = (k, cls = "") =>
+          `<svg viewBox="0 0 48 48" aria-hidden="true" class="${cls}">${ICON[k]}</svg>`;
+        const fmt = (n) => Math.round(n).toLocaleString("en-US");
+
+        /* ---------- hero ---------- */
+        $("kfig").innerHTML = D.heroFigs
+          .map(
+            (f) =>
+              `<div><div class="fig"><span class="cnt" data-to="${f[0].replace(/,/g, "")}">${f[0]}</span><i>${f[1]}</i></div><span>${esc(f[2])}</span></div>`,
+          )
+          .join("");
+        const orbit = $("orbit"),
+          N = D.services.length,
+          step = 360 / N;
+        D.services.forEach((s, i) => {
+          const a = ((i * step - 90) * Math.PI) / 180;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "planet";
+          b.style.left = 50 + 37.5 * Math.cos(a) + "%";
+          b.style.top = 50 + 37.5 * Math.sin(a) + "%";
+          b.dataset.i = i;
+          b.setAttribute("aria-label", s.n);
+          b.innerHTML = ico(s.k);
+          orbit.appendChild(b);
+        });
+        let spin = 0,
+          hi = 0;
+        function point(i) {
+          const d = (((i - hi) % N) + N) % N;
+          spin += d * step;
+          hi = i;
+          $("needle").style.transform = `rotate(${spin}deg)`;
+          document.querySelectorAll(".planet").forEach((p, k) => p.classList.toggle("on", k === i));
+          const s = D.services[i];
+          $("ocap").innerHTML =
+            `<b>${esc(s.n)}</b><span>${esc(s.s)}</span><a href="#services" data-go="${i}">Explore this service &rarr;</a>`;
+        }
+        point(0);
+        let oT = reduce ? null : setInterval(() => point((hi + 1) % N), 3200);
+        const stopO = () => {
+          clearInterval(oT);
+          oT = null;
+        };
+        orbit.addEventListener("pointerenter", stopO);
+        orbit.addEventListener("focusin", stopO);
+        orbit.addEventListener("click", (e) => {
+          const p = e.target.closest(".planet");
+          if (p) {
+            stopO();
+            point(+p.dataset.i);
+          }
+        });
+        document
+          .querySelectorAll(".planet")
+          .forEach((p) => p.addEventListener("pointerenter", () => point(+p.dataset.i)));
+        $("ocap").addEventListener("click", (e) => {
+          const a = e.target.closest("[data-go]");
+          if (a) setSvc(+a.dataset.go);
+        });
+
+        /* ---------- counters + reveal ---------- */
+        const cio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting || reduce) return;
+              cio.unobserve(e.target);
+              const el = e.target,
+                to = parseFloat(el.dataset.to),
+                dec = (el.dataset.to.split(".")[1] || "").length,
+                t0 = performance.now();
+              const st = (t) => {
+                const k = Math.min(1, (t - t0) / 1300);
+                const v = to * (1 - Math.pow(1 - k, 3));
+                el.textContent = dec ? v.toFixed(dec) : fmt(v);
+                if (k < 1) requestAnimationFrame(st);
+              };
+              requestAnimationFrame(st);
+            }),
+          { threshold: 0.5 },
+        );
+        document.querySelectorAll(".cnt").forEach((c) => cio.observe(c));
+        const rio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                rio.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.15 },
+        );
+        document.querySelectorAll(".reveal").forEach((r) => rio.observe(r));
+
+        /* ---------- overview ---------- */
+        $("ovIntro").textContent = D.intro;
+        $("ovBody").innerHTML = D.body.map((p) => `<p>${esc(p)}</p>`).join("");
+        $("partners").innerHTML = D.partners.map((p) => `<span>${esc(p)}</span>`).join("");
+        $("serve").innerHTML = D.serve
+          .map((s) => `<div class="sv">${ico(s[0])}<h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`)
+          .join("");
+
+        /* ---------- services ---------- */
+        $("svclist").innerHTML = D.services
+          .map(
+            (s, i) =>
+              `<button type="button" role="tab" id="svt${i}" aria-controls="svcpanel" aria-selected="false" data-i="${i}">${ico(s.k)}<span><b>${esc(s.n)}</b><small>${esc(s.s)}</small></span><span class="ar" aria-hidden="true">&rarr;</span></button>`,
+          )
+          .join("");
+        function setSvc(i) {
+          const s = D.services[i];
+          document
+            .querySelectorAll("#svclist button")
+            .forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          $("svcpanel").setAttribute("aria-labelledby", "svt" + i);
+          $("svcpanel").innerHTML =
+            `<h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="proof"><div class="fig">${esc(s.fig[0])}<i>${esc(s.fig[1])}</i></div><span>${esc(s.fig[2])}</span></div><div class="cols"><div><h4>What we deliver</h4><ul class="tick">${s.del.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Where we have done it</h4><ul class="tick">${s.eg.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div><div class="linkrow"><a href="#flagship">See flagship projects &rarr;</a><a href="#gallery">See the project gallery &rarr;</a></div>`;
+        }
+        $("svclist").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setSvc(+b.dataset.i);
+        });
+        $("svclist").addEventListener("keydown", (e) => {
+          if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+          e.preventDefault();
+          const cur = [...document.querySelectorAll("#svclist button")].findIndex(
+            (b) => b.getAttribute("aria-selected") === "true",
+          );
+          const n = (cur + (e.key === "ArrowDown" ? 1 : -1) + N) % N;
+          setSvc(n);
+          $("svt" + n).focus();
+        });
+        setSvc(0);
+
+        /* ---------- approach ---------- */
+        $("steps").insertAdjacentHTML(
+          "beforeend",
+          D.steps
+            .map(
+              (s, i) =>
+                `<button type="button" class="step" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i + 1}</span><b>${esc(s[0])}</b></button>`,
+            )
+            .join(""),
+        );
+        function setStep(i) {
+          document.querySelectorAll(".step").forEach((b, k) => {
+            b.setAttribute("aria-selected", k === i);
+            b.classList.toggle("done", k < i);
+          });
+          $("stepbar").style.width = (80 * i) / (D.steps.length - 1) + "%";
+          const s = D.steps[i];
+          $("stepout").innerHTML =
+            `<div><span class="eyebrow">Stage ${i + 1} of ${D.steps.length}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><p class="eg"><b>Example:</b> ${esc(s[3])}</p></div><ul class="tick">${s[2].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+        }
+        $("steps").addEventListener("click", (e) => {
+          const b = e.target.closest(".step");
+          if (b) setStep(+b.dataset.i);
+        });
+        setStep(0);
+
+        /* ---------- flagship ---------- */
+        $("fnums").innerHTML = D.flag.nums
+          .map(
+            (f) =>
+              `<div><div class="fig"><span class="cnt" data-to="${f[0]}">${f[0]}</span><i>${f[1]}</i></div><span>${esc(f[2])}</span></div>`,
+          )
+          .join("");
+        document.querySelectorAll("#fnums .cnt").forEach((c) => cio.observe(c));
+        const pmax = Math.max(...D.flag.prov.map((p) => p[2])),
+          unit = (v) => v + " " + D.flag.unit[v === 1 ? 0 : 1];
+        $("provbars").innerHTML = D.flag.prov
+          .map(
+            (p, i) =>
+              `<button type="button" class="pbar" data-i="${i}" aria-pressed="false"><b>${esc(p[1])}</b><span class="tr"><span class="fl" data-w="${((p[2] / pmax) * 100).toFixed(1)}"></span></span><span class="v">${p[2]}</span></button>`,
+          )
+          .join("");
+        function setProv(i) {
+          document.querySelectorAll(".pbar").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+          const p = D.flag.prov[i];
+          $("pout").innerHTML =
+            `<h3>${esc(p[1])}: ${esc(unit(p[2]))}</h3><p class="small" style="margin:0">${esc(p[3])}</p>`;
+        }
+        $("provbars").addEventListener("click", (e) => {
+          const b = e.target.closest(".pbar");
+          if (b) setProv(+b.dataset.i);
+        });
+        const bio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                document.querySelectorAll(".pbar .fl").forEach((f) => (f.style.width = f.dataset.w + "%"));
+                bio.disconnect();
+              }
+            }),
+          { threshold: 0.3 },
+        );
+        bio.observe($("provbars"));
+        setProv(0);
+        $("fgrid").innerHTML = D.flagships
+          .map((f) => {
+            const t = D.types[f.t];
+            return `<article class="fc"><div class="meta"><span class="tg"><i style="background:${t[1]}"></i>${esc(f.c)}</span><b>${esc(f.y)}</b></div><h3>${esc(f.n)}</h3><div class="fig">${esc(f.f[0])}<i>${f.f[1] ? " " + esc(f.f[1]) : ""}</i></div><span>${esc(f.f[2])}</span><p>${esc(f.d)}</p><details><summary>Scope and sites</summary><ul>${f.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details></article>`;
+          })
+          .join("");
+
+        /* ---------- project gallery ---------- */
+        $("otabs").innerHTML = D.gallery
+          .map(
+            (o, i) =>
+              `<button type="button" role="tab" id="ot${i}" aria-controls="ocard" aria-selected="false" data-i="${i}">${esc(o.n)}</button>`,
+          )
+          .join("");
+        function setGal(i) {
+          const o = D.gallery[i];
+          document
+            .querySelectorAll("#otabs button")
+            .forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          $("ocard").setAttribute("aria-labelledby", "ot" + i);
+          $("ophoto").innerHTML =
+            `<img src="${o.img}" alt="${esc(o.alt)}" width="1200" height="675"><span class="credit">${esc(o.credit || "Photo from the CEMS company profile")}</span>`;
+          $("ocard").innerHTML =
+            `<h3>${esc(o.n)}</h3><div class="where">${esc(o.w)}</div><div class="ospec"><div><b style="font-size:18px;white-space:normal">${esc(o.a)}</b><span>sector</span></div><div><b style="font-size:18px;white-space:normal">${esc(o.b)}</b><span>our scope</span></div></div><p>${esc(o.d)}</p>`;
+        }
+        $("otabs").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setGal(+b.dataset.i);
+        });
+        setGal(0);
+        $("ototal").innerHTML =
+          `<div><b>17</b><span>hospitals and medical complexes</span></div><div><b>8</b><span>hydropower plants</span></div><div><b>13</b><span>malls, towers and showrooms</span></div>`;
+
+        /* ---------- map ---------- */
+        let DIST = [],
+          mType = "all",
+          selD = -1;
+        const siteBy = new Map(D.sites.map((s, i) => [s[0], i]));
+        const local = D.sites.filter((s) => !s[0].startsWith("abroad"));
+        $("dcount").textContent = local.length;
+        $("mstats").innerHTML =
+          `<div><b>${local.length}</b><span>districts</span></div><div><b>${new Set(local.map((s) => s[2])).size}</b><span>provinces and territories</span></div><div><b>${D.sites.length - local.length}</b><span>countries abroad</span></div>`;
+        $("mType").innerHTML =
+          `<button type="button" data-v="all" aria-pressed="true">All work</button>` +
+          Object.entries(D.types)
+            .map(
+              ([k, v]) =>
+                `<button type="button" data-v="${k}" aria-pressed="false"><span class="dt" style="background:${v[1]}"></span>${esc(v[0])}</button>`,
+            )
+            .join("");
+        const has = (s, t) => t === "all" || s[3].some((x) => x[0] === t);
+        function paintMap() {
+          document.querySelectorAll(".dist").forEach((p) => {
+            const i = siteBy.get(p.dataset.id);
+            const s = i === undefined ? null : D.sites[i];
+            const ok = s && has(s, mType);
+            p.classList.toggle("hit", !!ok);
+            p.classList.toggle("on", !!ok && (i === selD || (selD < 0 && mType !== "all")));
+            p.classList.toggle("dim", mType !== "all" && !ok);
+          });
+          /* a label for the selected district, kept inside the map */
+          const lb = $("mlbl");
+          if (!lb) return;
+          const s = selD >= 0 ? D.sites[selD] : null;
+          const d = s && DIST.find((x) => x.id === s[0]);
+          if (!d) {
+            lb.textContent = "";
+            return;
+          }
+          const vb = $("map").viewBox.baseVal,
+            w = s[1].length * 15 + 20,
+            x = Math.min(Math.max(d.cx, vb.x + w / 2 + 10), vb.x + vb.width - w / 2 - 10),
+            y = Math.min(Math.max(d.cy - 34, vb.y + 40), vb.y + vb.height - 20);
+          lb.setAttribute("x", x);
+          lb.setAttribute("y", y);
+          lb.textContent = s[1];
+        }
+        function renderInfo() {
+          const list = D.sites.map((s, i) => [s, i]).filter((x) => has(x[0], mType));
+          let head;
+          if (selD >= 0) {
+            const s = D.sites[selD];
+            const items = s[3].filter((x) => mType === "all" || x[0] === mType);
+            head = `<h3>${esc(s[1])}</h3><div class="prov">${esc(D.provs[s[2]])}</div><ul>${items.map((x) => `<li><i style="background:${D.types[x[0]][1]}"></i><span>${esc(x[1])}</span></li>`).join("")}</ul>`;
+          } else
+            head = `<h3>${mType === "all" ? "All MEP work" : esc(D.types[mType][0])}</h3><div class="prov">${list.length} location${list.length === 1 ? "" : "s"}. Select one to see the projects there.</div>`;
+          const btn = (x) =>
+            `<button type="button" data-i="${x[1]}" aria-pressed="${x[1] === selD}">${esc(x[0][1])}</button>`;
+          const inP = list.filter((x) => !x[0][0].startsWith("abroad")),
+            ab = list.filter((x) => x[0][0].startsWith("abroad"));
+          $("info").innerHTML =
+            (inP.length
+              ? `<div class="lochead" style="margin-top:0">Districts in Pakistan</div><div class="locs">${inP.map(btn).join("")}</div>`
+              : "") +
+            (ab.length
+              ? `<div class="lochead">Outside Pakistan</div><div class="locs">${ab.map(btn).join("")}</div>`
+              : "") +
+            `<div class="isel">${head}</div>`;
+          paintMap();
+        }
+        function setMType(t) {
+          mType = t;
+          if (selD >= 0 && !has(D.sites[selD], t)) selD = -1;
+          document
+            .querySelectorAll("#mType button")
+            .forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === t));
+          renderInfo();
+        }
+        function selDist(i) {
+          selD = i;
+          renderInfo();
+        }
+        $("mType").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setMType(b.dataset.v);
+        });
+        $("info").addEventListener("click", (e) => {
+          const b = e.target.closest(".locs button");
+          if (b) selDist(+b.dataset.i);
+        });
+        function buildMap() {
+          const paths = DIST.map((d) => `<path d="${esc(d.d)}"/>`).join("");
+          $("map").innerHTML =
+            `<g class="border">${paths}</g>` +
+            DIST.map(
+              (d) => `<path class="dist" data-id="${esc(d.id)}" data-n="${esc(d.name)}" d="${esc(d.d)}"/>`,
+            ).join("") +
+            `<text id="mlbl" class="mlbl" text-anchor="middle"></text>`;
+          const tip = $("tip"),
+            box = $("map").parentElement;
+          $("map").addEventListener("pointermove", (e) => {
+            const t = e.target.closest(".dist");
+            if (!t) {
+              tip.style.opacity = 0;
+              return;
+            }
+            const r = box.getBoundingClientRect();
+            const i = siteBy.get(t.dataset.id);
+            tip.textContent = i !== undefined ? D.sites[i][1] : t.dataset.n;
+            /* keep the label inside the map box */
+            const hw = tip.offsetWidth / 2 + 8,
+              x = Math.min(Math.max(e.clientX - r.left, hw), r.width - hw),
+              y = Math.max(e.clientY - r.top, tip.offsetHeight * 1.3 + 8);
+            tip.style.left = x + "px";
+            tip.style.top = y + "px";
+            tip.style.opacity = 1;
+          });
+          $("map").addEventListener("pointerleave", () => {
+            tip.style.opacity = 0;
+          });
+          $("map").addEventListener("click", (e) => {
+            const d = e.target.closest(".dist.hit");
+            if (d) selDist(siteBy.get(d.dataset.id));
+          });
+          renderInfo();
+        }
+        renderInfo();
+        fetch("assets/pakistan-districts.json")
+          .then((r) => r.json())
+          .then((d) => {
+            DIST = d;
+            buildMap();
+          })
+          .catch(() => {
+            $("map").outerHTML = '<p class="small">The map could not load.</p>';
+          });
+
+        /* ---------- journey ---------- */
+        $("track").innerHTML = D.journey
+          .map(
+            (m) =>
+              `<article class="ms${m[4] ? " big" : ""}"><div class="yr">${esc(m[0])}</div><div class="dot"></div><span class="tag">${esc(m[3])}</span><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p></article>`,
+          )
+          .join("");
+        const tr = $("track");
+        const by = (d) =>
+          tr.scrollBy({
+            left: d * tr.querySelector(".ms").offsetWidth,
+            behavior: reduce ? "auto" : "smooth",
+          });
+        $("tprev").onclick = () => by(-1);
+        $("tnext").onclick = () => by(1);
+        tr.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            by(1);
+            e.preventDefault();
+          }
+          if (e.key === "ArrowLeft") {
+            by(-1);
+            e.preventDefault();
+          }
+        });
+
+        /* ---------- impact ---------- */
+        $("imp").innerHTML = D.impact
+          .map((m) => `<div><div class="fig">${esc(m[0])}</div><span>${esc(m[1])}</span></div>`)
+          .join("");
+        $("sdgs").innerHTML = D.sdg
+          .map(
+            (s, i) =>
+              `<button type="button" class="sdg" data-i="${i}" aria-pressed="false" style="background:${s[2]}"><img src="assets/sdg-${s[0]}.svg" alt="SDG ${s[0]}: ${esc(s[1])}" width="200" height="200"></button>`,
+          )
+          .join("");
+        function setSdg(i) {
+          document.querySelectorAll(".sdg").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+          const s = D.sdg[i];
+          $("sdgout").innerHTML =
+            `<div class="num">Goal ${s[0]}</div><h3>${esc(s[1])}</h3><p>${esc(s[3])}</p>`;
+        }
+        $("sdgs").addEventListener("click", (e) => {
+          const b = e.target.closest(".sdg");
+          if (b) setSdg(+b.dataset.i);
+        });
+        setSdg(0);
+
+        /* ---------- team ---------- */
+        $("tgrid").innerHTML = D.team
+          .map(
+            (t) =>
+              `<article class="tc spin${t[3] ? " head" : ""}" tabindex="0"><div class="av">${avatar(D.accent, { dark: !!t[3], lead: !!t[3] })}</div><div><div class="role">${esc(t[1])}</div><h3>${esc(t[0])}</h3><p>${esc(t[2])}</p></div></article>`,
+          )
+          .join("");
+
+        /* ---------- other businesses ---------- */
+        $("ogrid").innerHTML = D.others
+          .map(
+            (o) =>
+              `<a class="oc" href="#top"><img src="${o[1]}" alt="" width="160" height="160"><div><b>${esc(o[0])}</b><span>${esc(o[2])}</span></div></a>`,
+          )
+          .join("");
+
+        /* ---------- sub-nav highlight ---------- */
+        const links = [...document.querySelectorAll("#subnav a")];
+        const sio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+              }
+            }),
+          { rootMargin: "-45% 0px -50% 0px" },
+        );
+        links.forEach((a) => {
+          const s = document.querySelector(a.getAttribute("href"));
+          if (s) sio.observe(s);
+        });
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

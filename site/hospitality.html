@@ -1,0 +1,2722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Florid Hotel Kalam | CEMS Hospitality</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE same family as About Us, Our Team, Energy, MEP and O&M: calm, warm, one idea per section
+   IDEA one hotel, told as a stay: arrive, choose a room, settle in, step outside into Kalam
+   COLOUR charcoal #1E1E1E fields, white ground, CEMS orange #EA7622
+   TYPE Archivo, one scale: 58 / 42 / 20 / 17 / 15 px, figures 40 px */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#444444, #c8c8c8);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(28px, 2.6vw, 38px);
+        --body: 17px;
+        --small: 15px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .grey {
+        background: var(--panel);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #dcdcdc;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .eyebrow {
+        display: block;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 10px;
+      }
+      .dark .eyebrow {
+        color: var(--or);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid currentColor;
+      }
+      .tick {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 7px;
+        font-size: var(--small);
+      }
+      .tick li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 6px;
+        line-height: 1.45;
+      }
+      .tick li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 3px solid var(--or);
+        margin-top: 4px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #d2d2d2;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover,
+      .sub a.on {
+        background: #2e2e2e;
+        color: #fff;
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        background: #0c0c0c;
+        color: #fff;
+        overflow: hidden;
+        min-height: min(86vh, 760px);
+        display: grid;
+        align-items: center;
+        padding-inline: max(5vw, 20px);
+        padding-block: clamp(56px, 8vw, 110px);
+      }
+      .hero .bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 18% 50%;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(12, 12, 12, 0) 25%,
+          rgba(12, 12, 12, 0.55) 48%,
+          rgba(12, 12, 12, 0.92) 64%
+        );
+      }
+      .hero .wrap {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+        justify-content: end;
+      }
+      .hero .txt {
+        grid-column: 2;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #b5b5b5;
+        margin-bottom: 18px;
+      }
+      .bizmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        font-weight: 700;
+        color: #e6e6e6;
+      }
+      .bizmark img {
+        height: 46px;
+        width: auto;
+      }
+      .hero h1 span {
+        color: var(--or);
+        display: block;
+      }
+      .hero .lead {
+        margin: 22px 0 28px;
+        color: #e2e2e2;
+      }
+      .hbtns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* welcome */
+      .welcome {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .welcome .intro {
+        font-size: var(--t3);
+        font-weight: 600;
+        line-height: 1.45;
+        margin-bottom: 18px;
+      }
+      .welcome p {
+        color: var(--mute);
+      }
+      .vision {
+        margin-top: 26px;
+        border-left: 4px solid var(--or);
+        padding: 4px 0 4px 18px;
+      }
+      .vision b {
+        display: block;
+        font-size: var(--small);
+        color: var(--ort);
+        margin-bottom: 4px;
+      }
+      .vision span {
+        font-size: var(--body);
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .mosaic {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        grid-template-rows: 1fr 1fr;
+        gap: 12px;
+        aspect-ratio: 5/4;
+      }
+      .mosaic figure {
+        margin: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+      }
+      .mosaic figure:first-child {
+        grid-row: 1/3;
+      }
+      .mosaic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+      }
+      .mosaic figure:hover img {
+        transform: scale(1.04);
+      }
+
+      /* different */
+      .diff {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: clamp(20px, 3vw, 40px);
+        align-items: stretch;
+      }
+      .diff figure {
+        margin: 0;
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+        min-height: 420px;
+      }
+      .diff figure img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .diff figcaption {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        background: rgba(20, 20, 20, 0.78);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .dgrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dc {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .dc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .dc svg {
+        width: 38px;
+        height: 38px;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+      .dc h3 {
+        font-size: var(--body);
+        margin-bottom: 6px;
+      }
+      .dc p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0;
+        line-height: 1.5;
+      }
+      /* rooms */
+      .who {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 22px;
+      }
+      .who > span {
+        font-weight: 700;
+        font-size: var(--small);
+        margin-right: 6px;
+      }
+      .chip {
+        border: 1.5px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: var(--small);
+        font-weight: 600;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .chip:hover {
+        border-color: var(--ink);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--char);
+        border-color: var(--char);
+        color: #fff;
+      }
+      .rgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+        gap: clamp(18px, 2.6vw, 32px);
+        align-items: start;
+      }
+      .rtabs {
+        display: grid;
+        gap: 10px;
+      }
+      .rtab {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+        text-align: left;
+        border: 1.5px solid var(--line);
+        background: var(--bg);
+        border-radius: 16px;
+        padding: 10px;
+        transition:
+          border-color 0.2s,
+          opacity 0.3s,
+          background 0.2s;
+      }
+      .rtab img {
+        width: 96px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .rtab b {
+        display: block;
+        font-size: var(--body);
+        line-height: 1.25;
+      }
+      .rtab small {
+        display: block;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.35;
+        margin-top: 3px;
+      }
+      .rtab:hover {
+        border-color: var(--ink);
+      }
+      .rtab[aria-selected="true"] {
+        background: var(--char);
+        border-color: var(--char);
+        color: #fff;
+      }
+      .rtab[aria-selected="true"] small {
+        color: #d0d0d0;
+      }
+      .rtab.dim {
+        opacity: 0.38;
+      }
+      .rtab .match {
+        display: none;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--or);
+        margin-top: 4px;
+      }
+      .rtab.hit .match {
+        display: block;
+      }
+      .rpanel {
+        border-radius: 22px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 4/3;
+        background: #111;
+      }
+      .stage img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.35s ease;
+      }
+      .stage .nav2 {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(20, 20, 20, 0.72);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+      }
+      .stage .prev {
+        left: 12px;
+      }
+      .stage .next {
+        right: 12px;
+      }
+      .stage .zoom {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(20, 20, 20, 0.72);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 14px;
+      }
+      .stage .count {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: rgba(20, 20, 20, 0.72);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .thumbs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+      }
+      .thumbs button {
+        border: 2px solid transparent;
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        background: none;
+      }
+      .thumbs img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .thumbs button[aria-current="true"] {
+        border-color: var(--or);
+      }
+      .rinfo {
+        padding: 8px clamp(18px, 2.6vw, 30px) clamp(22px, 2.6vw, 30px);
+      }
+      .rinfo .tag {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+      }
+      .rinfo h3 {
+        font-size: clamp(24px, 2.4vw, 30px);
+        margin: 4px 0 4px;
+      }
+      .rinfo .strap {
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .rinfo p {
+        color: var(--mute);
+      }
+      .rcols {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        margin-top: 6px;
+      }
+      .rcols h4 {
+        margin: 0 0 8px;
+        font-size: var(--small);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ort);
+      }
+      .rcols p {
+        font-size: var(--small);
+        margin: 0;
+        line-height: 1.5;
+      }
+      .incl {
+        border-radius: 16px;
+        background: var(--char);
+        color: #fff;
+        padding: 20px 22px;
+        margin-top: 4px;
+      }
+      .incl h3 {
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      .incl .tick {
+        color: #e6e6e6;
+      }
+      .incl .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1px;
+        background: #3a3a3a;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: 16px;
+      }
+      .incl .split > div {
+        background: #262626;
+        padding: 14px 16px;
+      }
+      .incl .split span {
+        display: block;
+        font-size: 13px;
+        color: #cfcfcf;
+        margin-top: 6px;
+        line-height: 1.35;
+      }
+      .incl a {
+        display: inline-block;
+        margin-top: 14px;
+        color: var(--or);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+
+      /* facilities */
+      .fgrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .fc {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        border-radius: 16px;
+        background: var(--panel);
+        padding: 18px 20px;
+        transition: transform 0.2s;
+      }
+      .fc:hover {
+        transform: translateY(-2px);
+      }
+      .fc svg {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        color: var(--ink);
+      }
+      .fc b {
+        display: block;
+        font-size: var(--body);
+        line-height: 1.3;
+      }
+      .fc span {
+        display: block;
+        font-size: var(--small);
+        color: var(--mute);
+        line-height: 1.4;
+      }
+
+      /* experiences */
+      .xtabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .xtabs button {
+        border: 1.5px solid #4a4a4a;
+        background: transparent;
+        color: #e6e6e6;
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-weight: 700;
+        font-size: var(--small);
+      }
+      .xtabs button[aria-selected="true"] {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+      }
+      .xpanel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+      }
+      .xpanel h3 {
+        font-size: clamp(24px, 2.4vw, 30px);
+        margin-bottom: 12px;
+      }
+      .xpanel p {
+        color: #d6d6d6;
+      }
+      .xpanel .tick {
+        color: #ececec;
+        margin-top: 16px;
+      }
+      .xpics {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+        height: clamp(300px, 34vw, 440px);
+      }
+      .xpics figure {
+        margin: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #2a2a2a;
+      }
+      .xpics img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .xpanel.fade {
+        animation: fade 0.45s ease;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* kalam */
+      .kalam {
+        background: #0f1a14;
+        color: #fff;
+      }
+      .kalam .lead {
+        color: #dfe7e2;
+      }
+      .kalam .eyebrow {
+        color: #9fd1a9;
+      }
+      .strip {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: clamp(220px, 23vw, 290px);
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .strip figure {
+        margin: 0;
+        scroll-snap-align: start;
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        aspect-ratio: 3/4;
+      }
+      .strip img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+      }
+      .strip figure:hover img {
+        transform: scale(1.05);
+      }
+      .strip figcaption {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 40px 16px 14px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+        font-weight: 700;
+      }
+      .strip figcaption span {
+        display: block;
+        font-weight: 400;
+        font-size: 13px;
+        color: #dcdcdc;
+      }
+      .sctl {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 14px;
+      }
+      .sctl button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid #4e6656;
+        background: transparent;
+        color: #fff;
+        font-size: 18px;
+      }
+      .sctl button:hover {
+        border-color: #fff;
+      }
+      .dist {
+        margin-top: clamp(40px, 5vw, 64px);
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .dist h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin-bottom: 10px;
+      }
+      .dist p {
+        color: #dfe7e2;
+      }
+      .tchips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .tchips button {
+        border: 1.5px solid #4e6656;
+        background: transparent;
+        color: #e6efe9;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: var(--small);
+        font-weight: 600;
+      }
+      .tchips button[aria-pressed="true"] {
+        background: #fff;
+        border-color: #fff;
+        color: #0f1a14;
+      }
+      .drows {
+        display: grid;
+        gap: 8px;
+      }
+      .drow {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr) 136px;
+        gap: 14px;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #24382b;
+        transition: opacity 0.3s;
+      }
+      .drow b {
+        font-size: var(--small);
+      }
+      .drow .tr {
+        height: 10px;
+        border-radius: 999px;
+        background: #22372a;
+        overflow: hidden;
+      }
+      .drow .fl {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--or);
+        width: 0;
+        transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .drow small {
+        font-size: var(--small);
+        color: #dfe7e2;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .drow.out {
+        opacity: 0.3;
+      }
+      .drow.out .fl {
+        background: #5b6f62;
+      }
+      .dnote {
+        font-size: 13px;
+        color: #b9c7be;
+        margin-top: 12px;
+      }
+
+      /* power */
+      .power {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
+      }
+      .power figure {
+        margin: 0;
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+        aspect-ratio: 16/10;
+      }
+      .power figure img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .power figure figcaption {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        background: rgba(20, 20, 20, 0.78);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .pfigs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        margin: 22px 0;
+      }
+      .pfigs > div {
+        background: var(--bg);
+        padding: 18px 20px;
+      }
+      .pfigs span {
+        display: block;
+        margin-top: 8px;
+        color: var(--mute);
+        font-size: var(--small);
+        line-height: 1.4;
+      }
+      .tlink {
+        color: var(--ort);
+        font-weight: 700;
+        text-decoration: none;
+        font-size: var(--small);
+      }
+      .tlink:hover {
+        text-decoration: underline;
+      }
+
+      /* packages */
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .pk {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .pk:hover {
+        border-color: var(--or);
+        transform: translateY(-3px);
+      }
+      .pk svg {
+        width: 44px;
+        height: 44px;
+        color: var(--ink);
+        margin-bottom: 14px;
+      }
+      .pk h3 {
+        margin-bottom: 6px;
+      }
+      .pk .for {
+        font-size: var(--small);
+        color: var(--mute);
+        margin-bottom: 14px;
+      }
+      .pk .tick {
+        margin-top: 4px;
+      }
+
+      /* reviews */
+      .rev {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: center;
+      }
+      .rev figure {
+        margin: 0;
+        border-radius: 22px;
+        overflow: hidden;
+        aspect-ratio: 7/6;
+      }
+      .rev figure img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .qbox {
+        position: relative;
+        min-height: 250px;
+      }
+      .qbox .mark {
+        font-size: 96px;
+        line-height: 0.6;
+        color: var(--or);
+        font-weight: 800;
+        height: 44px;
+        display: block;
+      }
+      blockquote {
+        margin: 0;
+        font-size: clamp(20px, 2vw, 25px);
+        font-weight: 600;
+        line-height: 1.45;
+        letter-spacing: -0.005em;
+      }
+      .qwho {
+        margin-top: 18px;
+        font-weight: 700;
+      }
+      .qwho span {
+        display: block;
+        font-weight: 400;
+        color: var(--mute);
+        font-size: var(--small);
+      }
+      .qdots {
+        display: flex;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .qdots button {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 0;
+        padding: 0;
+        background: var(--line);
+      }
+      .qdots button[aria-current="true"] {
+        background: var(--or);
+        width: 32px;
+        border-radius: 999px;
+      }
+      .qfade {
+        animation: fade 0.45s ease;
+      }
+
+      /* team */
+      .team {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(20px, 3vw, 40px);
+        align-items: stretch;
+      }
+      .tc {
+        border-radius: 20px;
+        background: var(--char);
+        color: #fff;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+      }
+      .tc .av {
+        width: 112px;
+      }
+      .tc .role {
+        font-size: var(--small);
+        color: var(--or);
+        font-weight: 700;
+      }
+      .tc h3 {
+        font-size: clamp(22px, 2.2vw, 28px);
+        margin: 2px 0 8px;
+      }
+      .tc p {
+        font-size: var(--small);
+        color: #d0d0d0;
+        margin: 0;
+        line-height: 1.5;
+      }
+      .ga .teeth {
+        transform-origin: 50% 50%;
+        transition: transform 0.8s ease;
+      }
+      .tc:hover .ga .teeth {
+        transform: rotate(60deg);
+      }
+      .tphoto {
+        margin: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        min-height: 300px;
+      }
+      .tphoto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        inset: 0;
+      }
+      .tphoto figcaption {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        background: rgba(20, 20, 20, 0.78);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+
+      /* visit */
+      .visit {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
+      }
+      .vcards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .vc {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border-radius: 16px;
+        background: #262626;
+        border: 1px solid #333;
+        padding: 18px;
+        text-decoration: none;
+        color: #fff;
+        transition: border-color 0.2s;
+      }
+      a.vc:hover {
+        border-color: var(--or);
+      }
+      .vc svg {
+        width: 30px;
+        height: 30px;
+        flex: none;
+        color: var(--or);
+      }
+      .vc b {
+        display: block;
+        font-size: var(--small);
+        color: #cfcfcf;
+        font-weight: 600;
+      }
+      .vc span {
+        display: block;
+        font-weight: 700;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .visit .note {
+        font-size: var(--small);
+        color: #cfcfcf;
+        margin-top: 18px;
+      }
+
+      /* others + footer */
+      .ogrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .oc {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 16px;
+        padding: 16px;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .oc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .oc img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+      .oc b {
+        display: block;
+      }
+      .oc span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .lg-d {
+        display: none;
+      }
+      :root[data-theme="dark"] .lg-l {
+        display: none;
+      }
+      :root[data-theme="dark"] .lg-d {
+        display: block;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .lg-l {
+          display: none;
+        }
+        :root:not([data-theme="light"]) .lg-d {
+          display: block;
+        }
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+
+      /* lightbox */
+      dialog.lb {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        max-width: none;
+        max-height: none;
+        width: 100vw;
+        height: 100vh;
+        color: #fff;
+      }
+      dialog.lb::backdrop {
+        background: rgba(8, 8, 8, 0.94);
+      }
+      .lbin {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 56px 70px;
+      }
+      .lbin img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+      .lbin button {
+        position: absolute;
+        border: 0;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        font-size: 22px;
+      }
+      .lbin .x {
+        top: 14px;
+        right: 14px;
+      }
+      .lbin .l {
+        left: 14px;
+        top: 50%;
+        translate: 0 -50%;
+      }
+      .lbin .r {
+        right: 14px;
+        top: 50%;
+        translate: 0 -50%;
+      }
+      .lbin .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 16px;
+        text-align: center;
+        font-size: var(--small);
+        color: #ddd;
+      }
+
+      @media (max-width: 1000px) {
+        .fgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .pgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ogrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero::after {
+          background: linear-gradient(90deg, rgba(12, 12, 12, 0.2), rgba(12, 12, 12, 0.88) 55%);
+        }
+      }
+      @media (max-width: 800px) {
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+        .diff,
+        .shead,
+        .welcome,
+        .rgrid,
+        .xpanel,
+        .dist,
+        .power,
+        .rev,
+        .team,
+        .visit,
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero {
+          display: block;
+          padding: 0;
+          min-height: 0;
+        }
+        .hero .bg {
+          position: relative;
+          height: auto;
+          aspect-ratio: 4/3;
+          object-position: 22% 50%;
+        }
+        .hero::after {
+          display: none;
+        }
+        .hero .wrap {
+          display: block;
+          padding: 32px max(5vw, 20px) 48px;
+        }
+        .rgrid > div:first-child {
+          display: contents;
+        }
+        .incl {
+          order: 3;
+        }
+        .rtabs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .rtab {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 8px;
+        }
+        .rtab img {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 4/3;
+        }
+        .xpics {
+          height: auto;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .xpics figure {
+          aspect-ratio: 3/4;
+        }
+        .xpics figure:first-child:nth-last-child(odd) {
+          grid-column: 1/-1;
+          aspect-ratio: 4/3;
+        }
+        .power figure {
+          order: -1;
+        }
+        .tphoto {
+          min-height: 0;
+          aspect-ratio: 2/1;
+        }
+        .diff figure {
+          min-height: 0;
+          aspect-ratio: 16/10;
+        }
+        .tphoto img {
+          position: static;
+        }
+        .rev figure {
+          aspect-ratio: 4/3;
+        }
+      }
+      @media (max-width: 520px) {
+        .dgrid,
+        .fgrid,
+        .pgrid,
+        .ogrid,
+        .vcards,
+        .rcols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        .drow {
+          grid-template-columns: 104px minmax(0, 1fr);
+          row-gap: 4px;
+        }
+        .drow small {
+          grid-column: 1/-1;
+          text-align: left;
+        }
+        .stage .nav2 {
+          width: 38px;
+          height: 38px;
+        }
+        .thumbs {
+          gap: 6px;
+          padding: 8px;
+        }
+        .lbin {
+          padding: 56px 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .drow .fl,
+        .mosaic img,
+        .strip img,
+        .stage img {
+          transition: none;
+        }
+        .xpanel.fade,
+        .qfade {
+          animation: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html">About us</a><a href="team.html">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb cur" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html" aria-current="page"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        </div>
+        <a class="btn" href="#visit">Book a stay</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="sub" aria-label="On this page">
+        <div class="in" id="subnav">
+          <a href="#story">Our story</a><a href="#different">Why Florid</a><a href="#stay">Rooms and huts</a
+          ><a href="#facilities">Facilities</a><a href="#experiences">Dining and events</a
+          ><a href="#kalam">Explore Kalam</a><a href="#power">Solar power</a><a href="#packages">Packages</a
+          ><a href="#reviews">Guest reviews</a><a href="#team">Team</a><a href="#visit">Visit us</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <img
+        class="bg"
+        src="assets/hosp/florid-night.jpg"
+        alt="Florid Hotel Kalam lit up at night, with its red Florid sign on the roof"
+        width="2808"
+        height="1570"
+      />
+      <div class="wrap">
+        <div class="txt">
+          <div class="crumb">Home / Businesses / CEMS Hospitality</div>
+          <div class="bizmark">
+            <img src="assets/cems-hospitality.png" alt="" width="226" height="320" />CEMS Hospitality
+          </div>
+          <h1>Florid Hotel, Kalam <span>Where nature meets comfort</span></h1>
+          <p class="lead">
+            Set in the heart of the Kalam Valley, Florid Hotel brings modern comfort to the calm of the
+            mountains. Choose an elegant room or a private hut, enjoy fresh food and warm hospitality, and
+            wake to views of pine forests and snow-capped peaks.
+          </p>
+          <div class="hbtns">
+            <a class="btn" href="#stay">Find your room</a
+            ><a class="btn ghost" href="#visit">Contact the hotel</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="story">
+      <div class="wrap welcome">
+        <div class="reveal">
+          <span class="eyebrow">Our story</span>
+          <h2>Why CEMS entered hospitality</h2>
+          <p class="intro" style="margin-top: 18px">
+            We believe a remote mountain valley should never mean a compromise on comfort.
+          </p>
+          <p>
+            Pakistan’s north is among the most beautiful places on earth, yet good places to stay there are
+            hard to find. CEMS entered hospitality to change that: to offer a premium experience in remote
+            destinations, with the same care and reliability we bring to our engineering work.
+          </p>
+          <p>
+            Florid Hotel in Kalam is our first step. Our ambition is to become a leader in hospitality in the
+            north, and to open more properties across the region under the Florid name.
+          </p>
+          <div class="vision">
+            <b>Our aim</b
+            ><span
+              >To be the first choice for travellers in the Kalam Valley, and to bring the Florid experience
+              to more of Pakistan’s north.</span
+            >
+          </div>
+        </div>
+        <div class="mosaic reveal">
+          <figure>
+            <img
+              src="assets/hosp/florid-grounds.jpg"
+              alt="The hotel driveway and huts with pink roofs, set against forested mountains"
+              width="2200"
+              height="1238"
+              loading="lazy"
+            />
+          </figure>
+          <figure>
+            <img
+              src="assets/hosp/florid-reception.jpg"
+              alt="The hotel reception desk with a lit Reception sign"
+              width="1454"
+              height="2200"
+              loading="lazy"
+            />
+          </figure>
+          <figure>
+            <img
+              src="assets/hosp/dining-breakfast-view.jpg"
+              alt="Breakfast on a table by the restaurant windows, with mountains outside"
+              width="1816"
+              height="2036"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="different">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Why Florid</span>
+            <h2>What makes Florid different</h2>
+          </div>
+          <p class="lead">
+            Florid was planned from the ground up for comfort in the mountains. Here is what sets it apart in
+            Kalam.
+          </p>
+        </div>
+        <div class="diff">
+          <figure class="reveal">
+            <img
+              src="assets/hosp/florid-day.jpg"
+              alt="Florid Hotel's main building and family huts behind a wide lawn, with misty mountains behind"
+              width="2400"
+              height="1350"
+              loading="lazy"
+            />
+            <figcaption>The main building, huts and lawns of Florid Hotel</figcaption>
+          </figure>
+          <div class="dgrid" id="dgrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="stay">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Rooms and huts</span>
+            <h2>Find your stay</h2>
+          </div>
+          <p class="lead">
+            Choose from 24 rooms in the main building or 9 private huts set in the gardens. Tell us who is
+            travelling, and we will suggest the best fit.
+          </p>
+        </div>
+        <div class="who" role="group" aria-label="Who is travelling?">
+          <span>Who is travelling?</span>
+          <button class="chip" type="button" data-who="all" aria-pressed="true">Show all</button>
+          <button class="chip" type="button" data-who="solo" aria-pressed="false">On my own</button>
+          <button class="chip" type="button" data-who="couple" aria-pressed="false">A couple</button>
+          <button class="chip" type="button" data-who="family" aria-pressed="false">A family or group</button>
+          <button class="chip" type="button" data-who="business" aria-pressed="false">On business</button>
+        </div>
+        <div class="rgrid">
+          <div style="display: grid; gap: 10px">
+            <div class="rtabs" id="rtabs" role="tablist" aria-label="Room types"></div>
+            <div class="incl">
+              <h3>Included in every stay</h3>
+              <ul class="tick">
+                <li>King-size bed and room heater</li>
+                <li>Free breakfast and free Wi-Fi</li>
+                <li>Full use of all hotel facilities</li>
+              </ul>
+              <a href="#visit">Ask about availability &rarr;</a>
+            </div>
+          </div>
+          <div class="rpanel" id="rpanel" role="tabpanel" aria-live="polite">
+            <div class="stage" id="stage">
+              <img id="simg" src="assets/hosp/deluxe-1.jpg" alt="" width="1800" height="1350" />
+              <button class="nav2 prev" type="button" id="sprev" aria-label="Previous photo">&#8249;</button>
+              <button class="nav2 next" type="button" id="snext" aria-label="Next photo">&#8250;</button>
+              <span class="count" id="scount">1 / 5</span>
+              <button class="zoom" type="button" id="szoom">View full size</button>
+            </div>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="rinfo" id="rinfo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="facilities">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Facilities</span>
+            <h2>Comfort, taken care of</h2>
+          </div>
+          <p class="lead">
+            Everything you need is looked after, day and night, so you can simply enjoy the mountains.
+          </p>
+        </div>
+        <div class="fgrid" id="fgrid"></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="experiences">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Dining and events</span>
+            <h2>More than a place to stay</h2>
+          </div>
+          <p class="lead">Fresh food, a space to meet and open lawns for long evenings outdoors.</p>
+        </div>
+        <div class="xtabs" role="tablist" aria-label="Experiences" id="xtabs"></div>
+        <div class="xpanel" id="xpanel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section class="band kalam" id="kalam">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Explore Kalam</span>
+            <h2>Kalam on your doorstep</h2>
+          </div>
+          <p class="lead">
+            Kalam lies high in the Swat Valley, surrounded by pine forests, rushing rivers and alpine lakes.
+            Many of its finest sights are a short drive from the hotel.
+          </p>
+        </div>
+        <div class="strip" id="strip"></div>
+        <div class="sctl">
+          <button type="button" id="kl" aria-label="Scroll photos left">&#8249;</button
+          ><button type="button" id="kr" aria-label="Scroll photos right">&#8250;</button>
+        </div>
+        <div class="dist">
+          <div>
+            <h3>How far from Florid?</h3>
+            <p>
+              Approximate distances and drive times from the hotel to popular places nearby. Choose how much
+              time you have.
+            </p>
+            <div class="tchips" role="group" aria-label="Drive time">
+              <button type="button" data-t="999" aria-pressed="true">Show all</button>
+              <button type="button" data-t="30" aria-pressed="false">Under 30 min</button>
+              <button type="button" data-t="60" aria-pressed="false">Under 1 hour</button>
+              <button type="button" data-t="90" aria-pressed="false">Under 1.5 hours</button>
+            </div>
+          </div>
+          <div>
+            <div class="drows" id="drows"></div>
+            <p class="dnote">Times are approximate and depend on road and weather conditions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="power">
+      <div class="wrap power">
+        <figure class="reveal">
+          <img
+            src="assets/hosp/florid-solar.jpg"
+            alt="Solar panels on a canopy in the Florid Hotel courtyard, with forested mountains behind"
+            width="2200"
+            height="1236"
+            loading="lazy"
+          />
+          <figcaption>The solar canopy at Florid Hotel</figcaption>
+        </figure>
+        <div class="reveal">
+          <span class="eyebrow">Solar power</span>
+          <h2>Powered by the mountain sun</h2>
+          <p class="lead" style="margin-top: 16px">
+            Florid is one of the only solar-powered hotels in Kalam. Our hybrid solar system, installed by
+            CEMS Energy, stores energy in batteries to keep the power steady when the grid fails, and it
+            reduces our reliance on diesel generators.
+          </p>
+          <ul class="tick" style="margin: 22px 0; font-size: var(--body)">
+            <li>Steady power, even when the grid fails</li>
+            <li>Clean energy from the mountain sun</li>
+            <li>Less generator noise and fewer fumes</li>
+          </ul>
+          <a class="tlink" href="#others">See CEMS Energy &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="packages">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Packages</span>
+            <h2>Packages for every kind of trip</h2>
+          </div>
+          <p class="lead">
+            Every package is tailored to your group. Tell us what you have in mind, and we will plan it with
+            you.
+          </p>
+        </div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="reviews">
+      <div class="wrap rev">
+        <figure class="reveal">
+          <img
+            src="assets/hosp/garden-bonfire.jpg"
+            alt="Guests gathered around a bonfire on the hotel lawn at night"
+            width="1474"
+            height="1652"
+            loading="lazy"
+          />
+        </figure>
+        <div>
+          <span class="eyebrow">Guest reviews</span>
+          <h2 style="margin-bottom: 26px">What our guests say</h2>
+          <div class="qbox" aria-live="polite">
+            <span class="mark" aria-hidden="true">“</span>
+            <div id="qbody"></div>
+          </div>
+          <div class="qdots" id="qdots" role="group" aria-label="Choose a review"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="team">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Team</span>
+            <h2>The people behind Florid</h2>
+          </div>
+          <p class="lead">A dedicated team looks after every guest, from the front desk to the kitchen.</p>
+        </div>
+        <div class="team">
+          <article class="tc" tabindex="0">
+            <div class="av" id="hav"></div>
+            <div>
+              <div class="role">Head of CEMS Hospitality</div>
+              <h3>Hamza Khan</h3>
+              <p>Leads Florid Hotel and its team in Kalam.</p>
+            </div>
+          </article>
+          <figure class="tphoto">
+            <img
+              src="assets/hosp/florid-team.jpg"
+              alt="The Florid Hotel team standing together in the hotel lobby"
+              width="2420"
+              height="1227"
+              loading="lazy"
+            />
+            <figcaption>Team Florid</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="visit">
+      <div class="wrap visit">
+        <div>
+          <span class="eyebrow">Visit us</span>
+          <h2>Plan your stay at Florid</h2>
+          <p class="lead" style="margin-top: 16px">
+            Call or email us to book a room, plan a package or ask a question. Our team will be glad to help.
+          </p>
+          <p class="note">Bookings are confirmed by phone or email.</p>
+        </div>
+        <div class="vcards">
+          <a class="vc" href="tel:+923152006466"
+            ><svg viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                d="M14 6 L20 6 L23 16 L18 20 C21 27 25 31 32 34 L36 29 L46 32 V38 C46 41 43 44 40 44 C21 43 5 27 4 8 C4 7 5 6 6 6 Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div><b>Call</b><span>0315 2006466</span></div></a
+          >
+          <a class="vc" href="mailto:inquiries@floridhotels.com"
+            ><svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect
+                x="5"
+                y="10"
+                width="38"
+                height="28"
+                rx="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <path d="M6 13 L24 26 L42 13" fill="none" stroke="currentColor" stroke-width="3" />
+            </svg>
+            <div><b>Email</b><span>inquiries@floridhotels.com</span></div></a
+          >
+          <a class="vc" href="https://www.floridhotels.com" target="_blank" rel="noopener"
+            ><svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3" />
+              <path
+                d="M6 24 H42 M24 6 C16 15 16 33 24 42 M24 6 C32 15 32 33 24 42"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+            </svg>
+            <div><b>Website</b><span>floridhotels.com</span></div></a
+          >
+          <a
+            class="vc"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Florid+Hotel+Kalam"
+            target="_blank"
+            rel="noopener"
+            ><svg viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                d="M24 44 C24 44 38 30 38 19 A14 14 0 0 0 10 19 C10 30 24 44 24 44 Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <circle cx="24" cy="19" r="5" fill="currentColor" />
+            </svg>
+            <div><b>Address</b><span>Jalbanr Road, near Tehsil Road, Kalam, Swat</span></div></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="others">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Other CEMS businesses</h2>
+          <p class="lead">Florid Hotel is one of five CEMS businesses. Explore the others.</p>
+        </div>
+        <div class="ogrid">
+          <a class="oc" href="#top"
+            ><img class="lg-l" src="assets/hosp/cems-energy-dark.png" alt="" width="160" height="160" /><img
+              class="lg-d"
+              src="assets/cems-energy.png"
+              alt=""
+              width="160"
+              height="160"
+            />
+            <div><b>CEMS Energy</b><span>Solar, energy efficiency and hydropower</span></div></a
+          >
+          <a class="oc" href="#top"
+            ><img src="assets/cems-mep.png" alt="" width="160" height="160" />
+            <div><b>CEMS MEP</b><span>Building services design and supervision</span></div></a
+          >
+          <a class="oc" href="#top"
+            ><img src="assets/cems-om.png" alt="" width="160" height="160" />
+            <div><b>CEMS O&amp;M</b><span>Operation and maintenance of the Peshawar BRT</span></div></a
+          >
+          <a class="oc" href="#top"
+            ><img src="assets/cems-poultry.png" alt="" width="160" height="160" />
+            <div><b>CEMS Poultry</b><span>Broiler production and food security</span></div></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lb" id="lb" aria-label="Photo viewer">
+      <div class="lbin">
+        <img id="lbimg" src="" alt="" /><button class="x" type="button" id="lbx" aria-label="Close">
+          &times;</button
+        ><button class="l" type="button" id="lbl" aria-label="Previous photo">&#8249;</button
+        ><button class="r" type="button" id="lbr" aria-label="Next photo">&#8250;</button>
+        <div class="cap" id="lbcap"></div>
+      </div>
+    </dialog>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ================= DATA ================= */
+        const ROOMS = [
+          {
+            id: "deluxe",
+            n: "Deluxe Room",
+            where: "Main building",
+            strap: "Generous space, elegant finishes and valley views",
+            d: "Our deluxe rooms are generously sized and elegantly furnished, with a private sitting area and a balcony overlooking the valley. They are our finest rooms, for guests who want a little extra.",
+            f: [
+              "King-size bed",
+              "Private balcony with valley views",
+              "Sitting area",
+              "Round-the-clock room service",
+            ],
+            ideal: "Couples, solo travellers and anyone seeking a premium stay.",
+            who: ["solo", "couple"],
+            pics: [
+              "A deluxe room with a king-size bed, sofa and coffee table, lit by tall windows",
+              "A deluxe room with the bed, sofa and balcony doors",
+              "The sitting area of a deluxe room, with sofas by the window",
+              "A deluxe room seen from the sitting area, with the door and mirror",
+              "A deluxe room with the bed, armchairs and wall-mounted TV unit",
+            ],
+          },
+          {
+            id: "standard",
+            n: "Standard Room",
+            where: "Main building",
+            strap: "Comfortable, well appointed and excellent value",
+            d: "Our standard rooms are warm and comfortable, with tasteful decor, valley views and everything you need for a restful stay.",
+            f: ["King-size bed", "Valley views", "Free Wi-Fi", "Full use of hotel facilities"],
+            ideal: "Business travellers, couples and solo adventurers.",
+            who: ["solo", "couple", "business"],
+            pics: [
+              "A standard room with a king-size bed, armchairs and tall curtained windows",
+              "A standard room with the bed, TV and sitting area",
+              "A standard room bed with cushions, facing the window",
+              "A standard room with sunlight falling across the floor",
+              "A standard room with the bed, TV unit and armchairs",
+            ],
+          },
+          {
+            id: "single",
+            n: "Single Hut",
+            where: "Private huts in the gardens",
+            strap: "Private, cosy and close to nature",
+            d: "Each single hut stands on its own in the gardens, with a private entrance and a door that opens onto the lawn. Rustic charm meets modern comfort, for guests who value their privacy.",
+            f: ["Private entrance", "King-size bed", "Opens onto the lawn", "Round-the-clock room service"],
+            ideal: "Solo travellers and couples who want a quiet, private stay.",
+            who: ["solo", "couple"],
+            pics: [
+              "A row of single huts with brown walls and red roofs on a green lawn",
+              "Inside a single hut, with a king-size bed, wardrobes and armchairs",
+              "A single hut bed with an open door onto the garden",
+              "A single hut with built-in wardrobes and a sitting area",
+              "A single hut bed beside the open garden door",
+            ],
+          },
+          {
+            id: "double",
+            n: "Double Family Hut",
+            where: "Private huts in the gardens",
+            strap: "Two floors of space for the whole family",
+            d: "Our double family huts are set over two floors, with a private entrance, a comfortable lounge and room for everyone to relax together.",
+            f: ["Two floors", "Lounge with sofas", "Private entrance", "King-size bed"],
+            ideal: "Families and groups who want shared space with privacy.",
+            who: ["family"],
+            pics: [
+              "The lounge of a double family hut, with sofas, a rug and stairs to the first floor",
+              "The lounge of a double family hut, with a door onto the garden",
+              "A double family hut bedroom with a king-size bed and armchairs",
+              "A double family hut bedroom with stairs seen through the doorway",
+              "Three double family huts with wooden balconies, facing the lawn",
+            ],
+          },
+        ];
+        const PIC = { deluxe: "deluxe", standard: "standard", single: "single-hut", double: "double-hut" };
+
+        const ICON = {
+          water:
+            '<path d="M24 6 C24 6 12 21 12 29 A12 12 0 0 0 36 29 C36 21 24 6 24 6 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 30 A6 6 0 0 0 24 36" stroke="#EA7622" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+          bell: '<path d="M8 36 H40 M10 36 A14 14 0 0 1 38 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 15 V11 M20 11 H28" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/><path d="M6 41 H42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+          lift: '<rect x="9" y="5" width="30" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 5 V43" stroke="currentColor" stroke-width="2"/><path d="M14 20 L17 15 L20 20 Z M28 15 L31 20 L34 15 Z" fill="#EA7622"/>',
+          park: '<rect x="7" y="7" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 35 V14 H26 A6 6 0 0 1 26 26 H19" fill="none" stroke="#EA7622" stroke-width="3.5" stroke-linejoin="round"/>',
+          heat: '<rect x="6" y="14" width="36" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 14 V36 M22 14 V36 M30 14 V36" stroke="currentColor" stroke-width="2.5"/><path d="M16 9 C14 7 18 5 16 3 M26 9 C24 7 28 5 26 3" stroke="#EA7622" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 36 V41 M38 36 V41" stroke="currentColor" stroke-width="3"/>',
+          laundry:
+            '<rect x="8" y="5" width="32" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="27" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 28 C20 25 22 31 25 28 S30 25 31 28" stroke="#EA7622" stroke-width="2.5" fill="none"/><circle cx="14" cy="11" r="2" fill="currentColor"/>',
+          sun: '<circle cx="24" cy="22" r="8" fill="none" stroke="#EA7622" stroke-width="3.5"/><path d="M24 6 V9 M24 35 V38 M8 22 H11 M37 22 H40 M12.7 10.7 L14.8 12.8 M33.2 31.2 L35.3 33.3 M12.7 33.3 L14.8 31.2 M33.2 12.8 L35.3 10.7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 43 H40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+          wifi: '<path d="M6 19 A26 26 0 0 1 42 19 M12 26 A17 17 0 0 1 36 26 M18 33 A8 8 0 0 1 30 33" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="39" r="3" fill="#EA7622"/>',
+          cup: '<path d="M8 18 H34 V28 A10 10 0 0 1 24 38 H18 A10 10 0 0 1 8 28 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M34 21 H37 A5 5 0 0 1 37 31 H33" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 12 C14 10 18 8 16 5 M24 12 C22 10 26 8 24 5" stroke="#EA7622" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6 43 H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+          hut: '<path d="M4 22 L24 7 L44 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M9 19 V41 H39 V19" fill="none" stroke="currentColor" stroke-width="3"/><rect x="20" y="27" width="8" height="14" fill="#EA7622"/>',
+          tree: '<path d="M24 5 L36 22 H30 L39 33 H9 L18 22 H12 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 33 V43" stroke="#EA7622" stroke-width="4" stroke-linecap="round"/><path d="M6 43 H42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+          mount:
+            '<path d="M3 40 L17 16 L25 28 L31 20 L45 40 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M13 23 L17 16 L21 22" stroke="#EA7622" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="36" cy="10" r="4" fill="#EA7622"/>',
+          brief:
+            '<rect x="5" y="15" width="38" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 15 V10 H31 V15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 26 H43" stroke="#EA7622" stroke-width="3"/>',
+          map: '<path d="M5 11 L17 6 L31 11 L43 6 V37 L31 42 L17 37 L5 42 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 6 V37 M31 11 V42" stroke="currentColor" stroke-width="2"/><path d="M20 26 L24 18 L28 26" stroke="#EA7622" stroke-width="3" fill="none" stroke-linejoin="round"/>',
+          school:
+            '<path d="M4 18 L24 9 L44 18 L24 27 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M12 22 V32 C16 37 32 37 36 32 V22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 20 V31" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/>',
+          heart:
+            '<path d="M24 41 C24 41 6 30 6 18 A9 9 0 0 1 24 13 A9 9 0 0 1 42 18 C42 30 24 41 24 41 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 20 A4 4 0 0 1 20 16" stroke="#EA7622" stroke-width="3" fill="none" stroke-linecap="round"/>',
+        };
+        const FAC = [
+          ["water", "Hot running water", "Whenever you need it"],
+          ["bell", "Room service", "Day and night"],
+          ["wifi", "Free Wi-Fi", "Throughout the hotel"],
+          ["cup", "Breakfast", "Included with every stay"],
+          ["heat", "Room heaters", "In every room and hut"],
+          ["sun", "Reliable power", "Backed by our own solar system"],
+          ["lift", "Lift", "Serving the main building"],
+          ["laundry", "Laundry service", "Available on request"],
+          ["park", "Free parking", "Spacious, on site"],
+        ];
+        const DIFF = [
+          [
+            "hut",
+            "Rooms and private huts",
+            "Stay in the main building or in a private hut in the gardens. Few hotels in Kalam offer both.",
+          ],
+          [
+            "sun",
+            "Powered by the sun",
+            "One of the only solar-powered hotels in Kalam, with battery back-up for steady power.",
+          ],
+          [
+            "tree",
+            "13 kanals of grounds",
+            "Expansive lawns and gardens for quiet walks, outdoor events and bonfire evenings.",
+          ],
+          [
+            "park",
+            "Spacious parking",
+            "Plenty of free parking on site, with room for coaches and tour groups.",
+          ],
+          ["mount", "Views on every side", "Forested mountains and snow-capped peaks surround the hotel."],
+          ["brief", "A space to meet", "A dedicated conference hall for meetings, training and events."],
+        ];
+
+        const EXP = [
+          {
+            t: "Dining",
+            h: "Fresh food, from breakfast to dinner",
+            d: "Our chefs prepare local favourites and international dishes from fresh ingredients. Every stay includes a hearty breakfast, and afternoon tea and evening snacks are always available.",
+            l: [
+              "Breakfast included with every stay",
+              "Local and international dinners",
+              "Afternoon tea and evening snacks",
+            ],
+            p: [
+              [
+                "dining-breakfast-view",
+                "Breakfast on a table by the restaurant windows, with mountains outside",
+              ],
+              ["dining-feast", "A chef serving a whole roast on a bed of rice"],
+              ["dining-restaurant", "The hotel restaurant, with a wooden ceiling and buffet counter"],
+            ],
+          },
+          {
+            t: "Conference hall",
+            h: "Meetings with a view",
+            d: "Our conference hall is ideal for meetings, workshops and training sessions, and it doubles as a cinema for movie nights. Flexible seating and views of the valley make it an inspiring place to work.",
+            l: [
+              "Projector, screen and multimedia system",
+              "Flexible seating layouts",
+              "Views across the valley",
+            ],
+            p: [["conference-hall", "The conference hall, with tables, chairs and a projector screen"]],
+          },
+          {
+            t: "Gardens and bonfires",
+            h: "Open lawns and evenings by the fire",
+            d: "Expansive lawns surround the hotel. Enjoy morning tea in the sun, host an outdoor event, or end the day around a bonfire beneath a clear, starry sky.",
+            l: ["Lawns with views across the valley", "Space for outdoor events", "Bonfire evenings"],
+            p: [
+              ["garden-tea", "A cup of tea held up on the lawn, with the hotel behind"],
+              ["garden-bonfire", "Guests around a bonfire on the lawn at night"],
+              ["florid-fireworks", "Fireworks over the hotel during an evening event"],
+            ],
+          },
+        ];
+
+        const KAL = [
+          ["kalam-ushu-forest", "Ushu Forest", "Tall pines, about 4 km away"],
+          ["kalam-mahodand-lake", "Mahodand Lake", "Boating among the pines"],
+          ["kalam-kooh-lake", "Kooh Lake", "Crystal-clear alpine water"],
+          ["kalam-beshae-meadows", "Beshae Meadows", "Green slopes under snowy peaks"],
+          ["kalam-swat-river", "Swat River", "Rushing mountain water"],
+          ["kalam-mankial", "Mankial", "Wild flowers below the peak"],
+          ["kalam-mastuj-lake", "Mastij Lake", "A high lake among the peaks"],
+          ["kalam-river-bridge", "River crossing", "A wooden bridge over the river"],
+        ];
+        const DIST = [
+          ["Ushu Forest", 3.9, 12],
+          ["Boyun", 5.7, 21],
+          ["Matiltan", 13.4, 34],
+          ["Utror Valley", 17.8, 51],
+          ["Kundol Lake", 22.8, 62],
+          ["Shahi Bagh", 33.6, 86],
+          ["Mahodand Lake", 35.4, 87],
+          ["Gabral Valley", 41, 111],
+        ];
+
+        const PKG = [
+          [
+            "brief",
+            "Corporate retreats",
+            "For conferences, training, leadership retreats and company getaways.",
+            [
+              "Meeting space with audio-visual equipment",
+              "Team-building activities and nature hikes",
+              "Full-board meals and evening networking",
+              "Private guided tours of local sights",
+            ],
+          ],
+          [
+            "map",
+            "Tour operators",
+            "For nature lovers, family groups and adventure travellers.",
+            [
+              "Comfortable rooms with scenic views",
+              "Treks, guided nature walks and cultural visits",
+              "Full-board meals, local and international",
+              "Bonfires and music nights",
+            ],
+          ],
+          [
+            "school",
+            "Schools and universities",
+            "For school trips, research groups and field learning.",
+            [
+              "Flexible rooms for student groups",
+              "Space for group study and discussion",
+              "Trips to nearby nature and cultural sites",
+              "Bonfires, music, karaoke and indoor games",
+            ],
+          ],
+          [
+            "heart",
+            "Couples",
+            "For honeymoons, anniversaries and romantic getaways.",
+            [
+              "A deluxe room or private hut with valley views",
+              "Candlelit dinners and breakfast in your room",
+              "An evening bonfire under the stars",
+              "Experiences tailored to you both",
+            ],
+          ],
+        ];
+
+        const REV = [
+          [
+            "The facilities and hospitality are of the highest order. Florid Hotel is truly impressive, and the service and attitude of the staff were commendable.",
+            "Syed Sarfaraz Ahmed",
+          ],
+          [
+            "It was an excellent stay. The hospitality, staff response, room service and bedding were all excellent. It was an absolute pleasure to stay at Florid Hotel.",
+            "Colonel Mansoor",
+          ],
+          [
+            "An excellent stay in a more than homely environment, with a seven-star response from the entire staff and management. I could not have asked for anything more.",
+            "Colonel Ali Siddiq",
+          ],
+          [
+            "Delicious food, amazing hospitality and thoroughly professional staff. Thank you, Florid, for such splendid hospitality.",
+            "Muhammad Abdullah",
+          ],
+        ];
+        /* ================= end of DATA ================= */
+
+        const ico = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
+        const src = (r, i) => `assets/hosp/${PIC[r.id]}-${i + 1}.jpg`;
+
+        /* ---------- rooms ---------- */
+        let cur = 0,
+          pic = 0,
+          who = "all";
+        $("rtabs").innerHTML = ROOMS.map(
+          (r, i) =>
+            `<button class="rtab" type="button" role="tab" id="rt${i}" aria-selected="${i === 0}" data-i="${i}"><img src="${src(r, 0)}" alt="" width="1800" height="1350" loading="lazy"><div><b>${esc(r.n)}</b><small>${esc(r.where)}</small><span class="match">A good fit</span></div></button>`,
+        ).join("");
+        function showPic(i) {
+          const r = ROOMS[cur];
+          pic = (i + 5) % 5;
+          const im = $("simg");
+          if (!reduce) {
+            im.style.opacity = 0;
+            setTimeout(() => {
+              im.src = src(r, pic);
+              im.alt = r.pics[pic];
+              im.style.opacity = 1;
+            }, 160);
+          } else {
+            im.src = src(r, pic);
+            im.alt = r.pics[pic];
+          }
+          $("scount").textContent = `${pic + 1} / 5`;
+          document
+            .querySelectorAll("#thumbs button")
+            .forEach((b, k) => b.setAttribute("aria-current", k === pic));
+        }
+        function showRoom(i) {
+          cur = i;
+          const r = ROOMS[i];
+          document.querySelectorAll(".rtab").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          $("rpanel").setAttribute("aria-labelledby", "rt" + i);
+          $("thumbs").innerHTML = r.pics
+            .map(
+              (a, k) =>
+                `<button type="button" aria-label="Photo ${k + 1}: ${esc(a)}"><img src="${src(r, k)}" alt="" loading="lazy"></button>`,
+            )
+            .join("");
+          document.querySelectorAll("#thumbs button").forEach((b, k) => (b.onclick = () => showPic(k)));
+          $("rinfo").innerHTML =
+            `<span class="tag">${esc(r.where)}</span><h3>${esc(r.n)}</h3><div class="strap">${esc(r.strap)}</div><p>${esc(r.d)}</p><div class="rcols"><div><h4>Highlights</h4><ul class="tick">${r.f.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Ideal for</h4><p>${esc(r.ideal)}</p></div></div>`;
+          showPic(0);
+        }
+        document.querySelectorAll(".rtab").forEach((b) => (b.onclick = () => showRoom(+b.dataset.i)));
+        $("rtabs").addEventListener("keydown", (e) => {
+          if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
+          e.preventDefault();
+          const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+          const n = (cur + d + 4) % 4;
+          showRoom(n);
+          $("rt" + n).focus();
+        });
+        $("sprev").onclick = () => showPic(pic - 1);
+        $("snext").onclick = () => showPic(pic + 1);
+        let tx = null;
+        $("stage").addEventListener("touchstart", (e) => (tx = e.touches[0].clientX), { passive: true });
+        $("stage").addEventListener("touchend", (e) => {
+          if (tx == null) return;
+          const dx = e.changedTouches[0].clientX - tx;
+          if (Math.abs(dx) > 40) showPic(pic + (dx < 0 ? 1 : -1));
+          tx = null;
+        });
+        document.querySelectorAll(".chip").forEach(
+          (c) =>
+            (c.onclick = () => {
+              who = c.dataset.who;
+              document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
+              let first = -1;
+              ROOMS.forEach((r, i) => {
+                const hit = who === "all" || r.who.includes(who);
+                const t = $("rt" + i);
+                t.classList.toggle("dim", !hit);
+                t.classList.toggle("hit", hit && who !== "all");
+                if (hit && first < 0) first = i;
+              });
+              if (who !== "all" && !ROOMS[cur].who.includes(who)) showRoom(first);
+            }),
+        );
+        showRoom(0);
+
+        /* ---------- lightbox ---------- */
+        const lb = $("lb");
+        function lbShow() {
+          const r = ROOMS[cur];
+          $("lbimg").src = src(r, pic);
+          $("lbimg").alt = r.pics[pic];
+          $("lbcap").textContent = `${r.n} · ${r.pics[pic]} · ${pic + 1} of 5`;
+        }
+        $("szoom").onclick = () => {
+          lbShow();
+          lb.showModal();
+        };
+        $("lbx").onclick = () => lb.close();
+        $("lbl").onclick = () => {
+          showPic(pic - 1);
+          lbShow();
+        };
+        $("lbr").onclick = () => {
+          showPic(pic + 1);
+          lbShow();
+        };
+        lb.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") $("lbl").click();
+          if (e.key === "ArrowRight") $("lbr").click();
+        });
+        lb.addEventListener("click", (e) => {
+          if (e.target === lb || e.target.classList.contains("lbin")) lb.close();
+        });
+
+        /* ---------- different ---------- */
+        $("dgrid").innerHTML = DIFF.map(
+          (d) => `<div class="dc reveal">${ico(d[0])}<h3>${esc(d[1])}</h3><p>${esc(d[2])}</p></div>`,
+        ).join("");
+
+        /* ---------- facilities ---------- */
+        $("fgrid").innerHTML = FAC.map(
+          (f) =>
+            `<div class="fc reveal">${ico(f[0])}<div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div></div>`,
+        ).join("");
+
+        /* ---------- experiences ---------- */
+        $("xtabs").innerHTML = EXP.map(
+          (x, i) =>
+            `<button type="button" role="tab" id="xt${i}" aria-selected="${i === 0}" data-i="${i}">${esc(x.t)}</button>`,
+        ).join("");
+        function showX(i) {
+          const x = EXP[i];
+          document
+            .querySelectorAll("#xtabs button")
+            .forEach((b, k) => b.setAttribute("aria-selected", k === i));
+          const p = $("xpanel");
+          p.setAttribute("aria-labelledby", "xt" + i);
+          p.classList.remove("fade");
+          void p.offsetWidth;
+          p.classList.add("fade");
+          p.innerHTML = `<div><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p><ul class="tick">${x.l.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div><div class="xpics" style="--n:${x.p.length}">${x.p.map((q) => `<figure><img src="assets/hosp/${q[0]}.jpg" alt="${esc(q[1])}" loading="lazy"></figure>`).join("")}</div>`;
+        }
+        document.querySelectorAll("#xtabs button").forEach((b) => (b.onclick = () => showX(+b.dataset.i)));
+        showX(0);
+
+        /* ---------- Kalam ---------- */
+        $("strip").innerHTML = KAL.map(
+          (k) =>
+            `<figure><img src="assets/hosp/${k[0]}.jpg" alt="${esc(k[1])}, near Kalam: ${esc(k[2].toLowerCase())}" loading="lazy"><figcaption>${esc(k[1])}<span>${esc(k[2])}</span></figcaption></figure>`,
+        ).join("");
+        const stp = $("strip");
+        const sstep = () => stp.firstElementChild.getBoundingClientRect().width + 14;
+        $("kl").onclick = () => stp.scrollBy({ left: -sstep(), behavior: reduce ? "auto" : "smooth" });
+        $("kr").onclick = () => stp.scrollBy({ left: sstep(), behavior: reduce ? "auto" : "smooth" });
+        const maxKm = Math.max(...DIST.map((d) => d[1]));
+        $("drows").innerHTML = DIST.map(
+          (d) =>
+            `<div class="drow" data-m="${d[2]}"><b>${esc(d[0])}</b><div class="tr"><div class="fl" data-w="${((d[1] / maxKm) * 100).toFixed(1)}"></div></div><small>${d[1]} km · ${d[2] >= 60 ? Math.floor(d[2] / 60) + " h " + (d[2] % 60) + " min" : d[2] + " min"}</small></div>`,
+        ).join("");
+        const fillBars = () =>
+          document.querySelectorAll(".drow .fl").forEach((f) => (f.style.width = f.dataset.w + "%"));
+        document.querySelectorAll(".tchips button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const t = +b.dataset.t;
+              document
+                .querySelectorAll(".tchips button")
+                .forEach((x) => x.setAttribute("aria-pressed", x === b));
+              document.querySelectorAll(".drow").forEach((r) => r.classList.toggle("out", +r.dataset.m > t));
+            }),
+        );
+
+        /* ---------- packages ---------- */
+        $("pgrid").innerHTML = PKG.map(
+          (p) =>
+            `<article class="pk reveal">${ico(p[0])}<h3>${esc(p[1])}</h3><p class="for">${esc(p[2])}</p><ul class="tick">${p[3].map((s) => `<li>${esc(s)}</li>`).join("")}</ul></article>`,
+        ).join("");
+
+        /* ---------- reviews ---------- */
+        let qi = 0,
+          qT = null;
+        $("qdots").innerHTML = REV.map(
+          (r, i) => `<button type="button" aria-label="Review by ${esc(r[1])}" data-i="${i}"></button>`,
+        ).join("");
+        function showQ(i) {
+          qi = i;
+          const r = REV[i];
+          const b = $("qbody");
+          b.classList.remove("qfade");
+          void b.offsetWidth;
+          b.classList.add("qfade");
+          b.innerHTML = `<blockquote>${esc(r[0])}</blockquote><div class="qwho">${esc(r[1])}<span>Guest at Florid Hotel</span></div>`;
+          document
+            .querySelectorAll("#qdots button")
+            .forEach((d, k) => d.setAttribute("aria-current", k === i));
+        }
+        document.querySelectorAll("#qdots button").forEach(
+          (d) =>
+            (d.onclick = () => {
+              clearInterval(qT);
+              qT = null;
+              showQ(+d.dataset.i);
+            }),
+        );
+        showQ(0);
+        if (!reduce) qT = setInterval(() => showQ((qi + 1) % REV.length), 7000);
+
+        /* ---------- team avatar ---------- */
+        function gearPath(cx, cy, rO, rI, n) {
+          let d = "";
+          for (let k = 0; k < n; k++) {
+            const a = (k * 2 * Math.PI) / n,
+              w = Math.PI / n;
+            [
+              [rI, a - w * 0.55],
+              [rO, a - w * 0.35],
+              [rO, a + w * 0.35],
+              [rI, a + w * 0.55],
+            ].forEach((p, j) => {
+              d +=
+                (k === 0 && j === 0 ? "M" : "L") +
+                (cx + p[0] * Math.cos(p[1])).toFixed(2) +
+                " " +
+                (cy + p[0] * Math.sin(p[1])).toFixed(2);
+            });
+          }
+          return d + "Z";
+        }
+        $("hav").innerHTML =
+          `<svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${gearPath(50, 50, 49, 44.5, 16)}" fill="#EA7622"/><circle cx="50" cy="50" r="40" fill="#2f2f2f"/><clipPath id="hc"><circle cx="50" cy="50" r="40"/></clipPath><g clip-path="url(#hc)" fill="#8d8d8d"><circle cx="50" cy="42" r="14"/><path d="M20 92 C20 66 80 66 80 92 Z"/></g><circle cx="80" cy="80" r="15" fill="#fff" stroke="#EA7622" stroke-width="3"/><image href="assets/cems-hospitality.png" x="72" y="69" width="16" height="22"/></svg>`;
+
+        /* ---------- reveal + subnav ---------- */
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => (reduce ? el.classList.add("in") : io.observe(el)));
+        const dio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                fillBars();
+                dio.disconnect();
+              }
+            }),
+          { threshold: 0.2 },
+        );
+        dio.observe($("drows"));
+        const subs = [...document.querySelectorAll("#subnav a")];
+        const sio = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                subs.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+              }
+            }),
+          { rootMargin: "-45% 0px -50% 0px" },
+        );
+        subs.forEach((a) => {
+          const s = document.querySelector(a.getAttribute("href"));
+          if (s) sio.observe(s);
+        });
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

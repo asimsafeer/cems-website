@@ -2,14 +2,11 @@ import { expect, test } from '@playwright/test'
 
 import { UNBUILT_ROUTES } from '../helpers/problems'
 
-// Crawls the links on the pages built so far. Pages that later phases build (UNBUILT_ROUTES, and the
-// project and case-study detail pages in Phase 7) are skipped; every other link must resolve, and
-// every in-page anchor must have a target.
+// Crawls the links on the pages built so far. Pages that later phases build (UNBUILT_ROUTES) are
+// skipped; every other link must resolve, and every in-page anchor must have a target.
 
 const isPending = (path: string) =>
-  UNBUILT_ROUTES.some((route) => path === route.replace(/\/$/, '') || path.startsWith(route)) ||
-  path.startsWith('/projects/') ||
-  path.startsWith('/case-studies/')
+  UNBUILT_ROUTES.some((route) => path === route.replace(/\/$/, '') || path.startsWith(route))
 
 for (const start of [
   '/',
@@ -19,6 +16,9 @@ for (const start of [
   '/businesses/om',
   '/businesses/hospitality',
   '/businesses/poultry',
+  '/projects',
+  '/projects/gabral-kalam-hydropower-plant',
+  '/case-studies/solar-power-for-92-schools-and-health-centres',
 ]) {
   test(`every link on ${start} resolves`, async ({ page, request }) => {
     await page.goto(start)

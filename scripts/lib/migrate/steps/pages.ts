@@ -415,9 +415,9 @@ export async function importProjectsPage(m: Migration): Promise<void> {
   const top = section('projects', 'top')
   const years = section('projects', 'years')
   const cta = section('projects', 'contact')
+  const recognition = section('projects', 'recognition')
   await m.upsertGlobal('projects-page', {
     hero: {
-      eyebrow: top.eyebrow,
       title: top.heading,
       lead: top.lead,
       primaryButton: button(
@@ -433,19 +433,34 @@ export async function importProjectsPage(m: Migration): Promise<void> {
         'projects.hero.secondaryButton',
       ),
     },
+    // The first four hero figures; the fifth ("projects and programmes listed") is counted from the data.
     figures: ['mep-projects', 'solar-mw', 'brt-journeys', 'countries'].map((key, i) =>
       statRow(key, top.figures[i]?.label),
     ),
+    portfolio: {
+      eyebrow: top.eyebrow,
+      // The prototype caption sits under a counted total: "projects and programmes listed on this page".
+      totalLabel: top.figures[4]?.label,
+      note: top.paragraphs[0],
+    },
     clients: heading('projects', 'clients'),
     caseStudies: heading('projects', 'cases'),
     explorer: heading('projects', 'explore'),
-    documents: heading('projects', 'documents'),
-    growth: heading('projects', 'years'),
-    growthCaveat: years.paragraphs[0],
+    documents: { ...heading('projects', 'documents'), browseLabel: cta.buttons[1]?.text },
+    growth: {
+      ...heading('projects', 'years'),
+      // "Ten years of growth, three countries": the numbers follow the data, so they become tokens.
+      heading: (years.heading ?? '')
+        .replace(/^Ten years/, '{YearsWord} years')
+        .replace(/three countries/, '{countriesWord} countries'),
+      regionsHeading: 'Where the work is',
+    },
+    growthCaveat:
+      'Projects without a recorded start year appear in the list above but not in this chart. {missing} of {total} projects have no year.',
     recognition: {
-      eyebrow: undefined,
-      heading: undefined,
-      lead: section('projects', 'recognition').paragraphs[0],
+      heading: 'Recognised by our clients',
+      lead: recognition.paragraphs[0],
+      button: { label: recognition.buttons[0]?.text, href: '/#recognition' },
     },
     cta: {
       heading: cta.heading,
@@ -458,6 +473,12 @@ export async function importProjectsPage(m: Migration): Promise<void> {
     rule: 'legacy-link',
     before: '#footer (Start a project)',
     after: '/contact#enquiry',
+  })
+  m.changes.push({
+    path: 'global/projects-page.recognition.button',
+    rule: 'legacy-link',
+    before: '#top (See our recognition)',
+    after: '/#recognition',
   })
 }
 

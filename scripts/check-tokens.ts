@@ -29,6 +29,7 @@ const SCOPES = [
   'src/components/ui/Orbit.tsx',
   'src/components/ui/CounterFigure.tsx',
   'src/components/home',
+  'src/components/projects',
   'src/components/about',
   'src/components/map',
   'src/app/(frontend)/(site)/page.tsx',

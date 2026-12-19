@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test'
  * Next prefetches it and gets a 404, which is expected and is the only failure tolerated.
  * Remove an entry the moment its phase ships.
  */
-export const UNBUILT_ROUTES = ['/team', '/projects', '/contact']
+export const UNBUILT_ROUTES = ['/team', '/contact']
 
 const isUnbuilt = (url: string) => {
   const path = new URL(url).pathname

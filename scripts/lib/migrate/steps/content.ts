@@ -6,7 +6,9 @@ import { PROJECT_REGIONS, PROJECT_SECTORS } from '@/collections/Projects'
 
 import {
   CASE_FACT_LABELS,
+  CASE_FILTERS,
   CASE_PROJECTS,
+  CASE_TILES,
   DOCUMENT_PROJECTS,
   FEATURED_PROJECTS,
 } from '../../../data/documents'
@@ -316,6 +318,8 @@ export async function importCaseStudies(m: Migration): Promise<void> {
           .filter(Boolean),
         stages: (c.st as string[][]).map(([label, text]) => ({ label, text })),
         ...(related ? { relatedProject: m.id('projects', projectKey(related)) } : {}),
+        projectFilter: (CASE_FILTERS[tab] ?? []).map((kind) => m.id('businesses', kind as Kind)),
+        tiles: CASE_TILES[tab] ?? [],
         order: (index + 1) * 10,
       },
     })

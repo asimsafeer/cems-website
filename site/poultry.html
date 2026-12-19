@@ -1,0 +1,2241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CEMS Poultry | Broiler production near Peshawar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#555, #b0b0b0);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --land: light-dark(#e9e9e9, #2a2a2a);
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(30px, 3vw, 40px);
+        --body: 17px;
+        --small: 14px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .grey {
+        background: var(--panel);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #c9c9c9;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .eyebrow {
+        display: block;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 10px;
+      }
+      .dark .eyebrow {
+        color: var(--or);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid currentColor;
+      }
+      .btn.dk {
+        background: var(--char);
+        color: #fff;
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #bdbdbd;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover,
+      .sub a.on {
+        background: #2e2e2e;
+        color: #fff;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin-bottom: 18px;
+      }
+      .tick {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        font-size: var(--small);
+      }
+      .tick li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 6px;
+        line-height: 1.45;
+      }
+      .tick li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 3px solid var(--or);
+        margin-top: 4px;
+      }
+      /* gear avatar */
+      .ga {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ga .teeth {
+        transform-origin: 50px 50px;
+        transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .spin:hover .ga .teeth,
+      .spin:focus-within .ga .teeth {
+        transform: rotate(60deg);
+      }
+      /* SDGs */
+      .sdgs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .sdg {
+        border: 0;
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 1;
+        background: none;
+        transition:
+          transform 0.2s,
+          opacity 0.2s;
+        opacity: 0.55;
+      }
+      .sdg img {
+        width: 100%;
+        height: 100%;
+      }
+      .sdg:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+      }
+      .sdg[aria-pressed="true"] {
+        opacity: 1;
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .sdgout h3 {
+        margin: 10px 0;
+      }
+      .sdgout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .sdgout .num {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--or);
+      }
+      /* other businesses */
+      .ogrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .oc {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid #333;
+        background: #262626;
+        border-radius: 16px;
+        padding: 16px;
+        text-decoration: none;
+        color: #fff;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .oc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .oc img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+      .oc b {
+        display: block;
+      }
+      .oc span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      /* cta + footer */
+      .cta {
+        background: var(--or);
+        color: #fff;
+      }
+      .cta .wrap {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--char);
+      }
+      .cta .btn.ghost {
+        background: transparent;
+        color: #fff;
+      }
+      .cta p {
+        margin: 8px 0 0;
+        max-width: 52ch;
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      .soc {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .soc a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid #444;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        color: #e6e6e6;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .soc a:hover {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+      }
+      .soc svg {
+        width: 18px;
+        height: 18px;
+      }
+      .legal {
+        grid-column: 1/-1;
+        border-top: 1px solid #333;
+        padding-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        color: #9a9a9a;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 1000px) {
+        .ogrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        footer .wrap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        footer .wrap > div:first-child {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 800px) {
+        :root {
+          --body: 16px;
+        }
+        .shead {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+      }
+      @media (max-width: 520px) {
+        .ogrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .sdg,
+        .oc,
+        .ga .teeth {
+          transition: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* logo marquee (shared) */
+      .lmq {
+        overflow: hidden;
+        position: relative;
+      }
+      .lmq::before,
+      .lmq::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 80px;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .lmq::before {
+        left: 0;
+        background: linear-gradient(90deg, var(--mqbg, #fff), transparent);
+      }
+      .lmq::after {
+        right: 0;
+        background: linear-gradient(270deg, var(--mqbg, #fff), transparent);
+      }
+      .lmq .tr {
+        display: flex;
+        gap: 0;
+        width: max-content;
+        animation: lmq var(--dur, 60s) linear infinite;
+        will-change: transform;
+      }
+      .lmq.rev .tr {
+        animation-direction: reverse;
+      }
+      .lmq:hover .tr,
+      .lmq.paused .tr {
+        animation-play-state: paused;
+      }
+      .lmq .lg {
+        flex: none;
+        margin-right: 16px;
+        width: 200px;
+        height: 104px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid #e6e6e6;
+        display: grid;
+        place-items: center;
+        padding: 18px 22px;
+      }
+      .lmq .lg img {
+        max-width: 100%;
+        max-height: 64px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+      }
+      @keyframes lmq {
+        to {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+      @media (max-width: 560px) {
+        .lmq .lg {
+          width: 150px;
+          height: 84px;
+          padding: 14px;
+        }
+        .lmq .lg img {
+          max-height: 50px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lmq .tr {
+          animation: none;
+          flex-wrap: wrap;
+          width: auto;
+          justify-content: center;
+        }
+        .lmq::before,
+        .lmq::after {
+          display: none;
+        }
+      }
+      .lmq + .lmq {
+        margin-top: 14px;
+      }
+      .lmq .lg.wm span {
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        color: #2b2b2b;
+        text-align: center;
+        line-height: 1.2;
+      }
+      .lmq .lg.wide {
+        width: 270px;
+      }
+      @media (max-width: 560px) {
+        .lmq .lg.wide {
+          width: 200px;
+        }
+      }
+
+      /* hero */
+      .hero {
+        padding-top: clamp(40px, 5vw, 72px);
+      }
+      .hgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .lock {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+      .lock .badge {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        flex: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      }
+      .lock .badge img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+      }
+      .lock b {
+        display: block;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+      .lock span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--or);
+      }
+      .hero .lead {
+        font-size: 18px;
+        margin: 20px 0 28px;
+        max-width: 54ch;
+      }
+      .acts {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn.line {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+      }
+      .btn.line:hover {
+        border-color: var(--ink);
+      }
+      .hpics {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 14px;
+      }
+      .hpics img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 18px;
+        background: var(--panel);
+      }
+      .hpics .a {
+        grid-row: 1/3;
+        aspect-ratio: 4/5;
+      }
+      .hpics .b,
+      .hpics .c {
+        aspect-ratio: 4/3.3;
+      }
+      .hcap {
+        position: absolute;
+        left: -18px;
+        bottom: 22px;
+        background: var(--char);
+        color: #fff;
+        border-radius: 14px;
+        padding: 14px 18px;
+        max-width: 250px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      }
+      .hcap b {
+        display: block;
+        font-size: 16px;
+      }
+      .hcap span {
+        font-size: 13px;
+        color: #cfcfcf;
+      }
+      /* facts */
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .facts > div {
+        padding: 6px 22px;
+        border-left: 1px solid #3a3a3a;
+      }
+      .facts > div:first-child {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .facts .fig {
+        font-size: clamp(26px, 2.5vw, 34px);
+      }
+      .facts > div > span {
+        display: block;
+        font-size: var(--small);
+        color: #c9c9c9;
+        margin-top: 8px;
+        line-height: 1.4;
+      }
+      /* approach */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+      }
+      .two p {
+        color: var(--mute);
+      }
+      .two .big {
+        font-size: clamp(20px, 1.8vw, 23px);
+        line-height: 1.45;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: clamp(32px, 4vw, 48px);
+      }
+      .pil {
+        border-top: 3px solid var(--or);
+        padding-top: 18px;
+      }
+      .pil .n {
+        font-size: var(--small);
+        font-weight: 800;
+        color: var(--ort);
+      }
+      .pil h3 {
+        margin: 6px 0 8px;
+      }
+      .pil p {
+        color: var(--mute);
+        margin: 0;
+        font-size: 16px;
+      }
+      /* biosecurity */
+      .bio {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .zones {
+        position: relative;
+        aspect-ratio: 1/0.9;
+        max-width: 560px;
+        width: 100%;
+      }
+      .zn {
+        position: absolute;
+        border-radius: 28px;
+        border: 2px dashed #c8c8c8;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          border-color 0.2s;
+      }
+      .zn:hover {
+        border-color: var(--or);
+      }
+      .zn[aria-pressed="true"] {
+        border-style: solid;
+        border-color: var(--or);
+        background: rgba(234, 118, 34, 0.07);
+      }
+      .zn .zl {
+        position: absolute;
+        top: 12px;
+        left: 16px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--mute);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .zn[aria-pressed="true"] .zl {
+        color: var(--ort);
+      }
+      .zl i {
+        font-style: normal;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--char);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+      }
+      .zn[aria-pressed="true"] .zl i {
+        background: var(--or);
+      }
+      .z1 {
+        inset: 0;
+      }
+      .z2 {
+        inset: 13% 9% 9% 9%;
+      }
+      .z3 {
+        inset: 27% 18% 18% 18%;
+      }
+      .z4 {
+        inset: 41% 27% 27% 27%;
+        background: var(--char) !important;
+        border: 0;
+      }
+      .z4 .zl {
+        color: #fff !important;
+      }
+      .z4 .chick {
+        position: absolute;
+        inset: 34% 0 0 0;
+        display: grid;
+        place-items: center;
+      }
+      .z4 .chick svg {
+        width: 46%;
+        height: auto;
+      }
+      .z4[aria-pressed="true"] {
+        outline: 3px solid var(--or);
+        outline-offset: 4px;
+      }
+      .zout {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: clamp(22px, 3vw, 32px);
+      }
+      .zout .k {
+        font-size: var(--small);
+        font-weight: 800;
+        color: var(--ort);
+      }
+      .zout h3 {
+        font-size: clamp(22px, 2.2vw, 26px);
+        margin: 6px 0 10px;
+      }
+      .zout > p {
+        color: var(--mute);
+      }
+      .zout ul {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .zout li {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 10px;
+        line-height: 1.5;
+      }
+      .zout li svg {
+        width: 22px;
+        height: 22px;
+        color: var(--or);
+        margin-top: 2px;
+      }
+      .znav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .znav button {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .znav button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .between {
+        margin-top: clamp(28px, 4vw, 40px);
+        display: grid;
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+        gap: 24px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .between .bimg {
+        position: relative;
+        min-height: 280px;
+      }
+      .between .bimg img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+      }
+      .between > div {
+        padding: clamp(22px, 3vw, 32px) clamp(22px, 3vw, 32px) clamp(22px, 3vw, 32px) 0;
+      }
+      .steps4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .steps4 div {
+        background: var(--panel);
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .steps4 b {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      .steps4 span {
+        font-size: var(--small);
+        color: var(--mute);
+        line-height: 1.45;
+        display: block;
+      }
+      /* environment */
+      .env {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .ec {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        background: var(--bg);
+      }
+      .ec .ic {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(234, 118, 34, 0.1);
+        color: var(--ort);
+        display: grid;
+        place-items: center;
+        margin-bottom: 16px;
+      }
+      .ec .ic svg {
+        width: 26px;
+        height: 26px;
+      }
+      .ec h3 {
+        margin-bottom: 8px;
+      }
+      .ec p {
+        color: var(--mute);
+        margin: 0;
+        font-size: 16px;
+      }
+      .envnote {
+        margin-top: 20px;
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      /* farms */
+      .farms {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .farm {
+        border-radius: 22px;
+        overflow: hidden;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+      }
+      .farm .ph {
+        position: relative;
+        aspect-ratio: 16/9;
+        background: var(--panel);
+      }
+      .farm .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .farm .ph span {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        background: rgba(30, 30, 30, 0.85);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 6px 12px;
+      }
+      .farm .bd {
+        padding: clamp(20px, 2.6vw, 30px);
+      }
+      .farm .meta {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 4px 0 18px;
+      }
+      .spec {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--line);
+      }
+      .spec div {
+        padding: 14px 12px 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .spec b {
+        display: block;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+      }
+      .spec span {
+        font-size: 13px;
+        color: var(--mute);
+      }
+      .farm p {
+        margin: 18px 0 0;
+        color: var(--mute);
+        font-size: 16px;
+      }
+      .share {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: center;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 20px;
+        font-size: var(--small);
+      }
+      .share .bar {
+        height: 12px;
+        border-radius: 99px;
+        background: var(--panel);
+        overflow: hidden;
+        display: flex;
+      }
+      .share .bar i {
+        display: block;
+        height: 100%;
+      }
+      .share b {
+        font-size: 15px;
+      }
+      .tl {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .tl div {
+        padding: 16px 0 0;
+        border-top: 2px solid var(--line);
+        position: relative;
+      }
+      .tl div::before {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 0;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--or);
+      }
+      .tl b {
+        display: block;
+        font-size: 20px;
+      }
+      .tl span {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      /* cycle */
+      .cyc {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        counter-reset: c;
+      }
+      .cs {
+        background: #262626;
+        border: 1px solid #333;
+        border-radius: 18px;
+        padding: 22px 20px;
+        position: relative;
+      }
+      .cs .when {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--char);
+        background: var(--or);
+        border-radius: 999px;
+        padding: 4px 10px;
+        margin-bottom: 14px;
+      }
+      .cs.rest .when {
+        background: #e6e6e6;
+      }
+      .cs h3 {
+        color: #fff;
+        margin-bottom: 8px;
+        font-size: 19px;
+      }
+      .cs p {
+        color: #c9c9c9;
+        font-size: 15px;
+        margin: 0;
+      }
+      .cyfoot {
+        margin-top: 22px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      .cyfoot .dots {
+        display: flex;
+        gap: 6px;
+      }
+      .cyfoot .dots i {
+        width: 26px;
+        height: 8px;
+        border-radius: 99px;
+        background: var(--or);
+      }
+      /* solar */
+      .sol {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 56px);
+        align-items: center;
+      }
+      .sol .ph {
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 16/10;
+        background: var(--panel);
+      }
+      .sol .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .kw {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+      }
+      .kw div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 16px;
+        align-items: end;
+      }
+      .kw b {
+        font-size: 15px;
+      }
+      .kw em {
+        font-style: normal;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .kw .tr {
+        grid-column: 1/-1;
+        height: 10px;
+        border-radius: 99px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .kw .tr i {
+        display: block;
+        height: 100%;
+        background: var(--or);
+        border-radius: 99px;
+      }
+      .kw small {
+        grid-column: 1/-1;
+        color: var(--mute);
+        font-size: 13px;
+      }
+      /* team */
+      .team {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .tc {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 20px;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .tc .ga {
+        width: 88px;
+      }
+      .tc b {
+        display: block;
+        font-size: 19px;
+      }
+      .tc span {
+        font-size: var(--small);
+        color: var(--ort);
+        font-weight: 700;
+      }
+      .tc p {
+        margin: 8px 0 0;
+        color: var(--mute);
+        font-size: 15px;
+      }
+      @media (max-width: 1100px) {
+        .facts {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          row-gap: 24px;
+        }
+        .facts > div:nth-child(4) {
+          border-left: 0;
+          padding-left: 0;
+        }
+        .cyc {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .env {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 900px) {
+        .hgrid,
+        .two,
+        .bio,
+        .sol,
+        .farms,
+        .team {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .pillars {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hcap {
+          left: 12px;
+        }
+        .between {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .between > div {
+          padding: 0 22px 22px;
+        }
+        .between .bimg {
+          min-height: 300px;
+        }
+        .steps4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .facts > div {
+          border-left: 0;
+          padding-left: 0;
+        }
+        .cyc,
+        .env {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tl {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .share {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .zn .zl {
+          font-size: 11px;
+          left: 10px;
+          top: 8px;
+        }
+        .zl i {
+          width: 18px;
+          height: 18px;
+          font-size: 10px;
+        }
+        .spec b {
+          font-size: 19px;
+        }
+        .hpics {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .hpics .a {
+          grid-column: 1/-1;
+          grid-row: auto;
+          aspect-ratio: 16/10;
+        }
+        .hcap {
+          position: static;
+          max-width: none;
+          grid-column: 1/-1;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html">About us</a><a href="team.html">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb cur" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html" aria-current="page"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        </div>
+        <a class="btn" href="contact.html#enquiry">Start a project</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="sub" aria-label="On this page">
+        <div class="in">
+          <a href="#approach">Our approach</a><a href="#biosecurity">Biosecurity</a
+          ><a href="#environment">Controlled climate</a><a href="#farms">Our farms</a
+          ><a href="#cycle">Flock cycle</a><a href="#solar">Solar power</a><a href="#team">Team</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="band hero" id="top">
+      <div class="wrap hgrid">
+        <div>
+          <div class="crumb" style="color: var(--mute)">Home / Businesses / CEMS Poultry</div>
+          <div class="lock">
+            <div class="badge"><img src="assets/cems-poultry.png" alt="" width="46" height="46" /></div>
+            <div><b>CEMS Poultry</b><span>A CEMS business</span></div>
+          </div>
+          <h1>Healthy broilers from <em>controlled, biosecure</em> sheds.</h1>
+          <p class="lead">
+            CEMS Poultry raises broiler chickens in five climate-controlled sheds at Naguman and Chamkani,
+            near Peshawar. Strict biosecurity protects every flock, and solar power keeps the sheds running.
+          </p>
+          <div class="acts">
+            <a class="btn" href="#biosecurity">How we protect our flocks</a
+            ><a class="btn line" href="#contact">Talk to CEMS Poultry</a>
+          </div>
+        </div>
+        <div class="hpics">
+          <img
+            class="a"
+            src="assets/chicks.jpg"
+            alt="Day-old broiler chicks in a delivery crate"
+            width="900"
+            height="600"
+            fetchpriority="high"
+          />
+          <img
+            class="b"
+            src="assets/ng-shed-roof.jpg"
+            alt="Solar panels on the roof of a Naguman shed"
+            width="1600"
+            height="900"
+          />
+          <img
+            class="c"
+            src="assets/ck-solar.jpg"
+            alt="Ground-mounted solar panels beside the Chamkani shed"
+            width="1280"
+            height="720"
+          />
+          <div class="hcap">
+            <b>Five controlled sheds</b><span>Naguman (four sheds) and Chamkani (one shed), Peshawar</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section
+      class="band dark"
+      aria-label="CEMS Poultry in numbers"
+      style="padding-block: clamp(36px, 4vw, 52px)"
+    >
+      <div class="wrap facts">
+        <div>
+          <div class="fig"><span class="cnt" data-to="5">5</span></div>
+          <span>controlled sheds</span>
+        </div>
+        <div>
+          <div class="fig"><span class="cnt" data-to="2">2</span></div>
+          <span>farms near Peshawar</span>
+        </div>
+        <div>
+          <div class="fig"><span class="cnt" data-to="128,000">128,000</span></div>
+          <span>birds in each flock</span>
+        </div>
+        <div>
+          <div class="fig"><span class="cnt" data-to="6">6</span></div>
+          <span>flocks a year</span>
+        </div>
+        <div>
+          <div class="fig"><span class="cnt" data-to="768,000">768,000</span></div>
+          <span>birds a year at full capacity</span>
+        </div>
+        <div>
+          <div class="fig"><span class="cnt" data-to="169">169</span><i> kW</i></div>
+          <span>of solar power</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="approach">
+      <div class="wrap">
+        <div class="two">
+          <div>
+            <span class="eyebrow">Our approach</span>
+            <h2>Farming with an engineer’s discipline</h2>
+          </div>
+          <div>
+            <p class="big">
+              Chicken is the most affordable source of protein for millions of families in Pakistan. We
+              produce it the way we run our engineering work: with clear standards, careful records and
+              reliable systems.
+            </p>
+            <p>
+              We began farming at Naguman in 2021 and opened our Chamkani shed in 2022. Every shed is closed
+              to the outside, so we set the conditions inside rather than the weather. The result is healthier
+              birds, steadier growth and less waste.
+            </p>
+          </div>
+        </div>
+        <div class="pillars">
+          <div class="pil reveal">
+            <span class="n">01</span>
+            <h3>Biosecure by design</h3>
+            <p>
+              Layers of protection, from the farm gate to the shed floor, keep disease away from our birds.
+            </p>
+          </div>
+          <div class="pil reveal">
+            <span class="n">02</span>
+            <h3>A controlled climate</h3>
+            <p>Temperature, fresh air, humidity, light, feed and water are managed every day of the flock.</p>
+          </div>
+          <div class="pil reveal">
+            <span class="n">03</span>
+            <h3>Power that stays on</h3>
+            <p>
+              169 kW of solar, with battery backup, keeps fans, lights and controls running through power
+              cuts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="biosecurity">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Biosecurity</span>
+            <h2>Four layers of protection around every flock</h2>
+          </div>
+          <p class="lead">
+            Disease spreads through people, vehicles, equipment, pests and wild birds. Our biosecurity works
+            in layers, so each one stops what the last one missed. Select a layer to see what we do.
+          </p>
+        </div>
+        <div class="bio">
+          <div>
+            <div class="zones" id="zones" role="group" aria-label="Biosecurity layers"></div>
+          </div>
+          <div>
+            <div class="zout" id="zout" aria-live="polite"></div>
+            <div class="znav" id="znav" aria-label="Choose a layer"></div>
+          </div>
+        </div>
+        <div class="between reveal">
+          <div class="bimg">
+            <img
+              src="assets/shed-team.jpg"
+              alt="CEMS staff in caps and masks handling chick crates"
+              width="481"
+              height="968"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">Between every flock</span>
+            <h3 style="font-size: clamp(22px, 2.2vw, 26px); margin-bottom: 10px">
+              A clean start for every new flock
+            </h3>
+            <p style="color: var(--mute); margin: 0">
+              We place and remove each shed’s birds together, in a system known as <b>all in, all out</b>.
+              Once a flock leaves, the shed is fully cleaned before the next one arrives.
+            </p>
+            <div class="steps4">
+              <div><b>1. Empty</b><span>All birds leave the shed together.</span></div>
+              <div><b>2. Clear</b><span>Old litter and waste are removed from the site.</span></div>
+              <div>
+                <b>3. Wash and disinfect</b><span>Floors, walls, feeders, drinkers and water lines.</span>
+              </div>
+              <div>
+                <b>4. Rest and prepare</b
+                ><span>The shed dries and rests, then is warmed for new chicks.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="environment">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">A controlled climate</span>
+            <h2>What a controlled shed manages</h2>
+          </div>
+          <p class="lead">
+            In an open shed, the weather decides how birds feel. In a controlled shed, we do. Sensors, fans,
+            cooling pads and heaters work together so conditions suit the age of the flock.
+          </p>
+        </div>
+        <div class="env" id="env"></div>
+        <p class="envnote">
+          Targets for each stage of the flock are set by our animal health team and adjusted as the birds
+          grow.
+        </p>
+      </div>
+    </section>
+
+    <section class="band grey" id="farms">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Our farms</span>
+            <h2>Two farms, five sheds</h2>
+          </div>
+          <p class="lead">
+            Every shed measures 400 by 50 feet, about 122 by 15 metres. Together our sheds have room for
+            128,000 birds in each flock.
+          </p>
+        </div>
+        <div class="farms" id="farmgrid"></div>
+        <div class="share">
+          <b>Share of capacity</b>
+          <div class="bar" aria-hidden="true">
+            <i style="width: 79.7%; background: var(--or)"></i
+            ><i style="width: 20.3%; background: var(--char)"></i>
+          </div>
+          <span><b style="color: var(--ort)">Naguman 80%</b> · <b>Chamkani 20%</b></span>
+        </div>
+        <div class="tl">
+          <div><b>2021</b><span>CEMS begins operating four controlled sheds at Naguman.</span></div>
+          <div><b>2022</b><span>Our fifth shed opens at Chamkani.</span></div>
+          <div><b>Today</b><span>Five solar-powered sheds, with room for 768,000 birds a year.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="cycle">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">The flock cycle</span>
+            <h2>From day-old chick to market</h2>
+          </div>
+          <p class="lead">
+            Each shed runs six flocks a year. Every cycle follows the same five steps, which keeps our
+            standards the same from one flock to the next.
+          </p>
+        </div>
+        <div class="cyc" id="cyc"></div>
+        <div class="cyfoot">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span>Six cycles a year in every shed, about two months each.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="solar">
+      <div class="wrap sol">
+        <div class="ph">
+          <img
+            src="assets/naguman-sheds.jpg"
+            alt="Solar arrays on the roofs of the Naguman sheds"
+            width="1600"
+            height="782"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <span class="eyebrow">Solar power</span>
+          <h2>Powered by the sun</h2>
+          <p class="lead" style="margin-top: 14px">
+            A controlled shed depends on electricity. If the fans stop on a summer afternoon, birds can suffer
+            within minutes. Our sister company, CEMS Energy, designed and installed solar systems at both
+            farms, with batteries for backup.
+          </p>
+          <div class="kw" id="kw"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" id="team">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Our team</span>
+            <h2>The people behind our flocks</h2>
+          </div>
+          <p class="lead">
+            Farm managers, animal health staff and shed teams, supported by CEMS engineers for power,
+            ventilation and controls.
+          </p>
+        </div>
+        <div class="team">
+          <div class="tc">
+            <span id="avInam"></span>
+            <div>
+              <b>Dr Inam</b><span>Head of CEMS Poultry</span>
+              <p>Leads farm operations and animal health across both farms.</p>
+            </div>
+          </div>
+          <div class="tc">
+            <span id="avTeam"></span>
+            <div>
+              <b>About 30 people</b><span>Farm and animal health teams</span>
+              <p>Shed staff, supervisors and support teams at Naguman and Chamkani.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="others">
+      <div class="wrap">
+        <div class="shead">
+          <h2>Other CEMS businesses</h2>
+          <p class="lead">
+            Our farms draw on the rest of CEMS for solar power, building services and maintenance.
+          </p>
+        </div>
+        <div class="ogrid" id="ogrid"></div>
+      </div>
+    </section>
+
+    <section class="band cta" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Interested in working with CEMS Poultry?</h2>
+          <p>
+            We welcome enquiries from buyers, suppliers and partners. Tell us what you need and our team will
+            reply.
+          </p>
+        </div>
+        <div class="acts">
+          <a class="btn" href="mailto:connect@cemsglobal.org?subject=CEMS%20Poultry%20enquiry"
+            >Email CEMS Poultry</a
+          ><a class="btn ghost" href="tel:+92917086780">Call 091 7086780</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function gearPath(cx, cy, rO, rI, n) {
+          let d = "";
+          for (let k = 0; k < n; k++) {
+            const a = (k * 2 * Math.PI) / n,
+              w = Math.PI / n;
+            [
+              [rI, a - w * 0.55],
+              [rO, a - w * 0.35],
+              [rO, a + w * 0.35],
+              [rI, a + w * 0.55],
+            ].forEach((p, j) => {
+              d +=
+                (k === 0 && j === 0 ? "M" : "L") +
+                (cx + p[0] * Math.cos(p[1])).toFixed(2) +
+                " " +
+                (cy + p[0] * Math.sin(p[1])).toFixed(2);
+            });
+          }
+          return d + "Z";
+        }
+        let uid = 0;
+        function avatar(color, { dark = false, lead = false, logo = "" } = {}) {
+          const id = "c" + uid++;
+          const inner = dark ? "#2f2f2f" : "#f1f1f1",
+            sil = dark ? "#8d8d8d" : "#c9c9c9";
+          return `<svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${gearPath(50, 50, 49, lead ? 44.5 : 43, lead ? 16 : 12)}" fill="${color}"/><circle cx="50" cy="50" r="${lead ? 40 : 38}" fill="${inner}"/><clipPath id="${id}"><circle cx="50" cy="50" r="${lead ? 40 : 38}"/></clipPath><g clip-path="url(#${id})" fill="${sil}"><circle cx="50" cy="42" r="14"/><path d="M20 92 C20 66 80 66 80 92 Z"/></g>${lead && logo ? `<circle cx="80" cy="80" r="15" fill="#fff" stroke="${color}" stroke-width="3"/><image href="${logo}" x="68" y="68" width="24" height="24"/>` : ""}</svg>`;
+        }
+        function initFx() {
+          const fmt = (v, dec, grp) => (grp ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec));
+          const cio = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (!e.isIntersecting) return;
+                cio.unobserve(e.target);
+                if (reduce) return;
+                const el = e.target,
+                  raw = el.dataset.to,
+                  to = parseFloat(raw.replace(/,/g, "")),
+                  grp = raw.includes(","),
+                  dec = (raw.split(".")[1] || "").length,
+                  t0 = performance.now();
+                const st = (t) => {
+                  const k = Math.min(1, (t - t0) / 1300);
+                  el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), dec, grp);
+                  if (k < 1) requestAnimationFrame(st);
+                  else el.textContent = raw;
+                };
+                requestAnimationFrame(st);
+              }),
+            { threshold: 0.5 },
+          );
+          document.querySelectorAll(".cnt").forEach((c) => cio.observe(c));
+          const rio = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  rio.unobserve(e.target);
+                }
+              }),
+            { threshold: 0.12 },
+          );
+          document.querySelectorAll(".reveal").forEach((r) => rio.observe(r));
+          const sub = document.querySelectorAll(".sub a");
+          if (sub.length) {
+            const map = new Map([...sub].map((a) => [a.getAttribute("href").slice(1), a]));
+            const sio = new IntersectionObserver(
+              (es) =>
+                es.forEach((e) => {
+                  if (e.isIntersecting) {
+                    sub.forEach((a) => a.classList.remove("on"));
+                    const a = map.get(e.target.id);
+                    if (a) {
+                      a.classList.add("on");
+                      const box = a.parentElement;
+                      const l = a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2;
+                      box.scrollTo({ left: l, behavior: "auto" });
+                    }
+                  }
+                }),
+              { rootMargin: "-45% 0px -50% 0px" },
+            );
+            map.forEach((a, id) => {
+              const s = document.getElementById(id);
+              if (s) sio.observe(s);
+            });
+          }
+        }
+
+        function pauseOffscreen(sel) {
+          const io = new IntersectionObserver((es) =>
+            es.forEach((e) => e.target.classList.toggle("paused", !e.isIntersecting)),
+          );
+          document.querySelectorAll(sel).forEach((el) => io.observe(el));
+        }
+        const LOGOS = [
+          ["unhcr", "UNHCR"],
+          ["transpeshawar", "TransPeshawar"],
+          ["usaid", "USAID"],
+          ["unido", "UNIDO"],
+          ["kkia", "King Khalid International Airport"],
+          ["kp-workers-welfare", "KP Workers Welfare Board"],
+          ["qarshi", "Qarshi Industries"],
+          ["peek-freans", "English Biscuit Manufacturers"],
+          ["gatron", "Gatron Industries"],
+          ["iffco", "IFFCO"],
+          ["ffc-energy", "FFC Energy"],
+          ["supreme-feeds", "Supreme Feeds"],
+          ["rf", "Poultry partner"],
+          ["saif", "Saif Group"],
+          ["jadeed", "Jadeed Group"],
+          ["great-wall", "Great Wall Motors"],
+          ["afkar", "AFKAR Associates"],
+          ["lalazar", "Lalazar Consultants"],
+          ["mimar", "Mimar Consultants"],
+          ["mascot", "Mascot Consultants"],
+        ];
+        const WORDMARKS = [
+          "PEDO",
+          "TYPSA",
+          "WSSP",
+          "AGES Consultants",
+          "GRC",
+          "FF Steel",
+          "UET Peshawar",
+          "Imran Marble Industry",
+          "Directorate of Sports, KP",
+        ];
+        function logoMarquee(id, { rows = 2, words = true } = {}) {
+          const el = $(id);
+          if (!el) return;
+          const WIDE = ["lalazar", "mimar", "transpeshawar", "kkia", "ffc-energy", "usaid"];
+          const all = LOGOS.map(
+            (l) =>
+              `<div class="lg${WIDE.includes(l[0]) ? " wide" : ""}"><img src="assets/logos/${l[0]}.png" alt="${esc(l[1])}" loading="lazy" decoding="async"></div>`,
+          );
+          if (words) WORDMARKS.forEach((w) => all.push(`<div class="lg wm"><span>${esc(w)}</span></div>`));
+          const per = Math.ceil(all.length / rows);
+          let h = "";
+          for (let r = 0; r < rows; r++) {
+            const part = all.slice(r * per, (r + 1) * per);
+            h += `<div class="lmq${r % 2 ? " rev" : ""}" style="--dur:${45 + r * 8}s"><div class="tr">${part.join("")}${part.join("").replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')}</div></div>`;
+          }
+          el.innerHTML = h;
+          pauseOffscreen("#" + id + " .lmq");
+        }
+
+        /* ================= DATA ================= */
+        const TICK =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 L11 15.5 L16.5 9.5"/></svg>';
+        const ZONES = [
+          {
+            n: "Farm gate",
+            t: "Controlled entry to the farm",
+            d: "The first layer keeps disease from reaching the farm at all.",
+            l: [
+              "A single entrance, kept closed and staffed",
+              "Vehicles are cleaned and their wheels disinfected before they enter",
+              "No unnecessary visitors, and every visit is recorded",
+              "Deliveries are unloaded away from the sheds",
+            ],
+          },
+          {
+            n: "Farm grounds",
+            t: "A clean, controlled site",
+            d: "Around the sheds, we remove the places where pests and disease can settle.",
+            l: [
+              "A fenced boundary around the farm",
+              "Ground around the sheds kept clear and tidy",
+              "Year-round control of rodents, insects and wild birds",
+              "Dead birds collected daily and disposed of safely, away from the sheds",
+            ],
+          },
+          {
+            n: "Shed door",
+            t: "Clean in, clean out",
+            d: "Every person who enters a shed must leave the outside world behind.",
+            l: [
+              "A disinfectant footbath at every shed door",
+              "Hands washed and sanitised before entry",
+              "Clean farm clothing, caps, masks and boots for all staff",
+              "Each team works in its own shed and does not move between sheds",
+            ],
+          },
+          {
+            n: "Inside the shed",
+            t: "Daily care for every bird",
+            d: "Inside, our team watches the flock closely and acts early.",
+            l: [
+              "Birds of one age in each shed, placed and harvested together",
+              "Daily health checks, with records of feed, water, growth and mortality",
+              "A vaccination plan set by our veterinarian",
+              "Clean feed and fresh water through closed feeder and drinker lines",
+              "Dry litter, kept that way by controlled ventilation",
+            ],
+          },
+        ];
+        const IC = {
+          temp: '<path d="M10 4 a2 2 0 0 1 4 0 V14 a4 4 0 1 1 -4 0 Z"/><path d="M12 9 V17"/>',
+          air: '<path d="M3 8 H14 a3 3 0 1 0 -3 -3"/><path d="M3 12 H18 a3 3 0 1 1 -3 3"/><path d="M3 16 H9"/>',
+          hum: '<path d="M12 3 C12 3 5 11 5 15 a7 7 0 0 0 14 0 C19 11 12 3 12 3 Z"/>',
+          light:
+            '<circle cx="12" cy="12" r="4"/><path d="M12 2 V4 M12 20 V22 M2 12 H4 M20 12 H22 M4.9 4.9 L6.3 6.3 M17.7 17.7 L19.1 19.1 M4.9 19.1 L6.3 17.7 M17.7 6.3 L19.1 4.9"/>',
+          feed: '<path d="M4 10 H20 L18 20 H6 Z"/><path d="M8 10 C8 6 16 6 16 10"/>',
+          water:
+            '<path d="M4 6 H16 V10"/><path d="M16 10 V12"/><circle cx="16" cy="16" r="3"/><path d="M4 6 V4"/>',
+        };
+        const ENV = [
+          [
+            "temp",
+            "Temperature",
+            "Chicks need warmth in their first days and cooler air as they grow. Heaters, fans and cooling pads hold the shed at the right temperature for the age of the flock.",
+          ],
+          [
+            "air",
+            "Fresh air",
+            "Fans draw fresh air through the shed and remove heat, moisture and ammonia, so the air stays clean for birds and staff.",
+          ],
+          [
+            "hum",
+            "Humidity",
+            "Balanced humidity keeps litter dry and birds comfortable. In summer, water-cooled pads cool the incoming air.",
+          ],
+          [
+            "light",
+            "Light",
+            "Planned light and dark periods help birds eat, rest and grow at a steady pace.",
+          ],
+          [
+            "feed",
+            "Feed",
+            "Automatic feeder lines deliver balanced feed to every part of the shed, so every bird can reach it.",
+          ],
+          [
+            "water",
+            "Water",
+            "Closed drinker lines supply clean, fresh water. We clean and check them regularly.",
+          ],
+        ];
+        const FARMS = [
+          {
+            n: "Naguman farm",
+            img: "assets/ng-shed-roof.jpg",
+            alt: "Solar panels on the roof of a Naguman shed",
+            tag: "Since 2021",
+            w: "Naguman, Peshawar",
+            s: [
+              ["4", "controlled sheds"],
+              ["400 × 50 ft", "each shed"],
+              ["102,000", "birds per flock"],
+              ["6", "flocks a year"],
+              ["612,000", "birds a year"],
+              ["121 kW", "hybrid solar"],
+            ],
+            d: "Our larger farm has four sheds side by side. A hybrid solar system with batteries keeps fans, lights and controls running through power cuts.",
+          },
+          {
+            n: "Chamkani farm",
+            img: "assets/ck-solar.jpg",
+            alt: "Ground-mounted solar panels at the Chamkani farm",
+            tag: "Since 2022",
+            w: "Chamkani, Peshawar",
+            s: [
+              ["1", "controlled shed"],
+              ["400 × 50 ft", "shed size"],
+              ["26,000", "birds per flock"],
+              ["6", "flocks a year"],
+              ["156,000", "birds a year"],
+              ["48 kW", "solar (42 kW on-grid + 6 kW hybrid)"],
+            ],
+            d: "Our second farm runs one shed to the same standards as Naguman, with on-grid solar for daytime power and a hybrid system for backup.",
+          },
+        ];
+        const CYC = [
+          [
+            "Before arrival",
+            "Prepare",
+            "The clean shed is warmed, and fresh litter, feed and water are made ready.",
+          ],
+          [
+            "Day 1",
+            "Arrival and brooding",
+            "Day-old chicks arrive from trusted hatcheries and settle under warm, carefully managed conditions.",
+          ],
+          [
+            "Weeks 1 to 5",
+            "Growing",
+            "The team adjusts temperature, air and light as birds grow, and checks the flock every day.",
+          ],
+          [
+            "Around day 40",
+            "To market",
+            "The whole flock leaves the shed together, healthy and ready for market.",
+          ],
+          [
+            "About 3 weeks",
+            "Clean and rest",
+            "The shed is cleared, washed, disinfected and rested before the next flock.",
+          ],
+        ];
+        const KW = [
+          ["Naguman", "121 kW", 121, "Hybrid, with battery backup"],
+          ["Chamkani", "48 kW", 48, "42 kW on-grid plus 6 kW hybrid"],
+          ["Total", "169 kW", 169, "Across five sheds"],
+        ];
+        const OTHERS = [
+          ["CEMS Energy", "assets/cems-energy.png", "Solar, energy efficiency and hydropower"],
+          ["CEMS MEP", "assets/cems-mep.png", "Building services design and supervision"],
+          ["CEMS O&M", "assets/cems-om.png", "Operation and maintenance of critical infrastructure"],
+          ["CEMS Hospitality", "assets/cems-hospitality.png", "Florid Hotel Kalam"],
+        ];
+        /* ================= end of DATA ================= */
+
+        /* biosecurity layers */
+        const chick =
+          '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="34" cy="40" rx="18" ry="14" fill="#F2C94C"/><circle cx="22" cy="24" r="11" fill="#F2C94C"/><circle cx="19" cy="22" r="2" fill="#1E1E1E"/><path d="M10 25 L4 27 L10 29 Z" fill="#EA7622"/><path d="M28 54 V60 M38 54 V60" stroke="#EA7622" stroke-width="3" stroke-linecap="round"/></svg>';
+        $("zones").innerHTML = ZONES.map(
+          (z, i) =>
+            `<button type="button" class="zn z${i + 1}" data-i="${i}" aria-pressed="false" aria-label="Layer ${i + 1}: ${z.n}"><span class="zl"><i>${i + 1}</i>${esc(z.n)}</span>${i === 3 ? `<span class="chick">${chick}</span>` : ""}</button>`,
+        ).join("");
+        $("znav").innerHTML = ZONES.map(
+          (z, i) => `<button type="button" data-i="${i}" aria-pressed="false">${i + 1}. ${esc(z.n)}</button>`,
+        ).join("");
+        function setZone(i) {
+          const z = ZONES[i];
+          document
+            .querySelectorAll("#zones .zn,#znav button")
+            .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i));
+          $("zout").innerHTML =
+            `<span class="k">Layer ${i + 1} of 4 · ${esc(z.n)}</span><h3>${esc(z.t)}</h3><p>${esc(z.d)}</p><ul>${z.l.map((x) => `<li>${TICK}<span>${esc(x)}</span></li>`).join("")}</ul>`;
+        }
+        ["zones", "znav"].forEach((id) =>
+          $(id).addEventListener("click", (e) => {
+            const b = e.target.closest("[data-i]");
+            if (b) {
+              e.stopPropagation();
+              setZone(+b.dataset.i);
+            }
+          }),
+        );
+        setZone(0);
+
+        $("env").innerHTML = ENV.map(
+          (e) =>
+            `<div class="ec reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p></div>`,
+        ).join("");
+        $("farmgrid").innerHTML = FARMS.map(
+          (f) =>
+            `<article class="farm"><div class="ph"><img src="${f.img}" alt="${esc(f.alt)}" loading="lazy"><span>${f.tag}</span></div><div class="bd"><h3 style="font-size:clamp(24px,2.4vw,30px)">${f.n}</h3><div class="meta">${f.w}</div><div class="spec">${f.s.map((s) => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div><p>${f.d}</p></div></article>`,
+        ).join("");
+        $("cyc").innerHTML = CYC.map(
+          (c, i) =>
+            `<div class="cs reveal${i === 4 ? " rest" : ""}"><span class="when">${c[0]}</span><h3>${i + 1}. ${c[1]}</h3><p>${c[2]}</p></div>`,
+        ).join("");
+        $("kw").innerHTML = KW.map(
+          (k) =>
+            `<div><b>${k[0]}</b><em>${k[1]}</em><span class="tr"><i style="width:${(k[2] / 169) * 100}%"></i></span><small>${k[3]}</small></div>`,
+        ).join("");
+        $("avInam").innerHTML = avatar("#EA7622", { lead: true, logo: "assets/cems-poultry.png" });
+        $("avTeam").innerHTML = avatar("#1E1E1E");
+        $("ogrid").innerHTML = OTHERS.map(
+          (o) =>
+            `<a class="oc" href="#top"><img src="${o[1]}" alt="" width="52" height="52" loading="lazy"><div><b>${o[0]}</b><span>${o[2]}</span></div></a>`,
+        ).join("");
+        initFx();
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

@@ -109,7 +109,7 @@ The official district names are Killa Abdullah and Killa Saifullah; "Qilla" beco
 | `locations/Qilla Abdullah.name` | Qilla Abdullah | Killa Abdullah | pending |
 | `locations/Qilla Saifullah.name` | Qilla Saifullah | Killa Saifullah | pending |
 
-### legacy-link (9)
+### legacy-link (10)
 
 legacy-link
 
@@ -120,6 +120,7 @@ legacy-link
 | `businesses/mep.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
 | `businesses/om.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
 | `global/projects-page.cta.button` | #footer (Start a project) | /contact#enquiry | pending |
+| `global/projects-page.recognition.button` | #top (See our recognition) | /#recognition | pending |
 | `global/team-page.join.button` | #footer (Get in touch) | /contact#enquiry | pending |
 | `home.cta.button` | contact.html#enquiry | /contact#enquiry | pending |
 | `home.projects.button` | projects.html | /projects | pending |

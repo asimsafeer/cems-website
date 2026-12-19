@@ -94,6 +94,59 @@ export const CaseStudies = withCollectionHooks<CollectionConfig>({
       relationTo: 'projects',
       label: 'Related project',
     },
+    {
+      name: 'projectFilter',
+      type: 'relationship',
+      relationTo: 'businesses',
+      hasMany: true,
+      label: 'Businesses for "See all projects"',
+      admin: {
+        description:
+          'The projects shown by the "See all projects" link on the story. Leave empty to use the business above. The hotel and farms story lists Hospitality and Poultry.',
+      },
+    },
+    {
+      name: 'tiles',
+      type: 'array',
+      label: 'Tile picture (optional)',
+      admin: {
+        description:
+          'For a story without a photo: a grid of small tiles, one per facility, grouped here. For example Health 16 and Education 76 draw 92 tiles. Leave empty to show no picture.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            ruleText(
+              { name: 'label', required: true, label: 'Group', admin: { width: '40%' } },
+              energy,
+            ),
+            {
+              name: 'count',
+              type: 'number',
+              required: true,
+              min: 1,
+              max: 500,
+              label: 'How many',
+              admin: { width: '30%', step: 1 },
+            },
+            {
+              name: 'tone',
+              type: 'select',
+              required: true,
+              defaultValue: 'primary',
+              label: 'Colour',
+              options: [
+                { label: 'Orange', value: 'primary' },
+                { label: 'Charcoal', value: 'dark' },
+                { label: 'Grey', value: 'neutral' },
+              ],
+              admin: { width: '30%' },
+            },
+          ],
+        },
+      ],
+    },
     orderField(),
     seoGroup(energy),
     ruleOverrideField(),

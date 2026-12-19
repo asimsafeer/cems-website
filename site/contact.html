@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact us | CEMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE corporate website, same family as the other CEMS pages: helpful, direct, no dead ends
+   IDEA every visitor should reach the right person in one step
+   PICTURE hero: a routing panel; choose a business and the right contact lights up
+   COLOUR charcoal, white, CEMS orange
+   TYPE Archivo, one scale: 58 / 42 / 20 / 17 / 14 px */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #131313);
+        --ink: light-dark(#1e1e1e, #f1f1f1);
+        --mute: light-dark(#555, #b0b0b0);
+        --panel: light-dark(#f5f5f5, #1c1c1c);
+        --line: light-dark(#e3e3e3, #2d2d2d);
+        --or: #ea7622;
+        --ort: light-dark(#b9550c, #f39147);
+        --char: #1e1e1e;
+        --land: light-dark(#e9e9e9, #2a2a2a);
+        --t1: clamp(38px, 4.6vw, 58px);
+        --t2: clamp(30px, 3.4vw, 42px);
+        --t3: 20px;
+        --fig: clamp(30px, 3vw, 40px);
+        --body: 17px;
+        --small: 14px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 110px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--body)/1.6 Archivo,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--t1);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: var(--t2);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--t3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .band {
+        padding-block: clamp(56px, 7vw, 96px);
+        padding-inline: max(5vw, 20px);
+      }
+      .grey {
+        background: var(--panel);
+      }
+      .dark {
+        background: var(--char);
+        color: #fff;
+      }
+      .lead {
+        font-size: var(--body);
+        color: var(--mute);
+        max-width: 60ch;
+        margin: 0;
+      }
+      .dark .lead {
+        color: #c9c9c9;
+      }
+      .small {
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .shead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 48px;
+        align-items: end;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+      .eyebrow {
+        display: block;
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--ort);
+        margin-bottom: 10px;
+      }
+      .dark .eyebrow {
+        color: var(--or);
+      }
+      .fig {
+        font-size: var(--fig);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .fig i {
+        font-style: normal;
+        color: var(--or);
+      }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(30, 30, 30, 0.97);
+        color: #fff;
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 10px max(5vw, 20px);
+      }
+      .nav img {
+        height: 44px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        color: #cfcfcf;
+        padding: 8px 0;
+      }
+      .links a:hover {
+        color: #fff;
+      }
+      .links a[aria-current] {
+        color: #fff;
+        box-shadow: inset 0 -2px 0 var(--or);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--or);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid currentColor;
+      }
+      .btn.dk {
+        background: var(--char);
+        color: #fff;
+      }
+      .sub {
+        border-top: 1px solid #333;
+      }
+      .sub .in {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 6px max(5vw, 20px);
+      }
+      .sub a {
+        flex: none;
+        text-decoration: none;
+        color: #bdbdbd;
+        font-size: var(--small);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .sub a:hover,
+      .sub a.on {
+        background: #2e2e2e;
+        color: #fff;
+      }
+      .crumb {
+        font-size: var(--small);
+        color: #a9a9a9;
+        margin-bottom: 18px;
+      }
+      .tick {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        font-size: var(--small);
+      }
+      .tick li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 6px;
+        line-height: 1.45;
+      }
+      .tick li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 3px solid var(--or);
+        margin-top: 4px;
+      }
+      /* gear avatar */
+      .ga {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ga .teeth {
+        transform-origin: 50px 50px;
+        transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .spin:hover .ga .teeth,
+      .spin:focus-within .ga .teeth {
+        transform: rotate(60deg);
+      }
+      /* SDGs */
+      .sdgs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .sdg {
+        border: 0;
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 1;
+        background: none;
+        transition:
+          transform 0.2s,
+          opacity 0.2s;
+        opacity: 0.55;
+      }
+      .sdg img {
+        width: 100%;
+        height: 100%;
+      }
+      .sdg:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+      }
+      .sdg[aria-pressed="true"] {
+        opacity: 1;
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .sdgout h3 {
+        margin: 10px 0;
+      }
+      .sdgout p {
+        color: #c9c9c9;
+        margin: 0;
+      }
+      .sdgout .num {
+        font-size: var(--small);
+        font-weight: 700;
+        color: var(--or);
+      }
+      /* other businesses */
+      .ogrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .oc {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid #333;
+        background: #262626;
+        border-radius: 16px;
+        padding: 16px;
+        text-decoration: none;
+        color: #fff;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .oc:hover {
+        border-color: var(--or);
+        transform: translateY(-2px);
+      }
+      .oc img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+      .oc b {
+        display: block;
+      }
+      .oc span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      /* cta + footer */
+      .cta {
+        background: var(--or);
+        color: #fff;
+      }
+      .cta .wrap {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        background: #fff;
+        color: var(--char);
+      }
+      .cta .btn.ghost {
+        background: transparent;
+        color: #fff;
+      }
+      .cta p {
+        margin: 8px 0 0;
+        max-width: 52ch;
+      }
+      footer {
+        background: var(--char);
+        color: #c9c9c9;
+        font-size: var(--small);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer img {
+        height: 48px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      footer h3 {
+        color: #fff;
+        font-size: var(--body);
+        margin-bottom: 10px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      .soc {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .soc a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid #444;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        color: #e6e6e6;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .soc a:hover {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+      }
+      .soc svg {
+        width: 18px;
+        height: 18px;
+      }
+      .legal {
+        grid-column: 1/-1;
+        border-top: 1px solid #333;
+        padding-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        color: #9a9a9a;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 1000px) {
+        .ogrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        footer .wrap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        footer .wrap > div:first-child {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 800px) {
+        :root {
+          --body: 16px;
+        }
+        .shead {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .links {
+          display: none;
+        }
+        .nav .btn {
+          margin-left: auto;
+        }
+      }
+      @media (max-width: 520px) {
+        .ogrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .nav img {
+          height: 36px;
+        }
+        .btn {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        footer .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .sdg,
+        .oc,
+        .ga .teeth {
+          transition: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* logo marquee (shared) */
+      .lmq {
+        overflow: hidden;
+        position: relative;
+      }
+      .lmq::before,
+      .lmq::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 80px;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .lmq::before {
+        left: 0;
+        background: linear-gradient(90deg, var(--mqbg, #fff), transparent);
+      }
+      .lmq::after {
+        right: 0;
+        background: linear-gradient(270deg, var(--mqbg, #fff), transparent);
+      }
+      .lmq .tr {
+        display: flex;
+        gap: 0;
+        width: max-content;
+        animation: lmq var(--dur, 60s) linear infinite;
+        will-change: transform;
+      }
+      .lmq.rev .tr {
+        animation-direction: reverse;
+      }
+      .lmq:hover .tr,
+      .lmq.paused .tr {
+        animation-play-state: paused;
+      }
+      .lmq .lg {
+        flex: none;
+        margin-right: 16px;
+        width: 200px;
+        height: 104px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid #e6e6e6;
+        display: grid;
+        place-items: center;
+        padding: 18px 22px;
+      }
+      .lmq .lg img {
+        max-width: 100%;
+        max-height: 64px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+      }
+      @keyframes lmq {
+        to {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+      @media (max-width: 560px) {
+        .lmq .lg {
+          width: 150px;
+          height: 84px;
+          padding: 14px;
+        }
+        .lmq .lg img {
+          max-height: 50px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lmq .tr {
+          animation: none;
+          flex-wrap: wrap;
+          width: auto;
+          justify-content: center;
+        }
+        .lmq::before,
+        .lmq::after {
+          display: none;
+        }
+      }
+      .lmq + .lmq {
+        margin-top: 14px;
+      }
+      .lmq .lg.wm span {
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        color: #2b2b2b;
+        text-align: center;
+        line-height: 1.2;
+      }
+      .lmq .lg.wide {
+        width: 270px;
+      }
+      @media (max-width: 560px) {
+        .lmq .lg.wide {
+          width: 200px;
+        }
+      }
+
+      .hgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .hero h1 span {
+        color: var(--or);
+      }
+      .hero .lead {
+        margin: 22px 0 28px;
+      }
+      .quick {
+        display: grid;
+        gap: 10px;
+      }
+      .qc {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: center;
+        background: #262626;
+        border: 1px solid #333;
+        border-radius: 16px;
+        padding: 16px 18px;
+        text-decoration: none;
+        color: #fff;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .qc:hover {
+        border-color: var(--or);
+        transform: translateX(3px);
+      }
+      .qc .ic {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--or);
+        display: grid;
+        place-items: center;
+      }
+      .qc .ic svg {
+        width: 24px;
+        height: 24px;
+      }
+      .qc small {
+        display: block;
+        color: #bdbdbd;
+        font-size: var(--small);
+      }
+      .qc b {
+        font-size: var(--t3);
+      }
+      .qc .ar {
+        color: var(--or);
+        font-size: 20px;
+      }
+      .route {
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 24px;
+        padding: clamp(22px, 3vw, 32px);
+      }
+      .route h2 {
+        font-size: clamp(24px, 2.4vw, 30px);
+        margin-bottom: 6px;
+      }
+      .route .sub2 {
+        color: var(--mute);
+        font-size: var(--small);
+        margin: 0 0 18px;
+      }
+      .rbiz {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .rbiz button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 12px 6px;
+        font-size: 13px;
+        font-weight: 700;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .rbiz button img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        border-radius: 50%;
+        background: var(--char);
+        padding: 4px;
+      }
+      .rbiz button[aria-pressed="true"] {
+        border-color: var(--char);
+        background: var(--char);
+        color: #fff;
+      }
+      .rout {
+        border-top: 3px solid var(--or);
+        padding-top: 16px;
+      }
+      .rout h3 {
+        margin-bottom: 6px;
+      }
+      .rout p {
+        color: var(--mute);
+        font-size: var(--small);
+        margin: 0 0 14px;
+      }
+      .rlinks {
+        display: grid;
+        gap: 8px;
+      }
+      .rlinks a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .rlinks a:hover {
+        border-color: var(--or);
+      }
+      .rlinks a svg {
+        width: 20px;
+        height: 20px;
+        color: var(--or);
+        flex: none;
+      }
+      .rlinks a span {
+        color: var(--mute);
+        font-weight: 500;
+        font-size: 13px;
+        margin-left: auto;
+        text-align: right;
+      }
+      /* form */
+      .fgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      form {
+        display: grid;
+        gap: 18px;
+      }
+      .row2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+      .fld label,
+      .fld .lbl {
+        display: block;
+        font-weight: 700;
+        font-size: var(--small);
+        margin-bottom: 6px;
+      }
+      .fld label i,
+      .fld .lbl i {
+        font-style: normal;
+        color: var(--ort);
+      }
+      .fld input,
+      .fld textarea,
+      .fld select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+        padding: 12px 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .fld input:focus,
+      .fld textarea:focus {
+        border-color: var(--or);
+      }
+      .fld textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+      .fld .err {
+        display: none;
+        color: #c4392b;
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .fld.bad input,
+      .fld.bad textarea {
+        border-color: #c4392b;
+      }
+      .fld.bad .err {
+        display: block;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pills button {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: var(--small);
+        font-weight: 600;
+      }
+      .pills button[aria-pressed="true"] {
+        background: var(--char);
+        color: #fff;
+        border-color: var(--char);
+      }
+      .hint {
+        background: var(--panel);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: var(--small);
+        color: var(--mute);
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .hint svg {
+        width: 20px;
+        height: 20px;
+        color: var(--or);
+        flex: none;
+        margin-top: 2px;
+      }
+      .chk {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: var(--small);
+        color: var(--mute);
+      }
+      .chk input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--or);
+        margin-top: 1px;
+      }
+      .sent {
+        display: none;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 28px;
+        text-align: center;
+      }
+      .sent.on {
+        display: block;
+      }
+      .sent .tick2 {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--or);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 14px;
+      }
+      .sent .tick2 svg {
+        width: 30px;
+        height: 30px;
+        color: #fff;
+      }
+      .side {
+        display: grid;
+        gap: 14px;
+        position: sticky;
+        top: 120px;
+      }
+      .office {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .map {
+        position: relative;
+        aspect-ratio: 4/3;
+        background: light-dark(#eef0ea, #1f2420);
+      }
+      .map svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .pin {
+        position: absolute;
+        left: 54%;
+        top: 46%;
+        translate: -50% -100%;
+        width: 44px;
+        animation: drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+      }
+      @keyframes drop {
+        from {
+          transform: translateY(-30px);
+          opacity: 0;
+        }
+      }
+      .office .tx {
+        padding: 18px 20px;
+      }
+      .office h3 {
+        font-size: var(--body);
+        margin-bottom: 6px;
+      }
+      .office p {
+        font-size: var(--small);
+        color: var(--mute);
+        margin: 0 0 10px;
+      }
+      .office a.lnk {
+        color: var(--ort);
+        font-weight: 700;
+        font-size: var(--small);
+        text-decoration: none;
+      }
+      .hrs {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        font-size: var(--small);
+        margin: 10px 0 12px;
+      }
+      .hrs dt {
+        color: var(--mute);
+      }
+      .hrs dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .pend {
+        display: inline-block;
+        background: #fff1d6;
+        color: #8a5a00;
+        border: 1px dashed #e9a23b;
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      /* social */
+      .sgrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .sc {
+        border: 1px solid #333;
+        background: #262626;
+        border-radius: 18px;
+        padding: 20px;
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        min-height: 200px;
+      }
+      .sc:hover {
+        border-color: var(--or);
+        transform: translateY(-3px);
+      }
+      .sc .si {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+      }
+      .sc .si svg {
+        width: 24px;
+        height: 24px;
+        color: #fff;
+      }
+      .sc b {
+        font-size: var(--t3);
+      }
+      .sc span {
+        font-size: var(--small);
+        color: #bdbdbd;
+      }
+      .sc .go {
+        margin-top: auto;
+        color: var(--or);
+        font-weight: 700;
+        font-size: var(--small);
+      }
+      .sc.pending {
+        border-style: dashed;
+        border-color: #555;
+        cursor: default;
+      }
+      .sc.pending:hover {
+        transform: none;
+        border-color: #555;
+      }
+      .sc.pending .si {
+        background: #3a3a3a !important;
+      }
+      .sc.pending .go {
+        color: #e9a23b;
+      }
+      /* florid */
+      .florid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--bg);
+        border: 1px solid var(--line);
+      }
+      .florid .im {
+        position: relative;
+        min-height: 320px;
+      }
+      .florid .im img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .florid .tx {
+        padding: clamp(24px, 3.5vw, 44px);
+      }
+      .florid .tx img.lg {
+        height: 88px;
+        width: auto;
+        margin-bottom: 16px;
+      }
+      .florid .tx p {
+        color: var(--mute);
+      }
+      /* faq */
+      .fq {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .faq {
+        display: grid;
+        gap: 10px;
+      }
+      .qsoc {
+        margin: 18px 0 0;
+        color: #c9c9c9;
+        font-size: 15px;
+      }
+      .qsoc a {
+        color: #fff;
+        font-weight: 700;
+      }
+      .ohd {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        background: var(--char);
+        color: #fff;
+        padding: 20px;
+      }
+      .ohd .ic {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--or);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .ohd .ic svg {
+        width: 22px;
+        height: 22px;
+      }
+      .ohd small {
+        display: block;
+        color: #bdbdbd;
+        font-size: 13px;
+      }
+      .ohd b {
+        font-size: 19px;
+      }
+      .office .addr {
+        font-size: 16px !important;
+        color: var(--ink) !important;
+        line-height: 1.55;
+        margin-bottom: 14px !important;
+      }
+      .hrs a {
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .faq details {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--bg);
+        padding: 0 20px;
+      }
+      .faq summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        padding: 18px 0;
+        font-weight: 700;
+        font-size: var(--body);
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary::after {
+        content: "+";
+        font-size: 24px;
+        color: var(--or);
+        font-weight: 400;
+        transition: transform 0.2s;
+      }
+      .faq details[open] summary::after {
+        transform: rotate(45deg);
+      }
+      .faq details p {
+        color: var(--mute);
+        margin: 0 0 18px;
+      }
+      @media (max-width: 1000px) {
+        .fq {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 800px) {
+        .hgrid,
+        .fgrid,
+        .florid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .side {
+          position: static;
+        }
+        .florid .im {
+          min-height: 240px;
+        }
+      }
+      @media (max-width: 560px) {
+        .qc b {
+          font-size: 17px;
+          word-break: break-word;
+        }
+        .qc {
+          gap: 12px;
+          padding: 14px;
+        }
+        .row2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sgrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sc {
+          min-height: 170px;
+          padding: 16px;
+        }
+        .rbiz button {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pin {
+          animation: none;
+        }
+        .qc,
+        .sc {
+          transition: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="gh-logo" href="index.html" aria-label="CEMS home"
+          ><img
+            src="assets/cems-logo-white.png"
+            alt="CEMS, Creative Engineering &amp; Management Services"
+            width="440"
+            height="136"
+        /></a>
+        <div class="links gh-links" id="ghLinks">
+          <a href="index.html">Home</a><a href="about.html">About us</a><a href="team.html">Our team</a>
+          <div class="gh-dd">
+            <button type="button" class="gh-ddb" aria-expanded="false" aria-controls="ghBiz">
+              Businesses
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 4l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gh-ddm" id="ghBiz">
+              <a href="energy.html"
+                ><img src="assets/cems-energy.png" alt="" width="34" height="34" /><span
+                  >CEMS Energy<small>Solar, energy efficiency, hydropower</small></span
+                ></a
+              ><a href="mep.html"
+                ><img src="assets/cems-mep.png" alt="" width="34" height="34" /><span
+                  >CEMS MEP<small>Building services design and supervision</small></span
+                ></a
+              ><a href="om.html"
+                ><img src="assets/cems-om.png" alt="" width="34" height="34" /><span
+                  >CEMS O&amp;M<small>Peshawar BRT operation and maintenance</small></span
+                ></a
+              ><a href="hospitality.html"
+                ><img src="assets/cems-hospitality.png" alt="" width="34" height="34" /><span
+                  >CEMS Hospitality<small>Florid Hotel Kalam</small></span
+                ></a
+              ><a href="poultry.html"
+                ><img src="assets/cems-poultry.png" alt="" width="34" height="34" /><span
+                  >CEMS Poultry<small>Broiler production and food security</small></span
+                ></a
+              >
+            </div>
+          </div>
+          <a href="projects.html">Projects</a><a href="contact.html" aria-current="page">Contact</a>
+        </div>
+        <a class="btn" href="#enquiry">Start a project</a>
+        <button
+          type="button"
+          class="gh-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="ghLinks"
+        >
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <header class="band dark hero" id="top">
+      <div class="wrap hgrid">
+        <div>
+          <div class="crumb">Home / Contact us</div>
+          <h1>Let’s talk about <span>your project.</span></h1>
+          <p class="lead">
+            Whether you are planning a solar system, designing a building or looking for a maintenance
+            partner, we will connect you with the right CEMS team.
+          </p>
+          <p class="lead" style="margin-top: 14px">
+            Planning a stay in Kalam?
+            <a href="#florid" style="color: #fff; font-weight: 700">Contact Florid Hotel Kalam directly</a>.
+          </p>
+        </div>
+        <div>
+          <div class="quick">
+            <a class="qc" href="tel:+92917086780"
+              ><span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 4 H9 L11 9 L8.5 10.5 A11 11 0 0 0 13.5 15.5 L15 13 L20 15 V19 A2 2 0 0 1 18 21 A16 16 0 0 1 3 6 A2 2 0 0 1 5 4 Z"
+                    stroke-linejoin="round"
+                  /></svg></span
+              ><span><small>Call our office</small><b>091 7086780</b></span
+              ><span class="ar">&rarr;</span></a
+            >
+            <a class="qc" href="mailto:connect@cemsglobal.org"
+              ><span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7 L12 13 L21 7" /></svg></span
+              ><span><small>Email us</small><b>connect@cemsglobal.org</b></span
+              ><span class="ar">&rarr;</span></a
+            >
+            <a class="qc" href="#office"
+              ><span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22 C12 22 19 15 19 10 A7 7 0 0 0 5 10 C5 15 12 22 12 22 Z" />
+                  <circle cx="12" cy="10" r="2.5" /></svg></span
+              ><span><small>Visit us</small><b>Tasneem Plaza, Peshawar Cantt</b></span
+              ><span class="ar">&rarr;</span></a
+            >
+          </div>
+          <p class="qsoc">
+            Follow us on
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >,
+            <a href="https://www.facebook.com/profile.php?id=61555837779068" target="_blank" rel="noopener"
+              >Facebook</a
+            >
+            and <a href="https://www.instagram.com/cems_2019/" target="_blank" rel="noopener">Instagram</a>.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="enquiry">
+      <div class="wrap fgrid">
+        <div>
+          <span class="eyebrow">Send an enquiry</span>
+          <h2 style="margin-bottom: 12px">Tell us what you need</h2>
+          <p class="lead" style="margin-bottom: 28px">
+            A few details help us send your message to the right person straight away. Fields marked * are
+            required.
+          </p>
+          <form id="form" novalidate>
+            <div class="fld">
+              <span class="lbl" id="lbiz">Which business is this about?</span>
+              <div class="pills" id="fbiz" role="group" aria-labelledby="lbiz"></div>
+            </div>
+            <div class="fld">
+              <span class="lbl" id="lwhy">What is it about?</span>
+              <div class="pills" id="fwhy" role="group" aria-labelledby="lwhy"></div>
+            </div>
+            <div class="hint" id="hint" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11 V16 M12 8 V8.5" stroke-linecap="round" /></svg
+              ><span id="hintt"></span>
+            </div>
+            <div class="row2">
+              <div class="fld" id="f-name">
+                <label for="name">Your name <i>*</i></label
+                ><input id="name" autocomplete="name" required /><span class="err"
+                  >Please tell us your name.</span
+                >
+              </div>
+              <div class="fld">
+                <label for="org">Organisation</label><input id="org" autocomplete="organization" />
+              </div>
+            </div>
+            <div class="row2">
+              <div class="fld" id="f-email">
+                <label for="email">Email <i>*</i></label
+                ><input id="email" type="email" autocomplete="email" required /><span class="err"
+                  >Please enter a valid email address.</span
+                >
+              </div>
+              <div class="fld">
+                <label for="phone">Phone number</label
+                ><input id="phone" type="tel" autocomplete="tel" placeholder="+92" />
+              </div>
+            </div>
+            <div class="fld" id="f-msg">
+              <label for="msg" id="msgl">Your message <i>*</i></label
+              ><textarea id="msg" required></textarea><span class="err">Please add a short message.</span>
+            </div>
+            <label class="chk"
+              ><input type="checkbox" id="ok" /> I agree that CEMS may use these details to reply to my
+              enquiry.</label
+            >
+            <div><button class="btn" type="submit">Send enquiry</button></div>
+          </form>
+          <div class="sent" id="sent" role="status">
+            <div class="tick2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <path d="M5 12 L10 17 L19 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Thank you</h3>
+            <p class="small" id="sentt" style="margin: 8px auto 0; max-width: 48ch"></p>
+          </div>
+        </div>
+        <aside class="side" id="office">
+          <div class="office">
+            <div class="ohd">
+              <span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22 C12 22 19 15 19 10 A7 7 0 0 0 5 10 C5 15 12 22 12 22 Z" />
+                  <circle cx="12" cy="10" r="2.5" /></svg
+              ></span>
+              <div><small>Head office</small><b>Peshawar Cantt</b></div>
+            </div>
+            <div class="tx">
+              <p class="addr">
+                Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, near Deans Trade Centre<br />Peshawar
+                Cantt, Khyber Pakhtunkhwa, Pakistan
+              </p>
+              <dl class="hrs">
+                <dt>Phone</dt>
+                <dd><a href="tel:+92917086780">091 7086780</a></dd>
+                <dt>Email</dt>
+                <dd><a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a></dd>
+              </dl>
+              <a
+                class="btn dk"
+                style="width: 100%; margin-top: 6px"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Tasneem+Plaza+Fakhr-e-Alam+Road+Peshawar+Cantt"
+                target="_blank"
+                rel="noopener"
+                >Get directions</a
+              >
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band dark" id="social">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="eyebrow">Follow CEMS</span>
+            <h2>Stay up to date with our work</h2>
+          </div>
+          <p class="lead">News, project updates and job openings from across our five businesses.</p>
+        </div>
+        <div class="sgrid" id="sgrid"></div>
+      </div>
+    </section>
+
+    <section class="band grey" id="florid">
+      <div class="wrap">
+        <div class="florid">
+          <div class="im">
+            <img
+              src="assets/florid-night.jpg"
+              alt="Florid Hotel Kalam lit up at night"
+              width="1200"
+              height="671"
+              loading="lazy"
+            />
+          </div>
+          <div class="tx">
+            <img
+              class="lg"
+              src="assets/florid-hotel-kalam.png"
+              alt="Florid Hotel Kalam"
+              width="300"
+              height="120"
+            />
+            <h2 style="font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 12px">
+              Planning a stay in Kalam?
+            </h2>
+            <p>
+              Florid Hotel Kalam has its own reservations team. Contact the hotel directly for bookings,
+              events and group stays.
+            </p>
+            <div class="rlinks" style="margin-top: 20px">
+              <a href="tel:+923152006466"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 4 H9 L11 9 L8.5 10.5 A11 11 0 0 0 13.5 15.5 L15 13 L20 15 V19 A2 2 0 0 1 18 21 A16 16 0 0 1 3 6 A2 2 0 0 1 5 4 Z"
+                    stroke-linejoin="round"
+                  /></svg
+                >0315 2006466<span>Reservations</span></a
+              ><a href="mailto:inquiries@floridhotels.com"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7 L12 13 L21 7" /></svg
+                >inquiries@floridhotels.com<span>Email</span></a
+              ><a href="https://www.floridhotels.com" target="_blank" rel="noopener"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12 H21 M12 3 C8 8 8 16 12 21 C16 16 16 8 12 3" /></svg
+                >floridhotels.com<span>Website</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap fq">
+        <div>
+          <span class="eyebrow">Questions</span>
+          <h2>Frequently asked questions</h2>
+          <p class="lead" style="margin-top: 14px">
+            Quick answers to the questions people ask us most. Don’t see your question?
+            <a href="#enquiry" style="color: var(--ort); font-weight: 700">Send us a message</a>.
+          </p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Where does CEMS work?</summary>
+            <p>
+              Our head office is in Peshawar. We work across Pakistan, from Chitral and Gilgit to Karachi and
+              Chagai, and our MEP team has designed projects in Saudi Arabia and Oman.
+            </p>
+          </details>
+          <details>
+            <summary>Which business should I contact?</summary>
+            <p>
+              Choose CEMS Energy for solar, energy audits and energy management; CEMS MEP for building
+              services design; CEMS O&amp;M for operation and maintenance; CEMS Hospitality for Florid Hotel
+              Kalam; and CEMS Poultry for broiler supply and controlled sheds. If you are not sure, choose
+              “Not sure” in the form and we will pass your message to the right team.
+            </p>
+          </details>
+          <details>
+            <summary>Do you work with UN agencies and development partners?</summary>
+            <p>
+              Yes. We have worked with UNHCR, UNIDO and USAID, including a UNHCR frame agreement for solar
+              design and consultancy. We are happy to discuss frame agreements and task orders.
+            </p>
+          </details>
+          <details>
+            <summary>Can you install solar for my home, factory or farm?</summary>
+            <p>
+              Yes. CEMS Energy designs and installs on-grid and hybrid solar systems. Send us your monthly
+              electricity use and location, and our engineers will suggest a system and arrange a site
+              assessment.
+            </p>
+          </details>
+          <details>
+            <summary>How do I book a room at Florid Hotel Kalam?</summary>
+            <p>
+              Call the hotel on 0315 2006466 or email inquiries@floridhotels.com. The reservations team will
+              confirm availability and rates.
+            </p>
+          </details>
+          <details>
+            <summary>Are you hiring?</summary>
+            <p>
+              We grow with our projects and advertise openings as they arise. Follow us on LinkedIn for
+              vacancies, or send us your CV through the enquiry form by choosing “Careers”.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band sf" id="footer">
+      <div class="wrap">
+        <div>
+          <img src="assets/cems-logo-white.png" alt="CEMS" width="440" height="136" />
+          <p>Tasneem Plaza, 7th floor, Office 7/3<br />Fakhr-e-Alam Road, Peshawar Cantt</p>
+          <p class="ln">
+            <a href="mailto:connect@cemsglobal.org">connect@cemsglobal.org</a><br /><a href="tel:+92917086780"
+              >091 7086780</a
+            >
+          </p>
+          <div class="soc" aria-label="CEMS on social media">
+            <a
+              href="https://www.linkedin.com/company/creative-engineering-and-management-service-s/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on LinkedIn"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61555837779068"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Facebook"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/cems_2019/"
+              target="_blank"
+              rel="noopener"
+              aria-label="CEMS on Instagram"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h3>Businesses</h3>
+          <a href="energy.html">CEMS Energy</a><a href="mep.html">CEMS MEP</a
+          ><a href="om.html">CEMS O&amp;M</a><a href="hospitality.html">CEMS Hospitality</a
+          ><a href="poultry.html">CEMS Poultry</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="about.html">About us</a><a href="team.html">Our team</a><a href="projects.html">Projects</a
+          ><a href="index.html#recognition">Recognition</a><a href="contact.html">Contact us</a>
+        </div>
+        <div>
+          <h3>Florid Hotel Kalam</h3>
+          <a href="hospitality.html">Visit the hotel page</a
+          ><a href="https://www.floridhotels.com" target="_blank" rel="noopener">floridhotels.com</a
+          ><a href="tel:+923152006466">0315 2006466</a
+          ><a href="mailto:inquiries@floridhotels.com">inquiries@floridhotels.com</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Creative Engineering &amp; Management Services (CEMS). All rights reserved.</span
+          ><span>Peshawar, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function gearPath(cx, cy, rO, rI, n) {
+          let d = "";
+          for (let k = 0; k < n; k++) {
+            const a = (k * 2 * Math.PI) / n,
+              w = Math.PI / n;
+            [
+              [rI, a - w * 0.55],
+              [rO, a - w * 0.35],
+              [rO, a + w * 0.35],
+              [rI, a + w * 0.55],
+            ].forEach((p, j) => {
+              d +=
+                (k === 0 && j === 0 ? "M" : "L") +
+                (cx + p[0] * Math.cos(p[1])).toFixed(2) +
+                " " +
+                (cy + p[0] * Math.sin(p[1])).toFixed(2);
+            });
+          }
+          return d + "Z";
+        }
+        let uid = 0;
+        function avatar(color, { dark = false, lead = false, logo = "" } = {}) {
+          const id = "c" + uid++;
+          const inner = dark ? "#2f2f2f" : "#f1f1f1",
+            sil = dark ? "#8d8d8d" : "#c9c9c9";
+          return `<svg class="ga" viewBox="0 0 100 100" aria-hidden="true"><path class="teeth" d="${gearPath(50, 50, 49, lead ? 44.5 : 43, lead ? 16 : 12)}" fill="${color}"/><circle cx="50" cy="50" r="${lead ? 40 : 38}" fill="${inner}"/><clipPath id="${id}"><circle cx="50" cy="50" r="${lead ? 40 : 38}"/></clipPath><g clip-path="url(#${id})" fill="${sil}"><circle cx="50" cy="42" r="14"/><path d="M20 92 C20 66 80 66 80 92 Z"/></g>${lead && logo ? `<circle cx="80" cy="80" r="15" fill="#fff" stroke="${color}" stroke-width="3"/><image href="${logo}" x="68" y="68" width="24" height="24"/>` : ""}</svg>`;
+        }
+        function initFx() {
+          const fmt = (v, dec, grp) => (grp ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec));
+          const cio = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (!e.isIntersecting) return;
+                cio.unobserve(e.target);
+                if (reduce) return;
+                const el = e.target,
+                  raw = el.dataset.to,
+                  to = parseFloat(raw.replace(/,/g, "")),
+                  grp = raw.includes(","),
+                  dec = (raw.split(".")[1] || "").length,
+                  t0 = performance.now();
+                const st = (t) => {
+                  const k = Math.min(1, (t - t0) / 1300);
+                  el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), dec, grp);
+                  if (k < 1) requestAnimationFrame(st);
+                  else el.textContent = raw;
+                };
+                requestAnimationFrame(st);
+              }),
+            { threshold: 0.5 },
+          );
+          document.querySelectorAll(".cnt").forEach((c) => cio.observe(c));
+          const rio = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  rio.unobserve(e.target);
+                }
+              }),
+            { threshold: 0.12 },
+          );
+          document.querySelectorAll(".reveal").forEach((r) => rio.observe(r));
+          const sub = document.querySelectorAll(".sub a");
+          if (sub.length) {
+            const map = new Map([...sub].map((a) => [a.getAttribute("href").slice(1), a]));
+            const sio = new IntersectionObserver(
+              (es) =>
+                es.forEach((e) => {
+                  if (e.isIntersecting) {
+                    sub.forEach((a) => a.classList.remove("on"));
+                    const a = map.get(e.target.id);
+                    if (a) {
+                      a.classList.add("on");
+                      const box = a.parentElement;
+                      const l = a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2;
+                      box.scrollTo({ left: l, behavior: "auto" });
+                    }
+                  }
+                }),
+              { rootMargin: "-45% 0px -50% 0px" },
+            );
+            map.forEach((a, id) => {
+              const s = document.getElementById(id);
+              if (s) sio.observe(s);
+            });
+          }
+        }
+
+        function pauseOffscreen(sel) {
+          const io = new IntersectionObserver((es) =>
+            es.forEach((e) => e.target.classList.toggle("paused", !e.isIntersecting)),
+          );
+          document.querySelectorAll(sel).forEach((el) => io.observe(el));
+        }
+        const LOGOS = [
+          ["unhcr", "UNHCR"],
+          ["transpeshawar", "TransPeshawar"],
+          ["usaid", "USAID"],
+          ["unido", "UNIDO"],
+          ["kkia", "King Khalid International Airport"],
+          ["kp-workers-welfare", "KP Workers Welfare Board"],
+          ["qarshi", "Qarshi Industries"],
+          ["peek-freans", "English Biscuit Manufacturers"],
+          ["gatron", "Gatron Industries"],
+          ["iffco", "IFFCO"],
+          ["ffc-energy", "FFC Energy"],
+          ["supreme-feeds", "Supreme Feeds"],
+          ["rf", "Poultry partner"],
+          ["saif", "Saif Group"],
+          ["jadeed", "Jadeed Group"],
+          ["great-wall", "Great Wall Motors"],
+          ["afkar", "AFKAR Associates"],
+          ["lalazar", "Lalazar Consultants"],
+          ["mimar", "Mimar Consultants"],
+          ["mascot", "Mascot Consultants"],
+        ];
+        const WORDMARKS = [
+          "PEDO",
+          "TYPSA",
+          "WSSP",
+          "AGES Consultants",
+          "GRC",
+          "FF Steel",
+          "UET Peshawar",
+          "Imran Marble Industry",
+          "Directorate of Sports, KP",
+        ];
+        function logoMarquee(id, { rows = 2, words = true } = {}) {
+          const el = $(id);
+          if (!el) return;
+          const WIDE = ["lalazar", "mimar", "transpeshawar", "kkia", "ffc-energy", "usaid"];
+          const all = LOGOS.map(
+            (l) =>
+              `<div class="lg${WIDE.includes(l[0]) ? " wide" : ""}"><img src="assets/logos/${l[0]}.png" alt="${esc(l[1])}" loading="lazy" decoding="async"></div>`,
+          );
+          if (words) WORDMARKS.forEach((w) => all.push(`<div class="lg wm"><span>${esc(w)}</span></div>`));
+          const per = Math.ceil(all.length / rows);
+          let h = "";
+          for (let r = 0; r < rows; r++) {
+            const part = all.slice(r * per, (r + 1) * per);
+            h += `<div class="lmq${r % 2 ? " rev" : ""}" style="--dur:${45 + r * 8}s"><div class="tr">${part.join("")}${part.join("").replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')}</div></div>`;
+          }
+          el.innerHTML = h;
+          pauseOffscreen("#" + id + " .lmq");
+        }
+
+        /* ================= DATA ================= */
+        const MAIL = "connect@cemsglobal.org";
+        const BIZ = [
+          {
+            k: "en",
+            n: "CEMS Energy",
+            logo: "assets/cems-energy.png",
+            d: "Solar design and installation, energy audits, ISO 50001 and hydropower auxiliary systems.",
+            subj: "CEMS Energy enquiry",
+            hint: "Tell us your location, the type of building and, for solar, your monthly electricity use in units (kWh).",
+          },
+          {
+            k: "mep",
+            n: "CEMS MEP",
+            logo: "assets/cems-mep.png",
+            d: "HVAC, plumbing, fire protection, electrical and medical gas design and supervision.",
+            subj: "CEMS MEP enquiry",
+            hint: "Tell us the type and size of the building, its location and the stage of design.",
+          },
+          {
+            k: "om",
+            n: "CEMS O&M",
+            logo: "assets/cems-om.png",
+            d: "Operation and maintenance of generators, pumps, doors, lifts and escalators for critical infrastructure.",
+            subj: "CEMS O&M enquiry",
+            hint: "Tell us the site, the equipment to be maintained and the contract period you have in mind.",
+          },
+          {
+            k: "ho",
+            n: "Florid Hotel Kalam",
+            logo: "assets/cems-hospitality.png",
+            d: "Florid Hotel Kalam has its own reservations team for bookings, events and group stays.",
+            subj: "Florid Hotel Kalam enquiry",
+            hint: "For bookings, the fastest way is to call the hotel on 0315 2006466. Include your dates and number of guests.",
+            hotel: 1,
+          },
+          {
+            k: "po",
+            n: "CEMS Poultry",
+            logo: "assets/cems-poultry.png",
+            d: "Broiler supply and partnerships.",
+            subj: "CEMS Poultry enquiry",
+            hint: "Tell us what you need, for example supply volumes or a partnership.",
+          },
+          {
+            k: "any",
+            n: "Not sure",
+            logo: "",
+            d: "Not sure who to ask? Write to our head office and we will pass your message to the right team.",
+            subj: "Enquiry for CEMS",
+            hint: "Describe what you need in a few lines, and we will pass it to the right team.",
+          },
+        ];
+        const WHY = [
+          "New project",
+          "Partnership or frame agreement",
+          "Supply or purchase",
+          "Hotel booking",
+          "Careers",
+          "Something else",
+        ];
+        const SOCIAL = [
+          {
+            n: "LinkedIn",
+            h: "Creative Engineering & Management Services",
+            u: "https://www.linkedin.com/company/creative-engineering-and-management-service-s/",
+            ic: "li",
+            c: "#0A66C2",
+            t: "Company news, projects and job openings",
+          },
+          {
+            n: "Facebook",
+            h: "CEMS on Facebook",
+            u: "https://www.facebook.com/profile.php?id=61555837779068",
+            ic: "fb",
+            c: "#1877F2",
+            t: "Updates from our sites and teams",
+          },
+          {
+            n: "Instagram",
+            h: "@cems_2019",
+            u: "https://www.instagram.com/cems_2019/",
+            ic: "ig",
+            c: "#C13584",
+            t: "Photos from our projects, hotel and farms",
+          },
+        ];
+        /* ================= end of DATA ================= */
+        const I2 = {
+          phone:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4 H9 L11 9 L8.5 10.5 A11 11 0 0 0 13.5 15.5 L15 13 L20 15 V19 A2 2 0 0 1 18 21 A16 16 0 0 1 3 6 A2 2 0 0 1 5 4 Z" stroke-linejoin="round"/></svg>',
+          mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7 L12 13 L21 7"/></svg>',
+          pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22 C12 22 19 15 19 10 A7 7 0 0 0 5 10 C5 15 12 22 12 22 Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+          web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12 H21 M12 3 C8 8 8 16 12 21 C16 16 16 8 12 3"/></svg>',
+        };
+        const SIC = {
+          li: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>`,
+          fb: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.6V4.45A20 20 0 0 0 14.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z"/></svg>`,
+          ig: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>`,
+        };
+
+        /* form */
+        let fb = 5,
+          fw = 0;
+        $("fbiz").innerHTML = BIZ.map(
+          (b, i) => `<button type="button" data-i="${i}" aria-pressed="${i === fb}">${esc(b.n)}</button>`,
+        ).join("");
+        $("fwhy").innerHTML = WHY.map(
+          (w, i) => `<button type="button" data-i="${i}" aria-pressed="${i === fw}">${esc(w)}</button>`,
+        ).join("");
+        function hint() {
+          const b = BIZ[fb],
+            w = WHY[fw];
+          let t = b.hint;
+          if (w === "Careers")
+            t =
+              "Tell us the role or field you are interested in, and paste a link to your CV or LinkedIn profile.";
+          if (w === "Hotel booking" && !b.hotel)
+            t =
+              "Hotel bookings are handled by Florid Hotel Kalam. Call 0315 2006466 or email inquiries@floridhotels.com for the fastest reply.";
+          $("hintt").textContent = t;
+          $("msg").placeholder =
+            w === "New project"
+              ? "What are you planning, where, and by when?"
+              : w === "Careers"
+                ? "The role you are interested in, your experience and a link to your CV"
+                : "How can we help?";
+        }
+        function setFB(i) {
+          fb = i;
+          $("fbiz")
+            .querySelectorAll("button")
+            .forEach((x, k) => x.setAttribute("aria-pressed", k === i));
+          if (BIZ[i].hotel) setFW(3);
+          hint();
+        }
+        function setFW(i) {
+          fw = i;
+          $("fwhy")
+            .querySelectorAll("button")
+            .forEach((x, k) => x.setAttribute("aria-pressed", k === i));
+          hint();
+        }
+        $("fbiz").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setFB(+b.dataset.i);
+        });
+        $("fwhy").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) setFW(+b.dataset.i);
+        });
+        hint();
+        $("form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ok = {
+            name: $("name").value.trim().length > 1,
+            email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim()),
+            msg: $("msg").value.trim().length > 4,
+          };
+          $("f-name").classList.toggle("bad", !ok.name);
+          $("f-email").classList.toggle("bad", !ok.email);
+          $("f-msg").classList.toggle("bad", !ok.msg);
+          if (!ok.name || !ok.email || !ok.msg) {
+            (!ok.name ? $("name") : !ok.email ? $("email") : $("msg")).focus();
+            return;
+          }
+          $("form").style.display = "none";
+          $("sent").classList.add("on");
+          $("sentt").textContent = BIZ[fb].hotel
+            ? `To confirm your enquiry about Florid Hotel Kalam, please email inquiries@floridhotels.com or call 0315 2006466. Our team will be glad to help.`
+            : `To make sure your enquiry about ${BIZ[fb].n === "Not sure" ? "CEMS" : BIZ[fb].n} reaches the right team, please email connect@cemsglobal.org or call 091 7086780.`;
+        });
+
+        /* social */
+        $("sgrid").innerHTML = SOCIAL.map(
+          (s) =>
+            `<a class="sc" href="${s.u}" target="_blank" rel="noopener"><span class="si" style="background:${s.c}">${SIC[s.ic]}</span><b>${s.n}</b><span>${esc(s.h)}<br>${esc(s.t)}</span><span class="go">Follow us &rarr;</span></a>`,
+        ).join("");
+        initFx();
+      }
+    </script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

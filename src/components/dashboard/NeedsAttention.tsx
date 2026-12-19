@@ -17,7 +17,9 @@ export const NeedsAttention = async ({ req }: WidgetServerProps) => {
   const { payload, user } = req
   if (!isStaffUser(user)) return null
 
-  const [documents, images, stats] = await Promise.all([
+  const noYear = { or: [{ year: { exists: false } }] }
+  const noClient = { or: [{ client: { exists: false } }, { client: { equals: '' } }] }
+  const [documents, images, stats, incomplete, withoutYear, withoutClient] = await Promise.all([
     payload.find({
       collection: 'documents',
       where: { redactionChecked: { not_equals: true } },
@@ -38,6 +40,18 @@ export const NeedsAttention = async ({ req }: WidgetServerProps) => {
       select: { filename: true, alt: true, clearingOwner: true },
     }),
     payload.findGlobal({ slug: 'stats', depth: 0, overrideAccess: true }),
+    payload.find({
+      collection: 'projects',
+      where: { or: [...noYear.or, ...noClient.or] },
+      draft: true,
+      depth: 0,
+      limit: MAX_ROWS,
+      sort: 'title',
+      overrideAccess: true,
+      select: { title: true, year: true, client: true },
+    }),
+    payload.count({ collection: 'projects', where: noYear, overrideAccess: true }),
+    payload.count({ collection: 'projects', where: noClient, overrideAccess: true }),
   ])
 
   const usage = await findMediaUsage(
@@ -113,6 +127,32 @@ export const NeedsAttention = async ({ req }: WidgetServerProps) => {
             {pendingStats.map((item) => (
               <li key={item.id ?? item.key}>
                 <Link href="/admin/globals/stats">{item.label}</Link>: {item.display}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {incomplete.totalDocs > 0 ? (
+        <div>
+          <h3 style={{ margin: '0 0 8px' }}>
+            Projects to complete ({withoutYear.totalDocs} without a year, {withoutClient.totalDocs}{' '}
+            without a client)
+          </h3>
+          <p style={{ margin: '0 0 8px' }}>
+            Optional, and nothing is blocked. A project with no year is missing from the growth
+            chart; a missing client is simply not shown. Showing the first {incomplete.docs.length}.
+          </p>
+          <ul>
+            {incomplete.docs.map((project) => (
+              <li key={project.id}>
+                <a href={link(`projects/${project.id}`)}>{project.title}</a>:{' '}
+                {[
+                  typeof project.year === 'number' ? null : 'no year',
+                  project.client ? null : 'no client',
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
               </li>
             ))}
           </ul>

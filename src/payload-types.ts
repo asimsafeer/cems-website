@@ -1862,6 +1862,21 @@ export interface CaseStudy {
     | null;
   relatedProject?: (number | null) | Project;
   /**
+   * The projects shown by the "See all projects" link on the story. Leave empty to use the business above. The hotel and farms story lists Hospitality and Poultry.
+   */
+  projectFilter?: (number | Business)[] | null;
+  /**
+   * For a story without a photo: a grid of small tiles, one per facility, grouped here. For example Health 16 and Education 76 draw 92 tiles. Leave empty to show no picture.
+   */
+  tiles?:
+    | {
+        label: string;
+        count: number;
+        tone: 'primary' | 'dark' | 'neutral';
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Lower numbers come first. Leave as it is to put new items at the end.
    */
   order?: number | null;
@@ -4138,6 +4153,15 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         id?: T;
       };
   relatedProject?: T;
+  projectFilter?: T;
+  tiles?:
+    | T
+    | {
+        label?: T;
+        count?: T;
+        tone?: T;
+        id?: T;
+      };
   order?: T;
   meta?:
     | T
@@ -6077,6 +6101,17 @@ export interface ProjectsPage {
         id?: string | null;
       }[]
     | null;
+  portfolio?: {
+    eyebrow?: string | null;
+    /**
+     * The total itself is counted from the projects. You may write {total} to place it inside a sentence.
+     */
+    totalLabel?: string | null;
+    /**
+     * Do not write numbers that change with the projects.
+     */
+    note?: string | null;
+  };
   clients?: {
     eyebrow?: string | null;
     heading?: string | null;
@@ -6096,20 +6131,32 @@ export interface ProjectsPage {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    /**
+     * Shown in the closing band only while a document is published.
+     */
+    browseLabel?: string | null;
   };
   growth?: {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    regionsHeading?: string | null;
   };
   /**
-   * For example that only some projects have a year.
+   * You may write {missing} and {total}: they are counted from the projects. Leave empty to show no note.
    */
   growthCaveat?: string | null;
   recognition?: {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    button?: {
+      label?: string | null;
+      /**
+       * A site path such as /contact, or a full https:// address.
+       */
+      href?: string | null;
+    };
   };
   cta?: {
     heading?: string | null;
@@ -6994,6 +7041,13 @@ export interface ProjectsPageSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  portfolio?:
+    | T
+    | {
+        eyebrow?: T;
+        totalLabel?: T;
+        note?: T;
+      };
   clients?:
     | T
     | {
@@ -7021,6 +7075,7 @@ export interface ProjectsPageSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        browseLabel?: T;
       };
   growth?:
     | T
@@ -7028,6 +7083,7 @@ export interface ProjectsPageSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        regionsHeading?: T;
       };
   growthCaveat?: T;
   recognition?:
@@ -7036,6 +7092,12 @@ export interface ProjectsPageSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
       };
   cta?:
     | T

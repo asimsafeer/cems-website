@@ -14,6 +14,7 @@
 @import '../../styles/business.css';
 @import '../../styles/hospitality.css';
 @import '../../styles/poultry.css';
+@import '../../styles/projects.css';
 
 @custom-variant dark (&:is([data-theme='dark'] *));
 @custom-variant sm (@media (width >= theme(--breakpoint-sm)));
