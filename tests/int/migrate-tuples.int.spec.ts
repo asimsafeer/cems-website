@@ -246,4 +246,55 @@ describe('import guard', () => {
       assertMayMigrate({ DATABASE_URI: local, NODE_ENV: 'production' }, 'local'),
     ).toThrow(/Refusing/)
   })
+
+  describe('the production target', () => {
+    const facts = {
+      productionHosts: ['ep-prod-9-pooler.us-east-1.aws.neon.tech'],
+      productionBuckets: ['cems-media-prod'],
+    }
+    const ok = { DATABASE_URI: production, R2_BUCKET: 'cems-media-prod', ...facts }
+
+    it('is allowed only with the production database, the production bucket and the confirm flag', () => {
+      expect(migrationBlockers({ ...ok, confirmProduction: true }, 'production')).toEqual([])
+      expect(migrationBlockers(ok, 'production').join()).toMatch(/--confirm-production/)
+    })
+    it('matches the pooled and the direct host name of the same endpoint', () => {
+      const direct = 'postgresql://u:p@ep-prod-9.us-east-1.aws.neon.tech/db'
+      expect(
+        migrationBlockers({ ...ok, DATABASE_URI: direct, confirmProduction: true }, 'production'),
+      ).toEqual([])
+    })
+    it('refuses a preview database or a preview bucket, even when confirmed', () => {
+      const confirmed = { ...ok, confirmProduction: true }
+      expect(
+        migrationBlockers({ ...confirmed, DATABASE_URI: preview }, 'production').join(),
+      ).toMatch(/not the production database/)
+      expect(
+        migrationBlockers({ ...confirmed, R2_BUCKET: 'cems-media-preview' }, 'production').join(),
+      ).toMatch(/not the production bucket/)
+      expect(migrationBlockers({ ...confirmed, DATABASE_URI: local }, 'production').join()).toMatch(
+        /needs a Neon database/,
+      )
+    })
+    it('still refuses Vercel, NODE_ENV production and a storage prefix', () => {
+      const confirmed = { ...ok, confirmProduction: true }
+      expect(migrationBlockers({ ...confirmed, VERCEL: '1' }, 'production')).toContain(
+        'running on Vercel',
+      )
+      expect(migrationBlockers({ ...confirmed, R2_PREFIX: 'x' }, 'production').join()).toMatch(
+        /R2_PREFIX/,
+      )
+      expect(
+        migrationBlockers({ ...confirmed, NODE_ENV: 'production' }, 'production').length,
+      ).toBeGreaterThan(0)
+    })
+    it('the other targets still refuse production', () => {
+      expect(migrationBlockers({ ...ok, confirmProduction: true }, 'preview').join()).toMatch(
+        /production/,
+      )
+      expect(migrationBlockers({ ...ok, confirmProduction: true }, 'local').join()).toMatch(
+        /production/,
+      )
+    })
+  })
 })
