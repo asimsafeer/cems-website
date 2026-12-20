@@ -1,20 +1,23 @@
 'use client'
 
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { type FormEvent, useId, useRef, useState } from 'react'
+import { type FormEvent, useActionState, useEffect, useId, useState } from 'react'
 
+import { Turnstile } from '@/components/forms/Turnstile'
+import { useSubmitGate } from '@/components/forms/useSubmitGate'
+import { trackEvent } from '@/lib/analytics'
+import type { SubmitState } from '@/lib/enquiry/pipeline'
 import type { ContactView } from '@/lib/pages/hotel'
 import {
-  type HotelEnquiryResult,
   MAX_GUESTS,
   MIN_GUESTS,
   hotelEnquirySchema,
   localIsoDay,
-  submitHotelEnquiry,
   validateStay,
 } from '@/lib/hotelEnquiry'
 
-import { HOTEL_LABELS as L } from './labels'
+import { HOTEL_LABELS as L, fill } from './labels'
 
 type Option = { key: string; name: string }
 type Props = {
@@ -22,6 +25,9 @@ type Props = {
   rooms: Option[]
   packages: Option[]
   contact: ContactView
+  /** The server action that saves the enquiry (`submitHotelEnquiry`). */
+  action: (previous: SubmitState, formData: FormData) => Promise<SubmitState>
+  turnstileSiteKey: string
 }
 
 type Values = {
@@ -75,15 +81,23 @@ function validate(values: Values, today: string): Errors {
 }
 
 /**
- * The hotel's enquiry form. It checks everything in the browser (the server checks again in
- * Phase 8). Sending goes through `submitHotelEnquiry`, which has no success path until the real
- * pipeline exists, so a valid submit ends in an honest message with the hotel's own contact details.
+ * The hotel's enquiry form. It checks everything in the browser, then posts to the server action,
+ * which checks again, stores the enquiry and emails the hotel. Without scripts the form posts
+ * natively and the server answers with the same result.
  */
-export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
+export function EnquiryForm({
+  heading,
+  rooms,
+  packages,
+  contact,
+  action,
+  turnstileSiteKey,
+}: Props) {
   const id = useId()
   const params = useSearchParams()
   const queryPackage = params.get('package') ?? ''
-  const validPackage = (key: string) => (packages.some((p) => p.key === key) ? key : '')
+  // The select holds the package's name; the address names it by key.
+  const validPackage = (key: string) => packages.find((p) => p.key === key)?.name ?? ''
   const [lastQuery, setLastQuery] = useState(queryPackage)
 
   const [values, setValues] = useState<Values>({
@@ -105,10 +119,25 @@ export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
   }
 
   const [errors, setErrors] = useState<Errors>({})
-  const [result, setResult] = useState<Extract<HotelEnquiryResult, { ok: false }> | null>(null)
-  const [sending, setSending] = useState(false)
-  const formRef = useRef<HTMLFormElement>(null)
+  const [state, formAction, sending] = useActionState(action, { status: 'idle' } as SubmitState)
+  const [gate, formRef] = useSubmitGate()
   const today = localIsoDay()
+  const { refresh } = gate
+  useEffect(() => {
+    if (state.status === 'success') {
+      void trackEvent('enquiry_submitted', { business: 'hospitality', type: 'hotel' })
+    }
+  }, [state])
+
+  useEffect(() => {
+    // A Turnstile token works once: ask for a new one after every send.
+    if (state.status !== 'idle') refresh()
+  }, [state, refresh])
+  const serverErrors: Errors =
+    state.status === 'invalid'
+      ? Object.fromEntries(state.fields.map((f) => [f, L.errors[f] ?? L.errorsIntro]))
+      : {}
+  const shownErrors: Errors = { ...serverErrors, ...errors }
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }))
@@ -116,45 +145,37 @@ export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
   }
   const fieldId = (name: string) => `${id}-${name}`
 
-  const onSubmit = async (event: FormEvent) => {
-    event.preventDefault()
-    if (sending) return
+  const onSubmit = (event: FormEvent) => {
+    if (sending) {
+      event.preventDefault()
+      return
+    }
     const found = validate(values, today)
     setErrors(found)
-    setResult(null)
     const first = FIELD_ORDER.find((key) => found[key])
     if (first) {
+      event.preventDefault()
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
-    setSending(true)
-    try {
-      const outcome = await submitHotelEnquiry({
-        ...values,
-        guests: Number(values.guests),
-        consent: true,
-      })
-      if (!outcome.ok) setResult(outcome)
-    } catch {
-      setResult({ ok: false, code: 'failed' })
-    } finally {
-      setSending(false)
-    }
+    // Valid: wait for the Turnstile token if it has not arrived yet, then the action runs.
+    gate.allow(event)
   }
 
-  const invalid = (name: keyof Values) => Boolean(errors[name])
-  const describe = (name: keyof Values) => (errors[name] ? `${fieldId(name)}-error` : undefined)
+  const invalid = (name: keyof Values) => Boolean(shownErrors[name])
+  const describe = (name: keyof Values) =>
+    shownErrors[name] ? `${fieldId(name)}-error` : undefined
   const error = (name: keyof Values) =>
-    errors[name] ? (
+    shownErrors[name] ? (
       <span className="field__error" id={`${fieldId(name)}-error`}>
-        {errors[name]}
+        {shownErrors[name]}
       </span>
     ) : null
 
   return (
-    <form ref={formRef} className="eform" noValidate onSubmit={onSubmit}>
+    <form ref={formRef} action={formAction} className="eform" noValidate onSubmit={onSubmit}>
       {heading ? <h3>{heading}</h3> : null}
-      {Object.values(errors).some(Boolean) ? (
+      {Object.values(shownErrors).some(Boolean) ? (
         <p className="eform__summary" role="alert">
           {L.errorsIntro}
         </p>
@@ -217,7 +238,7 @@ export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
             >
               <option value="">{L.anyRoom}</option>
               {rooms.map((room) => (
-                <option key={room.key} value={room.key}>
+                <option key={room.key} value={room.name}>
                   {room.name}
                 </option>
               ))}
@@ -229,13 +250,13 @@ export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
             <label htmlFor={fieldId('packageKey')}>{L.package}</label>
             <select
               id={fieldId('packageKey')}
-              name="packageKey"
+              name="package"
               value={values.packageKey}
               onChange={(e) => set('packageKey', e.target.value)}
             >
               <option value="">{L.noPackage}</option>
               {packages.map((pkg) => (
-                <option key={pkg.key} value={pkg.key}>
+                <option key={pkg.key} value={pkg.name}>
                   {pkg.name}
                 </option>
               ))}
@@ -320,17 +341,42 @@ export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
           type="checkbox"
           onChange={(e) => set('consent', e.target.checked)}
         />
-        <label htmlFor={fieldId('consent')}>{L.consent}</label>
+        <label htmlFor={fieldId('consent')}>
+          {L.consent} {L.privacyBefore} <Link href="/privacy">{L.privacyLink}</Link>.
+        </label>
         {error('consent')}
       </div>
-      <button className="btn" disabled={sending} type="submit">
-        {sending ? L.sending : L.send}
+      {gate.hydrated ? <input name="js" type="hidden" value="1" /> : null}
+      <Turnstile onToken={gate.onToken} resetKey={gate.resetKey} siteKey={turnstileSiteKey} />
+      <button className="btn" disabled={sending || gate.waiting} type="submit">
+        {sending || gate.waiting ? L.sending : L.send}
       </button>
 
-      {result ? (
+      <div aria-live="polite" role="status">
+        {state.status === 'success' ? (
+          <div className="eform__result eform__result--ok">
+            <b>{L.successTitle}</b>
+            <p>{L.successText}</p>
+            <p>
+              {L.reference} <strong>{state.reference}</strong>
+            </p>
+          </div>
+        ) : null}
+      </div>
+      {state.status === 'verification' ||
+      state.status === 'rate-limited' ||
+      state.status === 'error' ? (
         <div className="eform__result" role="alert">
-          <b>{result.code === 'not-available' ? L.notAvailableTitle : L.failedTitle}</b>
-          <p>{result.code === 'not-available' ? L.notAvailableText : L.failedText}</p>
+          <b>{L.failedTitle}</b>
+          <p>
+            {state.status === 'rate-limited'
+              ? fill(L.rateLimited, {
+                  minutes: Math.max(1, Math.ceil(state.retryAfterSeconds / 60)),
+                })
+              : state.status === 'verification'
+                ? L.verificationFailed
+                : L.failedText}
+          </p>
           <ul>
             {contact.phone.href ? (
               <li>
@@ -341,11 +387,6 @@ export function EnquiryForm({ heading, rooms, packages, contact }: Props) {
             ) : null}
             <li>
               <a href={contact.email.href}>{contact.email.address}</a>
-            </li>
-            <li>
-              <a href={contact.website.href} rel="noopener noreferrer" target="_blank">
-                {contact.website.label}
-              </a>
             </li>
           </ul>
         </div>

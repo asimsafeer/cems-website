@@ -21,6 +21,7 @@ import { join } from 'node:path'
 import config from '@payload-config'
 import { assertSafeToSeed } from '../src/lib/seedGuard'
 import { seedBusinessPages } from './lib/seedBusinesses'
+import { seedContactPage } from './lib/seedContact'
 import { seedProjectPages } from './lib/seedProjects'
 import { seedVenuePages } from './lib/seedVenues'
 
@@ -492,6 +493,9 @@ async function main() {
   // The Hospitality and Poultry pages (Phase 6).
   await seedVenuePages(payload, { m, biz, upsert, ctx })
 
+  // The Contact page (Phase 8).
+  await seedContactPage(payload, { upsert, ctx })
+
   // Projects, case studies and documents (Phase 7).
   await seedProjectPages(payload, { m, biz, upsert, ctx })
 
@@ -500,6 +504,11 @@ async function main() {
   await db
     .execute(sql`DELETE FROM "media" WHERE "filename" LIKE 'pages-seed-%'`)
     .catch(() => undefined)
+
+  // A global has no row until it is first read. The build renders pages in parallel, and several
+  // of them read the Solar estimator at once; on an empty database that race made the Energy page
+  // a 404 in the build. Create the row now, in order.
+  await payload.findGlobal({ slug: 'solar-estimator', depth: 0 })
 
   console.log('seed:pages OK')
   process.exit(0)
