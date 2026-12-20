@@ -2596,6 +2596,11 @@ export interface Enquiry {
  */
 export interface Application {
   id: number;
+  /**
+   * Shown to the applicant.
+   */
+  reference: string;
+  fingerprint?: string | null;
   status: 'new' | 'shortlisted' | 'interview' | 'rejected' | 'hired';
   name: string;
   email: string;
@@ -2622,6 +2627,9 @@ export interface Application {
   delivery?: {
     state?: ('pending' | 'sent' | 'failed') | null;
     lastError?: string | null;
+    notificationSent?: boolean | null;
+    autoReplySent?: boolean | null;
+    attempts?: number | null;
   };
   source?: {
     ipHash?: string | null;
@@ -4706,6 +4714,8 @@ export interface EnquiriesSelect<T extends boolean = true> {
  * via the `definition` "applications_select".
  */
 export interface ApplicationsSelect<T extends boolean = true> {
+  reference?: T;
+  fingerprint?: T;
   status?: T;
   name?: T;
   email?: T;
@@ -4732,6 +4742,9 @@ export interface ApplicationsSelect<T extends boolean = true> {
     | {
         state?: T;
         lastError?: T;
+        notificationSent?: T;
+        autoReplySent?: T;
+        attempts?: T;
       };
   source?:
     | T
@@ -5415,6 +5428,10 @@ export interface SiteSetting {
    * Optional Google Maps link for "Get directions". No API key is used.
    */
   directionsUrl?: string | null;
+  /**
+   * Where new job applications are sent (a link to the application, never the CV itself). Empty uses the main email address.
+   */
+  hrEmail?: string | null;
   /**
    * Told when an enquiry is saved but its emails could not be sent. Empty uses the main email address.
    */
@@ -6325,6 +6342,15 @@ export interface CareersPage {
     heading?: string | null;
     lead?: string | null;
   };
+  /**
+   * Shown with the reference number. Say what happens next.
+   */
+  successMessage?: string | null;
+  errorMessage?: string | null;
+  /**
+   * Added to the email the applicant receives, for example how long a reply takes. Leave empty to say nothing about timing.
+   */
+  autoReplyWording?: string | null;
   cta?: {
     heading?: string | null;
     text?: string | null;
@@ -6476,6 +6502,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   officeHours?: T;
   whatsapp?: T;
   directionsUrl?: T;
+  hrEmail?: T;
   adminAlertEmail?: T;
   retentionMonths?: T;
   socials?:
@@ -7274,6 +7301,9 @@ export interface CareersPageSelect<T extends boolean = true> {
         heading?: T;
         lead?: T;
       };
+  successMessage?: T;
+  errorMessage?: T;
+  autoReplyWording?: T;
   cta?:
     | T
     | {

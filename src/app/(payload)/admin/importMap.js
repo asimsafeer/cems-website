@@ -13,6 +13,8 @@ import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c08
 import { SlugField as SlugField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
 import { RedactionBanner as RedactionBanner_068cd20ec2c81491f8e9d9a0ed879811 } from '@/components/admin/RedactionBanner'
 import { EnquiryExport as EnquiryExport_591504da821fd73b94315bfe67a7a577 } from '@/components/admin/EnquiryExport'
+import { CvLink as CvLink_7829ff11870f0259a46f3c07b6548475 } from '@/components/admin/CvLink'
+import { ApplicationExport as ApplicationExport_78c6d0ee40cdd47caf3794290a58c2f4 } from '@/components/admin/ApplicationExport'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -49,6 +51,8 @@ export const importMap = {
   "@payloadcms/next/client#SlugField": SlugField_2b8867833a34864a02ddf429b0728a40,
   "@/components/admin/RedactionBanner#RedactionBanner": RedactionBanner_068cd20ec2c81491f8e9d9a0ed879811,
   "@/components/admin/EnquiryExport#EnquiryExport": EnquiryExport_591504da821fd73b94315bfe67a7a577,
+  "@/components/admin/CvLink#CvLink": CvLink_7829ff11870f0259a46f3c07b6548475,
+  "@/components/admin/ApplicationExport#ApplicationExport": ApplicationExport_78c6d0ee40cdd47caf3794290a58c2f4,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/next/rsc#FolderTableCell": FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1,

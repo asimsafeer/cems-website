@@ -60,6 +60,15 @@ export const SiteSettings: GlobalConfig = {
       admin: { description: 'Optional Google Maps link for "Get directions". No API key is used.' },
     },
     {
+      name: 'hrEmail',
+      type: 'email',
+      label: 'Address for job applications',
+      admin: {
+        description:
+          'Where new job applications are sent (a link to the application, never the CV itself). Empty uses the main email address.',
+      },
+    },
+    {
       name: 'adminAlertEmail',
       type: 'email',
       label: 'Address for delivery alerts',

@@ -36,7 +36,7 @@ function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name)
     if (statSync(full).isDirectory()) {
-      if (name === 'node_modules' || name === '.next') continue
+      if (name === 'node_modules' || name.startsWith('.next')) continue
       walk(full, out)
     } else if (EXTENSIONS.test(name) && !name.endsWith('.d.ts')) {
       out.push(full)

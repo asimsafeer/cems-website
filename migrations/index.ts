@@ -19,6 +19,7 @@ import * as migration_20261217_100341_phase6_hotel_distance_heading from './2026
 import * as migration_20261218_091757_phase7_projects from './20261218_091757_phase7_projects';
 import * as migration_20261220_060745_phase8_drop_delivery from './20261220_060745_phase8_drop_delivery';
 import * as migration_20261220_060752_phase8_enquiry_fields from './20261220_060752_phase8_enquiry_fields';
+import * as migration_20261220_140203_phase8_applications_careers from './20261220_140203_phase8_applications_careers';
 
 export const migrations = [
   {
@@ -124,6 +125,11 @@ export const migrations = [
   {
     up: migration_20261220_060752_phase8_enquiry_fields.up,
     down: migration_20261220_060752_phase8_enquiry_fields.down,
-    name: '20261220_060752_phase8_enquiry_fields'
+    name: '20261220_060752_phase8_enquiry_fields',
+  },
+  {
+    up: migration_20261220_140203_phase8_applications_careers.up,
+    down: migration_20261220_140203_phase8_applications_careers.down,
+    name: '20261220_140203_phase8_applications_careers'
   },
 ];
