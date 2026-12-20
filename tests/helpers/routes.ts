@@ -2,6 +2,8 @@
 export const PUBLIC_ROUTES = [
   '/',
   '/about',
+  '/team',
+  '/careers',
   '/contact',
   '/privacy',
   '/projects',

@@ -22,6 +22,7 @@ import config from '@payload-config'
 import { assertSafeToSeed } from '../src/lib/seedGuard'
 import { seedBusinessPages } from './lib/seedBusinesses'
 import { seedContactPage } from './lib/seedContact'
+import { seedTeamAndCareers } from './lib/seedTeam'
 import { seedProjectPages } from './lib/seedProjects'
 import { seedVenuePages } from './lib/seedVenues'
 
@@ -495,6 +496,9 @@ async function main() {
 
   // The Contact page (Phase 8).
   await seedContactPage(payload, { upsert, ctx })
+
+  // The Team and Careers pages (Phase 8).
+  await seedTeamAndCareers(payload, { upsert, ctx, biz })
 
   // Projects, case studies and documents (Phase 7).
   await seedProjectPages(payload, { m, biz, upsert, ctx })

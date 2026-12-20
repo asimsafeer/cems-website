@@ -10,6 +10,7 @@ import {
 import { importBusinesses } from './steps/businesses'
 import {
   importAbout,
+  importCareersPage,
   importContactPage,
   importHome,
   importProjectsPage,
@@ -81,6 +82,7 @@ export const STEPS: Step[] = [
   { name: 'home', collections: ['home'], run: importHome },
   { name: 'about', collections: ['about'], run: importAbout },
   { name: 'team-page', collections: ['team-page'], run: importTeamPage },
+  { name: 'careers-page', collections: ['careers-page'], run: importCareersPage },
   { name: 'contact-page', collections: ['contact-page'], run: importContactPage },
   { name: 'projects-page', collections: ['projects-page'], run: importProjectsPage },
   { name: 'redirects', collections: ['redirects'], run: importRedirects },

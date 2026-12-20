@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const DYNAMIC_ON_PURPOSE: Record<string, string> = {
+  '/careers': 'the form carries a signed token that expires, so the page is rendered per request',
   '/contact':
     'reads the query string (prefill from the estimator and package links) and issues a one-time form token',
   '/search': 'template search page, noindex, reads the query string',

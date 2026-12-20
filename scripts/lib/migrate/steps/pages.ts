@@ -347,19 +347,60 @@ export async function importTeamPage(m: Migration): Promise<void> {
     everyone: heading('team', 'everyone'),
     join: {
       heading: join.heading,
-      button: button(join.buttons[0]?.text, '/contact#enquiry', m, 'team.join.button'),
+      button: button(join.buttons[0]?.text, '/careers', m, 'team.join.button'),
     },
   })
   m.changes.push({
     path: 'global/team-page.join.button',
     rule: 'legacy-link',
     before: '#footer (Get in touch)',
-    after: '/contact#enquiry',
+    after: '/careers',
   })
   m.flag(
     'Team',
     'Dot map heading',
     'The "Everyone at CEMS" lead says "325 people" in its own words; the prototype computes 325 from the data while Home says 320+ (decision D7).',
+  )
+}
+
+/**
+ * The Careers page has no counterpart in the prototype, so its copy is written here (plain, short,
+ * nothing that is not true) and flagged for CEMS to read. Jobs are entered by editors in the admin.
+ */
+export async function importCareersPage(m: Migration): Promise<void> {
+  await m.upsertGlobal('careers-page', {
+    hero: {
+      title: 'Build things that',
+      titleAccent: 'keep running.',
+      lead: 'Join the engineers, operators and hosts who look after power, buildings, transport and people across Pakistan.',
+    },
+    roles: {
+      eyebrow: 'Open positions',
+      heading: 'Where we are hiring',
+      lead: 'Every role below is open now. Choose one, or send a general application.',
+    },
+    noRolesText:
+      'We have no open positions at the moment. Send a general application and we will keep it for the next opening.',
+    apply: {
+      eyebrow: 'Apply',
+      heading: 'Send your application',
+      lead: 'Tell us who you are and attach your CV as a PDF. A person on the hiring team reads every application.',
+    },
+    successMessage:
+      'The hiring team will read your application and reply to the email address you gave.',
+    errorMessage:
+      'Something went wrong on our side. Your details are still in the form. Please try again.',
+    autoReplyWording: '',
+    cta: {
+      heading: 'Not sure where you fit?',
+      text: 'Write to us and tell us what you do best.',
+      button: { label: 'Contact us', href: '/contact#enquiry' },
+    },
+  })
+  m.flag(
+    'Careers',
+    'Page copy',
+    'The Careers page is new (not in the prototype). Its wording is a draft for CEMS to read and change in the admin; the reply time in the confirmation email is left empty until CEMS states one.',
   )
 }
 

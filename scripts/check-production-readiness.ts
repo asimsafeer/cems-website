@@ -65,6 +65,11 @@ check(
   'ENABLE_COMPONENT_LAB=1 must not be set in production',
 )
 check(
+  !get('CV_CAPTURE'),
+  'CV capture is off (CVs go to R2)',
+  'CV_CAPTURE is set: CV files would not be stored',
+)
+check(
   !get('EMAIL_CAPTURE'),
   'email capture is off (real emails are sent)',
   'EMAIL_CAPTURE is set: no email would be sent',

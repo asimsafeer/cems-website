@@ -8,7 +8,15 @@ import { absoluteUrl } from './site'
 export type SitemapEntry = { path: string; lastModified?: string | Date | null }
 
 /** Pages that exist as fixed routes. */
-export const STATIC_PATHS = ['/', '/about', '/projects', '/contact', '/privacy'] as const
+export const STATIC_PATHS = [
+  '/',
+  '/about',
+  '/team',
+  '/projects',
+  '/careers',
+  '/contact',
+  '/privacy',
+] as const
 
 const COLLECTIONS: { slug: 'businesses' | 'projects' | 'case-studies' | 'pages'; base: string }[] =
   [

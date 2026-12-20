@@ -19,6 +19,8 @@ const FIXED = [
   '/businesses/hospitality',
   '/businesses/poultry',
   '/projects',
+  '/team',
+  '/careers',
   '/contact',
   '/privacy',
   '/no-such-page/at-all',
