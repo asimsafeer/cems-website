@@ -96,6 +96,7 @@ export interface Config {
     'cycle-steps': CycleStep;
     enquiries: Enquiry;
     applications: Application;
+    'rate-limits': RateLimit;
     media: Media;
     users: User;
     pages: Page;
@@ -147,6 +148,7 @@ export interface Config {
     'cycle-steps': CycleStepsSelect<false> | CycleStepsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
+    'rate-limits': RateLimitsSelect<false> | RateLimitsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -181,6 +183,7 @@ export interface Config {
     'privacy-page': PrivacyPage;
     header: Header;
     footer: Footer;
+    'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -196,6 +199,7 @@ export interface Config {
     'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -205,6 +209,8 @@ export interface Config {
   user: User;
   jobs: {
     tasks: {
+      sendSubmissionEmails: TaskSendSubmissionEmails;
+      purgeOldSubmissions: TaskPurgeOldSubmissions;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -2522,6 +2528,11 @@ export interface CycleStep {
  */
 export interface Enquiry {
   id: number;
+  /**
+   * Shown to the sender.
+   */
+  reference: string;
+  fingerprint?: string | null;
   status: 'new' | 'in-progress' | 'replied' | 'closed' | 'spam';
   name: string;
   organisation?: string | null;
@@ -2535,6 +2546,7 @@ export interface Enquiry {
     checkOut?: string | null;
     guests?: number | null;
     roomType?: string | null;
+    package?: string | null;
   };
   /**
    * Filled when the visitor came from the Energy solar estimator.
@@ -2542,17 +2554,25 @@ export interface Enquiry {
   estimate?: string | null;
   consent: {
     given: boolean;
+    text?: string | null;
     at: string;
   };
   /**
-   * Whether the notification and the auto-reply went out. The enquiry is saved either way.
+   * Whether the notification went to the business inbox. The enquiry is saved either way.
    */
-  delivery?: {
-    state?: ('pending' | 'sent' | 'failed') | null;
-    attempts?: number | null;
-    lastError?: string | null;
+  notification?: {
+    status?: ('pending' | 'sent' | 'failed') | null;
+    to?: string | null;
     sentAt?: string | null;
+    error?: string | null;
   };
+  autoReply?: {
+    status?: ('pending' | 'sent' | 'failed') | null;
+    to?: string | null;
+    sentAt?: string | null;
+    error?: string | null;
+  };
+  attempts?: number | null;
   /**
    * For spam checks. The address is stored only as a one-way hash.
    */
@@ -2611,6 +2631,18 @@ export interface Application {
    * For the hiring team only.
    */
   internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rate-limits".
+ */
+export interface RateLimit {
+  id: number;
+  key: string;
+  count: number;
+  expiresAt: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -3097,7 +3129,7 @@ export interface Form {
 export interface Redirect {
   id: number;
   /**
-   * You will need to rebuild the website when changing this field.
+   * The old address, starting with / (for example /old-page). Saved changes take effect within about a minute; no rebuild is needed.
    */
   from: string;
   to?: {
@@ -3233,7 +3265,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'schedulePublish';
+        taskSlug: 'inline' | 'sendSubmissionEmails' | 'purgeOldSubmissions' | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -3266,10 +3298,19 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'sendSubmissionEmails' | 'purgeOldSubmissions' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
+  meta?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3395,6 +3436,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'applications';
         value: number | Application;
+      } | null)
+    | ({
+        relationTo: 'rate-limits';
+        value: number | RateLimit;
       } | null)
     | ({
         relationTo: 'media';
@@ -4601,6 +4646,8 @@ export interface CycleStepsSelect<T extends boolean = true> {
  * via the `definition` "enquiries_select".
  */
 export interface EnquiriesSelect<T extends boolean = true> {
+  reference?: T;
+  fingerprint?: T;
   status?: T;
   name?: T;
   organisation?: T;
@@ -4616,22 +4663,33 @@ export interface EnquiriesSelect<T extends boolean = true> {
         checkOut?: T;
         guests?: T;
         roomType?: T;
+        package?: T;
       };
   estimate?: T;
   consent?:
     | T
     | {
         given?: T;
+        text?: T;
         at?: T;
       };
-  delivery?:
+  notification?:
     | T
     | {
-        state?: T;
-        attempts?: T;
-        lastError?: T;
+        status?: T;
+        to?: T;
         sentAt?: T;
+        error?: T;
       };
+  autoReply?:
+    | T
+    | {
+        status?: T;
+        to?: T;
+        sentAt?: T;
+        error?: T;
+      };
+  attempts?: T;
   source?:
     | T
     | {
@@ -4682,6 +4740,17 @@ export interface ApplicationsSelect<T extends boolean = true> {
         userAgent?: T;
       };
   internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rate-limits_select".
+ */
+export interface RateLimitsSelect<T extends boolean = true> {
+  key?: T;
+  count?: T;
+  expiresAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -5264,6 +5333,7 @@ export interface PayloadJobsSelect<T extends boolean = true> {
   queue?: T;
   waitUntil?: T;
   processing?: T;
+  meta?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -5345,6 +5415,14 @@ export interface SiteSetting {
    * Optional Google Maps link for "Get directions". No API key is used.
    */
   directionsUrl?: string | null;
+  /**
+   * Told when an enquiry is saved but its emails could not be sent. Empty uses the main email address.
+   */
+  adminAlertEmail?: string | null;
+  /**
+   * Older enquiries and applications, and any CV files, are deleted automatically.
+   */
+  retentionMonths?: number | null;
   /**
    * LinkedIn, Facebook and Instagram only.
    */
@@ -6012,9 +6090,18 @@ export interface ContactPage {
     | {
         business: 'energy' | 'mep' | 'om' | 'hospitality' | 'poultry' | 'unsure' | 'careers';
         text: string;
+        /**
+         * Subject of the notification email for this business, for example "New CEMS Energy enquiry".
+         */
+        subject?: string | null;
+        messagePlaceholder?: string | null;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Added to the confirmation email, for example how soon the team replies. Leave empty to say nothing about timing.
+   */
+  autoReplyWording?: string | null;
   successMessage?: string | null;
   errorMessage?: string | null;
   social?: {
@@ -6358,6 +6445,24 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats".
+ */
+export interface PayloadJobsStat {
+  id: number;
+  stats?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -6371,6 +6476,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   officeHours?: T;
   whatsapp?: T;
   directionsUrl?: T;
+  adminAlertEmail?: T;
+  retentionMonths?: T;
   socials?:
     | T
     | {
@@ -6960,8 +7067,11 @@ export interface ContactPageSelect<T extends boolean = true> {
     | {
         business?: T;
         text?: T;
+        subject?: T;
+        messagePlaceholder?: T;
         id?: T;
       };
+  autoReplyWording?: T;
   successMessage?: T;
   errorMessage?: T;
   social?:
@@ -7256,6 +7366,16 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats_select".
+ */
+export interface PayloadJobsStatsSelect<T extends boolean = true> {
+  stats?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "needs-attention_widget".
  */
 export interface NeedsAttentionWidget {
@@ -7273,6 +7393,29 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSendSubmissionEmails".
+ */
+export interface TaskSendSubmissionEmails {
+  input: {
+    collection: string;
+    id: string;
+  };
+  output: {
+    state?: string | null;
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskPurgeOldSubmissions".
+ */
+export interface TaskPurgeOldSubmissions {
+  input?: unknown;
+  output: {
+    deleted?: number | null;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

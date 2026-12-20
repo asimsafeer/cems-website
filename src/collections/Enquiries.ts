@@ -1,27 +1,47 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Field } from 'payload'
 
 import { isAdmin, isAdminOrViewer, never } from '@/access/roles'
+import { ENQUIRY_BUSINESSES, ENQUIRY_TYPES } from '@/lib/enquiry/options'
 
 /** Submitted data cannot be edited afterwards, not even through the API. Only status and notes change. */
 const lockedOnUpdate = { update: () => false }
 
-/** Business choices on the Contact form. Order matches the form. */
-export const ENQUIRY_BUSINESSES = [
-  { label: 'CEMS Energy', value: 'energy' },
-  { label: 'CEMS MEP', value: 'mep' },
-  { label: 'CEMS O&M', value: 'om' },
-  { label: 'Florid Hotel Kalam', value: 'hospitality' },
-  { label: 'CEMS Poultry', value: 'poultry' },
-  { label: 'Not sure', value: 'unsure' },
-]
+export { ENQUIRY_BUSINESSES, ENQUIRY_TYPES }
 
-export const ENQUIRY_TYPES = [
-  { label: 'New project', value: 'project' },
-  { label: 'Partnership or frame agreement', value: 'partnership' },
-  { label: 'Supply or purchase', value: 'supply' },
-  { label: 'Hotel booking', value: 'hotel' },
-  { label: 'Careers', value: 'careers' },
-  { label: 'Something else', value: 'other' },
+const deliveryFields = (): Field[] => [
+  {
+    name: 'status',
+    type: 'select',
+    defaultValue: 'pending',
+    options: [
+      { label: 'Pending', value: 'pending' },
+      { label: 'Sent', value: 'sent' },
+      { label: 'Failed', value: 'failed' },
+    ],
+    access: lockedOnUpdate,
+    admin: { readOnly: true },
+  },
+  {
+    name: 'to',
+    type: 'text',
+    label: 'Sent to',
+    access: lockedOnUpdate,
+    admin: { readOnly: true },
+  },
+  {
+    name: 'sentAt',
+    type: 'date',
+    label: 'Sent at',
+    access: lockedOnUpdate,
+    admin: { readOnly: true },
+  },
+  {
+    name: 'error',
+    type: 'text',
+    label: 'Reason it failed',
+    access: lockedOnUpdate,
+    admin: { readOnly: true },
+  },
 ]
 
 /**
@@ -40,13 +60,31 @@ export const Enquiries: CollectionConfig = {
   admin: {
     group: 'Enquiries',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'email', 'business', 'type', 'status', 'createdAt'],
-    listSearchableFields: ['name', 'email', 'organisation', 'message'],
+    components: { beforeListTable: ['@/components/admin/EnquiryExport#EnquiryExport'] },
+    defaultColumns: ['reference', 'name', 'email', 'business', 'type', 'status', 'createdAt'],
+    listSearchableFields: ['reference', 'name', 'email', 'organisation', 'message'],
     description:
       'Messages from the website forms. Change the status and add notes; the sender’s details are read-only.',
   },
   defaultSort: '-createdAt',
   fields: [
+    {
+      name: 'reference',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      label: 'Reference',
+      access: lockedOnUpdate,
+      admin: { readOnly: true, position: 'sidebar', description: 'Shown to the sender.' },
+    },
+    {
+      name: 'fingerprint',
+      type: 'text',
+      index: true,
+      access: { read: () => false, update: () => false },
+      admin: { hidden: true },
+    },
     {
       name: 'status',
       type: 'select',
@@ -109,7 +147,7 @@ export const Enquiries: CollectionConfig = {
           name: 'business',
           type: 'select',
           required: true,
-          options: ENQUIRY_BUSINESSES,
+          options: [...ENQUIRY_BUSINESSES],
           label: 'Business of interest',
           access: lockedOnUpdate,
           admin: { readOnly: true, width: '50%' },
@@ -118,7 +156,7 @@ export const Enquiries: CollectionConfig = {
           name: 'type',
           type: 'select',
           required: true,
-          options: ENQUIRY_TYPES,
+          options: [...ENQUIRY_TYPES],
           label: 'Enquiry type',
           access: lockedOnUpdate,
           admin: { readOnly: true, width: '50%' },
@@ -170,6 +208,13 @@ export const Enquiries: CollectionConfig = {
           access: lockedOnUpdate,
           admin: { readOnly: true },
         },
+        {
+          name: 'package',
+          type: 'text',
+          label: 'Package',
+          access: lockedOnUpdate,
+          admin: { readOnly: true },
+        },
       ],
     },
     {
@@ -196,6 +241,13 @@ export const Enquiries: CollectionConfig = {
           admin: { readOnly: true },
         },
         {
+          name: 'text',
+          type: 'text',
+          label: 'Wording agreed to',
+          access: lockedOnUpdate,
+          admin: { readOnly: true },
+        },
+        {
           name: 'at',
           type: 'date',
           required: true,
@@ -206,48 +258,28 @@ export const Enquiries: CollectionConfig = {
       ],
     },
     {
-      name: 'delivery',
+      name: 'notification',
       type: 'group',
-      label: 'Email delivery',
+      label: 'Email to the team',
       admin: {
         description:
-          'Whether the notification and the auto-reply went out. The enquiry is saved either way.',
+          'Whether the notification went to the business inbox. The enquiry is saved either way.',
       },
-      fields: [
-        {
-          name: 'state',
-          type: 'select',
-          defaultValue: 'pending',
-          options: [
-            { label: 'Pending', value: 'pending' },
-            { label: 'Sent', value: 'sent' },
-            { label: 'Failed', value: 'failed' },
-          ],
-          access: lockedOnUpdate,
-          admin: { readOnly: true },
-        },
-        {
-          name: 'attempts',
-          type: 'number',
-          defaultValue: 0,
-          access: lockedOnUpdate,
-          admin: { readOnly: true },
-        },
-        {
-          name: 'lastError',
-          type: 'text',
-          label: 'Last error',
-          access: lockedOnUpdate,
-          admin: { readOnly: true },
-        },
-        {
-          name: 'sentAt',
-          type: 'date',
-          label: 'Sent at',
-          access: lockedOnUpdate,
-          admin: { readOnly: true },
-        },
-      ],
+      fields: deliveryFields(),
+    },
+    {
+      name: 'autoReply',
+      type: 'group',
+      label: 'Auto-reply to the sender',
+      fields: deliveryFields(),
+    },
+    {
+      name: 'attempts',
+      type: 'number',
+      defaultValue: 0,
+      label: 'Delivery attempts',
+      access: lockedOnUpdate,
+      admin: { readOnly: true, position: 'sidebar' },
     },
     {
       name: 'source',

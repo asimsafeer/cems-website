@@ -17,6 +17,8 @@ import * as migration_20261217_035900_phase5_section_nav_labels from './20261217
 import * as migration_20261217_095741_phase6_venues from './20261217_095741_phase6_venues';
 import * as migration_20261217_100341_phase6_hotel_distance_heading from './20261217_100341_phase6_hotel_distance_heading';
 import * as migration_20261218_091757_phase7_projects from './20261218_091757_phase7_projects';
+import * as migration_20261220_060745_phase8_drop_delivery from './20261220_060745_phase8_drop_delivery';
+import * as migration_20261220_060752_phase8_enquiry_fields from './20261220_060752_phase8_enquiry_fields';
 
 export const migrations = [
   {
@@ -112,6 +114,16 @@ export const migrations = [
   {
     up: migration_20261218_091757_phase7_projects.up,
     down: migration_20261218_091757_phase7_projects.down,
-    name: '20261218_091757_phase7_projects'
+    name: '20261218_091757_phase7_projects',
+  },
+  {
+    up: migration_20261220_060745_phase8_drop_delivery.up,
+    down: migration_20261220_060745_phase8_drop_delivery.down,
+    name: '20261220_060745_phase8_drop_delivery',
+  },
+  {
+    up: migration_20261220_060752_phase8_enquiry_fields.up,
+    down: migration_20261220_060752_phase8_enquiry_fields.down,
+    name: '20261220_060752_phase8_enquiry_fields'
   },
 ];

@@ -397,7 +397,30 @@ export const ContactPage = pageGlobal({
           ],
         },
         { name: 'text', type: 'textarea', required: true, label: 'Guidance' },
+        {
+          name: 'subject',
+          type: 'text',
+          label: 'Email subject for the team',
+          admin: {
+            description:
+              'Subject of the notification email for this business, for example "New CEMS Energy enquiry".',
+          },
+        },
+        {
+          name: 'messagePlaceholder',
+          type: 'text',
+          label: 'Hint inside the message box',
+        },
       ],
+    },
+    {
+      name: 'autoReplyWording',
+      type: 'textarea',
+      label: 'Auto-reply: what happens next',
+      admin: {
+        description:
+          'Added to the confirmation email, for example how soon the team replies. Leave empty to say nothing about timing.',
+      },
     },
     { name: 'successMessage', type: 'textarea', label: 'Message shown after sending' },
     { name: 'errorMessage', type: 'textarea', label: 'Message shown if sending fails' },
