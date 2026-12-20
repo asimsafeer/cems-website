@@ -11,6 +11,8 @@ const isPending = (path: string) =>
 for (const start of [
   '/',
   '/about',
+  '/contact',
+  '/privacy',
   '/businesses/energy',
   '/businesses/mep',
   '/businesses/om',

@@ -59,6 +59,8 @@ const PUBLISHED_ONLY = [
 const PRIVATE_SUBMISSIONS = ['enquiries', 'applications']
 /** Admin only. */
 const ADMIN_ONLY = ['redirects', 'payload-jobs', 'form-submissions']
+/** Counters written with raw SQL by the form pipeline; nobody reads or writes them through the API, admins included. */
+const NOBODY = ['rate-limits']
 /** Signed-in only; a user sees only themselves (admins see everyone). */
 const SELF = ['users']
 
@@ -69,6 +71,7 @@ for (const slug of PUBLISHED_ONLY)
 for (const slug of PRIVATE_SUBMISSIONS)
   READ[slug] = { anonymous: 403, editor: 403, viewer: 200, admin: 200 }
 for (const slug of ADMIN_ONLY) READ[slug] = { anonymous: 403, editor: 403, viewer: 403, admin: 200 }
+for (const slug of NOBODY) READ[slug] = { anonymous: 403, editor: 403, viewer: 403, admin: 403 }
 for (const slug of SELF) READ[slug] = { anonymous: 403, editor: 200, viewer: 200, admin: 200 }
 
 /** Collections the matrix deliberately does not cover (Payload's own bookkeeping, plugin output). */
@@ -365,7 +368,8 @@ describe('page globals', () => {
 describe('globals read access', () => {
   it('lets everyone read the public globals', async () => {
     const built = await config
-    for (const global of built.globals) {
+    // Payload's own bookkeeping globals (for example the job schedule stats) are admin only.
+    for (const global of built.globals.filter((g) => !g.slug.startsWith('payload-'))) {
       for (const role of ROLES) {
         const result = await rest('GET', `globals/${global.slug}`, { token: tokens[role] })
         expect(result.status, `${global.slug} as ${role}`).toBe(200)

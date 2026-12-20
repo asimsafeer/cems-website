@@ -16,6 +16,7 @@ const valid: Record<string, string> = {
   R2_PUBLIC_URL: 'https://media.example.org',
   RESEND_API_KEY: 're_x',
   EMAIL_FROM: 'no-reply@example.org',
+  IP_HASH_SALT: 'd'.repeat(16),
   TURNSTILE_SITE_KEY: 'site',
   TURNSTILE_SECRET_KEY: 'secret',
 }

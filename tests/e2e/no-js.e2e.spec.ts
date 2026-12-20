@@ -8,6 +8,8 @@ test.describe('Pages are visible without JavaScript', () => {
   for (const path of [
     '/',
     '/about',
+    '/contact',
+    '/privacy',
     '/businesses/energy',
     '/businesses/hospitality',
     '/businesses/poultry',
