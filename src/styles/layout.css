@@ -96,6 +96,16 @@
     transform 0.2s;
 }
 
+/* On a narrow screen (or with widened text spacing) a long label wraps inside the button instead of pushing the page sideways. */
+@media (max-width: 480px) {
+  .btn {
+    max-width: 100%;
+    padding-block: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .btn:hover {
   background: var(--orange-deep);
   color: var(--white);

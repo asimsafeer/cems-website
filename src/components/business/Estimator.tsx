@@ -1,7 +1,8 @@
 'use client'
 
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 
+import { trackEvent } from '@/lib/analytics'
 import { LiveRegion } from '@/components/ui/LiveRegion'
 import { Button } from '@/components/ui/primitives'
 import {
@@ -39,6 +40,7 @@ export function Estimator({ data }: { data: EstimatorData }) {
   )
   const [message, setMessage] = useState<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
+  const used = useRef(false)
 
   const cover = covers[coverIndex] ?? firstCover
   const result = useMemo(
@@ -88,7 +90,15 @@ export function Estimator({ data }: { data: EstimatorData }) {
           id="estimate-h"
           section={{ eyebrow: data.eyebrow, heading: data.heading, lead: data.lead }}
         />
-        <div className="est">
+        <div
+          className="est"
+          onChangeCapture={() => {
+            // First change only: the estimator was used (no values are sent).
+            if (used.current) return
+            used.current = true
+            void trackEvent('estimator_used')
+          }}
+        >
           <div className="est__controls">
             <fieldset className="est__group">
               <legend>{LABELS.estimator.building}</legend>
