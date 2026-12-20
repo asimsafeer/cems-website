@@ -43,6 +43,24 @@ Site settings, "Keep enquiries and applications for (months)" (24 by default). T
 
 Use `docs/email-delivery-test.md`. In short: send one enquiry per business from the live site with a real inbox as the sender, and write down the time it was sent, the time the team email arrived, the subject, the reply-to, and whether the auto-reply arrived.
 
-## Not built yet
+## Careers applications and CVs
 
-Careers applications and CV upload (Phase 8, second part), the Team page (third part).
+The Careers page (`/careers`) lists the open jobs and has one application form for a listed job or a general application. It is rendered per visit (the form carries the signed token).
+
+**Open jobs.** A job shows while "Open for applications" is ticked and its closing date has not passed (a job that closes today stays all day). The cached list is renewed at least hourly, and a server check refuses an application for a job that has closed in the meantime. Each job has its own anchor (`/careers#job-12`), a closing date and a full description; "Apply for this role" chooses the job in the form (`/careers?job=12` does the same). With no open jobs the page shows the "no open positions" text from the Careers page settings and the general application.
+
+**The CV.** PDF only, 5 MB at most. Checked three times: in the browser (type and size), when the file is stored, and again by the server when the application is sent, which reads the file's real size and type from storage and its first bytes (`%PDF-`). A file named `.pdf` that is not a PDF is refused and deleted.
+- **With scripts** the browser asks `/careers/upload-url` for a signed ten-minute link (needs the signed form token and the upload rate limit, 10 per 10 minutes) and sends the file straight to private storage, so the platform's request-size limit never applies. Only a signed key goes with the form.
+- **Without scripts** the file travels in the form itself (the action accepts 6 MB). Vercel's own request limit is about 4.5 MB, so a very large file may be refused by the platform before it reaches the site; the form says the file must be a PDF of 5 MB or less.
+- **Storage is private.** Set `R2_PRIVATE_BUCKET` to a bucket that has **no public domain**, with a CORS rule that allows `PUT` from the site's address. If it is empty the CV goes to `R2_BUCKET` under a random key (`cv/<uuid>.pdf`), which is unguessable but sits in a bucket that is served publicly: use a separate bucket in production. `CV_CAPTURE=1` (CI and local only) keeps files in memory instead; it is refused on production.
+- Nobody opens a CV by a public link. In the admin the application page shows "Open the CV", which goes through `/applications/<id>/cv`: it needs an admin or viewer sign-in and redirects to a link that works for one minute.
+
+**What happens next.** Same pipeline as the enquiries (honeypot, Turnstile or the form token, the same rate limits, a reference such as `CEMS-JOB-7K4Q9X`, double-click protection), saved in `applications` with consent and its time. The team email goes to **Site settings, "Address for job applications"** (the main address if empty), with the applicant as reply-to and **no attachment**: it holds the details and a link to the application in the admin (sign-in required). The applicant gets a confirmation from the verified domain, with the wording from Careers page, "Confirmation email wording". Delivery uses the same retry job and the admin alert. If the record cannot be saved, the stored file is deleted.
+
+**Admin.** Applications list with status (new, shortlisted, interview, rejected, hired), notes, search by reference, name, email or job, and "Download CSV" (no CV details). Everything the applicant sent is read-only.
+
+**Retention.** The nightly job also deletes applications past the retention period together with their CV files, and CV files that were uploaded but never sent with a form (older than two days).
+
+## The Team page
+
+`/team` is built from the Units and People lists and the Team page settings. Nothing is typed twice: the leader and unit counts follow the data, and "Everyone at CEMS" counts one dot per distinct person, so someone who is in two units is one dot that lights for both. The headcount shown in the hero is the confirmed figure (decision D7), while the dot map shows the computed number; if they differ, the page tells the truth in each place. A photo shows only when the person's consent is recorded.

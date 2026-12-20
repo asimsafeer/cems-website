@@ -38,6 +38,8 @@ Only **redacted** PDFs. Follow `docs/redaction-checklist.md` for every page: no 
 - **Unpublish** removes it from the site; the draft stays.
 
 ## 8. Enquiries and applications
+Job applications are in the same menu group, under **Job applications**. Open one to read it and click **Open the CV** (a private link that works for a minute). Set its status (new, shortlisted, interview, rejected, hired) and add notes. Application emails go to the address in Settings, "Address for job applications".
+
 Enquiries (left menu) lists every message sent through the website with its status. Each business inbox also gets an email. You can set a status (new, handled, spam), add an internal note and export a CSV. If the dashboard says an enquiry's email failed, answer the sender yourself; the message is safe in the list. Never copy personal details into other tools unless necessary; they are deleted after the retention period set in Settings.
 
 ## 9. Redirects
@@ -54,7 +56,7 @@ Settings, Redirects: when you move or rename a page, add the old address (starti
 ## Training checklist (the editor does this alone, a developer only watches)
 - [ ] Sign in and change the headline sentence on one page; publish; see it on the live site.
 - [ ] Add a project with two photos (alt text and rights filled) and a redacted PDF; publish; open the project page and download the PDF.
-- [ ] Publish a job with a closing date; see it on the Careers page (once that page is live).
+- [ ] Publish a job with a closing date; see it on the Careers page.
 - [ ] Open an enquiry from the Enquiries list, set its status to handled, add a note.
 - [ ] Unpublish the project you added and confirm it is gone from the site.
 - [ ] Add a redirect from `/test-old` to `/about`, check it works, then delete it.

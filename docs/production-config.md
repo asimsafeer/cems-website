@@ -10,10 +10,11 @@ Set these in Vercel (Production environment only). Names and validation: `src/en
 | `DATABASE_URI_UNPOOLED` | Neon **direct** connection string (migrations) |
 | `DATABASE_PUSH` | unset or `false` |
 | `PAYLOAD_SECRET`, `CRON_SECRET`, `PREVIEW_SECRET`, `IP_HASH_SALT` | newly generated, different from every other environment |
+| `R2_PRIVATE_BUCKET` | a second bucket with **no public domain** for applicants' CVs, with a CORS rule allowing `PUT` from the live address; the access key must be able to read and write it |
 | `R2_*` | production bucket, its S3 endpoint, an access key limited to that bucket, public media domain as `R2_PUBLIC_URL` |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | production key; sender on the verified domain |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | a **production** widget created for the live domain (not the test keys) |
-| `ALLOW_FIRST_USER`, `ENABLE_COMPONENT_LAB`, `EMAIL_CAPTURE` | **unset** |
+| `ALLOW_FIRST_USER`, `ENABLE_COMPONENT_LAB`, `EMAIL_CAPTURE`, `CV_CAPTURE` | **unset** |
 
 Generate secrets (any machine with Node): `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
 
@@ -24,6 +25,6 @@ Generate secrets (any machine with Node): `node -e "console.log(require('crypto'
 4. Cloudflare Turnstile: widget for `cemsglobal.org` and `www.cemsglobal.org`.
 5. Resend: add the sending domain; publish the SPF, DKIM and DMARC DNS records Resend shows; wait for "Verified". Send a test to a Gmail and an Outlook inbox, confirm the headers show `dkim=pass`, `spf=pass`, `dmarc=pass`, and that it lands in the inbox, not spam. Record in `docs/email-delivery-test.md`.
 6. Confirm no seed or test data exists (`pnpm check:launch`, and look at Businesses, Projects, People, Enquiries in the admin: no "Seed:" or "Pages:" records).
-7. Per-business inbox addresses (`businesses[].contactEmail`) entered, or the shared address accepted in writing (decision D4).
+7. Per-business inbox addresses (`businesses[].contactEmail`) entered, or the shared address accepted in writing (decision D4). Settings: "Address for job applications" set to the HR inbox; the CV bucket exists, has no public domain and allows `PUT` from the live address (CORS).
 8. Vercel: Pro plan, production domain attached, cron jobs listed (`vercel.json`), Web Analytics on, alerts on.
 9. Run `pnpm check:headers https://<site>` and `pnpm check:seo https://<site>`; scan the home page at securityheaders.com (target A) and a project and the Florid page in Google's Rich Results test.

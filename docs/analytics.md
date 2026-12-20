@@ -12,6 +12,6 @@ Vercel Web Analytics (cookieless, no banner) plus five custom events. The events
 
 Nothing fires before the visitor acts, and no event includes form content. Events only run on the Vercel deployment (`VERCEL` is set), through `src/components/seo/AnalyticsEvents.tsx` (one delegated click listener) and the two forms and the estimator.
 
-The Careers application form belongs to the unfinished part of Phase 8; when it lands, call `trackEvent('application_submitted')` on its success state the same way `ContactForm` does for enquiries.
+`application_submitted` fires from the Careers form's success state, once per accepted application, with no properties.
 
 The privacy notice describes this (see `scripts/lib/seedContact.ts` for the default wording).

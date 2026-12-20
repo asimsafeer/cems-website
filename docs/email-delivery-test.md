@@ -20,3 +20,11 @@ Also check once:
 - [ ] The enquiry reference in the email matches the one shown to the visitor.
 
 This table is empty until someone with access to the real inboxes fills it in: the automated tests cover everything else with a capture mode, but they cannot prove that Resend delivers to a real mailbox.
+
+## Job applications
+
+Send one application from `/careers` with a small PDF. The HR inbox (Site settings, "Address for job applications") must get the note within 60 seconds, with the applicant as reply-to, **no attachment**, and a link that asks for a sign-in; "Open the CV" in the admin must download the PDF. The applicant must get the confirmation.
+
+| Sent at | HR email arrived | No attachment | Link needs sign-in | CV opens in the admin | Auto-reply arrived | Reference | Checked by |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | |

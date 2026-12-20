@@ -9,7 +9,7 @@ Last automated run: 2026-12-20, local production build against a seeded database
 |---|---|---|---|---|
 | 9.1 | Every public route has a unique title, description, canonical, OG and Twitter tags; lengths within limits | AUTO | `pnpm check:seo` (crawl), `tests/int/seo.int.spec.ts` | [ ] |
 | 9.2 | JSON-LD: Organization/LocalBusiness (Home, Contact), Hotel (Florid), BreadcrumbList, CreativeWork (case studies); Hotel data matches the page | AUTO builders and page wiring; validator run HUMAN | `tests/int/seo.int.spec.ts`; paste each page into Google Rich Results test | [ ] |
-| 9.2b | JobPosting JSON-LD on Careers | DEFER until the Careers page exists (unfinished Phase 8); builder `jobPostingLd` is ready | | [ ] |
+| 9.2b | JobPosting JSON-LD on Careers (one per open job) | AUTO emitted; validator run HUMAN | `tests/int/seo.int.spec.ts`; paste `/careers` into the Rich Results test | [ ] |
 | 9.3 | `sitemap.xml` and `robots.txt` correct in production; previews `noindex`; admin and API not indexed | AUTO logic; production output HUMAN | `tests/int/seo.int.spec.ts` (robots and sitemap per environment) | [ ] |
 | 9.4 | All 10 old URLs 301 in one hop; CMS redirects work; no loops | AUTO | `tests/e2e/redirects.e2e.spec.ts`, `tests/int/redirects.int.spec.ts`, save-time loop check | [ ] |
 | 9.5 | Security headers on every route; CSP zero violations incl. admin; HSTS; introspection off | AUTO local; securityheaders.com grade HUMAN | `tests/e2e/security.e2e.spec.ts`, `pnpm check:headers <url>` | [ ] |
@@ -35,7 +35,7 @@ Each phase's acceptance list is in `plan/phase-0X.md`. Re-run the whole automate
 | 5 Businesses | `business.e2e` | [ ] |
 | 6 Hospitality and Poultry | `hospitality.e2e`, `poultry.e2e`, `pnpm check:weight` | [ ] |
 | 7 Projects, case studies, documents | `projects.e2e`, project int tests | [ ] |
-| 8 Contact, Team, Careers | `contact.e2e`, `enquiries-admin.e2e`, enquiry int tests. **Team and Careers pages are not built yet (the navigation links to `/team`): HUMAN decision, build or remove the links before launch** | [ ] |
+| 8 Contact, Team, Careers | `contact.e2e`, `team.e2e`, `careers.e2e`, `enquiries-admin.e2e`, `team.int`, `careers.int`, enquiry int tests. **HUMAN:** one real CV application end to end on staging with the private bucket and its CORS rule; one real delivery to the HR inbox (`docs/email-delivery-test.md`); real names, titles and consent for the Team page | [ ] |
 
 ## C. Phase 10 acceptance
 | # | Criterion | Status | Notes | Done |
