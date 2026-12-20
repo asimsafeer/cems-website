@@ -178,6 +178,7 @@ export const COLLECTION_RULES: Record<string, Rule> = {
 
   enquiries: { none: 'Private submissions, never rendered publicly.' },
   applications: { none: 'Private submissions, never rendered publicly.' },
+  'rate-limits': { none: 'Form rate-limit counters, never rendered.' },
   users: { none: 'Staff accounts, never rendered publicly.' },
   redirects: { none: 'Handled by the redirects plugin hook, which revalidates the redirects tag.' },
   pages: { none: 'Payload website template; has its own revalidation hook.' },

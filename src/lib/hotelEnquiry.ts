@@ -42,7 +42,7 @@ export function validateStay(
   return problems
 }
 
-/** Shape both the browser form and the Phase 8 server action check. */
+/** Shape both the browser form and the server action check. */
 export const hotelEnquirySchema = z.object({
   checkIn: z.string(),
   checkOut: z.string(),
@@ -64,18 +64,3 @@ export const hotelEnquirySchema = z.object({
 })
 
 export type HotelEnquiryInput = z.input<typeof hotelEnquirySchema>
-
-export type HotelEnquiryResult =
-  | { ok: true; reference: string }
-  | { ok: false; code: 'invalid' | 'not-available' | 'rate-limited' | 'failed' }
-
-/**
- * Sends a hotel enquiry. The pipeline (Turnstile, rate limit, storage, email) is built in Phase 8;
- * until then this reports honestly that online enquiries are not available, so the form can show
- * the hotel's own contact details. There is deliberately no success branch here.
- */
-export async function submitHotelEnquiry(input: HotelEnquiryInput): Promise<HotelEnquiryResult> {
-  const parsed = hotelEnquirySchema.safeParse(input)
-  if (!parsed.success) return { ok: false, code: 'invalid' }
-  return { ok: false, code: 'not-available' }
-}
