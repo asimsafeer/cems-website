@@ -55,6 +55,11 @@ export const envSchema = z.object({
   EMAIL_FROM: z.email({ error: 'EMAIL_FROM must be a valid email address' }),
   EMAIL_FROM_NAME: z.string().optional(),
 
+  // Salt for the one-way hash of visitor IP addresses (32+ random characters)
+  IP_HASH_SALT: secret('IP_HASH_SALT', 16),
+  // CI and local only: "1" skips sending, "fail" simulates Resend being down. Refused on production.
+  EMAIL_CAPTURE: z.enum(['1', '0', 'fail', '']).optional(),
+
   // Spam protection (Cloudflare Turnstile)
   TURNSTILE_SITE_KEY: nonEmpty('TURNSTILE_SITE_KEY'),
   TURNSTILE_SECRET_KEY: nonEmpty('TURNSTILE_SECRET_KEY'),

@@ -1,4 +1,4 @@
-import type { CollectionAfterChangeHook } from 'payload'
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
 import { revalidateTag } from 'next/cache'
 
@@ -14,5 +14,13 @@ export const revalidateRedirects: CollectionAfterChangeHook = ({
 
   revalidateTag('redirects', 'max')
 
+  return doc
+}
+
+export const revalidateRedirectsOnDelete: CollectionAfterDeleteHook = ({
+  doc,
+  req: { context },
+}) => {
+  if (!context.disableRevalidate) revalidateTag('redirects', 'max')
   return doc
 }

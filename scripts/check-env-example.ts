@@ -25,7 +25,6 @@ const PLATFORM_VARS = new Set([
 
 const SCAN_DIRS = ['src', 'scripts', 'tests']
 const SCAN_FILES = [
-  'next-sitemap.config.cjs',
   'next.config.ts',
   'playwright.config.ts',
   'vitest.config.mts',
