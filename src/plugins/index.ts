@@ -5,6 +5,8 @@ import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { type Plugin } from 'payload'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
+import { revalidateRedirectsOnDelete } from '@/hooks/revalidateRedirects'
+import { validateRedirect } from '@/hooks/validateRedirect'
 import { type GenerateTitle, type GenerateURL } from '@payloadcms/plugin-seo/types'
 import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { searchFields } from '@/search/fieldOverrides'
@@ -42,7 +44,8 @@ export const plugins: Plugin[] = [
             return {
               ...field,
               admin: {
-                description: 'You will need to rebuild the website when changing this field.',
+                description:
+                  'The old address, starting with / (for example /old-page). Saved changes take effect within about a minute; no rebuild is needed.',
               },
             }
           }
@@ -50,7 +53,9 @@ export const plugins: Plugin[] = [
         })
       },
       hooks: {
+        beforeChange: [validateRedirect],
         afterChange: [revalidateRedirects],
+        afterDelete: [revalidateRedirectsOnDelete],
       },
     },
   }),
