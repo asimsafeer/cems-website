@@ -1,5 +1,7 @@
 import type { TaskConfig } from 'payload'
 
+import { deliverApplication } from '@/lib/careers/deliver'
+import { purgeOldApplications } from '@/lib/careers/purge'
 import { rateLimitTable } from '@/lib/rate-limit'
 import { MAX_DELIVERY_ATTEMPTS, alertAdmins, deliverEnquiry } from '@/lib/enquiry/deliver'
 
@@ -18,13 +20,18 @@ export const sendSubmissionEmails: TaskConfig<'sendSubmissionEmails'> = {
   ],
   outputSchema: [{ name: 'state', type: 'text' }],
   handler: async ({ input, req }) => {
-    if (input.collection !== 'enquiries') return { output: { state: 'unsupported' } }
-    const result = await deliverEnquiry(req.payload, input.id)
+    if (input.collection !== 'enquiries' && input.collection !== 'applications')
+      return { output: { state: 'unsupported' } }
+    const kind = input.collection === 'applications' ? 'application' : 'enquiry'
+    const result =
+      kind === 'application'
+        ? await deliverApplication(req.payload, input.id)
+        : await deliverEnquiry(req.payload, input.id)
     if (result.ok) return { output: { state: 'sent' } }
     if (result.attempts < MAX_DELIVERY_ATTEMPTS) throw new Error(result.reason ?? 'delivery failed')
     await alertAdmins(req.payload, {
       reference: result.reference,
-      kind: 'enquiry',
+      kind,
       reason: result.reason ?? 'unknown',
       id: input.id,
     })
@@ -32,7 +39,7 @@ export const sendSubmissionEmails: TaskConfig<'sendSubmissionEmails'> = {
   },
 }
 
-/** Deletes enquiries older than the retention period, and expired rate-limit counters. */
+/** Deletes enquiries and applications (with their CV files) older than the retention period, abandoned CV uploads, and expired rate-limit counters. */
 export const purgeOldSubmissions: TaskConfig<'purgeOldSubmissions'> = {
   slug: 'purgeOldSubmissions',
   schedule: [{ cron: '0 3 * * *', queue: 'default' }],
@@ -54,6 +61,7 @@ export const purgeOldSubmissions: TaskConfig<'purgeOldSubmissions'> = {
       context: { disableRevalidate: true },
     })
     await rateLimitTable.purgeExpired(payload)
-    return { output: { deleted: removed.docs.length } }
+    const applications = await purgeOldApplications(payload, cutoff)
+    return { output: { deleted: removed.docs.length + applications } }
   },
 }

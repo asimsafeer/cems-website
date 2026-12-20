@@ -154,3 +154,77 @@ export function buildAdminAlert(args: {
     ),
   }
 }
+
+export type ApplicationEmailData = {
+  reference: string
+  name: string
+  email: string
+  phone: string
+  jobTitle: string
+  coverNote: string
+  cvName: string
+  submittedAt: string
+}
+
+/**
+ * To the HR inbox. No attachment: the CV stays in private storage and is opened from the admin
+ * (the link asks for a sign-in).
+ */
+export function buildApplicationNotification(
+  data: ApplicationEmailData,
+  options: { adminUrl: string },
+): Mail {
+  const list: Row[] = (
+    [
+      ['Reference', data.reference],
+      ['Name', data.name],
+      ['Email', data.email],
+      ['Phone', data.phone],
+      ['Applying for', data.jobTitle],
+      ['CV file', data.cvName],
+      ['Received', data.submittedAt],
+    ] as Row[]
+  ).filter(([, value]) => value !== '')
+  const subject = oneLine(`New job application: ${data.jobTitle} (${data.reference})`)
+  const text =
+    list.map(([label, value]) => `${label}: ${value}`).join('\n') +
+    (data.coverNote ? `\n\nCover note:\n${data.coverNote}` : '') +
+    `\n\nOpen the application and the CV in the admin (sign-in required): ${options.adminUrl}`
+  return {
+    subject,
+    text,
+    html: shell(
+      'New job application',
+      `${table(list)}${data.coverNote ? messageBlock(data.coverNote).replace('Message', 'Cover note') : ''}` +
+        `<p><a href="${escapeHtml(options.adminUrl)}">Open the application and the CV in the admin</a> (sign-in required)</p>` +
+        `<p style="color:#666">Reply to this email to answer ${escapeHtml(data.name)} directly.</p>`,
+    ),
+  }
+}
+
+/** To the applicant, from the verified domain. */
+export function buildApplicationAutoReply(
+  data: ApplicationEmailData,
+  options: { siteName: string; wording: string },
+): Mail {
+  const subject = oneLine(`We received your application (${data.reference})`)
+  const intro = `Hello ${oneLine(data.name)},`
+  const text = [
+    intro,
+    '',
+    `Thank you for applying to ${options.siteName}${data.jobTitle ? ` for ${data.jobTitle}` : ''}. Your application is saved under reference ${data.reference}.`,
+    options.wording,
+    '',
+    options.siteName,
+  ]
+    .filter((line, index, all) => line !== '' || all[index - 1] !== '')
+    .join('\n')
+  const html = shell(
+    'We received your application',
+    `<p>${escapeHtml(intro)}</p>` +
+      `<p>Thank you for applying to ${escapeHtml(options.siteName)}${data.jobTitle ? ` for ${escapeHtml(data.jobTitle)}` : ''}. Your application is saved under reference <strong>${escapeHtml(data.reference)}</strong>.</p>` +
+      (options.wording ? `<p>${escapeHtml(options.wording)}</p>` : '') +
+      `<p style="color:#666">${escapeHtml(options.siteName)}</p>`,
+  )
+  return { subject, text, html }
+}

@@ -33,9 +33,16 @@ export type PipelineDeps = {
   /** Runs after the response is sent (Next's `after`). */
   afterResponse: (task: () => Promise<void>) => void
   /** Sends the emails now. A failure is left to the queued retry. `jobId` is the queued retry, if there is one. */
-  deliver: (id: number | string, jobId: number | string | null) => Promise<void>
+  deliver: (
+    id: number | string,
+    jobId: number | string | null,
+    collection?: 'enquiries' | 'applications',
+  ) => Promise<void>
   /** Puts the retry job on the queue and returns its id. */
-  queueRetry: (id: number | string) => Promise<number | string>
+  queueRetry: (
+    id: number | string,
+    collection?: 'enquiries' | 'applications',
+  ) => Promise<number | string>
 }
 
 /** The raw values of a posted form. Anything missing is an empty string. */
