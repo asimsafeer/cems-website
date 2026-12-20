@@ -34,7 +34,12 @@ export async function createUser(
  */
 export function restoreSeededPages(): void {
   assertThrowawayDatabase()
-  execFileSync('pnpm', ['seed:pages'], { stdio: 'ignore', env: process.env })
+  // On Windows `pnpm` is a .cmd file, which only a shell can start.
+  execFileSync('pnpm', ['seed:pages'], {
+    stdio: 'ignore',
+    env: process.env,
+    shell: process.platform === 'win32',
+  })
 }
 
 /** Throwaway business and image rows for the editor walkthrough, created without going through R2. */
