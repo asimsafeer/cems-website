@@ -28,3 +28,12 @@ Generate secrets (any machine with Node): `node -e "console.log(require('crypto'
 7. Per-business inbox addresses (`businesses[].contactEmail`) entered, or the shared address accepted in writing (decision D4). Settings: "Address for job applications" set to the HR inbox; the CV bucket exists, has no public domain and allows `PUT` from the live address (CORS).
 8. Vercel: Pro plan, production domain attached, cron jobs listed (`vercel.json`), Web Analytics on, alerts on.
 9. Run `pnpm check:headers https://<site>` and `pnpm check:seo https://<site>`; scan the home page at securityheaders.com (target A) and a project and the Florid page in Google's Rich Results test.
+
+## Private CV bucket: exact steps (needs the Cloudflare account owner)
+
+1. Cloudflare dashboard, R2, **Create bucket**, name `cems-cv-private`. Do **not** add a custom domain or turn on the `r2.dev` public URL.
+2. Bucket Settings, **CORS policy**, paste `docs/cloudflare/cv-bucket-cors.json` (change the two origins if the live address differs). Or with Wrangler: `npx wrangler r2 bucket cors set cems-cv-private --file docs/cloudflare/cv-bucket-cors.json`.
+3. Bucket Settings, **Object lifecycle rules**: optional extra safety, delete objects under `cv/` after your retention period; the nightly job already removes CVs of deleted applications and uploads never sent with a form.
+4. Make sure the R2 API token used in `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` covers this bucket (Object Read & Write).
+5. In Vercel (Production), set `R2_PRIVATE_BUCKET=cems-cv-private`, redeploy.
+6. Verify: `pnpm check:production .env.production.local` (it fails if the variable is empty or equals `R2_BUCKET`), then send one real application from `/careers`, open it in the admin and click "Open the CV".

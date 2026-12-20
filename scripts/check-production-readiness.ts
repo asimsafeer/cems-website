@@ -65,6 +65,11 @@ check(
   'ENABLE_COMPONENT_LAB=1 must not be set in production',
 )
 check(
+  Boolean(get('R2_PRIVATE_BUCKET')) && get('R2_PRIVATE_BUCKET') !== get('R2_BUCKET'),
+  'CVs go to their own private bucket',
+  'R2_PRIVATE_BUCKET is empty or the same as R2_BUCKET: CVs would sit in the publicly served bucket',
+)
+check(
   !get('CV_CAPTURE'),
   'CV capture is off (CVs go to R2)',
   'CV_CAPTURE is set: CV files would not be stored',
