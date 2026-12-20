@@ -70,6 +70,10 @@ const eslintConfig = [
   {
     ignores: [
       '.next/',
+      '.next-*/',
+      '.lighthouseci/',
+      'lighthouserc.cjs',
+      'scripts/load/',
       'node_modules/',
       'reference/',
       'site/',
