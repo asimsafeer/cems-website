@@ -61,6 +61,8 @@ const nextConfig: NextConfig = {
   // Do not announce the framework in a response header.
   poweredByHeader: false,
   experimental: {
+    // The no-script Careers form posts the CV file in the form itself (5 MB at most).
+    serverActions: { bodySizeLimit: '6mb' },
     // The site's stylesheet is about 28 KB. Inlining it in the HTML removes the render-blocking
     // request chain (HTML, then CSS, then first paint) that held back every page's first paint.
     inlineCss: true,
