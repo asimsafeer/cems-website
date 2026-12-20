@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/seo/jsonld'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 
@@ -42,6 +44,7 @@ export default async function AboutPage() {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
+      <JsonLd data={breadcrumbLd([{ label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' }, { label: 'About us' }])} />
       <SubNav items={items} label="On this page" />
       <AboutHero
         crumbs={[

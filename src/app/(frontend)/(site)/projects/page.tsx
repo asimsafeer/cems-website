@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/seo/jsonld'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 
@@ -29,6 +31,7 @@ export default async function Projects() {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
+      <JsonLd data={breadcrumbLd(crumbs)} />
       <ProjectsPage crumbs={crumbs} data={data} />
     </>
   )

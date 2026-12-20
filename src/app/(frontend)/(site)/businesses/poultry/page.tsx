@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/seo/jsonld'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -36,6 +38,7 @@ export default async function PoultryRoute() {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
+      <JsonLd data={breadcrumbLd(crumbs)} />
       <PoultryPage crumbs={crumbs} data={data} />
     </>
   )

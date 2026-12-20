@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/seo/jsonld'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -42,24 +44,10 @@ export default async function ProjectPage({ params }: Props) {
     { label: 'Projects', href: '/projects' },
     { label: data.title },
   ]
-  const base = process.env.NEXT_PUBLIC_SERVER_URL ?? ''
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((crumb, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: crumb.label,
-      ...(crumb.href ? { item: `${base}${crumb.href}` } : {}),
-    })),
-  }
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
-      <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-        type="application/ld+json"
-      />
+      <JsonLd data={breadcrumbLd(crumbs)} />
       <ProjectDetail crumbs={crumbs} data={data} />
     </>
   )

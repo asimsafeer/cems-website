@@ -11,6 +11,8 @@ import { Recognition } from '@/components/home/Recognition'
 import { SdgGrid } from '@/components/home/SdgGrid'
 import { Ventures } from '@/components/home/Ventures'
 import { WhoWeAre } from '@/components/home/WhoWeAre'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { chromeOrganizationLd } from '@/lib/seo/chrome'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { CtaBand } from '@/components/ui/primitives'
 import { getHomeData } from '@/lib/pages/home'
@@ -36,6 +38,7 @@ export default async function HomePage() {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
+      <JsonLd data={chromeOrganizationLd(chrome)} />
       <Hero data={data} />
       <BusinessCards data={data.businesses} />
       <Numbers data={data.numbers} />
