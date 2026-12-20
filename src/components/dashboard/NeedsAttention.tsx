@@ -24,29 +24,59 @@ async function FailedDeliveries({ payload }: { payload: Payload }) {
     overrideAccess: true,
     select: { reference: true, name: true, notification: true, autoReply: true },
   })
-  if (failed.totalDocs === 0) return null
+  const failedApplications = await payload.find({
+    collection: 'applications',
+    where: { 'delivery.state': { equals: 'failed' } },
+    depth: 0,
+    limit: MAX_ROWS,
+    sort: '-createdAt',
+    overrideAccess: true,
+    select: { reference: true, name: true, jobTitle: true },
+  })
+  if (failed.totalDocs === 0 && failedApplications.totalDocs === 0) return null
   return (
     <div>
-      <h3 style={{ margin: '0 0 8px' }}>
-        Enquiries whose emails did not go out ({failed.totalDocs})
-      </h3>
-      <p style={{ margin: '0 0 8px' }}>
-        The enquiry is saved. The system retries; if it keeps failing, answer the sender yourself.
-      </p>
-      <ul>
-        {failed.docs.map((doc) => (
-          <li key={doc.id}>
-            <a href={link(`enquiries/${doc.id}`)}>{doc.reference}</a>, {doc.name}:{' '}
-            {[
-              doc.notification?.status === 'failed' ? 'the team email' : null,
-              doc.autoReply?.status === 'failed' ? 'the auto-reply' : null,
-            ]
-              .filter(Boolean)
-              .join(' and ')}{' '}
-            not sent
-          </li>
-        ))}
-      </ul>
+      {failedApplications.totalDocs > 0 ? (
+        <>
+          <h3 style={{ margin: '0 0 8px' }}>
+            Job applications whose emails did not go out ({failedApplications.totalDocs})
+          </h3>
+          <ul>
+            {failedApplications.docs.map((doc) => (
+              <li key={doc.id}>
+                <a href={link(`applications/${doc.id}`)}>{doc.reference}</a>, {doc.name}
+                {doc.jobTitle ? ` (${doc.jobTitle})` : ''}: the application is saved; read it in the
+                admin and answer the applicant yourself
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      {failed.totalDocs > 0 ? (
+        <>
+          <h3 style={{ margin: '0 0 8px' }}>
+            Enquiries whose emails did not go out ({failed.totalDocs})
+          </h3>
+          <p style={{ margin: '0 0 8px' }}>
+            The enquiry is saved. The system retries; if it keeps failing, answer the sender
+            yourself.
+          </p>
+          <ul>
+            {failed.docs.map((doc) => (
+              <li key={doc.id}>
+                <a href={link(`enquiries/${doc.id}`)}>{doc.reference}</a>, {doc.name}:{' '}
+                {[
+                  doc.notification?.status === 'failed' ? 'the team email' : null,
+                  doc.autoReply?.status === 'failed' ? 'the auto-reply' : null,
+                ]
+                  .filter(Boolean)
+                  .join(' and ')}{' '}
+                not sent
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </div>
   )
 }

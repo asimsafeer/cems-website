@@ -58,3 +58,43 @@ export const enquiryCsvRow = (e: EnquiryRow): string =>
     e.autoReply?.status,
     e.internalNotes,
   ])
+
+export const APPLICATION_CSV_HEADER = [
+  'Reference',
+  'Received',
+  'Name',
+  'Email',
+  'Phone',
+  'Applied for',
+  'Status',
+  'Cover note',
+  'Emails sent',
+  'Notes',
+]
+
+type ApplicationRow = {
+  reference: string
+  createdAt: string
+  name: string
+  email: string
+  phone?: string | null
+  jobTitle?: string | null
+  status: string
+  coverNote?: string | null
+  delivery?: { state?: string | null } | null
+  internalNotes?: string | null
+}
+
+export const applicationCsvRow = (a: ApplicationRow): string =>
+  csvRow([
+    a.reference,
+    a.createdAt,
+    a.name,
+    a.email,
+    a.phone,
+    a.jobTitle,
+    a.status,
+    a.coverNote,
+    a.delivery?.state,
+    a.internalNotes,
+  ])
