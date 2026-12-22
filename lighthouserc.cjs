@@ -19,26 +19,57 @@ module.exports = {
       },
     },
     assert: {
-      assertions: {
-        'categories:performance': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
-        'categories:accessibility': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
-        'categories:best-practices': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
-        'categories:seo': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
-        'largest-contentful-paint': [
-          'error',
-          { maxNumericValue: 2500, aggregationMethod: 'median-run' },
-        ],
-        'cumulative-layout-shift': [
-          'error',
-          { maxNumericValue: 0.05, aggregationMethod: 'median-run' },
-        ],
-        // Total blocking time is the lab stand-in for INP (200 ms budget).
-        'total-blocking-time': ['error', { maxNumericValue: 200, aggregationMethod: 'median-run' }],
-        'errors-in-console': ['error', { minScore: 1 }],
-        'is-crawlable': ['error', { minScore: 1 }],
-        'uses-responsive-images': ['warn', { minScore: 0.9 }],
-        'unsized-images': ['error', { minScore: 1 }],
-      },
+      assertMatrix: [
+        {
+          // Every real template.
+          matchingUrlPattern: '^(?!.*no-such-page).*$',
+          assertions: {
+            'categories:performance': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
+            'categories:accessibility': [
+              'error',
+              { minScore: 0.9, aggregationMethod: 'median-run' },
+            ],
+            'categories:best-practices': [
+              'error',
+              { minScore: 0.9, aggregationMethod: 'median-run' },
+            ],
+            'categories:seo': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
+            'largest-contentful-paint': [
+              'error',
+              { maxNumericValue: 2500, aggregationMethod: 'median-run' },
+            ],
+            'cumulative-layout-shift': [
+              'error',
+              { maxNumericValue: 0.05, aggregationMethod: 'median-run' },
+            ],
+            // Total blocking time is the lab stand-in for INP (200 ms budget).
+            'total-blocking-time': [
+              'error',
+              { maxNumericValue: 200, aggregationMethod: 'median-run' },
+            ],
+            'errors-in-console': ['error', { minScore: 1 }],
+            'is-crawlable': ['error', { minScore: 1 }],
+            'uses-responsive-images': ['warn', { minScore: 0.9 }],
+            'unsized-images': ['error', { minScore: 1 }],
+          },
+        },
+        {
+          // The 404 page answers with status 404 and noindex on purpose, so Lighthouse's SEO,
+          // crawlable and console-error audits do not apply. Speed and accessibility still do.
+          matchingUrlPattern: '.*no-such-page.*',
+          assertions: {
+            'categories:performance': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
+            'categories:accessibility': [
+              'error',
+              { minScore: 0.9, aggregationMethod: 'median-run' },
+            ],
+            'cumulative-layout-shift': [
+              'error',
+              { maxNumericValue: 0.05, aggregationMethod: 'median-run' },
+            ],
+          },
+        },
+      ],
     },
     upload: { target: 'filesystem', outputDir: '.lighthouseci/reports' },
   },
