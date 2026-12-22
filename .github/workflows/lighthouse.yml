@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: lighthouse-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -37,8 +37,6 @@ jobs:
     # Turnstile values are inert placeholders (Turnstile uses Cloudflare's public testing keys).
     env:
       CI: 'true'
-      # Pages are only indexable on production: build as production so SEO audits see what visitors' search engines see.
-      VERCEL_ENV: production
       DATABASE_URI: postgresql://cems:cems@localhost:5432/cems_ci
       DATABASE_URI_UNPOOLED: postgresql://cems:cems@localhost:5432/cems_ci
       DATABASE_PUSH: 'false'
@@ -76,9 +74,15 @@ jobs:
       - run: pnpm payload migrate
       - run: pnpm seed:pages
       - run: pnpm seed:test
+      # Pages are only indexable on production: build and serve as production so SEO audits see what search engines see.
+      # (Not set for the seed steps above: they refuse to run on a production deployment.)
       - run: pnpm build
+        env:
+          VERCEL_ENV: production
 
       - name: Start the site
+        env:
+          VERCEL_ENV: production
         run: |
           pnpm start &
           npx --yes wait-on http://localhost:3000 --timeout 120000
