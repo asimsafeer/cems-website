@@ -80,7 +80,7 @@
     "prism-react-renderer": "^2.3.1",
     "react": "~19.2.9",
     "react-dom": "~19.2.9",
-    "react-hook-form": "7.71.1",
+    "react-hook-form": "7.94.0",
     "sharp": "0.35.6",
     "tailwind-merge": "^3.4.0",
     "zod": "^4.1.0"
