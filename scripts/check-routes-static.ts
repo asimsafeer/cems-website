@@ -17,7 +17,6 @@ const DYNAMIC_ON_PURPOSE: Record<string, string> = {
   '/exports/enquiries': 'admin CSV export',
   '/next/preview': 'preview entry',
   '/next/exit-preview': 'preview exit',
-  '/next/seed': 'admin seed action',
   '/_components': 'component lab, off in production',
   '/_error-test': 'throws on purpose for the error-page test, off in production',
   '/admin/[[...segments]]': 'Payload admin',
