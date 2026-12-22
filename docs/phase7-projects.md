@@ -71,6 +71,6 @@ The only accessibility finding is the footer's small touch targets (shared shell
 
 - VoiceOver pass on the explorer, case tabs and chart; sign-off of the visual differences from the prototype (a page instead of the drawer, facet counts, caveat wording).
 - Redacted PDFs and a named reviewer for each (Documents stay hidden until then).
-- `/contact#enquiry` is a Phase 8 target (it 404s until then; `/contact` stays in the crawler's skip list).
+- `/contact#enquiry` exists since Phase 8 (the enquiry form has `id="enquiry"`).
 - Neon preview and production: `payload migrate` and `pnpm migrate:content` for the new fields (merging runs the migration on production).
 - CEMS: "Hospital in Turbat" title, Saif Star Tower place, years and clients for about 40 MEP projects (listed in the dashboard), the number of rooms and huts (33), confirmation of the MEP total (100+ against 53 listed, D11).

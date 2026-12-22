@@ -4,6 +4,15 @@
 
 Last automated run: 2026-12-20, local production build against a seeded database. The same checks run in CI on every pull request; **all rows must be repeated against the production deployment** (column "On production").
 
+## Production deployment log
+**2026-12-22.** First production deployment at `https://cems-site.vercel.app` (Vercel project `cems-site`, Hobby plan). Imported content present (72 projects, 89 sitemap addresses). All public routes answer 200; old `.html` addresses 301; security headers and HSTS present; `/next/seed` removed (404).
+- Vercel had no `IP_HASH_SALT`: generated and added to Production and Preview.
+- `R2_PRIVATE_BUCKET` is **not set**: CV uploads on Careers are refused on production until a private bucket exists (by design, so CVs never reach the public media bucket).
+- Media is served from Cloudflare's `pub-….r2.dev` development address. Cloudflare rate-limits it and does not support it for production: connect a custom media domain to the bucket and update `R2_PUBLIC_URL`.
+- `NEXT_PUBLIC_SERVER_URL` is the `vercel.app` address and production is indexable. Change it to the real domain at DNS cutover (section D) and redeploy.
+- Lighthouse (mobile, 2 runs, against the live address, first visits uncached): Home LCP 2.5–3.8 s, Projects 2.3–5.8 s, Hospitality 5.1–11.8 s (Turnstile loaded on page open: now deferred until the form is near), business pages TBT 220–245 ms (budget 200). Not yet passing 9.7 / 10.12; re-run after the media domain and the Turnstile change.
+- Email retries: Hobby crons run once a day; `.github/workflows/jobs-runner.yml` calls the job endpoints every 10 minutes once the repository secrets `CRON_SECRET` (same value as Vercel production) and `SITE_URL` are set.
+
 ## A. Phase 9 acceptance (SEO, security, performance, accessibility)
 | # | Criterion | Status | Evidence | On production |
 |---|---|---|---|---|

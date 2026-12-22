@@ -18,7 +18,7 @@ Run with `pnpm test:a11y` (needs a built site: `pnpm build`).
 Tester: ________________  Date: ____________
 
 - [ ] Keyboard only: navigate with the dropdown menu, filter projects, open and close the lightbox, choose a room, use the estimator, send the contact and hotel forms.
-- [ ] VoiceOver (Safari, macOS or iOS): menu, tabs, lightbox, district map, route map, organogram (when built), forms with errors.
+- [ ] VoiceOver (Safari, macOS or iOS): menu, tabs, lightbox, district map, route map, Team organogram and flip cards, forms with errors.
 - [ ] NVDA (Firefox or Chrome): the same list.
 - [ ] 200% browser zoom and 400% at 320 px wide on a real phone.
 - [ ] Windows forced colours (High Contrast) on Home, a business page and Contact.
