@@ -62,7 +62,7 @@ export const TEAM_TAGS = [
   'collection_media',
 ]
 
-const DEFAULT_COLOUR = '#EA7622'
+const DEFAULT_COLOUR = 'var(--orange)'
 
 async function loadTeam(draft: boolean): Promise<TeamData> {
   const payload = await getPayload({ config })
