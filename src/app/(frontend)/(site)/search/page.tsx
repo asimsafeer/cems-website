@@ -83,6 +83,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 
 export function generateMetadata(): Metadata {
   return {
-    title: `Payload Website Template Search`,
+    title: { absolute: 'Search | CEMS' },
+    robots: { index: false, follow: false },
   }
 }

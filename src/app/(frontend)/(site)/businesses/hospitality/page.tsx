@@ -1,3 +1,6 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/seo/jsonld'
+import { hotelLd } from '@/lib/seo/jsonld'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -36,6 +39,25 @@ export default async function HospitalityPage() {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
+      <JsonLd
+        data={[
+          breadcrumbLd(crumbs),
+          hotelLd({
+            name: data.name,
+            description: data.hero.lead,
+            path: '/businesses/hospitality',
+            phone: `+${chrome.florid.phoneHref.replace(/^\+/, '')}`,
+            email: chrome.florid.email,
+            addressLines: data.visit.contact.directions
+              ? [data.visit.contact.directions.address]
+              : [],
+            locality: chrome.locationLine,
+            imageUrl: data.hero.photos[0]?.url,
+            amenities: data.facilities?.items.map((item) => item.name) ?? [],
+            websiteUrl: chrome.florid.websiteUrl,
+          }),
+        ]}
+      />
       <HotelPage crumbs={crumbs} data={data} />
     </>
   )

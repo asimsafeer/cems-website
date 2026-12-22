@@ -11,13 +11,7 @@ import {
   swipeDirection,
   wrapIndex,
 } from '@/lib/hotel-rooms'
-import {
-  MAX_NIGHTS,
-  hotelEnquirySchema,
-  localIsoDay,
-  submitHotelEnquiry,
-  validateStay,
-} from '@/lib/hotelEnquiry'
+import { MAX_NIGHTS, hotelEnquirySchema, localIsoDay, validateStay } from '@/lib/hotelEnquiry'
 import {
   cycleDashes,
   farmTotals,
@@ -212,13 +206,6 @@ describe('hotel enquiry', () => {
     expect(hotelEnquirySchema.safeParse({ ...valid, consent: false }).success).toBe(false)
     expect(hotelEnquirySchema.safeParse({ ...valid, website: 'bot' }).success).toBe(false)
     expect(hotelEnquirySchema.safeParse({ ...valid, phone: 'abc' }).success).toBe(false)
-  })
-  it('has no success path until Phase 8', async () => {
-    expect(await submitHotelEnquiry(valid)).toEqual({ ok: false, code: 'not-available' })
-    expect(await submitHotelEnquiry({ ...valid, email: 'x' })).toEqual({
-      ok: false,
-      code: 'invalid',
-    })
   })
 })
 

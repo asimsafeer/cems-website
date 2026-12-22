@@ -60,6 +60,37 @@ export const SiteSettings: GlobalConfig = {
       admin: { description: 'Optional Google Maps link for "Get directions". No API key is used.' },
     },
     {
+      name: 'hrEmail',
+      type: 'email',
+      label: 'Address for job applications',
+      admin: {
+        description:
+          'Where new job applications are sent (a link to the application, never the CV itself). Empty uses the main email address.',
+      },
+    },
+    {
+      name: 'adminAlertEmail',
+      type: 'email',
+      label: 'Address for delivery alerts',
+      admin: {
+        description:
+          'Told when an enquiry is saved but its emails could not be sent. Empty uses the main email address.',
+      },
+    },
+    {
+      name: 'retentionMonths',
+      type: 'number',
+      label: 'Keep enquiries and applications for (months)',
+      defaultValue: 24,
+      min: 1,
+      max: 120,
+      admin: {
+        step: 1,
+        description:
+          'Older enquiries and applications, and any CV files, are deleted automatically.',
+      },
+    },
+    {
       name: 'socials',
       type: 'array',
       maxRows: 3,

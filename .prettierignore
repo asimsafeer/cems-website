@@ -26,3 +26,5 @@ scripts/out
 # Planning documents copied unchanged from the brief folder
 plan/
 site/
+.next-*/
+.lighthouseci/

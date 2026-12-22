@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { useEffect } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Distances } from '@/components/hospitality/Distances'
@@ -10,6 +11,7 @@ import { EnquiryForm } from '@/components/hospitality/EnquiryForm'
 import { Reviews } from '@/components/hospitality/Reviews'
 import { RoomSelector } from '@/components/hospitality/RoomSelector'
 import { Biosecurity } from '@/components/poultry/Biosecurity'
+import type { SubmitState } from '@/lib/enquiry/pipeline'
 import type { ContactView, DistanceView, RoomView } from '@/lib/pages/hotel'
 import type { MediaView } from '@/lib/pages/shared'
 
@@ -256,6 +258,13 @@ describe('Biosecurity', () => {
   })
 })
 
+vi.mock('@/components/forms/Turnstile', () => ({
+  Turnstile: ({ onToken }: { onToken: (token: string) => void }) => {
+    useEffect(() => onToken('test-token'), [onToken])
+    return <input name="cf-turnstile-response" type="hidden" value="test-token" readOnly />
+  },
+}))
+
 describe('EnquiryForm', () => {
   const contact: ContactView = {
     phone: { display: '0315 2006466', href: 'tel:+923152006466' },
@@ -263,16 +272,22 @@ describe('EnquiryForm', () => {
     website: { label: 'example.com', href: 'https://example.com' },
     directions: null,
   }
+  const action = vi.fn(async (): Promise<SubmitState> => ({
+    status: 'success',
+    reference: 'CEMS-TEST22',
+  }))
   const props = {
     heading: 'Send an enquiry',
     rooms: [{ key: 'deluxe', name: 'Deluxe Room' }],
     packages: [{ key: 'couples', name: 'Couples' }],
     contact,
+    action,
+    turnstileSiteKey: 'site-key',
   }
 
   it('prefills the package from the address', () => {
     render(<EnquiryForm {...props} />)
-    expect((screen.getByLabelText('Package') as HTMLSelectElement).value).toBe('couples')
+    expect((screen.getByLabelText('Package') as HTMLSelectElement).value).toBe('Couples')
   })
 
   it('shows accessible errors for an empty form and focuses the first', () => {
@@ -302,8 +317,7 @@ describe('EnquiryForm', () => {
     expect(screen.queryByText('Enter a number of guests from 1 to 50.')).toBeNull()
   })
 
-  it('never shows success: a valid form ends in the honest message with real contact links', async () => {
-    render(<EnquiryForm {...props} />)
+  const fillValid = () => {
     const future = new Date()
     future.setFullYear(future.getFullYear() + 1)
     const day = (offset: number) => {
@@ -316,15 +330,46 @@ describe('EnquiryForm', () => {
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Ada Lovelace' } })
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ada@example.com' } })
     fireEvent.click(screen.getByLabelText(/I agree/))
+  }
+
+  it('sends the form to the action and shows the reference, never asking to email instead', async () => {
+    action.mockClear()
+    render(<EnquiryForm {...props} />)
+    fillValid()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Send enquiry' }))
     })
-    const alert = await screen.findByText('Online enquiries are not open yet')
-    expect(alert).toBeTruthy()
+    await screen.findByText('Your enquiry is with the hotel')
+    expect(screen.getByText('CEMS-TEST22')).toBeTruthy()
+    expect(action).toHaveBeenCalledTimes(1)
+    const sent = (action.mock.calls[0] as unknown as [SubmitState, FormData])[1]
+    expect(sent.get('name')).toBe('Ada Lovelace')
+    expect(sent.get('js')).toBe('1')
+    expect(sent.get('cf-turnstile-response')).toBe('test-token')
+    expect(document.body.textContent).not.toMatch(/email us|call us instead/i)
+  })
+
+  it('does not send an invalid form', async () => {
+    action.mockClear()
+    render(<EnquiryForm {...props} />)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Send enquiry' }))
+    })
+    expect(action).not.toHaveBeenCalled()
+  })
+
+  it('shows an honest failure with the hotel contact details and keeps the entries', async () => {
+    action.mockResolvedValueOnce({ status: 'error' })
+    render(<EnquiryForm {...props} />)
+    fillValid()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Send enquiry' }))
+    })
+    await screen.findByText('We could not send your enquiry')
     expect(screen.getByRole('link', { name: /0315 2006466/ }).getAttribute('href')).toBe(
       'tel:+923152006466',
     )
-    expect(document.body.textContent).not.toMatch(/thank you|has been sent|received your/i)
+    expect((screen.getByLabelText('Your name') as HTMLInputElement).value).toBe('Ada Lovelace')
   })
 })
 

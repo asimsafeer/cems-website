@@ -2,3 +2,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+# Patched versions of transitive dependencies flagged by `pnpm audit --prod` (docs/security.md).
+overrides:
+  happy-dom: '>=21.0.4'
+  dompurify: '>=3.5.0'
+  '@esbuild-kit/core-utils>esbuild': '>=0.25.0'

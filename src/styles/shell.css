@@ -345,7 +345,9 @@
 }
 
 .footer__inline a {
-  display: inline;
+  /* A 24 px tall target (WCAG 2.5.8) even though the links sit in a paragraph. */
+  display: inline-block;
+  padding: 4px 0;
 }
 
 .footer__social {

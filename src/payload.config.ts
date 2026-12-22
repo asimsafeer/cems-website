@@ -38,6 +38,7 @@ import { EnvironmentItems } from './collections/poultry/EnvironmentItems'
 import { Farms } from './collections/poultry/Farms'
 import { Posts } from './collections/Posts'
 import { Projects } from './collections/Projects'
+import { RateLimits } from './collections/RateLimits'
 import { Recognitions } from './collections/Recognitions'
 import { Sdgs } from './collections/Sdgs'
 import { Units } from './collections/Units'
@@ -61,6 +62,7 @@ import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { getEnv } from './env'
+import { purgeOldSubmissions, sendSubmissionEmails } from './jobs/tasks'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -172,6 +174,7 @@ export default buildConfig({
       // Enquiries and settings
       Enquiries,
       Applications,
+      RateLimits,
       Media,
       Users,
     ].map((collection) => withCollectionHooks(collection)),
@@ -180,7 +183,15 @@ export default buildConfig({
     Posts,
     Categories,
   ],
+  // Browsers may send authenticated requests to the API only from this site's own address.
   cors: [getServerSideURL()].filter(Boolean),
+  csrf: [getServerSideURL()].filter(Boolean),
+  graphQL: {
+    // The public site reads through the Local API, not GraphQL. These stay switched off in production.
+    disableIntrospectionInProduction: true,
+    disablePlaygroundInProduction: true,
+    maxComplexity: 400,
+  },
   plugins: [
     ...plugins,
     s3Storage({
@@ -258,6 +269,6 @@ export default buildConfig({
         return authHeader === `Bearer ${secret}`
       },
     },
-    tasks: [],
+    tasks: [sendSubmissionEmails, purgeOldSubmissions],
   },
 })

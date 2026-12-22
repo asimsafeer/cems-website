@@ -49,11 +49,20 @@ export const envSchema = z.object({
     message: 'R2_PUBLIC_URL must not end with a slash',
   }),
   R2_PREFIX: z.string().optional(),
+  // Bucket for CV files. Should have no public domain; empty falls back to R2_BUCKET (under a random key).
+  R2_PRIVATE_BUCKET: z.string().optional(),
 
   // Email (Resend)
   RESEND_API_KEY: nonEmpty('RESEND_API_KEY'),
   EMAIL_FROM: z.email({ error: 'EMAIL_FROM must be a valid email address' }),
   EMAIL_FROM_NAME: z.string().optional(),
+
+  // Salt for the one-way hash of visitor IP addresses (32+ random characters)
+  IP_HASH_SALT: secret('IP_HASH_SALT', 16),
+  // CI and local only: "1" skips sending, "fail" simulates Resend being down. Refused on production.
+  EMAIL_CAPTURE: z.enum(['1', '0', 'fail', '']).optional(),
+  // CI and local only: "1" keeps CV files in this server's memory instead of R2. Refused on production.
+  CV_CAPTURE: z.enum(['1', '0', '']).optional(),
 
   // Spam protection (Cloudflare Turnstile)
   TURNSTILE_SITE_KEY: nonEmpty('TURNSTILE_SITE_KEY'),

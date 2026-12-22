@@ -35,6 +35,11 @@ export const Users: CollectionConfig = {
     // Five wrong passwords lock the account for ten minutes.
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
+    // The session cookie is only sent over https on a real deployment.
+    cookies: {
+      sameSite: 'Lax',
+      secure: process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== undefined,
+    },
   },
   hooks: {
     beforeValidate: [firstUserAndRoles, enforcePasswordRule],

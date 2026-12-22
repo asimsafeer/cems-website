@@ -125,6 +125,7 @@ export function Footer({ chrome, now = new Date() }: { chrome: SiteChrome; now?:
             © {year} {chrome.companyName}. All rights reserved.
           </span>
           <span>{chrome.locationLine}</span>
+          <Link href="/privacy">Privacy notice</Link>
         </div>
       </div>
     </footer>

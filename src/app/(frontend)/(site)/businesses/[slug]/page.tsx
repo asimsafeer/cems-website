@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/seo/jsonld'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -58,6 +60,13 @@ export default async function BusinessPage({ params }: Props) {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
+      <JsonLd
+        data={breadcrumbLd([
+          { label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' },
+          { label: chrome.nav.businessesLabel },
+          { label: data.name },
+        ])}
+      />
       <BusinessState firstService={data.services?.items[0]?.key ?? ''}>
         <SubNav items={data.nav} label={LABELS.onThisPage} />
         <BusinessHero

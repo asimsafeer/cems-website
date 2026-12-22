@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { Band } from '@/components/ui/primitives'
 import { type RouteMode, routeLayout, stationPosition, stepStation } from '@/lib/route'
@@ -37,6 +37,25 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
   const [selected, setSelected] = useState<number | null>(null)
   const [focusIndex, setFocusIndex] = useState(0)
   const refs = useRef<(SVGGElement | null)[]>([])
+  const svgRef = useRef<SVGSVGElement>(null)
+  // Drawing units per screen pixel, so the invisible tap target stays at least 24 CSS px across.
+  const [unitsPerPx, setUnitsPerPx] = useState(1)
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+    const update = () => {
+      const box = svg.viewBox.baseVal
+      const scale = Math.min(
+        svg.clientWidth / Math.max(box.width, 1),
+        svg.clientHeight > 0 ? svg.clientHeight / Math.max(box.height, 1) : Infinity,
+      )
+      setUnitsPerPx(1 / Math.max(scale, 0.01))
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(svg)
+    return () => observer.disconnect()
+  })
   if (route.stations.length === 0) return null
 
   const mode: RouteMode = narrow ? 'vertical' : 'horizontal'
@@ -73,6 +92,7 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
         <div className="route__map">
           <svg
             aria-label={route.section.heading || `${name} route`}
+            ref={svgRef}
             className="route__svg"
             role="group"
             viewBox={`${layout.viewBox.x} ${layout.viewBox.y} ${layout.viewBox.width} ${layout.viewBox.height}`}
@@ -106,7 +126,12 @@ export function RouteMap({ route, name }: { route: RouteData; name: string }) {
                   onFocus={() => setFocusIndex(placed.index)}
                   onKeyDown={(event) => onKeyDown(event, placed.index)}
                 >
-                  <circle className="stn__hit" cx={placed.x} cy={placed.y} r={16} />
+                  <circle
+                    className="stn__hit"
+                    cx={placed.x}
+                    cy={placed.y}
+                    r={Math.min(40, Math.max(16, 12 * unitsPerPx))}
+                  />
                   <circle cx={placed.x} cy={placed.y} r={placed.key ? 9 : 6} />
                   <text
                     textAnchor={placed.label.anchor}

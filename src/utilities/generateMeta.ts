@@ -1,49 +1,28 @@
 import type { Metadata } from 'next'
 
-import type { Media, Page, Post, Config } from '../payload-types'
+import { mediaView, seoView } from '@/lib/pages/shared'
+import { pageMetadata } from '@/lib/pages/metadata'
 
-import { mergeOpenGraph } from './mergeOpenGraph'
-import { getServerSideURL } from './getURL'
+import type { Page, Post } from '../payload-types'
 
-const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
-  const serverUrl = getServerSideURL()
-
-  let url = serverUrl + '/website-template-OG.webp'
-
-  if (image && typeof image === 'object' && 'url' in image) {
-    const ogUrl = image.sizes?.og?.url
-
-    url = ogUrl ? serverUrl + ogUrl : serverUrl + image.url
-  }
-
-  return url
-}
-
+/**
+ * Metadata for the Payload template's own collections (pages, posts), which the CEMS site does
+ * not use for public content. Same rules as every other page; `noindex` keeps stray ones out of search.
+ */
 export const generateMeta = async (args: {
   doc: Partial<Page> | Partial<Post> | null
+  path?: string
+  noindex?: boolean
 }): Promise<Metadata> => {
   const { doc } = args
-
-  const ogImage = getImageURL(doc?.meta?.image)
-
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
-
-  return {
-    description: doc?.meta?.description,
-    openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
-      images: ogImage
-        ? [
-            {
-              url: ogImage,
-            },
-          ]
-        : undefined,
-      title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
-    }),
-    title,
-  }
+  const seo = seoView(doc?.meta)
+  const title = doc?.title || 'CEMS'
+  return pageMetadata({
+    seo: { ...seo, image: seo.image ?? mediaView(doc?.meta?.image) },
+    siteName: 'CEMS',
+    fallbackTitle: title,
+    fallbackDescription: `${title}: CEMS, an engineering and services group in Pakistan.`,
+    path: args.path ?? (doc?.slug ? `/${doc.slug}` : '/'),
+    noindex: args.noindex ?? true,
+  })
 }

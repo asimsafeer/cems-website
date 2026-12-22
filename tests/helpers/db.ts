@@ -34,7 +34,12 @@ export async function createUser(
  */
 export function restoreSeededPages(): void {
   assertThrowawayDatabase()
-  execFileSync('pnpm', ['seed:pages'], { stdio: 'ignore', env: process.env })
+  // On Windows `pnpm` is a .cmd file, which only a shell can start.
+  execFileSync('pnpm', ['seed:pages'], {
+    stdio: 'ignore',
+    env: process.env,
+    shell: process.platform === 'win32',
+  })
 }
 
 /** Throwaway business and image rows for the editor walkthrough, created without going through R2. */
@@ -84,4 +89,42 @@ export async function deleteWalkthroughData(): Promise<void> {
     overrideAccess: true,
     context,
   })
+}
+
+/** The enquiry saved under a reference, waiting until its emails have been attempted. */
+export async function waitForEnquiry(
+  reference: string,
+  options: { delivered?: boolean; timeoutMs?: number } = {},
+) {
+  const payload = await getPayload({ config })
+  const deadline = Date.now() + (options.timeoutMs ?? 20_000)
+  for (;;) {
+    const found = await payload.find({
+      collection: 'enquiries',
+      where: { reference: { equals: reference } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    })
+    const doc = found.docs[0]
+    const settled =
+      doc &&
+      (!options.delivered ||
+        (doc.notification?.status !== 'pending' && doc.autoReply?.status !== 'pending'))
+    if (settled) return doc
+    if (Date.now() > deadline) return doc ?? null
+    await new Promise((resolve) => setTimeout(resolve, 500))
+  }
+}
+
+export async function countEnquiriesFor(email: string): Promise<number> {
+  const payload = await getPayload({ config })
+  const found = await payload.find({
+    collection: 'enquiries',
+    where: { email: { equals: email } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  return found.totalDocs
 }

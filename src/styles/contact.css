@@ -1,0 +1,611 @@
+/* Contact page: hero, enquiry form, office card, social cards, Florid card, FAQ. */
+
+/* ---- Hero ---- */
+.contact-hero .hgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.contact-hero h1 {
+  margin: 0 0 20px;
+  font-size: var(--t1);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.contact-hero h1 span {
+  display: block;
+  color: var(--orange);
+}
+
+.contact-hero .lead {
+  max-width: 52ch;
+  font-size: 18px;
+}
+
+.quick {
+  display: grid;
+  gap: 12px;
+}
+
+.qc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--on-dark-panel-line);
+  border-radius: var(--r-md);
+  background: var(--on-dark-hover);
+  color: var(--white);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.qc:hover {
+  border-color: var(--orange);
+  background: var(--on-dark-line);
+}
+
+.qc__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange-deep);
+  color: var(--white);
+}
+
+.qc__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.qc__text {
+  display: grid;
+  min-width: 0;
+}
+
+.qc__text small {
+  color: var(--grey-350);
+  font-size: var(--small);
+}
+
+.qc__text b {
+  overflow-wrap: anywhere;
+}
+
+.qc__arrow {
+  color: var(--orange);
+  font-size: 20px;
+}
+
+.qsoc {
+  margin: 16px 0 0;
+  color: var(--grey-300);
+  font-size: var(--small);
+}
+
+.qsoc a {
+  color: var(--white);
+  font-weight: 700;
+}
+
+@media (width <= 800px) {
+  .contact-hero .hgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Form and office card ---- */
+.fgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.fgrid h2 {
+  margin: 0 0 12px;
+}
+
+.fgrid .lead {
+  margin-bottom: 28px;
+}
+
+@media (width <= 900px) {
+  .fgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cform {
+  display: grid;
+  gap: 18px;
+}
+
+.cform__group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cform__label {
+  padding: 0;
+  font-weight: 700;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pills__item {
+  position: relative;
+  display: inline-flex;
+}
+
+.pills__item input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pills__item span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--small);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pills__item:hover span {
+  border-color: var(--orange);
+}
+
+.pills__item input:checked + span {
+  border-color: var(--orange);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.pills__item input:focus-visible + span {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.cform__hint {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--orange);
+  border-radius: var(--r-xxs);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: var(--small);
+}
+
+.cform__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (width <= 600px) {
+  .cform__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cform .field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.cform .field label {
+  color: var(--ink);
+  font-size: var(--small);
+  font-weight: 700;
+}
+
+.cform .field label i {
+  color: var(--orange-text);
+  font-style: normal;
+}
+
+.cform .field input:not([type='checkbox']),
+.cform .field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.cform .field textarea {
+  resize: vertical;
+}
+
+.cform .field input[aria-invalid='true'],
+.cform .field textarea[aria-invalid='true'] {
+  border-color: var(--orange-deep);
+}
+
+.cform .field__error,
+.cform__summary {
+  color: var(--orange-text);
+  font-size: var(--small);
+  font-weight: 700;
+}
+
+.cform__summary {
+  margin: 0;
+}
+
+.cform .field--check {
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+}
+
+.cform .field--check label {
+  font-weight: 500;
+}
+
+.cform .field--check input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--orange-deep);
+}
+
+.cform .field--check .field__error {
+  grid-column: 2;
+}
+
+.cform__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.cform__failed,
+.cform__sent {
+  padding: 20px;
+  border: 1.5px solid var(--orange-deep);
+  border-radius: var(--r-md);
+  background: var(--panel);
+}
+
+.cform__sent {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.cform__sent h3,
+.cform__sent p,
+.cform__failed p {
+  margin: 0;
+}
+
+.cform__sent strong {
+  overflow-wrap: anywhere;
+}
+
+/* ---- Office card ---- */
+.side {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+}
+
+@media (width <= 900px) {
+  .side {
+    position: static;
+  }
+}
+
+.office {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+
+.office__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.office__head small {
+  display: block;
+  color: var(--grey-350);
+}
+
+.office__head b {
+  overflow-wrap: anywhere;
+}
+
+.office__body {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.office__addr {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.office__list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+}
+
+.office__list dt {
+  color: var(--mute);
+  font-weight: 700;
+}
+
+.office__list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.office__list a {
+  color: var(--orange-text);
+  font-weight: 700;
+}
+
+.office .btn {
+  width: 100%;
+}
+
+/* ---- Social cards ---- */
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--on-dark-panel-line);
+  border-radius: var(--r-lg);
+  background: var(--on-dark-hover);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.scard:hover {
+  border-color: var(--orange);
+}
+
+.scard__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange-deep);
+}
+
+.scard__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.scard b,
+.scard small,
+.scard__text {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.scard small,
+.scard__text {
+  color: var(--grey-300);
+}
+
+/* ---- Florid card ---- */
+.florid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--bg);
+}
+
+.florid:not(:has(.florid__image)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.florid__image {
+  position: relative;
+  min-height: 260px;
+}
+
+.florid__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.florid__text {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: clamp(22px, 3vw, 40px);
+}
+
+.florid__text h2,
+.florid__text p {
+  margin: 0;
+}
+
+.florid__logo {
+  position: relative;
+  width: 180px;
+  max-width: 100%;
+  aspect-ratio: 5 / 2;
+}
+
+.florid__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left;
+}
+
+.rlinks {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rlinks a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rlinks svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--orange-text);
+}
+
+.rlinks a span {
+  color: var(--mute);
+  font-size: var(--small);
+  font-weight: 500;
+}
+
+@media (width <= 800px) {
+  .florid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- FAQ ---- */
+.fq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.fq h2 {
+  margin: 0 0 12px;
+}
+
+.fq .richtext a {
+  color: var(--orange-text);
+  font-weight: 700;
+}
+
+@media (width <= 900px) {
+  .fq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Privacy page ---- */
+.privacy-hero h1 {
+  margin: 0 0 12px;
+  font-size: var(--t2);
+}
+
+.privacy-body {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+
+/* ---- 404 and error pages ---- */
+.notfound {
+  padding-block: clamp(48px, 10vw, 120px);
+  max-width: 72ch;
+}
+
+.notfound h1 {
+  font-size: var(--t2);
+  margin: 0 0 12px;
+}
+
+.notfound h2 {
+  font-size: var(--t3);
+  margin: 32px 0 8px;
+}
+
+.notfound__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.notfound__list a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.notfound__ref {
+  color: var(--mute);
+  font-size: 0.875rem;
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}

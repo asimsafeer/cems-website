@@ -1,0 +1,777 @@
+/* Team page: hero crowd, flip cards, organogram wheel, dot map. */
+.team-hero .hgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.team-hero h1 {
+  margin: 0 0 20px;
+  font-size: var(--t1);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.team-hero h1 span {
+  display: block;
+  color: var(--orange);
+}
+
+.team-hero .lead {
+  max-width: 52ch;
+  margin-bottom: 32px;
+  font-size: 18px;
+}
+
+.team-empty {
+  margin: 0;
+  color: var(--mute);
+}
+
+.band--dark .team-empty {
+  color: var(--grey-300);
+}
+
+/* ---- Gear avatar ---- */
+.ga-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.ga {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ga .teeth {
+  transform-origin: 50px 50px;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.crowd button:hover .ga .teeth,
+.crowd button:focus-visible .ga .teeth,
+.unit:hover .ga .teeth,
+.unit[aria-pressed='true'] .ga .teeth,
+.flip__btn:hover ~ .flip__in .ga .teeth,
+.team-person:hover .ga .teeth,
+.team-person[aria-pressed='true'] .ga .teeth {
+  transform: rotate(60deg);
+}
+
+.ga-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: 30%;
+  height: 30%;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.ga-badge > svg,
+.ga-badge .media {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.ga-photo {
+  position: absolute;
+  inset: 12%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.ga-photo .media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Hero crowd ---- */
+.crowd {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  justify-self: center;
+  list-style: none;
+}
+
+.crowd > li {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.crowd button {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  transition: scale 0.25s;
+}
+
+.crowd button:hover,
+.crowd button:focus-visible {
+  z-index: 2;
+  scale: 1.12;
+}
+
+.crowd__name {
+  max-width: 11ch;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---- Leadership flip cards ---- */
+.top2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.heads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.flip {
+  position: relative;
+  min-height: 250px;
+  perspective: 1000px;
+}
+
+.flip--large {
+  min-height: 220px;
+}
+
+.flip__btn {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.flip__btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.flip__in {
+  position: relative;
+  display: grid;
+  height: 100%;
+  min-height: inherit;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.flip[data-flipped='true'] .flip__in {
+  transform: rotateY(180deg);
+}
+
+.face {
+  /* Both faces share one grid cell, so the card grows to fit the longer one: nothing is clipped. */
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.front {
+  background: var(--panel);
+}
+
+.flip__btn:hover ~ .flip__in .front {
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+
+.back {
+  background: var(--charcoal);
+  color: var(--white);
+  transform: rotateY(180deg);
+}
+
+.back p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--grey-250);
+  font-size: var(--small);
+  line-height: 1.5;
+}
+
+.back .name {
+  color: var(--white);
+  font-size: var(--t3);
+  font-weight: 800;
+}
+
+.back .team-role {
+  color: var(--orange);
+}
+
+.face__av {
+  display: block;
+  width: 110px;
+  margin-bottom: 8px;
+}
+
+.flip--large .front {
+  flex-direction: row;
+  gap: 24px;
+  padding: 28px;
+  text-align: left;
+}
+
+.flip--large .face__av {
+  width: 140px;
+  flex: none;
+  margin: 0;
+}
+
+.flip--large .back {
+  padding: 28px 36px;
+}
+
+.face h3 {
+  margin: 0;
+  font-size: var(--t3);
+}
+
+.heads .face h3 {
+  font-size: var(--body);
+}
+
+.team-role {
+  color: var(--orange-text);
+  font-size: var(--small);
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--mute);
+  font-size: var(--small);
+}
+
+.back__mark {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+.back__mark .media,
+.back__mark svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---- Organogram ---- */
+.team-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.team-chips button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--grey-700);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--grey-200);
+  font-size: var(--small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.team-chips button[aria-pressed='true'] {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--charcoal);
+}
+
+.ograd {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.wcol {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.wheel {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.links2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lk {
+  fill: none;
+  stroke: var(--grey-650);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.3s;
+}
+
+.lk.on {
+  stroke: var(--orange);
+}
+
+.hub {
+  position: absolute;
+  left: 50%;
+  width: 34%;
+  translate: -50% -50%;
+  text-align: center;
+}
+
+.hub .hub__who {
+  position: absolute;
+  inset: 18%;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+}
+
+.hub .hub__who small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--grey-350);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.hub .hub__who strong {
+  display: block;
+  color: var(--white);
+  font-size: var(--small);
+  line-height: 1.25;
+}
+
+.dline {
+  width: 2px;
+  height: 24px;
+  margin-bottom: -4%;
+  background: var(--grey-650);
+}
+
+.dirnode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border: 1px solid var(--grey-700);
+  border-radius: 999px;
+  background: var(--grey-850);
+}
+
+.dirnode__av {
+  display: block;
+  width: 44px;
+}
+
+.dirnode small,
+.dirnode strong {
+  display: block;
+  font-size: var(--small);
+  line-height: 1.2;
+}
+
+.dirnode small {
+  color: var(--grey-350);
+}
+
+.unit {
+  position: absolute;
+  display: grid;
+  width: 17%;
+  min-width: 24px;
+  justify-items: center;
+  gap: 6px;
+  padding: 0;
+  translate: -50% -50%;
+  border: 0;
+  background: none;
+  color: var(--grey-200);
+  text-align: center;
+  cursor: pointer;
+}
+
+.unit:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.unit .gw {
+  position: relative;
+  width: 100%;
+}
+
+.unit__mark {
+  position: absolute;
+  top: 24%;
+  left: 24%;
+  display: block;
+  width: 52%;
+  height: 52%;
+}
+
+.unit__mark .media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.unit .lbl {
+  max-width: 130px;
+  font-size: var(--small);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.unit[aria-pressed='true'] .lbl {
+  color: var(--orange);
+}
+
+.unit.dim {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.opanel {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 420px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 20px;
+  background: var(--grey-850);
+  color: var(--white);
+}
+
+.ohead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ohead__av {
+  display: block;
+  width: 84px;
+  flex: none;
+}
+
+.ohead .team-role {
+  color: var(--orange);
+}
+
+.ohead h3 {
+  margin: 0;
+  color: var(--white);
+}
+
+.oname {
+  color: var(--grey-350);
+  font-size: var(--small);
+}
+
+.odesc {
+  margin: 0;
+  color: var(--grey-250);
+  font-size: var(--small);
+}
+
+.olist {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.olist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.olist__av {
+  display: block;
+  width: 44px;
+  flex: none;
+}
+
+.olist b {
+  display: block;
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.olist span span {
+  display: block;
+  color: var(--grey-350);
+  font-size: var(--small);
+  line-height: 1.3;
+}
+
+.staff {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--grey-900);
+}
+
+.staff .fig {
+  color: var(--orange);
+  font-size: var(--fig);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.staff span {
+  color: var(--grey-250);
+  font-size: var(--small);
+  line-height: 1.4;
+}
+
+.none {
+  margin: 0;
+  color: var(--grey-400);
+  font-size: var(--small);
+}
+
+/* ---- Dot map ---- */
+.dotgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.leaders {
+  display: grid;
+  gap: 8px;
+}
+
+.team-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.team-person:hover,
+.team-person[aria-pressed='true'] {
+  border-color: var(--orange);
+}
+
+.team-person[aria-pressed='true'] {
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+
+.team-person__av {
+  display: block;
+  width: 44px;
+  flex: none;
+}
+
+.team-person b,
+.team-person span span {
+  display: block;
+  font-size: var(--small);
+  line-height: 1.3;
+}
+
+.team-person span span {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.team-dots {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.team-dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.team-dots i.dot--lead {
+  background: var(--ink);
+}
+
+.team-dots.focus i {
+  opacity: 0.12;
+}
+
+.team-dots.focus i.hl {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.dcap {
+  min-height: 1.6em;
+  margin: 18px 0 0;
+}
+
+@media (width <= 1000px) {
+  .heads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ograd,
+  .dotgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opanel {
+    min-height: 0;
+  }
+}
+
+@media (width <= 800px) {
+  .team-hero .hgrid,
+  .top2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crowd {
+    max-width: 360px;
+  }
+}
+
+@media (width <= 520px) {
+  .heads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .flip {
+    min-height: 230px;
+  }
+
+  .face {
+    padding: 16px 12px;
+  }
+
+  .face__av {
+    width: 84px;
+  }
+
+  .flip--large {
+    min-height: 260px;
+  }
+
+  .flip--large .front {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .flip--large .face__av {
+    width: 110px;
+  }
+
+  .flip--large .back {
+    padding: 20px;
+  }
+
+  .unit {
+    width: 19%;
+  }
+
+  .unit .lbl {
+    max-width: 80px;
+    font-size: 12px;
+  }
+
+  .hub .hub__who strong {
+    font-size: 12px;
+  }
+
+  .hub .hub__who small {
+    display: none;
+  }
+
+  .dirnode {
+    padding: 4px 12px 4px 4px;
+  }
+
+  .dirnode__av {
+    width: 34px;
+  }
+
+  .team-dots {
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga .teeth,
+  .flip__in,
+  .team-dots i,
+  .crowd button {
+    transition: none;
+  }
+}

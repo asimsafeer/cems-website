@@ -21,7 +21,12 @@ function DocumentRow({ doc }: { doc: DocumentView }) {
           </Link>
         ) : null}
       </div>
-      <a className="btn btn--ghost doc__get" download href={doc.href}>
+      <a
+        className="btn btn--ghost doc__get"
+        data-track-project={doc.projectSlug}
+        download
+        href={doc.href}
+      >
         {PROJECT_LABELS.download}
         <span className="sr-only"> {doc.title}</span> <small>{file}</small>
       </a>

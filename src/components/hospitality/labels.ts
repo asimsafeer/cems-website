@@ -59,6 +59,8 @@ export const HOTEL_LABELS = {
   phone: 'Phone (optional)',
   message: 'Message (optional)',
   consent: 'I agree that the hotel may use these details to reply to my enquiry.',
+  privacyBefore: 'Read how we use your details in the',
+  privacyLink: 'privacy notice',
   send: 'Send enquiry',
   sending: 'Sending…',
   errorsIntro: 'Please check the highlighted fields.',
@@ -74,10 +76,16 @@ export const HOTEL_LABELS = {
     phone: 'Use digits, spaces, + and dashes only.',
     consent: 'Tick the box so we may reply.',
   } as Record<string, string>,
-  notAvailableTitle: 'Online enquiries are not open yet',
-  notAvailableText: 'Your details were not sent. Please contact the hotel directly:',
+  successTitle: 'Your enquiry is with the hotel',
+  successText: 'The hotel has your dates and details and will reply to the email address you gave.',
+  reference: 'Your reference:',
   failedTitle: 'We could not send your enquiry',
-  failedText: 'Please check the details and try again, or contact the hotel directly:',
+  failedText:
+    'Something went wrong on our side. Please press Send enquiry again. Your details are still in the form.',
+  verificationFailed:
+    'We could not confirm that this was sent by a person. Reload the page and try again.',
+  rateLimited:
+    'Too many enquiries were sent from this connection. Please try again in {minutes} minutes.',
   call: 'Call',
   email: 'Email',
   website: 'Website',

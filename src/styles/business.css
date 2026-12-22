@@ -910,6 +910,7 @@
 
 .est__range {
   width: 100%;
+  height: 24px; /* at least 24 CSS px tall (WCAG 2.5.8) */
   accent-color: var(--orange);
 }
 

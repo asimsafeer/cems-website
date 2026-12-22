@@ -1,7 +1,9 @@
 import dynamic from 'next/dynamic'
 import { Suspense } from 'react'
 
+import { submitHotelEnquiry } from '@/actions/enquiries'
 import { Band } from '@/components/ui/primitives'
+import { getEnv } from '@/env'
 import type { HotelPageData } from '@/lib/pages/hotel'
 
 import { HOTEL_LABELS as L } from './labels'
@@ -93,7 +95,9 @@ export function Visit({ data }: { data: HotelPageData['visit'] }) {
         <div className="visit__form">
           <Suspense fallback={null}>
             <EnquiryForm
+              action={submitHotelEnquiry}
               contact={contact}
+              turnstileSiteKey={getEnv().TURNSTILE_SITE_KEY}
               heading={data.formHeading}
               packages={data.packageOptions}
               rooms={data.roomOptions}

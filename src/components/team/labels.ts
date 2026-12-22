@@ -1,0 +1,30 @@
+/** Fixed wording of the Team page (the editable copy lives in the Team page global). */
+export const TEAM_LABELS = {
+  breadcrumbHome: 'Home',
+  crowdLabel: 'CEMS leadership',
+  director: 'Director',
+  ceo: 'Chief Executive Officer',
+  flipHint: 'Tap to flip',
+  flipAction: 'shows what they lead',
+  directorBack:
+    'Sets the direction of the CEMS group and oversees all of its businesses and functions.',
+  ceoBack:
+    'Leads the day-to-day running of CEMS, with the heads of every business and function reporting directly.',
+  headOf: 'Head of',
+  filterLabel: 'Show',
+  filterAll: 'All',
+  filterBiz: 'Businesses',
+  filterCorp: 'Company-wide functions',
+  wheelLabel: 'Businesses and functions',
+  people: 'people',
+  person: 'person',
+  in: 'in',
+  noHead: 'The head of this unit is not listed yet.',
+  noUnits: 'The team structure is not published yet.',
+  leadersLabel: 'Leaders',
+  dotsPick: 'Select a leader to see their team light up.',
+  leadsEveryone: 'leads everyone at CEMS.',
+  oversees: 'oversees all',
+  leads: 'leads',
+  joinFallback: 'See open positions',
+} as const

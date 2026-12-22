@@ -1,0 +1,99 @@
+name: Lighthouse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cems
+          POSTGRES_PASSWORD: cems
+          POSTGRES_DB: cems_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cems -d cems_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    # Non-secret values only. The database is the throwaway service above; the R2, Resend and
+    # Turnstile values are inert placeholders (Turnstile uses Cloudflare's public testing keys).
+    env:
+      CI: 'true'
+      DATABASE_URI: postgresql://cems:cems@localhost:5432/cems_ci
+      DATABASE_URI_UNPOOLED: postgresql://cems:cems@localhost:5432/cems_ci
+      DATABASE_PUSH: 'false'
+      PAYLOAD_SECRET: ci-only-payload-secret-0123456789abcdef
+      CRON_SECRET: ci-only-cron-secret
+      PREVIEW_SECRET: ci-only-preview-secret
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      ENABLE_COMPONENT_LAB: '1'
+      R2_BUCKET: ci-unconfigured
+      R2_ENDPOINT: https://ci-unconfigured.r2.cloudflarestorage.com
+      R2_ACCESS_KEY_ID: ci-unconfigured
+      R2_SECRET_ACCESS_KEY: ci-unconfigured
+      # The seeded Home and About content uses images shipped in /public/brand, which resolve under the site's own origin.
+      R2_PUBLIC_URL: http://localhost:3000
+      RESEND_API_KEY: re_ci_unconfigured
+      EMAIL_FROM: no-reply@ci-unconfigured.invalid
+      EMAIL_FROM_NAME: CEMS
+      IP_HASH_SALT: ci-only-ip-salt-0123456789
+      EMAIL_CAPTURE: '1'
+      TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm payload migrate
+      - run: pnpm seed:pages
+      # Pages are only indexable on production: build and serve as production so SEO audits see what search engines see.
+      # (Not set for the seed steps above: they refuse to run on a production deployment.)
+      - run: pnpm build
+        env:
+          VERCEL_ENV: production
+
+      - name: Start the site
+        env:
+          VERCEL_ENV: production
+        run: |
+          pnpm start &
+          npx --yes wait-on http://localhost:3000 --timeout 120000
+
+      - name: Audit every template (mobile)
+        run: |
+          pnpm lighthouse:urls
+          pnpm lighthouse:ci
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 30

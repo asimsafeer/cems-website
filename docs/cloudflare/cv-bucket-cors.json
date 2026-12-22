@@ -1,0 +1,8 @@
+[
+  {
+    "AllowedOrigins": ["https://www.cemsglobal.org", "https://cemsglobal.org"],
+    "AllowedMethods": ["PUT"],
+    "AllowedHeaders": ["content-type"],
+    "MaxAgeSeconds": 600
+  }
+]

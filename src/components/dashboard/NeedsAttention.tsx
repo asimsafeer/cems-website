@@ -1,12 +1,85 @@
 import Link from 'next/link'
-import type { WidgetServerProps } from 'payload'
+import type { Payload, WidgetServerProps } from 'payload'
 
-import { isStaffUser } from '@/access/roles'
+import { canViewEnquiries, isStaffUser } from '@/access/roles'
 import { findMediaUsage } from '@/lib/mediaUsage'
 
 const MAX_ROWS = 25
 
 const link = (path: string) => `/admin/collections/${path}`
+
+/** Enquiries that are saved but whose emails did not go out. Shown to anyone who may read enquiries. */
+async function FailedDeliveries({ payload }: { payload: Payload }) {
+  const failed = await payload.find({
+    collection: 'enquiries',
+    where: {
+      or: [
+        { 'notification.status': { equals: 'failed' } },
+        { 'autoReply.status': { equals: 'failed' } },
+      ],
+    },
+    depth: 0,
+    limit: MAX_ROWS,
+    sort: '-createdAt',
+    overrideAccess: true,
+    select: { reference: true, name: true, notification: true, autoReply: true },
+  })
+  const failedApplications = await payload.find({
+    collection: 'applications',
+    where: { 'delivery.state': { equals: 'failed' } },
+    depth: 0,
+    limit: MAX_ROWS,
+    sort: '-createdAt',
+    overrideAccess: true,
+    select: { reference: true, name: true, jobTitle: true },
+  })
+  if (failed.totalDocs === 0 && failedApplications.totalDocs === 0) return null
+  return (
+    <div>
+      {failedApplications.totalDocs > 0 ? (
+        <>
+          <h3 style={{ margin: '0 0 8px' }}>
+            Job applications whose emails did not go out ({failedApplications.totalDocs})
+          </h3>
+          <ul>
+            {failedApplications.docs.map((doc) => (
+              <li key={doc.id}>
+                <a href={link(`applications/${doc.id}`)}>{doc.reference}</a>, {doc.name}
+                {doc.jobTitle ? ` (${doc.jobTitle})` : ''}: the application is saved; read it in the
+                admin and answer the applicant yourself
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      {failed.totalDocs > 0 ? (
+        <>
+          <h3 style={{ margin: '0 0 8px' }}>
+            Enquiries whose emails did not go out ({failed.totalDocs})
+          </h3>
+          <p style={{ margin: '0 0 8px' }}>
+            The enquiry is saved. The system retries; if it keeps failing, answer the sender
+            yourself.
+          </p>
+          <ul>
+            {failed.docs.map((doc) => (
+              <li key={doc.id}>
+                <a href={link(`enquiries/${doc.id}`)}>{doc.reference}</a>, {doc.name}:{' '}
+                {[
+                  doc.notification?.status === 'failed' ? 'the team email' : null,
+                  doc.autoReply?.status === 'failed' ? 'the auto-reply' : null,
+                ]
+                  .filter(Boolean)
+                  .join(' and ')}{' '}
+                not sent
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+    </div>
+  )
+}
 
 /**
  * Dashboard widget for editors: what is blocking things from going live. Unredacted documents,
@@ -15,7 +88,18 @@ const link = (path: string) => `/admin/collections/${path}`
  */
 export const NeedsAttention = async ({ req }: WidgetServerProps) => {
   const { payload, user } = req
-  if (!isStaffUser(user)) return null
+  const reader = canViewEnquiries(user)
+  if (!isStaffUser(user)) {
+    // Viewers see only the failed deliveries, never the editors' lists.
+    return reader ? (
+      <section aria-labelledby="needs-attention-title" style={{ display: 'grid', gap: 16 }}>
+        <h2 id="needs-attention-title" style={{ margin: 0 }}>
+          Needs attention
+        </h2>
+        <FailedDeliveries payload={payload} />
+      </section>
+    ) : null
+  }
 
   const noYear = { or: [{ year: { exists: false } }] }
   const noClient = { or: [{ client: { exists: false } }, { client: { equals: '' } }] }
@@ -158,6 +242,7 @@ export const NeedsAttention = async ({ req }: WidgetServerProps) => {
           </ul>
         </div>
       ) : null}
+      {reader ? <FailedDeliveries payload={payload} /> : null}
     </section>
   )
 }

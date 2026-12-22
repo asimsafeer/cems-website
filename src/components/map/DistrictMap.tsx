@@ -126,7 +126,18 @@ export function DistrictMap({
   useLayoutEffect(() => {
     const svg = svgRef.current
     if (!svg) return
-    const update = () => setK(MAP_VIEWBOX.width / Math.max(svg.clientWidth, 1))
+    // Screen pixels per drawing unit: the drawing fits its box by width or by height, whichever is smaller.
+    const update = () =>
+      setK(
+        1 /
+          Math.max(
+            Math.min(
+              svg.clientWidth / MAP_VIEWBOX.width,
+              svg.clientHeight > 0 ? svg.clientHeight / MAP_VIEWBOX.height : Infinity,
+            ),
+            0.01,
+          ),
+      )
     update()
     const observer = new ResizeObserver(update)
     observer.observe(svg)

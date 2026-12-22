@@ -73,7 +73,7 @@ Note on link checks: Phases 4 to 6 link to `/projects/[slug]` and `/case-studies
 | D1 | Stack | Next.js + Payload | Decided |
 | D2 | New pages (project and case-study detail, careers, privacy, 404) | Build them, get Umer's OK | |
 | D3 | URL scheme | `/businesses/energy` | Decided |
-| D4 | Enquiry routing | One inbox per business once CEMS supplies them; `connect@cemsglobal.org` until then | |
+| D4 | Enquiry routing | One inbox per business once CEMS supplies them; `connect@cemsglobal.org` until then | Built in Phase 8: each business uses its `contactEmail` and falls back to the shared address; Florid falls back to its hotel inbox. **Open until CEMS supplies the addresses** |
 | D5 | Florid enquiries | Own enquiry form plus link to floridhotels.com | |
 | D6 | Design | Keep the prototype design, rebuild clean | Decided |
 | D7 | Headcount shown on site (300+, 320+, 325 all appear) | One number from a CMS global, confirmed by CEMS | Applied: the `headcount` figure (320+), flagged for CEMS to confirm; Home, About and Team use it |
@@ -89,6 +89,7 @@ Note on link checks: Phases 4 to 6 link to `/projects/[slug]` and `/case-studies
 | D17 | Spelling and naming in the import (Mataltan to Matiltan, Mastij to Mastuj, Hydro Power to Hydropower, Qilla to Killa, "Bahrain, Swat", district names, six KP "Subdivision" shapes renamed FR Bannu and so on) | Normalise in one rule list; every change listed for approval | Applied in the import, **pending CEMS approval**: `docs/content-changes.md` |
 | D18 | Region key for Oman (the prototype used `om` for both O&M and Oman) | Distinct keys | Applied: `oman` for the country, `om` stays O&M |
 | D19 | Old `.html` addresses | 301 to the new routes | Applied in `next.config.ts` (`statusCode: 301`) and listed in the `redirects` collection; anchors need no row (the browser keeps the fragment) |
+| D21 | CSP style, redirects, GraphQL, share image and other Phase 9 and 10 choices made without a reviewer | Recommended defaults | Applied: see `docs/decisions-phase9-10.md` |
 | D20 | Client logos and display permission | Imported with the logo banner switched off per client | Applied; **waiting on CEMS** (section 5, item 2) |
 
 ## 5. Waiting on CEMS (none block the build; launch needs items 1, 2, 4, 10 and 11)

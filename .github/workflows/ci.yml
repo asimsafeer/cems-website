@@ -54,6 +54,9 @@ jobs:
       RESEND_API_KEY: re_ci_unconfigured
       EMAIL_FROM: no-reply@ci-unconfigured.invalid
       EMAIL_FROM_NAME: CEMS
+      IP_HASH_SALT: ci-only-ip-salt-0123456789
+      EMAIL_CAPTURE: '1'
+      CV_CAPTURE: '1'
       TURNSTILE_SITE_KEY: 1x00000000000000000000AA
       TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
 
@@ -74,6 +77,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:env
       - run: pnpm check:content
+      - name: Dependencies have no high or critical advisories
+        run: pnpm audit --prod --audit-level high
       - run: pnpm check:tokens
 
       - name: Migrate (same step as the Vercel build)
@@ -110,8 +115,18 @@ jobs:
       - name: No secrets in the client bundle
         run: pnpm tsx scripts/check-bundle-secrets.ts
 
+      - name: Public pages are static or cached, not accidentally dynamic
+        run: pnpm check:routes
+
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+
+      - name: SEO tags on every public page
+        run: |
+          pnpm start &
+          npx --yes wait-on http://localhost:3000 --timeout 120000
+          pnpm check:seo http://localhost:3000
+          pnpm check:headers http://localhost:3000
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

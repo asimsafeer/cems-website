@@ -116,7 +116,11 @@ test.describe('Editor walkthrough', () => {
     await page.getByRole('button', { name: 'Live Preview' }).click()
     const previewSrc = (await page.locator('iframe').first().getAttribute('src')) ?? ''
     expect(previewSrc).toContain(`path=%2Fprojects%2F${PROJECT_SLUG}`)
-    const redirect = await page.request.get(previewSrc, { maxRedirects: 0 })
+    // Cookie sign-in is accepted only from the site's own origin (csrf list), as a browser page would send.
+    const redirect = await page.request.get(previewSrc, {
+      maxRedirects: 0,
+      headers: { Origin: new URL(page.url()).origin },
+    })
     expect(redirect.status()).toBe(307)
     expect(redirect.headers().location).toContain(`/projects/${PROJECT_SLUG}`)
     expect(redirect.headers()['set-cookie']).toContain('__prerender_bypass')

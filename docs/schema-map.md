@@ -160,7 +160,7 @@ A test (`tests/int/schemaMap.int.spec.ts`) reads the **Target** column and fails
 | What | Target | Notes |
 | --- | --- | --- |
 | Jobs and careers | `c:jobs/title`; `c:jobs/open`; `g:careers-page/hero`; `c:applications/cv` | CV file storage is decided in Phase 8: only a reference is held here. |
-| Enquiry delivery and spam checks | `c:enquiries/delivery`; `c:enquiries/source` | |
+| Enquiry delivery and spam checks | `c:enquiries/notification`; `c:enquiries/autoReply`; `c:enquiries/source` | The two statuses are separate; the sender's address is stored only as a one-way hash. |
 | Privacy notice | `g:privacy-page/body` | |
 | Old `.html` URLs | `c:redirects/from` | Plugin collection, admin only; filled in Phase 3. |
 | Figures with source notes | `g:stats/items` | Each has a value, display text, source and a "waiting for CEMS" flag. |

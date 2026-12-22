@@ -2,6 +2,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
+import { waitForEnquiry } from '../helpers/db'
 import { watchProblems } from '../helpers/problems'
 
 // Needs the content from `pnpm seed:pages` (CI runs it). The seed has 5 rooms with 5, 3, 12, 1 and 2
@@ -325,11 +326,15 @@ test.describe('Packages and the enquiry form', () => {
     await expect(buttons).toHaveCount(4)
     await buttons.nth(1).click()
     await expect(page).toHaveURL(/\?package=.*#visit/)
-    await expect(page.getByLabel('Package', { exact: true })).toHaveValue(/package-2/)
+    await expect(page.getByLabel('Package', { exact: true })).toHaveValue('Pages: Package 2')
     expect(await page.locator('body').innerText()).not.toMatch(/Rs\.? ?\d|PKR|\$\s?\d/)
   })
 
-  test('validation errors are accessible and the form never fakes success', async ({ page }) => {
+  test('validation errors are accessible, and a valid form is really sent', async ({ page }) => {
+    // Its own visitor address, so the send limit of other tests does not count against it.
+    await page.context().setExtraHTTPHeaders({
+      'x-forwarded-for': `10.9.${Date.now() % 250}.${(Date.now() >> 3) % 250}`,
+    })
     await open(page)
     const form = page.locator('form.eform')
     await form.getByRole('button', { name: 'Send enquiry' }).click()
@@ -369,15 +374,24 @@ test.describe('Packages and the enquiry form', () => {
     await page.getByLabel('Guests', { exact: true }).fill('2')
     await expect(form.getByText('number of guests from 1 to 50')).toHaveCount(0)
 
-    // A fully valid form ends in an honest message, with the hotel's own contact details.
+    // A fully valid form goes through the real pipeline and ends with a reference number.
+    const email = `hotel-${Date.now()}@hotel-e2e.example`
+    await page.getByLabel('Check-in', { exact: true }).fill('2030-01-01')
+    await page.getByLabel('Check-out', { exact: true }).fill('2030-01-04')
     await page.getByLabel('Your name', { exact: true }).fill('Ada Lovelace')
-    await page.getByLabel('Email', { exact: true }).fill('ada@example.com')
+    await page.getByLabel('Email', { exact: true }).fill(email)
     await page.getByLabel(/I agree/).check()
     await form.getByRole('button', { name: 'Send enquiry' }).click()
-    const result = form.locator('.eform__result')
-    await expect(result).toContainText('not open yet')
-    await expect(result.getByRole('link', { name: /Call/ })).toHaveAttribute('href', /^tel:\+\d+$/)
-    await expect(form.getByText(/thank you|received|sent successfully/i)).toHaveCount(0)
+    const result = form.getByRole('status').locator('.eform__result--ok')
+    await expect(result).toContainText('Your enquiry is with the hotel', { timeout: 30_000 })
+    const reference = (await result.locator('strong').innerText()).trim()
+    expect(reference).toMatch(/^CEMS-/)
+    const doc = await waitForEnquiry(reference, { delivered: true })
+    expect(doc?.business).toBe('hospitality')
+    expect(doc?.type).toBe('hotel')
+    expect(doc?.hotel?.guests).toBe(2)
+    expect(doc?.notification?.status).toBe('sent')
+    expect(doc?.autoReply?.status).toBe('sent')
   })
 
   test('contact cards use real links and the solar link goes to Energy', async ({ page }) => {

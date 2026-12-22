@@ -1,14 +1,14 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 
 import { Analytics } from '@vercel/analytics/next'
 import { Archivo } from 'next/font/google'
 import React from 'react'
 
+import { AnalyticsEvents } from '@/components/seo/AnalyticsEvents'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { cn } from '@/utilities/ui'
 import { getServerSideURL } from '@/utilities/getURL'
-import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 import './globals.css'
 
@@ -28,13 +28,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html className={cn(archivo.variable)} lang="en" suppressHydrationWarning>
       <head>
         <InitTheme />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body>
         <Providers>{children}</Providers>
         {/* The insights script only exists on Vercel; elsewhere it would 404. */}
-        {process.env.VERCEL ? <Analytics /> : null}
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <AnalyticsEvents />
+          </>
+        ) : null}
       </body>
     </html>
   )
@@ -42,5 +45,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
-  openGraph: mergeOpenGraph(),
+  applicationName: 'CEMS',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#131313' },
+  ],
 }

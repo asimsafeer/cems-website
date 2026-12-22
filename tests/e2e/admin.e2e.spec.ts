@@ -22,7 +22,10 @@ test.describe('Admin', () => {
     await loginToAdmin(page, user)
 
     // The first user is forced to admin whatever the form sent (Phase 2).
-    const me = await page.request.get('/api/users/me')
+    // Cookie sign-in is accepted only from the site's own origin (csrf list in payload.config.ts), so say where the request comes from, as a browser page would.
+    const me = await page.request.get('/api/users/me', {
+      headers: { Origin: new URL(page.url()).origin },
+    })
     const body = (await me.json()) as { user?: { roles?: string[] } }
     expect(body.user?.roles).toEqual(['admin'])
 
