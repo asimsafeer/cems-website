@@ -35,6 +35,12 @@ let cached: { client: S3Client; bucket: string } | null = null
 function connection() {
   if (cached) return cached
   const env = getEnv()
+  // CVs are personal data: on a live deployment they never go into the publicly served media bucket.
+  if (
+    process.env.VERCEL_ENV === 'production' &&
+    (!env.R2_PRIVATE_BUCKET || env.R2_PRIVATE_BUCKET === env.R2_BUCKET)
+  )
+    throw new Error('R2_PRIVATE_BUCKET must name a private bucket, different from R2_BUCKET.')
   cached = {
     client: new S3Client({
       region: 'auto',
