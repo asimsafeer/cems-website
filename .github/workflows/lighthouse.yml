@@ -73,7 +73,6 @@ jobs:
 
       - run: pnpm payload migrate
       - run: pnpm seed:pages
-      - run: pnpm seed:test
       # Pages are only indexable on production: build and serve as production so SEO audits see what search engines see.
       # (Not set for the seed steps above: they refuse to run on a production deployment.)
       - run: pnpm build
