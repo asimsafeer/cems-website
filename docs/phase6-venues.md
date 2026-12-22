@@ -23,7 +23,7 @@ Loaders: `src/lib/pages/hotel.ts` and `poultry.ts` (shared helpers in `common.ts
 - **Rooms that do not match the chosen traveller** are dimmed and marked "Not the best fit"; they stay selectable and in the Tab order. Matches say "A good fit". The selection moves to the first match when the current room stops matching; a status line speaks the result (the panel itself is not a live region).
 - **Drive-time chips hide** places beyond the limit and show "Showing N of M places". With none left a message and "Show all places" appear.
 - **Biosecurity has one control set at a time**: the nested diagram from 700 px up, the pill row below (the other is `display:none`, so it is out of the Tab order). Visible text is the layer name; the number comes from a CSS counter, and the accessible name is "Layer N of 4: name" (WCAG 2.5.3).
-- **Hotel enquiry form**: full client validation (dates not in the past, check-out after check-in, at most 60 nights, guests 1 to 50, email, consent, honeypot). A valid submit calls `submitHotelEnquiry`, which **has no success path until Phase 8**: it returns `not-available` and the form shows an honest message with the hotel's phone, email and website. Phase 8 replaces only that function body (and adds Turnstile and the server action). No fake success exists in the code.
+- **Hotel enquiry form**: full client validation (dates not in the past, check-out after check-in, at most 60 nights, guests 1 to 50, email, consent, honeypot). A valid submit calls `submitHotelEnquiry` (`src/actions/enquiries.ts`), which since Phase 8 runs the full enquiry pipeline: Turnstile, rate limits, storage and email to the hotel inbox (see `docs/phase8-forms.md`).
 - Package "Enquire" buttons go to `/businesses/hospitality?package=<name>#visit` and the form preselects the package. No prices or durations are stored or shown.
 
 ## Schema additions (migrations `phase6_venues`, `phase6_hotel_distance_heading`)
@@ -51,7 +51,7 @@ Loaders: `src/lib/pages/hotel.ts` and `poultry.ts` (shared helpers in `common.ts
 - Sign-off of the visual differences: the "Not the best fit" label; time chips hide places; the hotel form (new); biosecurity pills replace the diagram below 700 px; Poultry heading italics now come from `*...*` marks; the hero caption sits inside the viewport on small screens; the bars and totals are computed; the Reviews section is hidden until consent exists.
 - Lighthouse on a Vercel preview (see above).
 - CEMS: the room counts per type, where the distances come from, spelling (Mastuj Lake, Matiltan) approval, written consent for each review (all four are drafts until then), the full name of Dr Inam, and the poultry partner.
-- Phase 8: replace `submitHotelEnquiry`, add Turnstile, and verify real delivery to the hotel inbox (acceptance box "real submission verified" stays open).
+- Done in Phase 8: `submitHotelEnquiry` and Turnstile. Still open: verify real delivery to the hotel inbox (`docs/email-delivery-test.md`).
 - Neon preview and production still need `payload migrate` and the content import for the new fields (not run: it changes shared databases).
 
 ## Site-wide LCP work (branch `perf-lcp-sitewide`)

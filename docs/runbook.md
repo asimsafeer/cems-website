@@ -5,7 +5,7 @@ For the developer or whoever looks after the site. Plain steps, in the order you
 ## Where things live
 | What | Where | Notes |
 |---|---|---|
-| Website and admin | Vercel project (Pro plan) | Builds run `payload migrate` then `next build` (`vercel.json`) |
+| Website and admin | Vercel project `cems-site` (Hobby plan on 2026-12-22; crons run once a day, so `.github/workflows/jobs-runner.yml` calls the job endpoints every 10 minutes) | Builds run `payload migrate` then `next build` (`vercel.json`) |
 | Database | Neon Postgres | Pooled URL for the site, direct URL for migrations |
 | Images and PDFs | Cloudflare R2 bucket behind a public media domain | |
 | Email | Resend (sending domain with SPF, DKIM, DMARC) | Free tier 100 emails a day |

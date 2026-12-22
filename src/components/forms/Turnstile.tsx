@@ -60,20 +60,38 @@ export function Turnstile({
 
   useEffect(() => {
     let cancelled = false
-    loadScript()
-      .then(() => {
-        if (cancelled || !host.current || !window.turnstile || widget.current) return
-        widget.current = window.turnstile.render(host.current, {
-          sitekey: siteKey,
-          appearance: 'interaction-only',
-          callback: report,
-          'expired-callback': () => report(''),
-          'error-callback': () => report(''),
+    const start = () => {
+      loadScript()
+        .then(() => {
+          if (cancelled || !host.current || !window.turnstile || widget.current) return
+          widget.current = window.turnstile.render(host.current, {
+            sitekey: siteKey,
+            appearance: 'interaction-only',
+            callback: report,
+            'expired-callback': () => report(''),
+            'error-callback': () => report(''),
+          })
         })
-      })
-      .catch(() => report(''))
+        .catch(() => report(''))
+    }
+    // The script is about 300 KB and busy on load: fetch it only when the form is within reach of
+    // the viewport, so a form at the bottom of a page (Hospitality, Careers) does not slow the page.
+    let observer: IntersectionObserver | undefined
+    if (host.current && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            observer?.disconnect()
+            start()
+          }
+        },
+        { rootMargin: '800px 0px' },
+      )
+      observer.observe(host.current)
+    } else start()
     return () => {
       cancelled = true
+      observer?.disconnect()
       if (widget.current && window.turnstile) window.turnstile.remove(widget.current)
       widget.current = null
     }
