@@ -20,7 +20,8 @@ export async function purgeOldApplications(payload: Payload, cutoff: Date): Prom
   })
   for (const doc of old.docs) {
     const key = doc.cv?.storageKey
-    if (key) await storage.remove(key).catch((error) => console.error('CV delete failed', String(error)))
+    if (key)
+      await storage.remove(key).catch((error) => console.error('CV delete failed', String(error)))
   }
   if (old.docs.length > 0) {
     await payload.delete({

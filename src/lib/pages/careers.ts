@@ -39,11 +39,7 @@ export type CareersData = {
   cta: { heading: string; text: string; button: LinkView | null }
 }
 
-export const CAREERS_TAGS = [
-  'global_careers-page',
-  'collection_jobs',
-  'collection_businesses',
-]
+export const CAREERS_TAGS = ['global_careers-page', 'collection_jobs', 'collection_businesses']
 
 const TYPE_LABELS: Record<string, string> = {
   'full-time': 'Full time',

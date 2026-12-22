@@ -43,7 +43,11 @@ const sign = (secret: string, key: string) =>
 /** Proves the server issued this key, so a form cannot point at any file in the bucket. */
 export const signCvKey = (secret: string, key: string): string => sign(secret, key)
 
-export function verifyCvKey(secret: string, key: string, token: string | null | undefined): boolean {
+export function verifyCvKey(
+  secret: string,
+  key: string,
+  token: string | null | undefined,
+): boolean {
   if (!isCvKey(key) || !token) return false
   const expected = Buffer.from(sign(secret, key))
   const given = Buffer.from(token)

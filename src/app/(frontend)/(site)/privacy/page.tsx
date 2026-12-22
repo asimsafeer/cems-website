@@ -48,7 +48,12 @@ export default async function PrivacyPage() {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
-      <JsonLd data={breadcrumbLd([{ label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' }, { label: page.title || 'Privacy notice' }])} />
+      <JsonLd
+        data={breadcrumbLd([
+          { label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' },
+          { label: page.title || 'Privacy notice' },
+        ])}
+      />
       <header className="band band--dark privacy-hero">
         <div className="wrap">
           <Breadcrumb

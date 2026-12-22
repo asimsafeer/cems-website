@@ -74,7 +74,9 @@ describe('pageMetadata', () => {
       },
     })
     expect(meta.title).toEqual({ absolute: 'Custom | CEMS' })
-    expect(meta.description).toBe('A custom description written by an editor for this page, long enough.')
+    expect(meta.description).toBe(
+      'A custom description written by an editor for this page, long enough.',
+    )
     expect(meta.openGraph?.images).toEqual([
       { url: 'https://m.test/a.jpg', width: 1200, height: 630, alt: 'A' },
     ])

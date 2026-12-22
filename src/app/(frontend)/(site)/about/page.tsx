@@ -44,7 +44,12 @@ export default async function AboutPage() {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
-      <JsonLd data={breadcrumbLd([{ label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' }, { label: 'About us' }])} />
+      <JsonLd
+        data={breadcrumbLd([
+          { label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' },
+          { label: 'About us' },
+        ])}
+      />
       <SubNav items={items} label="On this page" />
       <AboutHero
         crumbs={[

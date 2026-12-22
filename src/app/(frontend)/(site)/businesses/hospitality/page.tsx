@@ -48,7 +48,9 @@ export default async function HospitalityPage() {
             path: '/businesses/hospitality',
             phone: `+${chrome.florid.phoneHref.replace(/^\+/, '')}`,
             email: chrome.florid.email,
-            addressLines: data.visit.contact.directions ? [data.visit.contact.directions.address] : [],
+            addressLines: data.visit.contact.directions
+              ? [data.visit.contact.directions.address]
+              : [],
             locality: chrome.locationLine,
             imageUrl: data.hero.photos[0]?.url,
             amenities: data.facilities?.items.map((item) => item.name) ?? [],

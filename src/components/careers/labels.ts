@@ -6,7 +6,8 @@ export const CAREERS_LABELS = {
   general: 'General application (no particular role)',
   generalLink: 'Send a general application',
   closes: 'Apply by',
-  noRolesFallback: 'There are no open positions at the moment. You are welcome to send a general application.',
+  noRolesFallback:
+    'There are no open positions at the moment. You are welcome to send a general application.',
   job: 'Role',
   name: 'Your name',
   email: 'Email',
@@ -40,8 +41,10 @@ export const CAREERS_LABELS = {
   reference: 'Your reference number:',
   another: 'Send another application',
   failedTitle: 'We could not send your application',
-  failedDefault: 'Something went wrong on our side. Your details are still in the form. Please try again.',
+  failedDefault:
+    'Something went wrong on our side. Your details are still in the form. Please try again.',
   verificationFailed:
     'We could not confirm that this was sent by a person. Reload the page and try again.',
-  rateLimited: 'Too many applications were sent from this connection. Please try again in {minutes} minutes.',
+  rateLimited:
+    'Too many applications were sent from this connection. Please try again in {minutes} minutes.',
 } as const

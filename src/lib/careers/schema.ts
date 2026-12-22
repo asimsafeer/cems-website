@@ -26,7 +26,10 @@ export const applicationSchema = z.object({
     .refine((value) => value === '' || PHONE.test(value), { message: 'phone' })
     .default(''),
   /** A job's id, or `general` for an application that is not for a listed job. */
-  job: z.string().trim().regex(/^(general|\d{1,12})$/),
+  job: z
+    .string()
+    .trim()
+    .regex(/^(general|\d{1,12})$/),
   message: z.string().trim().max(COVER_MAX).default(''),
   consent: z.literal(true),
   /** Honeypot: people never see it, so it must stay empty. */

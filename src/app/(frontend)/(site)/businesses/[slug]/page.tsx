@@ -60,7 +60,13 @@ export default async function BusinessPage({ params }: Props) {
   return (
     <>
       {isEnabled ? <LivePreviewListener /> : null}
-      <JsonLd data={breadcrumbLd([{ label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' }, { label: chrome.nav.businessesLabel }, { label: data.name }])} />
+      <JsonLd
+        data={breadcrumbLd([
+          { label: chrome.nav.leadingLinks[0]?.label ?? 'Home', href: '/' },
+          { label: chrome.nav.businessesLabel },
+          { label: data.name },
+        ])}
+      />
       <BusinessState firstService={data.services?.items[0]?.key ?? ''}>
         <SubNav items={data.nav} label={LABELS.onThisPage} />
         <BusinessHero

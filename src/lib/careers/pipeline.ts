@@ -3,14 +3,7 @@ import type { Payload } from 'payload'
 import { hashWithSalt, makeReference, messageFingerprint } from '@/lib/enquiry/guards'
 import { gate, type PipelineDeps, type RawForm, type SubmitState } from '@/lib/enquiry/pipeline'
 
-import {
-  MAX_CV_BYTES,
-  cvProblem,
-  isCvKey,
-  newCvKey,
-  safeFilename,
-  verifyCvKey,
-} from './cv'
+import { MAX_CV_BYTES, cvProblem, isCvKey, newCvKey, safeFilename, verifyCvKey } from './cv'
 import { APPLICATION_CONSENT_TEXT, GENERAL, applicationSchema } from './schema'
 import type { CvStorage } from './storage'
 
@@ -39,7 +32,12 @@ export async function findOpenJob(
       and: [
         { id: { equals: Number(jobField) } },
         { open: { equals: true } },
-        { or: [{ closes: { exists: false } }, { closes: { greater_than_equal: new Date(now).toISOString() } }] },
+        {
+          or: [
+            { closes: { exists: false } },
+            { closes: { greater_than_equal: new Date(now).toISOString() } },
+          ],
+        },
       ],
     },
     limit: 1,
@@ -163,14 +161,20 @@ export async function processApplication(
     website: '',
   })
   if (!parsed.success) {
-    return { status: 'invalid', fields: [...new Set(parsed.error.issues.map((i) => String(i.path[0])))] }
+    return {
+      status: 'invalid',
+      fields: [...new Set(parsed.error.issues.map((i) => String(i.path[0])))],
+    }
   }
   const input = parsed.data
 
   const job = await findOpenJob(deps.payload, input.job, now)
   if (!job) return { status: 'invalid', fields: ['job'] }
 
-  const fingerprint = messageFingerprint(input.email, `${input.job}|${text(raw.cvKey) || text(raw.cvName) || 'cv'}`)
+  const fingerprint = messageFingerprint(
+    input.email,
+    `${input.job}|${text(raw.cvKey) || text(raw.cvName) || 'cv'}`,
+  )
   const duplicate = await findRecentDuplicate(deps.payload, fingerprint, now)
   if (duplicate) return { status: 'success', reference: duplicate }
 
@@ -201,7 +205,10 @@ export async function processApplication(
     try {
       jobId = await deps.queueRetry(id, 'applications')
     } catch (error) {
-      console.error('Could not queue the delivery retry', error instanceof Error ? error.message : '')
+      console.error(
+        'Could not queue the delivery retry',
+        error instanceof Error ? error.message : '',
+      )
     }
     deps.afterResponse(async () => {
       try {

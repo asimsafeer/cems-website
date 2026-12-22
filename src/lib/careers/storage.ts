@@ -57,9 +57,7 @@ function captureStorage(): CvStorage {
     presignUpload: async (key) => `/careers/upload-capture?key=${encodeURIComponent(key)}`,
     inspect: async (key) => {
       const bytes = memory.get(key)
-      return bytes
-        ? { size: bytes.byteLength, mimeType: CV_MIME, head: bytes.slice(0, 8) }
-        : null
+      return bytes ? { size: bytes.byteLength, mimeType: CV_MIME, head: bytes.slice(0, 8) } : null
     },
     put: async (key, body) => void memory.set(key, body),
     remove: async (key) => void memory.delete(key),
@@ -77,9 +75,13 @@ export function getCvStorage(): CvStorage {
   const { client, bucket } = connection()
   return {
     presignUpload: (key) =>
-      getSignedUrl(client, new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: CV_MIME }), {
-        expiresIn: 600,
-      }),
+      getSignedUrl(
+        client,
+        new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: CV_MIME }),
+        {
+          expiresIn: 600,
+        },
+      ),
     async inspect(key) {
       try {
         const head = await client.send(new HeadObjectCommand({ Bucket: bucket, Key: key }))
