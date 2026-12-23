@@ -20,7 +20,7 @@ Last automated run: 2026-12-20, local production build against a seeded database
 | 9.2 | JSON-LD: Organization/LocalBusiness (Home, Contact), Hotel (Florid), BreadcrumbList, CreativeWork (case studies); Hotel data matches the page | AUTO builders and page wiring; validator run HUMAN | `tests/int/seo.int.spec.ts`; paste each page into Google Rich Results test | [ ] |
 | 9.2b | JobPosting JSON-LD on Careers (one per open job) | AUTO emitted; validator run HUMAN | `tests/int/seo.int.spec.ts`; paste `/careers` into the Rich Results test | [ ] |
 | 9.3 | `sitemap.xml` and `robots.txt` correct in production; previews `noindex`; admin and API not indexed | AUTO logic; production output HUMAN | `tests/int/seo.int.spec.ts` (robots and sitemap per environment) | [ ] |
-| 9.4 | All 10 old URLs 301 in one hop; CMS redirects work; no loops | AUTO | `tests/e2e/redirects.e2e.spec.ts`, `tests/int/redirects.int.spec.ts`, save-time loop check | [ ] |
+| 9.4 | All 10 old `.html` URLs 301 in one hop; the 16 old WordPress URLs reach their new page; CMS redirects work; no loops | AUTO | `tests/e2e/redirects.e2e.spec.ts`, `tests/int/redirects.int.spec.ts`, save-time loop check | [ ] |
 | 9.5 | Security headers on every route; CSP zero violations incl. admin; HSTS; introspection off | AUTO local; securityheaders.com grade HUMAN | `tests/e2e/security.e2e.spec.ts`, `pnpm check:headers <url>` | [ ] |
 | 9.6 | `pnpm audit --prod` has no high or critical issues | AUTO | clean on 2026-12-20 | [ ] |
 | 9.7 | Lighthouse mobile 90+ in four categories on every template; LCP, CLS, TBT budgets | HUMAN (CI workflow ready: `.github/workflows/lighthouse.yml`, `pnpm lighthouse:ci`); results are CI artifacts | | [ ] |
@@ -68,7 +68,7 @@ Each phase's acceptance list is in `plan/phase-0X.md`. Re-run the whole automate
 1. A week before: lower the TTL of the current records to 300 seconds.
 2. Vercel: add `cemsglobal.org` and `www.cemsglobal.org`; choose the canonical one and redirect the other to it. Wait for both certificates.
 3. Keep the old site reachable under a temporary hostname for rollback.
-4. Switch the DNS records in the quiet window. Check HTTPS on both, the ten old `.html` addresses (301 to the new pages), `/robots.txt`, `/sitemap.xml`.
+4. Switch the DNS records in the quiet window. Check HTTPS on both, the ten old `.html` addresses and the 16 old WordPress addresses in `src/lib/legacyRedirects.ts` (301 to the new pages), `/robots.txt`, `/sitemap.xml`.
 5. Update Google Business, LinkedIn, Facebook and Instagram links.
 6. Search Console: verify the property, submit `sitemap.xml`, inspect the home page and one project page.
 7. Smoke test, an enquiry from a phone on mobile data, analytics events, then watch the logs for 48 hours.

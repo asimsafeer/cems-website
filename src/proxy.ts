@@ -3,8 +3,8 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { indexRedirects, normalisePath, resolveRedirect, type RedirectRow } from '@/lib/redirects'
 
 /**
- * Serves the redirects editors add in the admin (301, single hop). The ten old `.html` addresses
- * are served earlier by next.config.ts. The list is fetched from an internal route, cached in
+ * Serves the redirects editors add in the admin (301, single hop). The fixed old addresses
+ * (the prototype and the WordPress site) are served earlier by next.config.ts. The list is fetched from an internal route, cached in
  * memory for a short while, and refreshed when it is saved (the route reads a tagged cache).
  */
 
