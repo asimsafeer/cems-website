@@ -2,7 +2,7 @@ import type { CollectionBeforeChangeHook } from 'payload'
 import { ValidationError } from 'payload'
 
 import { findLoops, normalisePath, type RedirectRow } from '@/lib/redirects'
-import { LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
+import { FIXED_REDIRECTS } from '@/lib/legacyRedirects'
 
 type To = {
   type?: 'reference' | 'custom' | null
@@ -56,7 +56,7 @@ export const validateRedirect: CollectionBeforeChangeHook = async ({ data, origi
     pagination: false,
     overrideAccess: true,
   })
-  const rows: RedirectRow[] = [...LEGACY_REDIRECTS.map(({ from: f, to }) => ({ from: f, to }))]
+  const rows: RedirectRow[] = [...FIXED_REDIRECTS.map(({ from: f, to }) => ({ from: f, to }))]
   for (const doc of existing.docs as unknown as { id: number | string; from: string; to?: To }[]) {
     if (originalDoc && doc.id === originalDoc.id) continue
     const t = await targetOf(doc.to, req.payload)

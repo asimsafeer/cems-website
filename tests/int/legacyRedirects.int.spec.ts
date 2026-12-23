@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { redirects } from '../../redirects'
-import { LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
+import { FIXED_REDIRECTS, LEGACY_REDIRECTS, WORDPRESS_REDIRECTS } from '@/lib/legacyRedirects'
+import { findLoops, indexRedirects, resolveRedirect } from '@/lib/redirects'
 import { route } from '../../scripts/lib/migrate/steps/pages'
 
 const EXPECTED: Record<string, string> = {
@@ -29,6 +30,24 @@ describe('legacy redirects', () => {
       expect(rule, from).toMatchObject({ destination: to, statusCode: 301 })
       expect(rule).not.toHaveProperty('permanent')
     }
+  })
+
+  it('cover the 16 WordPress pages with no page of the same address here, also as a 301', async () => {
+    expect(WORDPRESS_REDIRECTS).toHaveLength(16)
+    const served = (await redirects?.()) ?? []
+    for (const { from, to } of WORDPRESS_REDIRECTS) {
+      expect(
+        served.find((r) => r.source === from),
+        from,
+      ).toMatchObject({ destination: to, statusCode: 301 })
+    }
+  })
+
+  it('have no duplicates, loops or chains', () => {
+    const map = indexRedirects([...FIXED_REDIRECTS])
+    expect(map.size).toBe(FIXED_REDIRECTS.length)
+    expect(findLoops([...FIXED_REDIRECTS])).toEqual([])
+    for (const { from, to } of FIXED_REDIRECTS) expect(resolveRedirect(from, map), from).toBe(to)
   })
 
   it('send the same places that links inside the imported copy are rewritten to', () => {

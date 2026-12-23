@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 
 import type { RedirectRow } from './redirects'
-import { LEGACY_REDIRECTS } from './legacyRedirects'
+import { FIXED_REDIRECTS } from './legacyRedirects'
 
 /** Reads the `redirects` collection into plain rows (from, to). */
 async function load(): Promise<RedirectRow[]> {
@@ -42,8 +42,8 @@ async function load(): Promise<RedirectRow[]> {
 /** Cached under the `redirects` tag, which the collection's afterChange hook revalidates. */
 export const getRedirectRows = unstable_cache(load, ['redirect-rows'], { tags: ['redirects'] })
 
-/** The old prototype addresses first (they are fixed), then the editors' rows. */
+/** The fixed old addresses first, then the editors' rows. */
 export const getAllRedirectRows = async (): Promise<RedirectRow[]> => [
-  ...LEGACY_REDIRECTS.map(({ from, to }) => ({ from, to })),
+  ...FIXED_REDIRECTS.map(({ from, to }) => ({ from, to })),
   ...(await getRedirectRows()),
 ]
